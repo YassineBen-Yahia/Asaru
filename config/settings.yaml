@@ -1,0 +1,65 @@
+# Configuration ASARU. Les noms de modèles vivent ici, jamais dans le code des modules.
+
+privacy:
+  # Si false, les fournisseurs cloud (groq) refusent de s'exécuter.
+  cloud_allowed: true
+
+providers:
+  asr: groq          # groq | faster_whisper | vosk_linto | fake
+  llm: groq          # groq | ollama | fake
+  vision: groq       # groq | ollama (bouchon pour l'instant)
+
+models:
+  groq:
+    asr: whisper-large-v3
+    llm: llama-3.3-70b-versatile
+    vision: meta-llama/llama-4-scout-17b-16e-instruct
+  ollama:
+    llm: qwen2.5:7b-instruct
+    vision: llava:7b
+  faster_whisper:
+    asr: large-v3
+  vosk_linto:
+    asr: linto-darija
+
+endpoints:
+  groq: https://api.groq.com/openai/v1
+  ollama: http://localhost:11434/v1
+
+http:
+  timeout_s: 120
+  max_retries: 4        # backoff exponentiel sur HTTP 429 / 5xx
+  backoff_base_s: 2.0
+
+paths:
+  storage: storage/projects
+  glossary: data/glossary/tn_culture.yaml
+  library: data/library/records.yaml
+  library_sounds: data/library/sounds
+
+prepare:
+  sample_rate: 16000
+  keyframe_interval_s: 2.0
+
+asr:
+  language: ar
+  chunk_max_mb: 24
+  # Seuils de faible confiance (verbose_json de Whisper)
+  low_confidence_avg_logprob: -0.8
+  low_confidence_no_speech_prob: 0.6
+
+subtitles:
+  max_chars_per_line: 42
+  max_lines: 2
+  min_duration_s: 1.0
+  max_duration_s: 6.0
+  batch_size: 40
+
+culture:
+  fuzzy_threshold: 88
+  note_short_max: 80
+
+export:
+  context_cue_duration_s: 3.5
+  context_cue_min_gap_s: 1.0
+  foley_default_gain_db: -6.0

@@ -1,0 +1,21 @@
+# Secrets
+.env
+
+# Environnements et caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.ipynb_checkpoints/
+models/
+.cache/
+
+# Données de travail
+samples/
+storage/
+
+# Audio : seuls les sons de la bibliothèque sont versionnés
+*.wav
+!data/library/sounds/*.wav
