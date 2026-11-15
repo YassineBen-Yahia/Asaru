@@ -1,0 +1,62 @@
+# Démarche éthique d'ASARU
+
+ASARU prépare une œuvre pour des publics étrangers **sans la modifier**. L'IA propose, les humains décident, et le passeport trace tout. Cette démarche se décline selon six angles.
+
+## 1. Créateurs
+
+- **L'œuvre est intouchable.** Le flux vidéo est copié tel quel (`-c:v copy`), ce que les tests vérifient par empreinte MD5. Les sous-titres sont des pistes activables, jamais incrustées.
+- **La réalisatrice choisit.** Elle sélectionne les modules et rien n'est imposé. Avec `--modules subtitles,culture`, aucun traitement sonore n'a lieu et la bande sonore d'origine est conservée.
+- **Chaque point a un responsable humain** selon son métier :
+
+  | Type de point | Rôle |
+  |---|---|
+  | `sens` | réalisatrice |
+  | `son` | ingénieur·e son |
+  | `langue` | sous-titreuse |
+  | `acces` | relecteur·rice SME |
+
+  Une réécriture humaine remplace la proposition de l'IA mais la conserve dans `proposition_ia`, pour la traçabilité.
+- **`--approve-all` n'est pas une validation.** Cette option sert la preuve technique. Le passeport l'affiche en avertissement.
+
+## 2. Droits
+
+- Les sons ajoutés sont des **enregistrements réels** : CC0 depuis Freesound, ou enregistrements de l'équipe avec accord écrit.
+- **Aucun son synthétique n'est présenté comme réel.** Le champ `nature` vaut `reel`. Les sinusoïdes des tests sont marquées `synthetique_test`, vivent dans un dossier temporaire et déclenchent un avertissement si elles arrivent à l'export.
+- Le passeport indique, pour chaque son, l'auteur, la licence et l'URL source. `fetch_freesound.py` refuse toute licence autre que CC0.
+- Le champ `voix_identifiables` doit être vérifié à l'écoute avant usage, car une voix reconnaissable relève du droit à l'image et à la voix.
+
+## 3. Données
+
+- Tout est stocké en local (`storage/`). Rien n'est envoyé ailleurs que vers les fournisseurs configurés.
+- Avec `privacy.cloud_allowed: false`, les fournisseurs cloud refusent de s'exécuter et l'expliquent. Le passeport inscrit le mode réellement utilisé : cloud, local ou simulé.
+- Chaque réponse d'API est mise en cache par hash de l'entrée : une relance n'envoie pas une seconde fois l'audio ou le texte.
+- Les clés restent dans `.env`, jamais versionné.
+
+## 4. Cultures et langues
+
+- Le darija est traité comme une langue à part entière. La transcription est affichée en écriture arabe et les sous-titres et notes sont en français.
+- Le **glossaire tunisien** est rédigé par l'équipe. Chaque entrée reste `brouillon` tant qu'un membre tunisien ne l'a pas validée (`valide_par`), et le passeport affiche ce statut.
+- Les notes du LLM sont **ancrées dans le glossaire** quand une entrée existe. Les autres références qu'il repère sont marquées « hors glossaire, à vérifier ». Aucune note n'est présentée comme validée.
+- Les notes doivent rester sobres : ton neutre, sans exotisme ni jugement. Le prompt l'exige et la relecture humaine le vérifie.
+- Le public sourd ou malentendant fait partie des publics étrangers : les points `acces` (SME) sont des points de passage à part entière.
+
+## 5. Transparence
+
+- Chaque point porte `nature` (`ia` ou `humain`), `source_module`, `validator_role` et `status`. Les points nés d'une règle de lien portent `source_module: regle_de_lien` et `linked_to`.
+- `decisions.json` journalise chaque décision : rôle, horodatage, mode manuel ou en bloc.
+- Le passeport liste :
+  - les modules choisis et ceux ajoutés, avec la raison ;
+  - les modèles et fournisseurs utilisés ;
+  - les temps **mesurés** ;
+  - les sons et leurs licences ;
+  - le statut du glossaire ;
+  - les notes non affichées.
+- **Aucun résultat n'est inventé.** Ce qui n'est pas mesuré est noté **[à mesurer]**.
+
+## 6. Planète
+
+- **Sobriété par conception :** seuls les modules demandés tournent, et les clients de modèles ne sont créés que s'ils servent.
+- Le cache disque évite les appels répétés.
+- Il n'y a ni GPU obligatoire, ni conteneurs, ni services permanents, ni base vectorielle.
+- L'audio est réduit à du mono 16 kHz avant transcription, ce qui allège les envois.
+- La consommation énergétique et carbone n'est pas encore mesurée : **[à mesurer]** (piste : CodeCarbon pour la partie locale, estimation par appel pour la partie cloud).

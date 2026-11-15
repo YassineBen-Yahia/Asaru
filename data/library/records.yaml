@@ -1,0 +1,47 @@
+# Bibliothèque de sons ASARU : enregistrements RÉELS uniquement (CC0 Freesound ou enregistrements
+# de l'équipe). Aucun son synthétique ne doit être présenté comme réel.
+#
+# ÉTAT : entrées EN ATTENTE DE FICHIER. Les trois fichiers ci-dessous ne sont pas encore présents
+# dans data/library/sounds/. Deux options :
+#   1. FREESOUND_API_KEY dans .env puis : python scripts/fetch_freesound.py
+#   2. déposer vos propres enregistrements (WAV) sous ces noms et compléter auteur / licence / lieu.
+# Tant que le fichier manque, l'export ignore le son et le signale dans le passeport.
+
+- id: souk_ambiance
+  fichier: souk_ambiance.wav
+  titre: "[EN ATTENTE] Ambiance de souk"
+  tags: [souk, ambiance, foule, marche, medina]
+  lieu: null
+  auteur: null
+  licence: null
+  nature: reel
+  voix_identifiables: null   # à vérifier à l'écoute
+  sme_fr: "[Brouhaha du souk]"
+  glossary_ref: null
+  source_url: null
+
+- id: pas_pierre
+  fichier: pas_pierre.wav
+  titre: "[EN ATTENTE] Pas sur les pavés"
+  tags: [pas, pierre, marche, pavés, ruelle]
+  lieu: null
+  auteur: null
+  licence: null
+  nature: reel
+  voix_identifiables: false
+  sme_fr: "[Pas sur les pavés]"
+  glossary_ref: null
+  source_url: null
+
+- id: youyous
+  fichier: youyous.wav
+  titre: "[EN ATTENTE] Youyous"
+  tags: [youyous, zgharit, fete, mariage, femmes]
+  lieu: null
+  auteur: null
+  licence: null
+  nature: reel
+  voix_identifiables: null   # à vérifier : des voix peuvent être reconnaissables
+  sme_fr: "[Youyous au loin]"
+  glossary_ref: zgharit
+  source_url: null

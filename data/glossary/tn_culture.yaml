@@ -1,0 +1,94 @@
+# Glossaire culturel tunisien — BROUILLON.
+# Chaque entrée doit être relue et validée par un membre tunisien de l'équipe :
+# renseigner alors `valide_par` et passer `statut` à `valide`.
+# note_courte : 80 caractères maximum (affichée sous le sous-titre).
+
+- id: yaatik_essaha
+  formes: ["ya3tik essaha", "yatik saha", "ya3tik saha", "يعطيك الصحة", "يعطيك الصحه"]
+  type: expression
+  note_courte: "« Que Dieu te donne la santé » : merci pour l'effort fourni."
+  note_longue: "Formule très courante en Tunisie pour remercier quelqu'un de son travail ou de son effort, qu'il soit professionnel ou quotidien. Elle sert aussi de « bravo » ou de salutation à quelqu'un qui travaille. Une traduction littérale par « merci » perd la dimension de reconnaissance de l'effort."
+  valide_par: null
+  statut: brouillon
+  source: "connaissance de l'équipe"
+
+- id: ftour
+  formes: ["ftour", "f'tour", "فطور", "الفطور", "ftor"]
+  type: rite
+  note_courte: "Ftour : repas qui rompt le jeûne au coucher du soleil pendant le Ramadan."
+  note_longue: "Pendant le mois de Ramadan, le ftour est le repas pris au coucher du soleil, au moment de l'appel à la prière du maghreb. C'est un moment familial et social important, souvent ouvert par des dattes et du lait ou une soupe (chorba)."
+  valide_par: null
+  statut: brouillon
+  source: "connaissance de l'équipe"
+
+- id: kharja_sidi_bou_said
+  formes: ["kharja de sidi bou said", "kharja", "خرجة سيدي بوسعيد", "خرجة", "الخرجة"]
+  type: fete
+  note_courte: "Kharja : procession soufie annuelle en l'honneur du saint de Sidi Bou Saïd."
+  note_longue: "La kharja (« sortie ») de Sidi Bou Saïd est une procession annuelle de la confrérie soufie du village, en l'honneur du saint Abou Saïd el-Béji. Bannières, chants et percussions accompagnent le cortège dans les ruelles. C'est un moment de dévotion et de fête populaire."
+  valide_par: null
+  statut: brouillon
+  source: "connaissance de l'équipe"
+
+- id: zgharit
+  formes: ["zgharit", "zaghrouta", "youyou", "youyous", "زغاريد", "زغرودة", "زغاريت"]
+  type: son
+  note_courte: "Youyous : cris de joie des femmes lors des fêtes et des mariages."
+  note_longue: "Les youyous (zgharit) sont des cris aigus et modulés poussés par les femmes pour exprimer la joie : mariages, naissances, réussites, retours. Pour un public étranger ils peuvent sembler être des cris d'alarme ; en Tunisie ils signalent une célébration."
+  valide_par: null
+  statut: brouillon
+  source: "connaissance de l'équipe"
+
+- id: chechia
+  formes: ["chechia", "chéchia", "chachia", "شاشية", "الشاشية"]
+  type: objet
+  note_courte: "Chéchia : bonnet rouge en laine feutrée, artisanat tunisien traditionnel."
+  note_longue: "La chéchia est un bonnet de laine rouge feutrée, fabriqué de façon artisanale (notamment dans les souks de Tunis). Portée surtout par les hommes âgés ou lors d'occasions traditionnelles, elle est un symbole du patrimoine tunisien."
+  valide_par: null
+  statut: brouillon
+  source: "connaissance de l'équipe"
+
+- id: bismillah
+  formes: ["bismillah", "besmellah", "bismilleh", "بسم الله", "بسم اللّه"]
+  type: expression
+  note_courte: "« Au nom de Dieu » : dit avant de manger ou de commencer quelque chose."
+  note_longue: "Formule religieuse d'usage quotidien, prononcée avant de manger, de se mettre au travail, de partir en voyage ou de commencer toute action. Elle relève souvent de l'habitude autant que de la piété."
+  valide_par: null
+  statut: brouillon
+  source: "connaissance de l'équipe"
+
+- id: inchallah
+  formes: ["inchallah", "inshallah", "nchallah", "in cha allah", "إن شاء الله", "ان شاء الله", "نشالله"]
+  type: expression
+  note_courte: "« Si Dieu le veut » : espoir ou promesse, parfois façon polie de différer."
+  note_longue: "Expression qui accompagne toute intention tournée vers l'avenir. Selon le ton et le contexte, elle exprime un espoir sincère, une promesse, ou une manière polie de ne pas s'engager. Le sens exact dépend de la scène."
+  valide_par: null
+  statut: brouillon
+  source: "connaissance de l'équipe"
+
+- id: brik
+  formes: ["brik", "brick", "بريك", "البريك"]
+  type: plat
+  note_courte: "Brik : feuille fine farcie (souvent œuf et thon) et frite, plat très populaire."
+  note_longue: "La brik est une feuille de pâte très fine (malsouka) pliée autour d'une farce, souvent un œuf entier, du thon, du persil et des câpres, puis frite. Très présente pendant le Ramadan, elle se mange à la main et l'œuf coulant fait partie du rituel."
+  valide_par: null
+  statut: brouillon
+  source: "connaissance de l'équipe"
+
+- id: saha
+  formes: ["saha", "sahha", "b'saha", "صحة", "بالصحة", "صحّة"]
+  type: expression
+  note_courte: "« Saha ! » : « santé », pour un repas, une boisson ou un vêtement neuf."
+  note_longue: "Saha (« santé ») se dit à quelqu'un qui mange ou boit, mais aussi pour féliciter d'un achat, d'un vêtement neuf ou d'une nouvelle coupe de cheveux. On y répond souvent par « Allah ysallmek »."
+  valide_par: null
+  statut: brouillon
+  source: "connaissance de l'équipe"
+
+- id: adhan
+  formes: ["adhan", "adhen", "appel à la prière", "الأذان", "آذان", "أذان", "الاذان"]
+  type: son
+  note_courte: "Appel à la prière, lancé depuis la mosquée cinq fois par jour."
+  note_longue: "L'adhan est l'appel à la prière chanté par le muezzin depuis la mosquée, cinq fois par jour. Il rythme la journée et sert souvent de repère temporel dans les films (aube, coucher du soleil, rupture du jeûne)."
+  valide_par: null
+  statut: brouillon
+  source: "connaissance de l'équipe"
