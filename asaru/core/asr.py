@@ -1,0 +1,121 @@
+"""ASR adapters. Groq Whisper is the real one; faster_whisper / vosk_linto are stubs."""
+
+from __future__ import annotations
+
+import logging
+from pathlib import Path
+
+import httpx
+
+from asaru.core.cache import DiskCache, hash_inputs
+from asaru.core.config import Settings
+from asaru.core.http import request_with_retry
+from asaru.core.llm import groq_key, require_cloud
+
+log = logging.getLogger("asaru.asr")
+
+
+class ASRClient:
+    provider = "base"
+    cloud = False
+
+    def __init__(self, settings: Settings, cache: DiskCache | None = None):
+        self.settings = settings
+        self.cache = cache or DiskCache(None)
+        self.model = settings.model_name(self.provider, "asr")
+        self.used = False
+
+    def info(self) -> dict:
+        return {"role": "asr", "provider": self.provider, "model": self.model, "cloud": self.cloud}
+
+    def transcribe(self, wav: Path, language: str) -> list[dict]:
+        """Return segments: [{start, end, text, avg_logprob?, no_speech_prob?}] (seconds)."""
+        raise NotImplementedError
+
+
+class GroqWhisper(ASRClient):
+    provider = "groq"
+    cloud = True
+
+    def __init__(self, settings: Settings, cache: DiskCache | None = None):
+        require_cloud(settings, self.provider)
+        super().__init__(settings, cache)
+        self._key = groq_key()
+
+    def transcribe(self, wav: Path, language: str) -> list[dict]:
+        self.used = True
+        key = hash_inputs(self.provider, self.model, language, Path(wav))
+        cached = self.cache.get(key, "asr")
+        if cached is not None:
+            return cached
+        url = self.settings.endpoints["groq"].rstrip("/") + "/audio/transcriptions"
+        data = {
+            "model": self.model,
+            "response_format": "verbose_json",
+            "language": language,
+            "temperature": "0",
+            "timestamp_granularities[]": "segment",
+        }
+        audio = Path(wav).read_bytes()
+        http = self.settings.http
+        with httpx.Client(timeout=http.timeout_s) as client:
+            resp = request_with_retry(
+                lambda: client.post(
+                    url,
+                    headers={"Authorization": f"Bearer {self._key}"},
+                    data=data,
+                    files={"file": (Path(wav).name, audio, "audio/wav")},
+                ),
+                max_retries=http.max_retries,
+                backoff_base_s=http.backoff_base_s,
+            )
+        payload = resp.json()
+        segments = [
+            {
+                "start": float(s["start"]),
+                "end": float(s["end"]),
+                "text": s.get("text", "").strip(),
+                "avg_logprob": s.get("avg_logprob"),
+                "no_speech_prob": s.get("no_speech_prob"),
+            }
+            for s in payload.get("segments", [])
+        ]
+        if not segments and payload.get("text"):
+            log.warning("Pas de segments horodatés dans la réponse ; texte brut ignoré.")
+        self.cache.set(key, "asr", segments)
+        return segments
+
+
+class FasterWhisperASR(ASRClient):
+    provider = "faster_whisper"
+
+    def transcribe(self, wav: Path, language: str) -> list[dict]:
+        raise NotImplementedError(
+            "faster_whisper non installé dans ce livrable (adaptateur local prévu, nécessite un GPU "
+            "pour être rapide). Utilisez providers.asr: groq."
+        )
+
+
+class VoskLintoASR(ASRClient):
+    provider = "vosk_linto"
+
+    def transcribe(self, wav: Path, language: str) -> list[dict]:
+        raise NotImplementedError(
+            "vosk_linto (modèle darija LINTO) non installé dans ce livrable. "
+            "Utilisez providers.asr: groq."
+        )
+
+
+def make_asr(settings: Settings, cache: DiskCache | None = None) -> ASRClient:
+    name = settings.providers.asr
+    if name == "groq":
+        return GroqWhisper(settings, cache)
+    if name == "faster_whisper":
+        return FasterWhisperASR(settings, cache)
+    if name == "vosk_linto":
+        return VoskLintoASR(settings, cache)
+    if name == "fake":
+        from asaru.modules.fakes import FakeASR
+
+        return FakeASR(settings, cache)
+    raise ValueError(f"Fournisseur ASR inconnu : {name}")
