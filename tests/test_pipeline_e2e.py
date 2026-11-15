@@ -1,0 +1,119 @@
+import importlib.util
+import json
+import subprocess
+from pathlib import Path
+
+import yaml
+
+from asaru.core.pipeline import run_pipeline
+from asaru.core.schemas import PointType, Status
+from asaru.export.kit import export_project, subtitle_streams
+from asaru.modules.culture.glossary import load_glossary
+from asaru.modules.foley.library import load_library
+from asaru.validation.links import approve_all
+
+from .conftest import needs_ffmpeg
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def stream_md5(path: Path, selector: str) -> str:
+    out = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(path), "-map", selector,
+                          "-c", "copy", "-f", "md5", "-"], capture_output=True, text=True, check=True)
+    return out.stdout.strip()
+
+
+def approve(settings, repo, pid):
+    points = repo.load_points(pid)
+    glossary = {g.id: g for g in load_glossary(settings.resolve(settings.paths.glossary))}
+    decisions, created = approve_all(points, load_library(settings), glossary)
+    repo.save_points(pid, points)
+    repo.append_decisions(pid, decisions)
+    return points, created
+
+
+@needs_ffmpeg
+def test_full_pipeline_all_modules(settings, repo, test_video):
+    project = run_pipeline(test_video, ["subtitles", "culture", "foley", "sme"], settings, repo,
+                           project_id="e2e", echo=lambda *_: None)
+    assert [j.status for j in project.jobs] == ["termine"] * 7
+    paths = repo.paths("e2e")
+    for f in ("project.json", "video.mp4", "audio.wav", "transcript.json",
+              "subtitles_fr.json", "points.json", "sound_events.json"):
+        assert (paths.root / f).exists(), f
+    assert list(paths.keyframes.glob("*.jpg"))
+
+    points = repo.load_points("e2e")
+    types = {p.type for p in points}
+    assert types == {PointType.langue, PointType.sens, PointType.son, PointType.acces}
+    langue = [p for p in points if p.type == PointType.langue]
+    assert langue and all(p.proposal["fr"] for p in langue)  # filled by subtitles
+    assert any(not p.proposal["in_glossary"] and p.risk == "hors glossaire, à vérifier"
+               for p in points if p.type == PointType.sens)
+
+    points, created = approve(settings, repo, "e2e")
+    assert {p.type for p in created} == {PointType.acces, PointType.sens}
+    assert all(p.status == Status.approuve for p in points)
+
+    info = export_project("e2e", settings, repo)
+    out = paths.export
+    mp4 = out / info["video"]
+    for f in ("fr.srt", "fr.vtt", "sme.srt", "fr_contexte.srt", "notes.json",
+              "passport.json", "passport.html"):
+        assert (out / f).exists(), f
+
+    subs = subtitle_streams(mp4)
+    assert [s["title"] for s in subs] == ["Français", "SME", "Français + contexte"]
+    assert all(s["codec"] == "mov_text" and s["language"] == "fre" for s in subs)
+    # the video stream is copied bit for bit, never re-encoded
+    assert stream_md5(mp4, "0:v") == stream_md5(paths.video, "0:v")
+    # foley sounds were mixed -> audio differs from the original
+    assert stream_md5(mp4, "0:a") != stream_md5(paths.video, "0:a")
+    assert "mixé" in info["audio"]
+
+    passport = json.loads((out / "passport.json").read_text(encoding="utf-8"))
+    assert passport["traitement"]["mode"].startswith("simulé")
+    assert passport["validation_complete_par_approve_all"] is True
+    assert {s["nature"] for s in passport["sons"]} == {"synthetique_test"}
+    assert any("SYNTHÉTIQUE" in w for w in info["avertissements"])
+    assert "Passeport éthique" in (out / "passport.html").read_text(encoding="utf-8")
+    assert set(passport["traitement"]["temps_par_module_s"]) == set(project.modules_resolved)
+
+    srt = (out / "fr_contexte.srt").read_text(encoding="utf-8")
+    assert "<i>ℹ " in srt
+
+
+@needs_ffmpeg
+def test_subtitles_culture_keeps_original_audio(settings, repo, test_video):
+    project = run_pipeline(test_video, ["subtitles", "culture"], settings, repo,
+                           project_id="sc", echo=lambda *_: None)
+    assert not {"sound_analysis", "foley", "sme"} & set(project.modules_resolved)
+    assert not (repo.paths("sc").root / "sound_events.json").exists()
+    points, _ = approve(settings, repo, "sc")
+    assert not [p for p in points if p.type in (PointType.son, PointType.acces)]
+    info = export_project("sc", settings, repo)
+    mp4 = repo.paths("sc").export / info["video"]
+    assert "d'origine conservée" in info["audio"]
+    assert stream_md5(mp4, "0:a") == stream_md5(repo.paths("sc").video, "0:a")
+    assert [s["title"] for s in subtitle_streams(mp4)] == ["Français", "Français + contexte"]
+    assert not (repo.paths("sc").export / "sme.srt").exists()
+
+
+@needs_ffmpeg
+def test_cli_three_commands(settings, test_video, tmp_path, capsys):
+    cfg = tmp_path / "settings.yaml"
+    cfg.write_text(yaml.safe_dump(settings.model_dump(mode="json"), allow_unicode=True),
+                   encoding="utf-8")
+    spec = importlib.util.spec_from_file_location("cli", ROOT / "scripts" / "run_pipeline.py")
+    cli = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cli)
+
+    assert cli.main([str(test_video), "--modules", "subtitles,culture", "--project", "cli",
+                     "--config", str(cfg)]) == 0
+    out = capsys.readouterr().out
+    assert "« subtitles » ajouté" not in out
+    assert "« transcription » ajouté automatiquement : requis par « subtitles »" in out
+    assert cli.main(["--project", "cli", "--approve-all", "--config", str(cfg)]) == 0
+    assert cli.main(["--project", "cli", "--export", "--config", str(cfg)]) == 0
+    out = capsys.readouterr().out
+    assert "« Français + contexte »" in out
