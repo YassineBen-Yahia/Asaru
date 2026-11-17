@@ -41,6 +41,49 @@ class AnalysisQuoteOut(BaseModel):
     suffisant: bool
 
 
+class PackOut(BaseModel):
+    id: str
+    nom: str
+    prix: float  # provisoire, dans `devise`
+    devise: str
+    credits: int
+    offert_a_l_inscription: bool
+    prix_par_credit: float  # 0 pour le pack offert
+
+
+class SaleOut(BaseModel):
+    """Une vente de son. Le projet de l'acheteur n'y figure jamais."""
+
+    sound_id: str
+    titre: str
+    credits: int
+    le: str
+    disponible_le: str | None
+
+
+class WithdrawalOut(BaseModel):
+    credits: int
+    montant: str  # décimal en texte, provisoire
+    devise: str
+    le: str
+    statut: str  # "simule" : aucun virement n'est effectué
+
+
+class GainsOut(BaseModel):
+    disponibles: int
+    en_attente: int
+    prochaine_disponibilite: str | None
+    seuil_retrait: int
+    taux_conversion: float
+    devise: str
+    ventes: list[SaleOut]
+    retraits: list[WithdrawalOut]
+
+
+class WithdrawIn(BaseModel):
+    credits: int
+
+
 class RelaunchIn(BaseModel):
     cout_accepte: int  # the cost shown to the user; 409 with the new quote if it changed
 
