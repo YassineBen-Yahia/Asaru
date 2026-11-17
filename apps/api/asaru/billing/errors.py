@@ -8,7 +8,7 @@ class InsufficientCredits(Exception):
 
     def __init__(self, manque: int):
         self.manque = manque
-        super().__init__(f"Crédits insuffisants : il manque {manque} crédits.")
+        super().__init__(f"Crédits insuffisants : il manque {manque} crédit{'s' if manque > 1 else ''}.")
 
 
 class QuoteChanged(Exception):

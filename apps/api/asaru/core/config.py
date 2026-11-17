@@ -75,6 +75,10 @@ class ExportCfg(BaseModel):
     foley_default_gain_db: float = -6.0
 
 
+# Modules que l'utilisateur choisit (miroir de SELECTABLE dans core/pipeline.py, qui importe ce fichier).
+SELECTABLE_MODULES = {"subtitles", "culture", "foley"}
+
+
 class PackCfg(BaseModel):
     id: str
     nom: str
@@ -85,7 +89,7 @@ class PackCfg(BaseModel):
 
 class GainsCfg(BaseModel):
     taux_conversion: float = 0.05  # argent pour 1 crédit de gains
-    seuil_retrait: int = 100  # en crédits
+    seuil_retrait: int = Field(100, ge=1)  # en crédits
     retention_jours: int = 14
 
 
@@ -109,6 +113,11 @@ class BillingCfg(BaseModel):
 
     @model_validator(mode="after")
     def _check_coherence(self) -> BillingCfg:
+        if set(self.analyse_par_minute) != SELECTABLE_MODULES:
+            raise ValueError(
+                "Les tarifs d'analyse (billing.analyse_par_minute) doivent couvrir exactement les modules "
+                f"{', '.join(sorted(SELECTABLE_MODULES))} dans config/settings.yaml."
+            )
         offerts = [p for p in self.packs if p.offert_a_l_inscription]
         if len(offerts) != 1:
             raise ValueError(

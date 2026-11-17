@@ -8,6 +8,7 @@ from decimal import Decimal
 from pydantic import BaseModel
 
 from asaru.core.config import BillingCfg
+from asaru.core.pipeline import SELECTABLE
 from asaru.core.schemas import LibrarySound
 
 
@@ -28,7 +29,7 @@ def analysis_cost(duration_s: float, modules_resolved: list[str], cfg: BillingCf
 
     Un module ajouté par dépendance (`subtitles` pour `culture`) compte ; les modules internes sont gratuits."""
     minutes = max(1, math.ceil(duration_s / 60))
-    detail = {m: minutes * cfg.analyse_par_minute[m] for m in modules_resolved if m in cfg.analyse_par_minute}
+    detail = {m: minutes * cfg.analyse_par_minute[m] for m in SELECTABLE if m in modules_resolved}
     return AnalysisQuote(minutes=minutes, detail=detail, total=sum(detail.values()))
 
 

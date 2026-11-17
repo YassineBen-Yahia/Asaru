@@ -16,7 +16,7 @@ from asaru.billing.ledger import (
     withdraw_gains,
 )
 from asaru.billing.pricing import analysis_cost, sound_price
-from asaru.core.config import load_settings
+from asaru.core.config import BillingCfg
 from asaru.core.db import database_for
 from asaru.core.schemas import LibrarySound
 
@@ -38,7 +38,7 @@ def account(settings, db):
 
 
 def test_analysis_cost():
-    cfg = load_settings().billing
+    cfg = BillingCfg()
     quote = analysis_cost(5, ALL_MODULES, cfg)
     assert (quote.minutes, quote.total) == (1, 7)
     assert quote.detail == {"subtitles": 3, "culture": 2, "foley": 2}
@@ -46,6 +46,15 @@ def test_analysis_cost():
     assert (quote.minutes, quote.total) == (2, 4)
     assert quote.detail == {"foley": 4}
     assert analysis_cost(0, ["foley"], cfg).minutes == 1
+    assert analysis_cost(60, ["foley"], cfg).minutes == 1
+    assert analysis_cost(60.5, ["foley"], cfg).minutes == 2
+
+
+def test_analysis_tariff_keys_must_be_the_selectable_modules():
+    with pytest.raises(ValueError, match="analyse_par_minute"):
+        BillingCfg(analyse_par_minute={"subtitles": 3, "culture": 2})
+    with pytest.raises(ValueError, match="analyse_par_minute"):
+        BillingCfg(analyse_par_minute={"subtitles": 3, "culture": 2, "foley": 2, "prepare": 1})
 
 
 def sound(**kw) -> LibrarySound:
@@ -67,7 +76,7 @@ def sound(**kw) -> LibrarySound:
     ],
 )
 def test_sound_price(kw, expected):
-    price = sound_price(sound(**kw), load_settings().billing)
+    price = sound_price(sound(**kw), BillingCfg())
     assert (price.createur, price.commission, price.total) == expected
 
 
@@ -93,10 +102,26 @@ def test_debit_refuses_overdraft(db, account):
         with db.connect(immediate=True) as con:
             debit(con, account.id, 51, "analyse", "Analyse")
     assert exc.value.manque == 1
-    assert str(exc.value) == "Crédits insuffisants : il manque 1 crédits."
+    assert str(exc.value) == "Crédits insuffisants : il manque 1 crédit."
+    assert str(InsufficientCredits(3)) == "Crédits insuffisants : il manque 3 crédits."
     with db.connect() as con:
         assert balance(con, account.id) == 50
         assert con.execute("SELECT COUNT(*) FROM ledger WHERE kind = 'analyse'").fetchone()[0] == 0
+
+
+@pytest.mark.parametrize("amount", [0, -5])
+def test_debit_refuses_non_positive_amount(db, account, amount):
+    with pytest.raises(ValueError):
+        with db.connect(immediate=True) as con:
+            debit(con, account.id, amount, "analyse", "Analyse")
+    with db.connect() as con:
+        assert balance(con, account.id) == 50
+
+
+def test_debit_requires_an_open_transaction(db, account):
+    with db.connect() as con:  # sans BEGIN IMMEDIATE
+        with pytest.raises(RuntimeError, match="immediate=True"):
+            debit(con, account.id, 10, "analyse", "Analyse")
 
 
 def test_concurrent_debits_never_overdraw(db, account):
@@ -136,8 +161,10 @@ def test_gains_retention_and_withdrawal(settings, db, account):
         assert gains_available(con, account.id, iso(later)) == 150
         assert gains_pending(con, account.id, iso(later)) == (0, None)
 
-    with db.connect(immediate=True) as con:
-        add_entry(con, account_id=account.id, wallet="gains", amount=0, kind="vente", label="x")  # sans effet
+    with pytest.raises(BillingError):
+        withdraw_gains(db, account.id, 0, cfg, iso(later))
+    with pytest.raises(BillingError):
+        withdraw_gains(db, account.id, -5, cfg, iso(later))
     with pytest.raises(BillingError):
         withdraw_gains(db, account.id, 99, cfg, iso(later))
     with pytest.raises(BillingError):

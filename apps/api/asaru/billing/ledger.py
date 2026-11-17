@@ -105,6 +105,10 @@ def add_entry(
 
 def debit(con: sqlite3.Connection, account_id: str, amount: int, kind: str, label: str, **refs) -> int:
     """Débite des crédits. À appeler dans `db.connect(immediate=True)` : le solde lu ne change plus avant l'écriture."""
+    if amount <= 0:
+        raise ValueError("Le montant d'un débit doit être positif (ne pas appeler debit pour 0).")
+    if not con.in_transaction:
+        raise RuntimeError("debit doit être appelé dans db.connect(immediate=True)")
     solde = balance(con, account_id)
     if solde < amount:
         raise InsufficientCredits(amount - solde)
@@ -147,7 +151,7 @@ def history(db: Database, account_id: str, limit: int = 200) -> list[LedgerEntry
 def withdraw_gains(db: Database, account_id: str, credits: int, cfg: BillingCfg, now: str) -> dict:
     """Retrait simulé : écriture `retrait` négative dans les gains + ligne `withdrawals` (aucun virement)."""
     seuil = cfg.gains.seuil_retrait
-    if credits < seuil:
+    if credits <= 0 or credits < seuil:
         raise BillingError(f"Le retrait minimum est de {seuil} crédits.")
     taux = Decimal(str(cfg.gains.taux_conversion))
     montant = _money(Decimal(credits) * taux)
