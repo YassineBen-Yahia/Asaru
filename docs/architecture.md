@@ -2,7 +2,7 @@
 
 ## Vue d'ensemble
 
-ASARU a deux applications : un paquet Python (`apps/api/asaru/`) exposé par une API FastAPI, et une interface Next.js (`apps/web/`) qui l'appelle. Il n'y a ni microservice, ni file de tâches externe, ni base de données serveur : projets, points, décisions et sons sont dans un fichier SQLite local (`storage/asaru.db`, module `sqlite3` de Python), derrière une petite couche de stockage ; les médias et les artefacts restent des fichiers. Les chemins de ce document sont relatifs à `apps/api/` sauf mention contraire.
+ASARU a deux applications : un paquet Python (`apps/api/asaru/`) exposé par une API FastAPI, et une interface Next.js (`apps/web/`) qui l'appelle. Il n'y a ni microservice, ni file de tâches externe, ni base de données serveur : comptes, projets, points, décisions, sons et grand livre des crédits sont dans un fichier SQLite local (`storage/asaru.db`, module `sqlite3` de Python), derrière une petite couche de stockage ; les médias et les artefacts restent des fichiers. Les chemins de ce document sont relatifs à `apps/api/` sauf mention contraire.
 
 ```mermaid
 flowchart TD
@@ -16,8 +16,10 @@ flowchart TD
     ASR & LLM --> CACHE[(cache disque<br/>par hash d'entrée)]
     PIPE --> REPO[core/storage.py<br/>ProjectRepository]
     API --> VAL[validation/links.py<br/>décisions + notes culturelles liées]
-    API --> LIB[library/<br/>publication, note proposée, retraits]
-    REPO & LIB --> DB[(storage/asaru.db<br/>SQLite)]
+    API --> LIB[library/<br/>publication, note proposée, retraits, aperçu marqué]
+    API --> ACC[accounts/<br/>comptes, mots de passe, sessions]
+    API --> BILL[billing/<br/>grand livre, tarifs, devis d'export, licences]
+    REPO & LIB & ACC & BILL --> DB[(storage/asaru.db<br/>SQLite)]
     VAL --> REPO
     API --> EXP[export/kit.py]
     EXP --> MIX[mixdown.py<br/>adelay + amix] & SUB[subtitles.py<br/>SRT / VTT] & MUX[mux.py<br/>MP4 mov_text] & PASS[passport.py<br/>JSON + HTML]
@@ -30,7 +32,7 @@ Toute modification du contrat demande l'accord de l'équipe.
 - `Point` : `id`, `project_id`, `type` (`son` / `sens`, deux types seulement), `start`, `end`, `risk`, `proposal`, `nature` (`ia` / `humain`), `status`, `linked_to`, `source_module`. Il n'y a pas de rôle de validation : l'utilisateur tranche tout.
 - Les formes de `proposal` sont décrites par `SensProposal` et `SonProposal`. Elles sont validées à la création du point. Les clés supplémentaires sont conservées : `label`, `note_source`, `proposition_ia` après une réécriture. `SonProposal.sme_actif` (vrai par défaut) indique si le SME du son choisi rejoint la couche accessibilité.
 - La langue et l'accès ne sont pas des points. Les sous-titres couvrent tout le clip (`subtitles_fr.json`) ; le SME est un champ **obligatoire** de chaque son de la bibliothèque (`LibrarySound.sme_fr`).
-- `LibrarySound` porte aussi `origine` (`equipe` / `createur`), `description`, `contexte`, `note` (`SoundNote` : la note culturelle décidée par le créateur, avec `redigee_par` = `glossaire`, `ia`, `ia_reecrite` ou `createur`), `consentement_entrainement` et sa date de retrait, `garanties` et leur date, `statut` (`publie` / `retire`) et ses dates.
+- `LibrarySound` porte aussi `origine` (`equipe` / `createur`), `description`, `contexte`, `note` (`SoundNote` : la note culturelle décidée par le créateur, avec `redigee_par` = `glossaire`, `ia`, `ia_reecrite` ou `createur`), `consentement_entrainement` et sa date de retrait, `garanties` et leur date, `statut` (`publie` / `retire`) et ses dates, `prix` (entier en crédits, 0 = gratuit) et `owner_id` (compte du créateur ; jamais envoyé par l'API, qui expose `est_a_moi`). `Project` porte `owner_id`.
 - `Project`, `Job`, `Decision`, `LibrarySound`, `SoundNote`, `GlossaryEntry`, plus les artefacts intermédiaires `TranscriptSegment`, `SubtitleLine` et `SoundEvent`.
 
 ## Protocole de module (`asaru/modules/base.py`)
@@ -62,11 +64,12 @@ Les clients ASR et LLM sont créés **à la demande** : un projet `--modules fol
 
 ## Stockage
 
-`core/db.py` ouvre `storage/asaru.db` (mode WAL, une connexion par opération, schéma versionné par `PRAGMA user_version`). Tables : `projects`, `points` (ordre conservé), `decisions` (journal, jamais réécrit), `sounds`. Chaque ligne garde le modèle Pydantic complet en JSON. `ProjectRepository` (`core/storage.py`) garde la même interface qu'avant ; les anciens dossiers avec `project.json` sont ignorés.
+`core/db.py` ouvre `storage/asaru.db` (mode WAL, une connexion par opération, schéma versionné par `PRAGMA user_version`). Tables : `projects`, `points` (ordre conservé), `decisions` (journal, jamais réécrit), `sounds`, puis (migration 2) `accounts`, `sessions`, `ledger` (grand livre en ajout seul), `licences` (une par projet et par son, `UNIQUE`), `purchases` et `withdrawals` (achats et retraits simulés). `Database.connect(immediate=True)` ouvre une transaction `BEGIN IMMEDIATE` : toute écriture qui vérifie un solde puis écrit passe par elle. Chaque ligne garde le modèle Pydantic complet en JSON. `ProjectRepository` (`core/storage.py`) garde la même interface qu'avant ; les anciens dossiers avec `project.json` sont ignorés.
 
 ```
-storage/asaru.db          # projet (modules, jobs, fournisseurs, statut), points, décisions, sons
+storage/asaru.db          # comptes, sessions, grand livre, licences ; projet (modules, jobs, fournisseurs, statut), points, décisions, sons
 storage/library/<id>/     # fichier audio d'un son publié par son créateur
+storage/library/apercus/  # aperçus marqués, générés à la demande (cache)
 storage/projects/<id>/    # apps/api/storage, ignoré par git
   video.mp4           # copie de la vidéo source
   audio.wav           # mono 16 kHz
@@ -101,10 +104,27 @@ storage/projects/<id>/    # apps/api/storage, ignoré par git
 - `set_sme()` : coche ou décoche le SME d'un son placé (`sme_actif`), sans changer le statut du point.
 - `approve_all()` : preuve uniquement. Elle boucle jusqu'à ce qu'aucune nouvelle note ne soit ajoutée et laisse à valider les sons retirés.
 
+## Comptes (`asaru/accounts/`)
+
+- `passwords.py` : `hash_password()` / `verify_password()` (scrypt de la bibliothèque standard, sel propre à chaque mot de passe, comparaison à temps constant).
+- `store.py` : `AccountStore.register()` crée le compte et accorde le pack offert à l'inscription dans la même transaction ; le pseudonyme est unique sans tenir compte de la casse ni des accents (NFC + `casefold`, vérifié dans le code car `COLLATE NOCASE` ne plie que l'ASCII). `open_session()` renvoie un jeton aléatoire dont seule l'empreinte SHA-256 est stockée.
+- Session : cookie `asaru_session` (`HttpOnly`, `SameSite=Lax`, `Secure` réglable). `api/deps.py` : `current_account` protège toutes les routes sauf `/api/system` et les trois routes d'authentification. CORS avec cookies : `ASARU_CORS_ORIGINS` ne peut pas contenir `*`.
+- Propriété : `load_project()` répond 404 pour le projet d'un autre compte (ou sans propriétaire). Retirer un son, retirer le consentement, changer le prix et télécharger le fichier propre sont réservés au créateur (403).
+
+## Crédits (`asaru/billing/`)
+
+Deux soldes par compte, calculés comme la somme des écritures du grand livre (`ledger`, jamais modifié) : les **crédits** (offerts, achetés, dépensés) et les **gains** (reçus des licences vendues, seulement retirables).
+
+- `pricing.py` : `analysis_cost()` (minutes entamées × tarifs des analyses sélectionnables présentes) et `sound_price()` (prix du créateur + commission, arrondi au crédit supérieur, taux réduit tant que le créateur consent à l'entraînement, un son gratuit reste gratuit). Seul endroit à changer quand la formule définitive sera fixée ; tous les montants viennent de `config/settings.yaml` (section `billing`, valeurs provisoires).
+- `ledger.py` : `debit()` refuse un solde négatif et exige une transaction immédiate ; `purchase_pack()` et `withdraw_gains()` sont **simulés** ; `refund_analysis()` rembourse une seule fois (`refunds` est unique).
+- Analyse : le coût est affiché avant l'envoi (`GET /api/billing/devis-analyse`), débité au lancement (409 si le coût accepté n'est plus le bon, 402 si le solde manque), remboursé si l'analyse échoue, y compris au démarrage du serveur pour toute analyse restée débitée.
+- `export.py` : `quote_export()` (frais au premier export seulement, sons pas encore licenciés dans le projet ; un son du créateur ou de l'équipe coûte 0), `charge_export()` (licences, débit du cinéaste, gains des créateurs avec rétention, dans une seule transaction).
+
 ## Bibliothèque sonore (`asaru/library/`)
 
 - `store.py` : `SoundStore` (table `sounds`) ; `sound_store(settings)` importe `data/library/records.yaml` une fois par processus (`origine: equipe` ; un son de l'équipe disparu du YAML passe `retire`, jamais supprimé ; un identifiant déjà pris par un créateur n'est pas écrasé).
 - `publish.py` : `publish_sound()` vérifie la fiche (SME entre crochets et ≤ 42 caractères, garanties requises, note courte ≤ 80), puis le fichier (WAV, MP3, FLAC, OGG, M4A, `library.max_upload_mb`, flux audio selon ffprobe) ; l'identifiant vient du titre. `withdraw_sound()` et `withdraw_consent()` sont définitifs et réservés aux sons de créateurs. Toutes les écritures passent par `library_lock`.
+- `preview.py` : `tagged_preview()` mélange un bip audible au son (ffmpeg, mis en cache sous `storage/library/apercus/`, écriture atomique). `GET /api/library/{id}/audio` ne sert que cet aperçu ; le fichier propre sort par `/fichier` (créateur) et par l'export.
 - `note.py` : `suggest_note()` cherche d'abord dans le glossaire (sans appel au modèle), sinon demande au LLM (tâche `sound_note`, cache disque) ; rien n'est enregistré.
 - `modules/foley/library.py` : `load_library()` lit la base (retirés compris, pour l'export) ; `searchable()` ne garde que les sons publiés pour la recherche ; `sound_path()` résout le fichier selon l'origine.
 
@@ -115,12 +135,14 @@ storage/projects/<id>/    # apps/api/storage, ignoré par git
 | Mixage | Seulement si `foley` a tourné. Pour chaque son : `atrim` à la durée du point, fondu de sortie, gain, `adelay`. Puis `amix` avec `normalize=0` et `duration=first`, pour que la piste d'origine garde son niveau. |
 | Sous-titres | `fr.srt` et `fr.vtt` ; `sme.srt` (dialogue + SME de chaque son réellement mixé dont `sme_actif` est vrai ; absent si aucun) ; `fr_contexte.srt`. Dans ce dernier, chaque note `<i>ℹ …</i>` commence à la fin de la réplique, dure 3,5 s, s'arrête avant la réplique suivante et est omise s'il reste moins de 1 s. |
 | MP4 | `-c:v copy` (jamais de ré-encodage). Pistes `mov_text` titrées « Français », « SME », « Français + contexte », langue `fre`. |
-| Passeport | `passport.json` et `passport.html` (Jinja2) : modules, IA ou humain, modèles, mode cloud, local ou simulé, sons, glossaire, temps mesurés, avertissements. |
+| Passeport | `passport.json` et `passport.html` (Jinja2) : modules, IA ou humain, modèles, mode cloud, local ou simulé, sons avec leur identifiant de licence (jamais leur prix), pseudonyme du cinéaste, glossaire, temps mesurés, avertissements. |
+
+**Ordre d'un export payant** (`POST /api/projects/{id}/export`, sous le verrou du projet) : devis recalculé (409 s'il diffère du total accepté, 402 si le solde manque) → kit construit dans `export.tmp/` → `export/` mis de côté (`export.old`) → transaction immédiate qui revérifie le devis puis écrit licences, débit et gains → `export.tmp/` devient `export/`. Rien n'est débité si ffmpeg ou une opération sur les fichiers échoue avant la transaction, et le kit payé n'est jamais supprimé après elle ; un nouvel export, alors gratuit, le reconstruit. Les sons mixés et les sons facturés suivent la même règle (`billing.export.placed_sounds`).
 
 ## API (`asaru/api/`)
 
-- `app.py` : `create_app(settings, executor)`. Au démarrage, `recover_interrupted()` marque en échec les analyses coupées par un arrêt du serveur. CORS ouvert aux origines de `ASARU_CORS_ORIGINS`.
-- `routes.py` : toutes les routes sous `/api` (liste dans le README). Les erreurs ont toujours la forme `{"detail": "message en français"}`.
+- `app.py` : `create_app(settings, executor)`. Au démarrage, `recover_interrupted()` marque en échec les analyses coupées par un arrêt du serveur, puis toute analyse en échec encore débitée est remboursée. CORS avec cookies, ouvert aux origines de `ASARU_CORS_ORIGINS` (jamais `*`).
+- `public_routes.py` (système, inscription, connexion, déconnexion), `account_routes.py` (compte, packs, historique, gains, devis d'analyse) et `routes.py` (bibliothèque, projets, décisions, export) : toutes les routes sous `/api` (liste dans le README). Codes : 401 sans session, 402 crédits insuffisants, 403 action de créateur sur le son d'un autre, 404 projet d'un autre compte, 409 coût ou récapitulatif changé. Les erreurs ont toujours la forme `{"detail": "message en français"}`.
 - `runner.py` : `AnalysisRunner`. L'import (`POST /api/projects`) crée le projet et copie la vidéo de façon synchrone, puis `analyse_project()` tourne dans un pool de deux threads. Un verrou par projet sérialise les écritures (décisions, SME, export, suppression).
 - Progression : `analyse_project()` enregistre le projet en base après chaque module ; `GET /api/projects/{id}/events` le relit et envoie un événement SSE `project` à chaque changement, puis `done`. Le flux survit donc à un rechargement de la page.
 - Mode simulé : `ASARU_FAKE=1` force les fournisseurs `fake` (réglage serveur, jamais choisi par l'interface).
@@ -130,7 +152,7 @@ storage/projects/<id>/    # apps/api/storage, ignoré par git
 
 - Next.js 16 (App Router), shadcn/ui sur Radix, Tailwind v4, TanStack Query. Tout le texte est en français.
 - `lib/api.ts` : client typé (types alignés sur les modèles Pydantic) ; l'URL de l'API vient de `NEXT_PUBLIC_API_URL`.
-- `lib/queries.ts` : requêtes et mutations ; `useProjectEvents` suit l'analyse en SSE et met à jour le cache.
-- Écrans : `/projets` (liste), `/projets/nouveau` (import), `/projets/[id]` (analyse en direct, puis espace de travail), `/projets/[id]/kit` (export, fichiers, passeport), `/sons` (bibliothèque, recherche, écoute), `/sons/publier` (publication), `/sons/[id]` (fiche, retraits).
+- `lib/queries.ts` : requêtes et mutations ; `useProjectEvents` suit l'analyse en SSE et met à jour le cache. Le cookie de session part avec chaque appel (`credentials: "include"`, `withCredentials` pour le flux SSE) ; un 401 renvoie vers `/connexion?suite=…` (`components/providers.tsx`).
+- Écrans : `/connexion` et `/inscription`, `/credits` (solde, packs, historique) et `/gains` (retrait simulé), `/projets` (liste), `/projets/nouveau` (import), `/projets/[id]` (analyse en direct, puis espace de travail), `/projets/[id]/kit` (récapitulatif d'export à confirmer, fichiers, passeport), `/sons` (bibliothèque, recherche, écoute), `/sons/publier` (publication), `/sons/[id]` (fiche, retraits).
 - Espace de travail : liste des points (filtres type et statut), lecteur avec couches (sous-titres, SME, notes acceptées), ligne de temps des points (une piste par type ; creux = à traiter, plein = accepté, pointillé = rejeté), panneau de décision. Raccourcis : `J`/`K`, `Espace`, `A`, `E`, `R`.
 - Thème : jetons de couleur dans `app/globals.css` (teal, encre, papier de la marque ; bleu pour Son, ocre pour Sens), clair et sombre, contrastes vérifiés AA.

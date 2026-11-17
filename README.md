@@ -71,7 +71,11 @@ Les modules sélectionnables sont `subtitles`, `culture` et `foley`. `prepare`, 
 | Validation et points liés | **réel** |
 | Export : mixage, SRT/VTT, MP4 avec sous-titres activables, passeport | **réel** |
 | Fichiers audio de la bibliothèque | **à fournir** pour les 3 sons de l'équipe : entrées en attente, voir `apps/api/data/library/sounds/README.md` |
-| Publication de sons par leurs créateurs (fiche, SME, garanties, consentement, note proposée, retraits, écoute) | **réel** ; sans modération, sans prix, sans licence, sans marque sonore |
+| Publication de sons par leurs créateurs (fiche, SME, garanties, consentement, note proposée, retraits, prix, écoute) | **réel** ; sans modération |
+| Comptes (e-mail, mot de passe, session par cookie), propriété des projets et des sons | **réel** ; ni vérification d'e-mail, ni mot de passe oublié |
+| Crédits : solde, grand livre, coût de l'analyse (débit, remboursement si elle échoue), frais d'export, prix des sons avec commission, licences par projet, gains des créateurs | **réel** ; **tous les montants sont provisoires** (`config/settings.yaml`, section `billing`) |
+| Achat d'un pack de crédits et retrait des gains | **simulés** : aucun paiement ni virement réel, l'interface et le grand livre le disent |
+| Aperçus des sons avec marque sonore audible, fichier propre réservé au créateur et à l'export | **réel** |
 | Stockage (projets, points, décisions, sons) | **réel** : SQLite local (`storage/asaru.db`) ; médias et artefacts en fichiers |
 
 Le réglage serveur `ASARU_FAKE=1` remplace l'ASR et le LLM par des réponses figées : il sert aux tests et à une démonstration hors ligne. L'interface affiche alors « Mode simulé » et le passeport l'indique.
@@ -124,21 +128,31 @@ La documentation interactive est servie sur http://localhost:8000/docs.
 
 | Méthode | Route | Rôle |
 |---|---|---|
-| `GET` | `/api/system` | mode simulé, cloud, fournisseurs, analyses disponibles et leurs dépendances |
-| `GET`, `POST` | `/api/library` | lister les sons (retirés compris, avec présence du fichier audio) ; publier (multipart : `audio`, fiche, `tags` et `garanties` répétés, `note` en JSON) |
+| `GET` | `/api/system` | mode simulé, cloud, fournisseurs, analyses disponibles et leurs dépendances, taux de commission (public, sans session) |
+| `POST` | `/api/auth/inscription`, `/api/auth/connexion`, `/api/auth/deconnexion` | créer un compte (le pack Hobbyist est offert une fois) ; ouvrir ou fermer la session (cookie `asaru_session`) |
+| `GET` | `/api/auth/moi` | compte connecté et soldes (crédits, gains disponibles, gains en attente) |
+| `GET`, `POST` | `/api/packs`, `/api/packs/{id}/achat` | packs de crédits ; achat **simulé** |
+| `GET` | `/api/compte/historique`, `/api/compte/gains` | grand livre du compte ; gains, seuil, taux, ventes et retraits |
+| `POST` | `/api/compte/gains/retrait` | retrait des gains, **simulé** (aucun virement) |
+| `GET` | `/api/billing/devis-analyse` | coût d'une analyse avant l'envoi du clip |
+| `GET`, `POST` | `/api/library` | lister les sons (retirés compris, avec présence du fichier audio) ; publier (multipart : `audio`, fiche, `prix`, `tags` et `garanties` répétés, `note` en JSON) |
 | `POST` | `/api/library/note-suggestion` | proposer une note culturelle pour un son en cours de publication (rien n'est enregistré) |
-| `GET` | `/api/library/{id}`, `/api/library/{id}/audio` | fiche d'un son ; fichier audio d'origine (lecture avec `Range`) |
-| `POST` | `/api/library/{id}/retirer`, `/api/library/{id}/retirer-consentement` | retirer le son ; retirer le consentement à l'entraînement (définitifs) |
-| `GET`, `POST` | `/api/projects` | lister ; créer (multipart : `video`, `modules`, `rights_declared`, `title`) et lancer l'analyse |
+| `GET` | `/api/library/{id}`, `/api/library/{id}/audio` | fiche d'un son ; aperçu **avec marque sonore** (lecture avec `Range`) |
+| `GET`, `PUT` | `/api/library/{id}/fichier`, `/api/library/{id}/prix` | fichier propre, **réservé au créateur** ; modifier le prix (créateur) |
+| `POST` | `/api/library/{id}/retirer`, `/api/library/{id}/retirer-consentement` | retirer le son ; retirer le consentement à l'entraînement (définitifs, créateur) |
+| `GET`, `POST` | `/api/projects` | lister les projets du compte ; créer (multipart : `video`, `modules`, `rights_declared`, `title`, `cout_accepte`) et lancer l'analyse, débitée |
 | `GET`, `DELETE` | `/api/projects/{id}` | projet et statistiques ; supprimer |
 | `GET` | `/api/projects/{id}/events` | progression de l'analyse en direct (SSE) |
-| `POST` | `/api/projects/{id}/analyse` | relancer une analyse en échec |
+| `POST` | `/api/projects/{id}/analyse` | relancer une analyse en échec (débitée de nouveau, `cout_accepte`) ; l'analyse échouée est remboursée automatiquement |
 | `GET` | `/api/projects/{id}/video`, `/subtitles`, `/transcript`, `/points` | vidéo (lecture avec `Range`), sous-titres, transcription, points |
 | `POST` | `/api/projects/{id}/points/{pid}/decision` | `approuve`, `reecrit` (avec `proposal`) ou `rejete` ; ajoute ou retire la note culturelle jointe au son (`created`, `removed`) |
 | `PUT` | `/api/projects/{id}/points/{pid}/sme` | cocher ou décocher le SME d'un son |
 | `POST` | `/api/projects/{id}/approve-all` | tout accepter (preuve technique, signalé dans le passeport) |
-| `GET`, `POST` | `/api/projects/{id}/export` | lire ; produire le kit |
+| `GET` | `/api/projects/{id}/export/devis` | récapitulatif avant export : frais, sons à licencier, total, solde |
+| `GET`, `POST` | `/api/projects/{id}/export` | lire ; produire le kit et payer (`total_accepte`, 409 si un prix a changé, 402 si le solde ne suffit pas) |
 | `GET` | `/api/projects/{id}/export/files/{nom}`, `/passport` | télécharger un fichier du kit ; passeport |
+
+Toutes les routes, sauf `/api/system` et les trois routes d'authentification, demandent une session ; le projet d'un autre compte répond 404.
 
 Le kit est écrit dans `apps/api/storage/projects/<id>/export/` :
 
@@ -194,14 +208,14 @@ Extrait de `passport.json` :
 
 Les temps sont mesurés, jamais estimés. Sur `samples/scene1.mp4` avec Groq : **[à mesurer]**.
 
-`passport.html` présente les mêmes informations sous une forme lisible : modules, modèles, mode cloud ou local, nature (IA ou humain) et statut de chaque point, sons avec auteur et licence, statut des entrées du glossaire, avertissements.
+`passport.html` présente les mêmes informations sous une forme lisible : modules, modèles, mode cloud ou local, nature (IA ou humain) et statut de chaque point, sons avec auteur et identifiant de licence (jamais leur prix), statut des entrées du glossaire, avertissements.
 
 ## Démarche éthique
 
 Le détail se trouve dans [`docs/ethique.md`](docs/ethique.md).
 
 - **Créateurs.** L'œuvre n'est jamais modifiée : le flux vidéo est copié tel quel, les sous-titres sont activables et les sons ajoutés sont des propositions. Chaque point est tranché par l'utilisateur. La réalisatrice choisit les modules et peut tout refuser.
-- **Droits.** Les sons sont des enregistrements réels : CC0, de l'équipe, ou publiés par leur créateur qui en garantit la propriété, le consentement des voix reconnaissables et l'absence de musique d'un tiers, avec leur auteur, leur licence et leur source dans le passeport. ASARU ne synthétise **jamais** un son présenté comme réel. Le champ `voix_identifiables` est vérifié avant tout usage.
+- **Droits.** Les sons sont des enregistrements réels : CC0, de l'équipe, ou publiés par leur créateur qui en garantit la propriété, le consentement des voix reconnaissables et l'absence de musique d'un tiers, avec leur auteur, leur licence et leur source dans le passeport. Chaque son placé dans un film reçoit une licence par projet, perpétuelle et non exclusive, dont l'identifiant figure dans le passeport ; le créateur est rémunéré en gains à chaque licence vendue, hors commission d'Asaru, affichée dans le prix. ASARU ne synthétise **jamais** un son présenté comme réel. Le champ `voix_identifiables` est vérifié avant tout usage.
 - **Données.** La vidéo reste dans `apps/api/storage/` en local. Le mode cloud se coupe avec `privacy.cloud_allowed` et le mode utilisé est inscrit dans le passeport. Les secrets restent dans `.env`. Le cache disque évite de renvoyer les données aux API.
 - **Cultures et langues.** Le darija est traité comme une langue : transcription en écriture arabe, glossaire tunisien rédigé et **validé par des Tunisien·nes** (les entrées sont pour l'instant `brouillon`). Les notes hors glossaire sont marquées « hors glossaire, à vérifier ».
 - **Transparence.** Chaque point indique s'il vient de l'IA ou d'un humain, qui l'a validé et par quel module il est passé. Le passeport liste les modèles, les fournisseurs et les temps de traitement. L'approbation en bloc y est signalée.
@@ -219,7 +233,7 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 | Vision (bouchon) | `meta-llama/llama-4-scout-17b-16e-instruct` | Groq | Llama 4 Community License |
 | Glossaire | `apps/api/data/glossary/tn_culture.yaml` | équipe | rédigé par l'équipe, à valider |
 | Sons de l'équipe | `apps/api/data/library/records.yaml` | Freesound (CC0) ou équipe | CC0 uniquement |
-| Sons publiés | base SQLite + `apps/api/storage/library/` | leurs créateurs | aucune licence émise pour l'instant (prototype sans pièces) |
+| Sons publiés | base SQLite + `apps/api/storage/library/` | leurs créateurs | licence par projet, perpétuelle et non exclusive, émise à l'export (identifiant dans le passeport) ; garanties du créateur |
 
 ## Limites connues
 
@@ -229,12 +243,16 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 - Le WER de la transcription darija n'est pas encore mesuré : **[à mesurer]** avec `scripts/eval_asr.py` et une référence humaine.
 - Les sous-titres sont en lecture seule dans l'interface : la correction ligne par ligne et le bouton « marquer comme relus » n'existent pas encore.
 - Les sons placés sont mixés dans la bande-son du MP4 exporté (au niveau d'origine), alors que le document de référence demande des pistes séparées. Le clip importé, lui, n'est jamais modifié.
-- Les sons s'écoutent sur leur fichier d'origine : l'aperçu avec marque sonore audible et la porte d'export n'existent pas encore.
-- Bibliothèque : pas d'authentification (n'importe qui peut publier ou retirer un son), ni prix, ni commission, ni licence. La recherche de sons reste simulée (mots-clés).
+- La marque sonore décourage l'usage gratuit des aperçus, mais n'empêche pas d'enregistrer l'écran. L'aperçu est le son seul : l'aperçu mixé avec la scène n'existe pas encore.
+- **Aucun argent réel ne circule** : l'achat d'un pack de crédits et le retrait des gains sont simulés, et tous les montants (packs, coût de l'analyse, frais d'export, commission, taux de conversion, seuil et rétention des gains) sont **provisoires**. La « qualité » du clip n'entre pas encore dans le coût de l'analyse. Les points juridiques du document de référence (conversion en argent, rédaction de la licence) restent à vérifier.
+- Comptes : pas de vérification d'e-mail, pas de mot de passe oublié, pas de limitation des tentatives de connexion, pseudonyme non modifiable. L'application de bureau et les postes multiples du pack Professional Studio n'existent pas : ce pack donne seulement plus de crédits.
+- Les crédits n'expirent jamais et ne circulent pas entre comptes. Un film préparé pour un client appartient au compte qui l'a importé : la licence aussi.
+- La recherche de sons reste simulée (mots-clés).
+- Supprimer un projet ne rembourse pas son analyse, et les licences déjà émises restent enregistrées.
 - Les sons déjà présents dans le film ne reçoivent pas de SME (hors périmètre pour l'instant).
 - La note de contexte n'est pas affichée si l'espace avant la réplique suivante est inférieur à 1 s, ni au-delà de deux notes par réplique. Elle est alors signalée dans `notes.json`.
 - `faster_whisper`, `vosk_linto` et la vision sont des bouchons.
-- Les projets créés avant le passage à SQLite (dossiers avec `project.json`) ne se chargent plus.
+- Les projets créés avant le passage à SQLite (dossiers avec `project.json`) ne se chargent plus. Ceux créés avant les comptes n'ont pas de propriétaire et personne ne les voit : après avoir récupéré cette version, supprimez `apps/api/storage/` (la base et les projets locaux) et repartez de zéro.
 
 ## Organisation du code
 
@@ -251,7 +269,7 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 2. Ajouter les 3 sons réels (Freesound CC0 ou enregistrements de l'équipe) et vérifier les voix identifiables.
 3. Mesurer le WER de Whisper sur des scènes annotées en darija (**[à mesurer]**).
 4. Remplacer l'analyse sonore simulée (images clés + vision, CLAP pour les seuils et la recherche, notebooks 03–04).
-5. Ajouter l'édition des sous-titres, la marque sonore des aperçus, puis les pièces et les licences.
+5. Ajouter l'édition des sous-titres, l'aperçu mixé avec la scène, un vrai prestataire de paiement et le registre public ; fixer les montants définitifs (formule du coût de l'analyse, packs, commission).
 6. Mesurer les temps et la consommation sur des films réels.
 
 ## Tests

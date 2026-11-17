@@ -36,7 +36,8 @@ Les noms de modèles sont définis uniquement dans `apps/api/config/settings.yam
 |---|---|---|---|---|
 | `data/glossary/tn_culture.yaml` | 10 références culturelles tunisiennes | rédaction de l'équipe | connaissance de l'équipe | **brouillon**, à valider par un membre tunisien |
 | `data/library/records.yaml` + `sounds/` | 3 sons : souk, pas sur la pierre, youyous | CC0 uniquement (ou équipe) | Freesound (https://freesound.org) via `scripts/fetch_freesound.py`, ou enregistrements de l'équipe | **fichiers à ajouter** ; importés en base au démarrage |
-| `storage/asaru.db` + `storage/library/` | sons publiés par leurs créateurs dans l'application | aucune licence émise (prototype) ; garanties du créateur | créateurs (pseudonymes) | non versionné |
+| `storage/asaru.db` + `storage/library/` | sons publiés par leurs créateurs dans l'application | licence par projet émise à l'export (identifiant dans le passeport) ; garanties du créateur | créateurs (pseudonymes) | non versionné |
+| `storage/asaru.db` (comptes, grand livre) | adresses e-mail, pseudonymes, empreintes de mots de passe, écritures de crédits, licences, achats et retraits **simulés** | données des utilisateurs | les utilisateurs | non versionné ; à supprimer avec `storage/` après la mise à jour qui a introduit les comptes |
 | `samples/scene1.mp4` | scène de test fournie par l'équipe | droits de l'équipe | équipe | non versionné |
 | Références de transcription darija (WER) | transcriptions humaines de scènes | à définir | à constituer | **[à mesurer]** |
 

@@ -20,7 +20,7 @@ Ce travail ouvre la publication d'un son dans l'application (API et web) en resp
 ## 3. Hors périmètre (pour ce travail)
 
 - Authentification et comptes : le créateur saisit son pseudonyme, n'importe qui peut publier ou retirer.
-- Pièces, packs, prix, commission, conversion en argent : **aucun champ prix** sur la fiche.
+- Crédits, packs, prix, commission, conversion en argent : **aucun champ prix** sur la fiche.
 - Licences par projet et identifiants d'attestation.
 - Marque sonore audible sur les aperçus et porte d'export : on écoute le fichier propre.
 - Sons générés par IA : seuls les enregistrements réels sont acceptés.
@@ -150,7 +150,7 @@ Le consentement à l'entraînement est une question oui / non, sans valeur par d
 - **Retirer le son** (`POST /api/library/{id}/retirer`) : statut `retire`, date. Il n'est plus proposé par `foley`. Un projet qui l'a **déjà placé** le garde et l'exporte normalement. Le placer de nouveau (approuver ou réécrire un point avec ce son alors qu'il n'y était pas déjà placé) est refusé avec un message. Les listes de candidats l'affichent comme « retiré ». Le retrait est définitif.
 - **Retirer le consentement** (`POST /api/library/{id}/retirer-consentement`) : `consentement_entrainement` passe à non, avec la date. Définitif. Le texte de confirmation dit qu'un entraînement déjà fait ne peut pas être défait.
 - Un son de l'équipe disparu du YAML est marqué `retire` à l'import, pas supprimé, pour que les projets qui l'ont placé continuent de s'exporter.
-- **Passeport :** pour chaque son, l'origine (équipe ou créateur), le pseudonyme du créateur, la nature, le lieu, les voix identifiables, le consentement à l'entraînement (oui / non / retiré le … / non renseigné), et la licence. Pour un son de créateur, la licence s'affiche « aucune licence émise (prototype sans pièces) ». Le SME est indiqué comme « écrit par le créateur du son ».
+- **Passeport :** pour chaque son, l'origine (équipe ou créateur), le pseudonyme du créateur, la nature, le lieu, les voix identifiables, le consentement à l'entraînement (oui / non / retiré le … / non renseigné), et la licence. Pour un son de créateur, la licence s'affiche « aucune licence émise (prototype sans crédits) ». Le SME est indiqué comme « écrit par le créateur du son ».
 
 ### 7.8 Recherche de bruitage
 
@@ -202,7 +202,7 @@ Les écritures sur la bibliothèque passent par un verrou unique, comme les écr
 8. Formats audio et taille maximale de 50 Mo.
 9. Placer un son retiré est refusé, sauf s'il était déjà placé sur ce point.
 10. Un son de l'équipe disparu du YAML est marqué retiré, pas supprimé.
-11. Le passeport dit « aucune licence émise (prototype sans pièces) » pour un son de créateur.
+11. Le passeport dit « aucune licence émise (prototype sans crédits) » pour un son de créateur.
 
 ## 9. Laissé au constructeur
 

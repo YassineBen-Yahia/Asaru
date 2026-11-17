@@ -14,14 +14,18 @@ ASARU prépare une œuvre pour des publics étrangers **sans la modifier**. L'IA
 - Les sons ajoutés sont des **enregistrements réels** : CC0 depuis Freesound, enregistrements de l'équipe avec accord écrit, ou sons publiés dans Asaru par leur créateur.
 - Pour publier, le créateur **garantit** que l'enregistrement lui appartient, que les voix reconnaissables ont donné leur consentement et qu'aucune musique d'un tiers n'y figure. Il n'y a pas de modération : ces garanties sont la seule barrière, et elles sont horodatées sur la fiche.
 - Le **consentement à l'entraînement** est demandé pour chaque son, sans réponse par défaut. Il peut être retiré à tout moment ; le formulaire dit qu'un entraînement déjà fait ne peut pas être défait, et qu'Asaru n'entraîne aucun modèle aujourd'hui. Le passeport affiche le statut du consentement de chaque son.
-- Un créateur peut retirer son son : il n'est plus proposé, mais les projets qui l'ont déjà placé le gardent. Aucune licence n'est émise tant que les pièces n'existent pas, et le passeport le dit.
+- Un créateur peut retirer son son : il n'est plus proposé, mais les projets qui l'ont déjà placé le gardent et peuvent encore acheter sa licence à l'export, et les licences déjà vendues restent valables.
+- **Chaque son placé dans un film reçoit une licence** par projet, perpétuelle et non exclusive, dont l'identifiant figure dans le passeport. Le créateur est rémunéré en gains à chaque licence vendue ; la commission d'Asaru est comprise dans le prix affiché au cinéaste et réduite si le créateur consent à l'entraînement (le classement des sons proposés n'en dépend jamais). Aucun prix n'apparaît dans le passeport.
+- Ce qui est simulé est dit comme tel : l'achat de crédits et le retrait des gains ne font circuler aucun argent réel dans ce prototype, et les montants sont provisoires.
+- Les aperçus des sons portent une marque sonore audible et ne sont pas téléchargeables propres ; le fichier propre n'est livré qu'au créateur et, à l'export, au film dont la licence est payée.
 - **Aucun son synthétique n'est présenté comme réel.** Le champ `nature` vaut `reel`. Les sinusoïdes des tests sont marquées `synthetique_test`, vivent dans un dossier temporaire et déclenchent un avertissement si elles arrivent à l'export.
 - Le passeport indique, pour chaque son, l'auteur, la licence et l'URL source. `fetch_freesound.py` refuse toute licence autre que CC0.
 - Le champ `voix_identifiables` doit être vérifié à l'écoute avant usage, car une voix reconnaissable relève du droit à l'image et à la voix.
 
 ## 3. Données
 
-- Tout est stocké en local (`storage/`) : une base SQLite pour les projets, les points, les décisions et les sons, et des fichiers pour les médias. Rien n'est envoyé ailleurs que vers les fournisseurs configurés.
+- Tout est stocké en local (`storage/`) : une base SQLite pour les comptes, les projets, les points, les décisions, les sons et le grand livre des crédits, et des fichiers pour les médias. Rien n'est envoyé ailleurs que vers les fournisseurs configurés.
+- Un compte, c'est une adresse e-mail, un pseudonyme public et une empreinte du mot de passe (scrypt) ; la session est un cookie `HttpOnly` dont seule l'empreinte est stockée. Chaque projet n'est visible que de son propriétaire, et l'identifiant interne d'un créateur n'est jamais envoyé : seul son pseudonyme est public.
 - Avec `privacy.cloud_allowed: false`, les fournisseurs cloud refusent de s'exécuter et l'expliquent. Le passeport inscrit le mode réellement utilisé : cloud, local ou simulé.
 - Chaque réponse d'API est mise en cache par hash de l'entrée : une relance n'envoie pas une seconde fois l'audio ou le texte.
 - Les clés restent dans `.env`, jamais versionné.
@@ -42,7 +46,7 @@ ASARU prépare une œuvre pour des publics étrangers **sans la modifier**. L'IA
   - les modules choisis et ceux ajoutés, avec la raison ;
   - les modèles et fournisseurs utilisés ;
   - les temps **mesurés** ;
-  - les sons et leurs licences ;
+  - les sons et leurs licences (jamais leur prix) ;
   - le statut du glossaire ;
   - les notes non affichées.
 - **Aucun résultat n'est inventé.** Ce qui n'est pas mesuré est noté **[à mesurer]**.
