@@ -23,7 +23,7 @@ La langue et l'accès sont traités, mais **pas sous forme de points** :
 
 Pour chaque point, l'IA **propose** et l'utilisateur **décide** (approuver, réécrire, rejeter). Il n'y a pas de rôles : la même personne tranche tout. ASARU exporte ensuite un **kit** : la vidéo (flux vidéo jamais ré-encodé, sons ajoutés éventuels), des pistes de sous-titres et un **passeport éthique**.
 
-**Points liés.** Valider un son ne crée jamais de point `sens` tout seul : un son peut n'avoir aucune portée culturelle, ou en avoir une qui ne demande pas de note. Si l'enregistrement du son renvoie à une entrée du glossaire, l'utilisateur peut **demander** une note culturelle : elle devient un point `sens` lié, à valider comme les autres. Demander deux fois ne crée pas de doublon.
+**Note culturelle jointe au son.** Un son de la bibliothèque peut être fourni avec une note culturelle, comme il est fourni avec son SME ; la plupart n'en ont pas. Aujourd'hui, la note vient de l'entrée du glossaire désignée par `glossary_ref` sur la fiche du son. Placer un son qui en a une ajoute la note sous forme de point `sens` lié, à décider : l'utilisateur peut la rejeter et garder le son. La note suit le son : si le son est rejeté ou remplacé par un autre, sa note est retirée du projet, même si elle avait été acceptée.
 
 **La créatrice choisit ses modules** : `subtitles`, `culture`, `foley`. Les dépendances sont résolues automatiquement et affichées. Avec seulement Sous-titres et Sens, aucun module sonore ne tourne et la vidéo exportée garde sa bande sonore d'origine.
 
@@ -40,7 +40,7 @@ flowchart LR
     C --> SE((sens))
     F --> SO((son))
     SE & SO --> H{décision humaine}
-    H -. note culturelle demandée sur un son placé .-> S2((sens lié))
+    H -- son placé avec note jointe --> S2((sens lié))
     S2 --> H
     H --> E[export<br/>MP4 + SRT/VTT + passeport]
     S -. sous-titres de tout le clip .-> E
@@ -127,8 +127,7 @@ La documentation interactive est servie sur http://localhost:8000/docs.
 | `GET` | `/api/projects/{id}/events` | progression de l'analyse en direct (SSE) |
 | `POST` | `/api/projects/{id}/analyse` | relancer une analyse en échec |
 | `GET` | `/api/projects/{id}/video`, `/subtitles`, `/transcript`, `/points` | vidéo (lecture avec `Range`), sous-titres, transcription, points |
-| `POST` | `/api/projects/{id}/points/{pid}/decision` | `approuve`, `reecrit` (avec `proposal`) ou `rejete` |
-| `POST` | `/api/projects/{id}/points/{pid}/cultural-note` | sur demande : crée la note culturelle (point `sens` lié) d'un son placé dont la fiche a un `glossary_ref` |
+| `POST` | `/api/projects/{id}/points/{pid}/decision` | `approuve`, `reecrit` (avec `proposal`) ou `rejete` ; ajoute ou retire la note culturelle jointe au son (`created`, `removed`) |
 | `PUT` | `/api/projects/{id}/points/{pid}/sme` | cocher ou décocher le SME d'un son |
 | `POST` | `/api/projects/{id}/approve-all` | tout accepter (preuve technique, signalé dans le passeport) |
 | `GET`, `POST` | `/api/projects/{id}/export` | lire ; produire le kit |
@@ -225,7 +224,6 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 - Pas encore d'écoute des sons proposés dans l'interface (aperçu avec marque sonore).
 - Les sons déjà présents dans le film ne reçoivent pas de SME (hors périmètre pour l'instant).
 - La note de contexte n'est pas affichée si l'espace avant la réplique suivante est inférieur à 1 s, ni au-delà de deux notes par réplique. Elle est alors signalée dans `notes.json`.
-- Rejeter un son déjà validé ne supprime pas les points liés déjà créés.
 - `faster_whisper`, `vosk_linto` et la vision sont des bouchons.
 - Stockage en fichiers JSON (une couche `ProjectRepository` permettra de passer à SQLite).
 
@@ -257,7 +255,7 @@ make lint       # ruff + eslint
 Les tests Python tournent hors ligne et sans clé API. Ils couvrent :
 
 - la résolution des dépendances ;
-- les points liés (note culturelle sur demande, jamais automatique) ;
+- la note culturelle jointe aux sons (ajoutée au placement, retirée avec le son) ;
 - le format SRT/VTT et le non-chevauchement des notes de contexte ;
 - l'adaptateur HTTP (429, nouvelles tentatives) ;
 - le refus du cloud ;

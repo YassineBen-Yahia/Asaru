@@ -62,10 +62,11 @@ export function useProjectEvents(id: string, status: ProjectOut["project"]["stat
   }, [id, live, qc])
 }
 
-/** The updated point comes back with its `linked_to` already updated; created points are appended. */
-function replacePoint(points: Point[] | undefined, updated: Point, created: Point[] = []) {
+/** The updated point comes back with its `linked_to` already updated; created points are appended,
+ * removed ones dropped. */
+function replacePoint(points: Point[] | undefined, updated: Point, created: Point[] = [], removed: string[] = []) {
   if (!points) return points
-  const next = points.map((p) => (p.id === updated.id ? updated : p))
+  const next = points.filter((p) => !removed.includes(p.id)).map((p) => (p.id === updated.id ? updated : p))
   for (const c of created) if (!next.some((p) => p.id === c.id)) next.push(c)
   return next
 }
@@ -76,26 +77,16 @@ export function useDecide(projectId: string) {
     mutationFn: (v: { pointId: string; decision: Decision; proposal?: Record<string, unknown> }) =>
       api.decide(projectId, v.pointId, v.decision, v.proposal),
     onSuccess: (out) => {
-      qc.setQueryData<Point[]>(keys.points(projectId), (old) => replacePoint(old, out.point))
+      qc.setQueryData<Point[]>(keys.points(projectId), (old) =>
+        replacePoint(old, out.point, out.created, out.removed)
+      )
       qc.setQueryData(keys.project(projectId), out.project)
       qc.invalidateQueries({ queryKey: keys.projects })
       qc.invalidateQueries({ queryKey: keys.export(projectId) })
-    },
-    onError: (e) => toast.error(e.message),
-  })
-}
-
-/** Explicit request: a placed sound only gets a linked Sens point when the user asks for one. */
-export function useAddCulturalNote(projectId: string) {
-  const qc = useQueryClient()
-  return useMutation({
-    mutationFn: (pointId: string) => api.addCulturalNote(projectId, pointId),
-    onSuccess: (out) => {
-      qc.setQueryData<Point[]>(keys.points(projectId), (old) => replacePoint(old, out.son, [out.note]))
-      qc.setQueryData(keys.project(projectId), out.project)
-      qc.invalidateQueries({ queryKey: keys.projects })
-      qc.invalidateQueries({ queryKey: keys.export(projectId) })
-      toast("Note culturelle ajoutée : elle est à décider.")
+      if (out.removed.length) toast("La note culturelle jointe à ce son a été retirée.")
+      if (out.created.length) {
+        toast("Ce son est accompagné d'une note culturelle : elle a été ajoutée, à vous de la garder ou non.")
+      }
     },
     onError: (e) => toast.error(e.message),
   })

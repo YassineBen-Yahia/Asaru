@@ -1,14 +1,16 @@
-"""Décisions de validation et liaison entre points.
+"""Décisions de validation et note culturelle jointe aux sons.
 
-Approuver un son ne crée jamais de point `sens` tout seul. Si le son choisi référence le
-glossaire, l'utilisateur peut demander une note culturelle liée (`add_cultural_note`). Le SME
-du son n'est pas un point : il vient de la fiche du son et rejoint la couche accessibilité à
-l'export (voir `set_sme`).
+Un son de la bibliothèque peut être fourni avec une note culturelle, comme il est fourni avec
+son SME ; beaucoup de sons n'en ont pas. Quand l'utilisateur place un son qui en a une, la note
+rejoint le projet sous forme de point `sens` lié, à décider comme les autres : l'utilisateur
+peut la rejeter et garder le son. La note suit le son : si le son est rejeté ou remplacé par un
+autre, sa note est retirée du projet, quelle que soit la décision prise sur elle.
+Le SME du son n'est pas un point : il rejoint la couche accessibilité à l'export (`set_sme`).
 """
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from typing import Literal
 
 from asaru.core.schemas import (
@@ -23,10 +25,13 @@ from asaru.core.schemas import (
 
 LINK_MODULE = "regle_de_lien"
 DecisionKind = Literal["approuve", "reecrit", "rejete"]
+PLACED = (Status.approuve, Status.reecrit)
 
 
-def id_factory(points: list[Point]) -> Callable[[], str]:
-    n = max((int(p.id.split("_")[1]) for p in points), default=0)
+def id_factory(points: list[Point], reserved: Iterable[str] = ()) -> Callable[[], str]:
+    """Next free point ID. `reserved` holds IDs that must never be reused (e.g. those of removed
+    notes still named in decisions.json), so a decision log entry never points to another point."""
+    n = max((int(i.split("_")[1]) for i in [*(p.id for p in points), *reserved]), default=0)
 
     def next_id() -> str:
         nonlocal n
@@ -67,49 +72,82 @@ def set_sme(points: list[Point], point_id: str, active: bool) -> Point:
     return pt
 
 
-def add_cultural_note(points: list[Point], point_id: str, library: dict[str, LibrarySound],
-                      glossary: dict[str, GlossaryEntry]) -> Point:
-    """Crée, à la demande de l'utilisateur, un point `sens` lié à un son placé.
+def sound_note(record: LibrarySound, glossary: dict[str, GlossaryEntry]) -> dict | None:
+    """La note culturelle fournie avec un son, ou None s'il n'en a pas.
 
-    Rien n'est créé à l'approbation d'un son : un son peut n'avoir aucune portée culturelle, ou
-    en avoir une qui ne demande pas de note. La note est une proposition (`a_valider`) tirée du
-    glossaire ; elle n'est possible que si la fiche du son référence une entrée du glossaire.
-    Idempotent : si la note existe déjà, elle est renvoyée telle quelle.
+    Seul endroit qui dit d'où vient la note d'un son. Aujourd'hui : l'entrée du glossaire
+    désignée par `glossary_ref` sur la fiche du son.
     """
-    son = next((p for p in points if p.id == point_id), None)
-    if son is None:
-        raise KeyError(f"Point introuvable : {point_id}")
-    if son.type != PointType.son:
-        raise ValueError(f"{point_id} n'est pas un point son : on ne lui ajoute pas de note culturelle.")
-    if son.status not in (Status.approuve, Status.reecrit):
-        raise ValueError("Placez d'abord le son avant d'ajouter une note culturelle.")
-    record = library.get(son.proposal.get("chosen") or "")
-    entry = glossary.get(record.glossary_ref or "") if record else None
-    if record is None or entry is None:
-        raise ValueError("Ce son n'est lié à aucune entrée du dictionnaire culturel.")
-
-    existing = next((p for p in points if p.type == PointType.sens and p.source_module == LINK_MODULE
-                     and son.id in p.linked_to), None)
-    if existing is not None:
-        return existing
-
-    sens = Point(
-        id=id_factory(points)(), project_id=son.project_id, type=PointType.sens,
-        start=son.start, end=son.end,
-        risk=f"Le son ajouté ({record.titre}) porte une référence culturelle à expliquer.",
-        proposal={"glossary_id": entry.id, "term": entry.formes[0],
-                  "note_short": entry.note_courte, "note_long": entry.note_longue,
-                  "in_glossary": True, "note_source": "glossaire",
-                  "glossary_statut": entry.statut},
-        # Demandée par l'utilisateur mais rédigée par le glossaire : elle reste à valider.
-        nature="ia", linked_to=[son.id], source_module=LINK_MODULE,
-    )
-    points.append(sens)
-    son.linked_to.append(sens.id)
-    return sens
+    entry = glossary.get(record.glossary_ref or "")
+    if entry is None:
+        return None
+    return {"glossary_id": entry.id, "term": entry.formes[0],
+            "note_short": entry.note_courte, "note_long": entry.note_longue,
+            "in_glossary": True, "note_source": "glossaire", "glossary_statut": entry.statut,
+            "sound_id": record.id}
 
 
-def approve_all(points: list[Point]) -> list[Decision]:
-    """Approuve les points en attente. Ne crée aucun point lié."""
-    return [decide(points, p.id, "approuve", mode="approve_all")
-            for p in points if p.status == Status.a_valider]
+def _notes_of(points: list[Point], son: Point) -> list[Point]:
+    return [p for p in points
+            if p.type == PointType.sens and p.source_module == LINK_MODULE and son.id in p.linked_to]
+
+
+def sync_sound_notes(points: list[Point], library: dict[str, LibrarySound],
+                     glossary: dict[str, GlossaryEntry],
+                     reserved: Iterable[str] = ()) -> tuple[list[Point], list[str]]:
+    """Met les notes jointes en accord avec les sons placés (en place, idempotent).
+
+    - son placé dont le son choisi a une note, sans note encore : la note est ajoutée (`a_valider`) ;
+    - son rejeté (ou pas encore placé) : ses notes sont retirées ;
+    - son replacé avec un autre son : la note de l'ancien son est retirée, celle du nouveau ajoutée.
+    Une note que l'utilisateur a rejetée reste rejetée tant que le même son reste placé.
+    Renvoie (notes créées, IDs des notes retirées).
+    """
+    next_id = id_factory(points, reserved)
+    created: list[Point] = []
+    removed: set[str] = set()
+    for son in [p for p in points if p.type == PointType.son]:
+        chosen = son.proposal.get("chosen")
+        placed = son.status in PLACED and chosen
+        for note in _notes_of(points, son):
+            # Old notes have no `sound_id`: they belong to the sound chosen at the time.
+            if not placed or note.proposal.get("sound_id", chosen) != chosen:
+                removed.add(note.id)
+        son.linked_to = [i for i in son.linked_to if i not in removed]
+        if not placed:
+            continue
+
+        record = library.get(chosen)
+        proposal = sound_note(record, glossary) if record else None
+        if proposal is None or any(n.id not in removed for n in _notes_of(points, son)):
+            continue
+        note = Point(
+            id=next_id(), project_id=son.project_id, type=PointType.sens,
+            start=son.start, end=son.end,
+            risk=f"Le son ajouté ({record.titre}) porte une référence culturelle à expliquer.",
+            proposal=proposal,
+            # Jointe au son, pas rédigée pour ce film : elle reste à décider.
+            nature="ia", linked_to=[son.id], source_module=LINK_MODULE,
+        )
+        points.append(note)
+        created.append(note)
+        son.linked_to.append(note.id)
+
+    points[:] = [p for p in points if p.id not in removed]
+    return created, sorted(removed)
+
+
+def approve_all(points: list[Point], library: dict[str, LibrarySound],
+                glossary: dict[str, GlossaryEntry],
+                reserved: Iterable[str] = ()) -> tuple[list[Decision], list[Point]]:
+    """Approuve les points en attente, y compris les notes jointes aux sons ainsi placés."""
+    decisions: list[Decision] = []
+    created_all: list[Point] = []
+    while True:
+        for p in points:
+            if p.status == Status.a_valider:
+                decisions.append(decide(points, p.id, "approuve", mode="approve_all"))
+        created, _ = sync_sound_notes(points, library, glossary, reserved)
+        if not created:
+            return decisions, created_all
+        created_all += created

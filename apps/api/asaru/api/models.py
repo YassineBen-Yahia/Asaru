@@ -53,12 +53,8 @@ class SmeIn(BaseModel):
 
 class DecisionOut(BaseModel):
     point: Point
-    project: ProjectOut
-
-
-class CulturalNoteOut(BaseModel):
-    son: Point  # the sound point, its `linked_to` updated
-    note: Point  # the new (or already existing) linked `sens` point
+    created: list[Point]  # cultural notes that came with a sound just placed
+    removed: list[str]  # IDs of notes withdrawn because their sound was rejected or replaced
     project: ProjectOut
 
 

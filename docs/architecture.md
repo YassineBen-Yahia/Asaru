@@ -92,9 +92,10 @@ storage/projects/<id>/   # apps/api/storage, ignoré par git
 `validation/links.py` contient :
 
 - `decide()` : approuver, réécrire ou rejeter. Une réécriture garde la proposition de l'IA dans `proposition_ia` et passe `nature` à `humain`.
-- `add_cultural_note()`, appelée à la demande de l'utilisateur (jamais à l'approbation) : pour un `son` approuvé ou réécrit dont l'enregistrement a `glossary_ref`, crée un point `sens` lié (`source_module: regle_de_lien`), qui reste `a_valider`. Idempotente ; refuse un son non placé ou sans entrée de glossaire.
+- `sound_note()` : la note culturelle fournie avec un son (aujourd'hui l'entrée du glossaire désignée par `glossary_ref`), ou rien. Seul endroit qui dit d'où vient cette note.
+- `sync_sound_notes()`, idempotente, appelée après chaque décision : un `son` placé (approuvé ou réécrit) dont le son choisi a une note reçoit un point `sens` lié (`source_module: regle_de_lien`, `proposal.sound_id`), qui reste `a_valider`. Un son rejeté perd sa note, un son remplacé perd celle de l'ancien son, quelle que soit la décision prise sur la note. Une note rejetée n'est pas reproposée tant que le même son reste placé. Les IDs déjà présents dans `decisions.json` ne sont jamais réutilisés.
 - `set_sme()` : coche ou décoche le SME d'un son placé (`sme_actif`), sans changer le statut du point.
-- `approve_all()` : preuve uniquement. Elle approuve les points en attente et ne crée aucun point lié.
+- `approve_all()` : preuve uniquement. Elle boucle jusqu'à ce qu'aucune nouvelle note ne soit ajoutée.
 
 ## Export
 

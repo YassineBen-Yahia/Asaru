@@ -96,17 +96,20 @@ def test_full_flow_analyse_decide_export(client, test_video):
     assert r.status_code == 200
     out = r.json()
     assert out["point"]["status"] == "approuve"
-    assert out["point"]["linked_to"] == []  # approving a sound adds no note by itself
-    assert len(client.get(f"/api/projects/{pid}/points").json()) == len(points)
-
-    # the user may ask for the glossary note explicitly
-    r = client.post(f"/api/projects/{pid}/points/{youyous['id']}/cultural-note")
-    assert r.status_code == 200, r.text
-    note = r.json()["note"]
+    (note,) = out["created"]  # the sound comes with its cultural note, to decide
     assert note["type"] == "sens" and note["status"] == "a_valider" and note["linked_to"] == [youyous["id"]]
-    assert r.json()["son"]["linked_to"] == [note["id"]]
-    again = client.post(f"/api/projects/{pid}/points/{youyous['id']}/cultural-note").json()
-    assert again["note"]["id"] == note["id"]
+    assert out["point"]["linked_to"] == [note["id"]] and out["removed"] == []
+
+    # rejecting the note keeps the sound
+    r = client.post(f"/api/projects/{pid}/points/{note['id']}/decision", json={"decision": "rejete"})
+    assert r.json()["created"] == [] and r.json()["removed"] == []
+    # rejecting the sound withdraws its note; placing it again brings a fresh note with a new ID
+    r = client.post(f"/api/projects/{pid}/points/{youyous['id']}/decision", json={"decision": "rejete"})
+    assert r.json()["removed"] == [note["id"]] and r.json()["point"]["linked_to"] == []
+    assert note["id"] not in {p["id"] for p in client.get(f"/api/projects/{pid}/points").json()}
+    r = client.post(f"/api/projects/{pid}/points/{youyous['id']}/decision", json={"decision": "approuve"})
+    (fresh,) = r.json()["created"]
+    assert fresh["id"] != note["id"] and fresh["status"] == "a_valider"
 
     r = client.put(f"/api/projects/{pid}/points/{youyous['id']}/sme", json={"active": False})
     assert r.json()["proposal"]["sme_actif"] is False

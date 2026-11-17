@@ -5,6 +5,8 @@ from pathlib import Path
 from asaru.core.pipeline import run_pipeline
 from asaru.core.schemas import PointType, Status
 from asaru.export.kit import export_project, subtitle_streams
+from asaru.modules.culture.glossary import load_glossary
+from asaru.modules.foley.library import load_library
 from asaru.validation.links import approve_all, set_sme
 
 from .conftest import needs_ffmpeg
@@ -18,7 +20,8 @@ def stream_md5(path: Path, selector: str) -> str:
 
 def approve(settings, repo, pid):
     points = repo.load_points(pid)
-    decisions = approve_all(points)
+    glossary = {g.id: g for g in load_glossary(settings.resolve(settings.paths.glossary))}
+    decisions, _ = approve_all(points, load_library(settings), glossary)
     repo.save_points(pid, points)
     repo.append_decisions(pid, decisions)
     return points
@@ -43,7 +46,7 @@ def test_full_pipeline_all_modules(settings, repo, test_video):
 
     n_points = len(points)
     points = approve(settings, repo, "e2e")
-    assert len(points) == n_points  # approving creates no linked point
+    assert len(points) == n_points + 1  # the youyous sound brought its cultural note
     assert all(p.status == Status.approuve for p in points)
 
     info = export_project("e2e", settings, repo)
