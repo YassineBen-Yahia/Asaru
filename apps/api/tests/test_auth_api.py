@@ -102,6 +102,12 @@ def test_cors_allows_credentials(client):
     assert r.headers["access-control-allow-credentials"] == "true"
 
 
+def test_cors_wildcard_origin_is_refused(settings, monkeypatch):
+    monkeypatch.setenv("ASARU_CORS_ORIGINS", "http://localhost:3000, *")
+    with pytest.raises(ValueError, match="ne peut pas contenir"):
+        create_app(settings, executor=InlineExecutor())
+
+
 @needs_ffmpeg
 def test_other_accounts_project_is_404(app, client, test_video):
     amel = register(client)

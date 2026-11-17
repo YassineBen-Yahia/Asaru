@@ -51,6 +51,9 @@ def create_app(settings: Settings | None = None, executor: Executor | None = Non
     app.state.runner = AnalysisRunner(settings, repo, executor)
 
     origins = [o.strip() for o in os.environ.get("ASARU_CORS_ORIGINS", DEFAULT_ORIGINS).split(",") if o.strip()]
+    if "*" in origins:
+        # With credentials, Starlette would echo any Origin: every site could read a signed-in user's data.
+        raise ValueError("ASARU_CORS_ORIGINS ne peut pas contenir « * » : listez les origines.")
     app.add_middleware(
         CORSMiddleware,
         allow_origins=origins,
