@@ -5,8 +5,6 @@ from pathlib import Path
 from asaru.core.pipeline import run_pipeline
 from asaru.core.schemas import PointType, Status
 from asaru.export.kit import export_project, subtitle_streams
-from asaru.modules.culture.glossary import load_glossary
-from asaru.modules.foley.library import load_library
 from asaru.validation.links import approve_all, set_sme
 
 from .conftest import needs_ffmpeg
@@ -20,11 +18,10 @@ def stream_md5(path: Path, selector: str) -> str:
 
 def approve(settings, repo, pid):
     points = repo.load_points(pid)
-    glossary = {g.id: g for g in load_glossary(settings.resolve(settings.paths.glossary))}
-    decisions, created = approve_all(points, load_library(settings), glossary)
+    decisions = approve_all(points)
     repo.save_points(pid, points)
     repo.append_decisions(pid, decisions)
-    return points, created
+    return points
 
 
 @needs_ffmpeg
@@ -44,8 +41,9 @@ def test_full_pipeline_all_modules(settings, repo, test_video):
     assert any(not p.proposal["in_glossary"] and p.risk == "hors glossaire, à vérifier"
                for p in points if p.type == PointType.sens)
 
-    points, created = approve(settings, repo, "e2e")
-    assert {p.type for p in created} == {PointType.sens}
+    n_points = len(points)
+    points = approve(settings, repo, "e2e")
+    assert len(points) == n_points  # approving creates no linked point
     assert all(p.status == Status.approuve for p in points)
 
     info = export_project("e2e", settings, repo)
@@ -82,7 +80,7 @@ def test_full_pipeline_all_modules(settings, repo, test_video):
 @needs_ffmpeg
 def test_unchecked_sme_is_left_out_of_the_accessibility_layer(settings, repo, test_video):
     run_pipeline(test_video, ["foley"], settings, repo, project_id="off", echo=lambda *_: None)
-    points, _ = approve(settings, repo, "off")
+    points = approve(settings, repo, "off")
     youyous = next(p for p in points if p.type == PointType.son and p.proposal["chosen"] == "youyous")
     set_sme(points, youyous.id, False)
     repo.save_points("off", points)
@@ -98,7 +96,7 @@ def test_subtitles_culture_keeps_original_audio(settings, repo, test_video):
                            project_id="sc", echo=lambda *_: None)
     assert not {"sound_analysis", "foley"} & set(project.modules_resolved)
     assert not (repo.paths("sc").root / "sound_events.json").exists()
-    points, _ = approve(settings, repo, "sc")
+    points = approve(settings, repo, "sc")
     assert not [p for p in points if p.type == PointType.son]
     info = export_project("sc", settings, repo)
     mp4 = repo.paths("sc").export / info["video"]

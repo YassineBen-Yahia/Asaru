@@ -144,13 +144,17 @@ export interface ExportOut {
 
 export interface DecisionOut {
   point: Point
-  created: Point[]
+  project: ProjectOut
+}
+
+export interface CulturalNoteOut {
+  son: Point
+  note: Point
   project: ProjectOut
 }
 
 export interface ApproveAllOut {
   decisions: number
-  created: Point[]
   project: ProjectOut
 }
 
@@ -235,6 +239,8 @@ export const api = {
       method: "POST",
       body: json({ decision, proposal }),
     }),
+  addCulturalNote: (id: string, pointId: string) =>
+    request<CulturalNoteOut>(`/api/projects/${id}/points/${pointId}/cultural-note`, { method: "POST" }),
   setSme: (id: string, pointId: string, active: boolean) =>
     request<Point>(`/api/projects/${id}/points/${pointId}/sme`, { method: "PUT", body: json({ active }) }),
   approveAll: (id: string) => request<ApproveAllOut>(`/api/projects/${id}/approve-all`, { method: "POST" }),

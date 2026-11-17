@@ -62,7 +62,7 @@ export function useProjectEvents(id: string, status: ProjectOut["project"]["stat
   }, [id, live, qc])
 }
 
-/** The decided point comes back with its `linked_to` already updated; created points are appended. */
+/** The updated point comes back with its `linked_to` already updated; created points are appended. */
 function replacePoint(points: Point[] | undefined, updated: Point, created: Point[] = []) {
   if (!points) return points
   const next = points.map((p) => (p.id === updated.id ? updated : p))
@@ -76,17 +76,26 @@ export function useDecide(projectId: string) {
     mutationFn: (v: { pointId: string; decision: Decision; proposal?: Record<string, unknown> }) =>
       api.decide(projectId, v.pointId, v.decision, v.proposal),
     onSuccess: (out) => {
-      qc.setQueryData<Point[]>(keys.points(projectId), (old) => replacePoint(old, out.point, out.created))
+      qc.setQueryData<Point[]>(keys.points(projectId), (old) => replacePoint(old, out.point))
       qc.setQueryData(keys.project(projectId), out.project)
       qc.invalidateQueries({ queryKey: keys.projects })
       qc.invalidateQueries({ queryKey: keys.export(projectId) })
-      if (out.created.length) {
-        toast(
-          out.created.length === 1
-            ? "Un point Sens lié a été ajouté : la référence culturelle de ce son est à décider."
-            : `${out.created.length} points liés ont été ajoutés.`
-        )
-      }
+    },
+    onError: (e) => toast.error(e.message),
+  })
+}
+
+/** Explicit request: a placed sound only gets a linked Sens point when the user asks for one. */
+export function useAddCulturalNote(projectId: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (pointId: string) => api.addCulturalNote(projectId, pointId),
+    onSuccess: (out) => {
+      qc.setQueryData<Point[]>(keys.points(projectId), (old) => replacePoint(old, out.son, [out.note]))
+      qc.setQueryData(keys.project(projectId), out.project)
+      qc.invalidateQueries({ queryKey: keys.projects })
+      qc.invalidateQueries({ queryKey: keys.export(projectId) })
+      toast("Note culturelle ajoutée : elle est à décider.")
     },
     onError: (e) => toast.error(e.message),
   })

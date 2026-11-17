@@ -40,7 +40,15 @@ import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useVideoClock } from "@/hooks/use-video-clock"
 import { urls, type LibrarySound, type Point, type PointType, type ProjectOut } from "@/lib/api"
 import { byTime, matchesFilters, type StatusFilter, type TypeFilter } from "@/lib/points"
-import { useApproveAll, useDecide, useLibrary, usePoints, useSetSme, useSubtitles } from "@/lib/queries"
+import {
+  useAddCulturalNote,
+  useApproveAll,
+  useDecide,
+  useLibrary,
+  usePoints,
+  useSetSme,
+  useSubtitles,
+} from "@/lib/queries"
 
 const press = (decision: "accept" | "reject" | "edit") =>
   document.querySelector<HTMLButtonElement>(`[data-decision="${decision}"]:not(:disabled)`)?.click()
@@ -63,6 +71,7 @@ export function Workspace({ data }: { data: ProjectOut }) {
   const libraryQuery = useLibrary()
   const decide = useDecide(project.id)
   const setSme = useSetSme(project.id)
+  const addNote = useAddCulturalNote(project.id)
   const approveAll = useApproveAll(project.id)
 
   const points = useMemo(() => [...(pointsQuery.data ?? [])].sort(byTime), [pointsQuery.data])
@@ -230,13 +239,19 @@ export function Workspace({ data }: { data: ProjectOut }) {
             editing={editing}
             onEditingChange={setEditing}
             actions={{
-              pending: decide.isPending || setSme.isPending,
+              pending: decide.isPending || setSme.isPending || addNote.isPending,
               decide: (decision, proposal) => {
                 if (!selected) return
                 setChosenId(selected.id) // stay on the decided point: the result is visible right away
                 decide.mutate({ pointId: selected.id, decision, proposal })
               },
               setSme: (active) => selected && setSme.mutate({ pointId: selected.id, active }),
+              addCulturalNote: () =>
+                selected &&
+                addNote.mutate(selected.id, {
+                  // Jump to the new note so the user can decide on it.
+                  onSuccess: (out) => setChosenId(out.note.id),
+                }),
               playPassage: () => selected && clock.playRange(selected.start, selected.end),
               select: (id) => select(points.find((p) => p.id === id)),
             }}

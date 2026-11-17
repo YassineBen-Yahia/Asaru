@@ -53,13 +53,17 @@ class SmeIn(BaseModel):
 
 class DecisionOut(BaseModel):
     point: Point
-    created: list[Point]  # points created by the link rules
+    project: ProjectOut
+
+
+class CulturalNoteOut(BaseModel):
+    son: Point  # the sound point, its `linked_to` updated
+    note: Point  # the new (or already existing) linked `sens` point
     project: ProjectOut
 
 
 class ApproveAllOut(BaseModel):
     decisions: int
-    created: list[Point]
     project: ProjectOut
 
 

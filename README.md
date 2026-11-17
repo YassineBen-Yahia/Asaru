@@ -23,7 +23,7 @@ La langue et l'accès sont traités, mais **pas sous forme de points** :
 
 Pour chaque point, l'IA **propose** et l'utilisateur **décide** (approuver, réécrire, rejeter). Il n'y a pas de rôles : la même personne tranche tout. ASARU exporte ensuite un **kit** : la vidéo (flux vidéo jamais ré-encodé, sons ajoutés éventuels), des pistes de sous-titres et un **passeport éthique**.
 
-**Points liés.** Valider un point `son` dont l'enregistrement renvoie à une entrée du glossaire crée automatiquement un point `sens` lié, à valider lui aussi. Un point rejeté ne crée rien, et appliquer les règles deux fois ne crée pas de doublon.
+**Points liés.** Valider un son ne crée jamais de point `sens` tout seul : un son peut n'avoir aucune portée culturelle, ou en avoir une qui ne demande pas de note. Si l'enregistrement du son renvoie à une entrée du glossaire, l'utilisateur peut **demander** une note culturelle : elle devient un point `sens` lié, à valider comme les autres. Demander deux fois ne crée pas de doublon.
 
 **La créatrice choisit ses modules** : `subtitles`, `culture`, `foley`. Les dépendances sont résolues automatiquement et affichées. Avec seulement Sous-titres et Sens, aucun module sonore ne tourne et la vidéo exportée garde sa bande sonore d'origine.
 
@@ -40,7 +40,7 @@ flowchart LR
     C --> SE((sens))
     F --> SO((son))
     SE & SO --> H{décision humaine}
-    H -- son validé --> R[règle de lien] --> S2((sens lié))
+    H -. note culturelle demandée sur un son placé .-> S2((sens lié))
     S2 --> H
     H --> E[export<br/>MP4 + SRT/VTT + passeport]
     S -. sous-titres de tout le clip .-> E
@@ -66,7 +66,7 @@ Les modules sélectionnables sont `subtitles`, `culture` et `foley`. `prepare`, 
 | Culture : correspondance floue avec le glossaire (rapidfuzz) + notes LLM | **réel**, glossaire de 10 entrées **en brouillon** |
 | Analyse sonore, propositions de bruitage | **simulé** : événements fixes, 3 sons de bibliothèque |
 | SME | logique **réelle** (SME obligatoire de chaque son, ajouté à l'export, décochable) ; les sons placés viennent du bruitage simulé |
-| Validation et règles de lien | **réel** |
+| Validation et points liés | **réel** |
 | Export : mixage, SRT/VTT, MP4 avec sous-titres activables, passeport | **réel** |
 | Fichiers audio de la bibliothèque | **à fournir** : entrées en attente, voir `apps/api/data/library/sounds/README.md` |
 
@@ -127,7 +127,8 @@ La documentation interactive est servie sur http://localhost:8000/docs.
 | `GET` | `/api/projects/{id}/events` | progression de l'analyse en direct (SSE) |
 | `POST` | `/api/projects/{id}/analyse` | relancer une analyse en échec |
 | `GET` | `/api/projects/{id}/video`, `/subtitles`, `/transcript`, `/points` | vidéo (lecture avec `Range`), sous-titres, transcription, points |
-| `POST` | `/api/projects/{id}/points/{pid}/decision` | `approuve`, `reecrit` (avec `proposal`) ou `rejete` ; applique les règles de lien |
+| `POST` | `/api/projects/{id}/points/{pid}/decision` | `approuve`, `reecrit` (avec `proposal`) ou `rejete` |
+| `POST` | `/api/projects/{id}/points/{pid}/cultural-note` | sur demande : crée la note culturelle (point `sens` lié) d'un son placé dont la fiche a un `glossary_ref` |
 | `PUT` | `/api/projects/{id}/points/{pid}/sme` | cocher ou décocher le SME d'un son |
 | `POST` | `/api/projects/{id}/approve-all` | tout accepter (preuve technique, signalé dans le passeport) |
 | `GET`, `POST` | `/api/projects/{id}/export` | lire ; produire le kit |
@@ -256,7 +257,7 @@ make lint       # ruff + eslint
 Les tests Python tournent hors ligne et sans clé API. Ils couvrent :
 
 - la résolution des dépendances ;
-- les règles de lien ;
+- les points liés (note culturelle sur demande, jamais automatique) ;
 - le format SRT/VTT et le non-chevauchement des notes de contexte ;
 - l'adaptateur HTTP (429, nouvelles tentatives) ;
 - le refus du cloud ;

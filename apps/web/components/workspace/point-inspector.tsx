@@ -31,6 +31,7 @@ const NOTE_SHORT_MAX = 80
 export interface InspectorActions {
   decide: (decision: Decision, proposal?: Record<string, unknown>) => void
   setSme: (active: boolean) => void
+  addCulturalNote: () => void
   pending: boolean
   playPassage: () => void
   select: (id: string) => void
@@ -132,7 +133,14 @@ function PointPanel({
         <Separator />
 
         {point.type === "son" ? (
-          <SonDetail point={point} library={library} pick={pick} onPick={setPick} actions={actions} />
+          <SonDetail
+            point={point}
+            library={library}
+            pick={pick}
+            onPick={setPick}
+            hasNote={linked.some((l) => l.type === "sens")}
+            actions={actions}
+          />
         ) : (
           <SensDetail
             point={point}
@@ -204,16 +212,23 @@ function SonDetail({
   library,
   pick,
   onPick,
+  hasNote,
   actions,
 }: {
   point: SonPoint
   library: Record<string, LibrarySound>
   pick: string | null
   onPick: (id: string) => void
+  hasNote: boolean
   actions: InspectorActions
 }) {
   const { candidates } = point.proposal
   const pickedSound = pick ? library[pick] : undefined
+  // A cultural note is never added by itself: offered only once the sound is placed, if its
+  // record points to the cultural dictionary, and only until the user has asked for it.
+  const placed = point.status === "approuve" || point.status === "reecrit"
+  const noteOffered =
+    placed && !hasNote && pick === point.proposal.chosen && !!pickedSound?.glossary_ref
 
   return (
     <>
@@ -252,6 +267,26 @@ function SonDetail({
               onCheckedChange={actions.setSme}
             />
           </Field>
+        </section>
+      )}
+
+      {noteOffered && (
+        <section className="flex flex-col gap-2">
+          <h3 className="text-xs font-medium text-muted-foreground">Référence culturelle</h3>
+          <p className="text-sm text-muted-foreground">
+            Ce son renvoie à une entrée du dictionnaire culturel. Une note n&apos;est utile que si un public
+            étranger risque de ne pas comprendre : à vous de juger.
+          </p>
+          <Button
+            variant="outline"
+            size="sm"
+            className="self-start"
+            onClick={actions.addCulturalNote}
+            disabled={actions.pending}
+          >
+            <BookCheckIcon data-icon="inline-start" />
+            Ajouter une note culturelle
+          </Button>
         </section>
       )}
     </>

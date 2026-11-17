@@ -33,7 +33,7 @@ ASARU prépare une œuvre pour des publics étrangers **sans la modifier**. L'IA
 
 ## 5. Transparence
 
-- Chaque point porte `nature` (`ia` ou `humain`), `source_module` et `status`. Les points nés d'une règle de lien portent `source_module: regle_de_lien` et `linked_to`.
+- Chaque point porte `nature` (`ia` ou `humain`), `source_module` et `status`. Les notes culturelles demandées par l'utilisateur sur un son portent `source_module: regle_de_lien` et `linked_to`.
 - `decisions.json` journalise chaque décision : horodatage, mode manuel ou en bloc.
 - Le passeport liste :
   - les modules choisis et ceux ajoutés, avec la raison ;

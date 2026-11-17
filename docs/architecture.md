@@ -15,7 +15,7 @@ flowchart TD
     M3 & M4 -. LLM .-> LLM[core/llm.py<br/>GroqLLM · OllamaLLM · Fake]
     ASR & LLM --> CACHE[(cache disque<br/>par hash d'entrée)]
     PIPE --> REPO[core/storage.py<br/>ProjectRepository]
-    API --> VAL[validation/links.py<br/>décisions + règles de lien]
+    API --> VAL[validation/links.py<br/>décisions + notes culturelles liées]
     VAL --> REPO
     API --> EXP[export/kit.py]
     EXP --> MIX[mixdown.py<br/>adelay + amix] & SUB[subtitles.py<br/>SRT / VTT] & MUX[mux.py<br/>MP4 mov_text] & PASS[passport.py<br/>JSON + HTML]
@@ -87,14 +87,14 @@ storage/projects/<id>/   # apps/api/storage, ignoré par git
 - Les noms de modèles se trouvent **uniquement** dans la configuration.
 - `privacy.cloud_allowed: false` fait lever `CloudNotAllowedError` aux adaptateurs Groq.
 
-## Validation et règles de lien
+## Validation et points liés
 
 `validation/links.py` contient :
 
 - `decide()` : approuver, réécrire ou rejeter. Une réécriture garde la proposition de l'IA dans `proposition_ia` et passe `nature` à `humain`.
-- `apply_link_rules()`, idempotente : un `son` approuvé ou réécrit dont l'enregistrement a `glossary_ref` crée un point `sens` lié, qui reste `a_valider`.
+- `add_cultural_note()`, appelée à la demande de l'utilisateur (jamais à l'approbation) : pour un `son` approuvé ou réécrit dont l'enregistrement a `glossary_ref`, crée un point `sens` lié (`source_module: regle_de_lien`), qui reste `a_valider`. Idempotente ; refuse un son non placé ou sans entrée de glossaire.
 - `set_sme()` : coche ou décoche le SME d'un son placé (`sme_actif`), sans changer le statut du point.
-- `approve_all()` : preuve uniquement. Elle boucle jusqu'à ce qu'aucun nouveau point ne soit créé.
+- `approve_all()` : preuve uniquement. Elle approuve les points en attente et ne crée aucun point lié.
 
 ## Export
 

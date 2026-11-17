@@ -96,7 +96,17 @@ def test_full_flow_analyse_decide_export(client, test_video):
     assert r.status_code == 200
     out = r.json()
     assert out["point"]["status"] == "approuve"
-    assert [p["type"] for p in out["created"]] == ["sens"]  # linked glossary note, to decide
+    assert out["point"]["linked_to"] == []  # approving a sound adds no note by itself
+    assert len(client.get(f"/api/projects/{pid}/points").json()) == len(points)
+
+    # the user may ask for the glossary note explicitly
+    r = client.post(f"/api/projects/{pid}/points/{youyous['id']}/cultural-note")
+    assert r.status_code == 200, r.text
+    note = r.json()["note"]
+    assert note["type"] == "sens" and note["status"] == "a_valider" and note["linked_to"] == [youyous["id"]]
+    assert r.json()["son"]["linked_to"] == [note["id"]]
+    again = client.post(f"/api/projects/{pid}/points/{youyous['id']}/cultural-note").json()
+    assert again["note"]["id"] == note["id"]
 
     r = client.put(f"/api/projects/{pid}/points/{youyous['id']}/sme", json={"active": False})
     assert r.json()["proposal"]["sme_actif"] is False

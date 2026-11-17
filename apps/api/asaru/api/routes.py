@@ -18,6 +18,7 @@ from asaru import __version__
 from asaru.api.models import (
     TERMINAL_STATUSES,
     ApproveAllOut,
+    CulturalNoteOut,
     DecisionIn,
     DecisionOut,
     ExportFile,
@@ -39,7 +40,7 @@ from asaru.core.storage import ProjectRepository, read_json
 from asaru.export.kit import export_project
 from asaru.modules.culture.glossary import load_glossary
 from asaru.modules.foley.library import load_library, sound_path
-from asaru.validation.links import apply_link_rules, approve_all, decide, set_sme
+from asaru.validation.links import add_cultural_note, approve_all, decide, set_sme
 
 router = APIRouter(prefix="/api")
 
@@ -261,7 +262,7 @@ def _references(settings: Settings):
 
 @router.post("/projects/{project_id}/points/{point_id}/decision", response_model=DecisionOut)
 def decide_point(project_id: str, point_id: str, body: DecisionIn,
-                 settings: SettingsDep, repo: RepoDep, runner: RunnerDep) -> DecisionOut:
+                 repo: RepoDep, runner: RunnerDep) -> DecisionOut:
     with runner.lock(project_id):
         project = load_project(project_id, repo)
         ensure_editable(project)
@@ -272,12 +273,31 @@ def decide_point(project_id: str, point_id: str, body: DecisionIn,
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
                                 "Une réécriture demande une nouvelle proposition.")
         decision = decide(points, point_id, body.decision, body.proposal)
-        created = apply_link_rules(points, *_references(settings))
         repo.save_points(project_id, points)
         repo.append_decisions(project_id, [decision])
         mark_edited(project, repo)
         point = next(p for p in points if p.id == point_id)
-        return DecisionOut(point=point, created=created, project=project_out(project, points))
+        return DecisionOut(point=point, project=project_out(project, points))
+
+
+@router.post("/projects/{project_id}/points/{point_id}/cultural-note", response_model=CulturalNoteOut)
+def add_note(project_id: str, point_id: str, settings: SettingsDep, repo: RepoDep,
+             runner: RunnerDep) -> CulturalNoteOut:
+    """Explicit request from the user: a sound never creates a `sens` point on its own."""
+    with runner.lock(project_id):
+        project = load_project(project_id, repo)
+        ensure_editable(project)
+        points = repo.load_points(project_id)
+        try:
+            note = add_cultural_note(points, point_id, *_references(settings))
+        except KeyError as exc:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, f"Point introuvable : {point_id}") from exc
+        except ValueError as exc:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+        repo.save_points(project_id, points)
+        mark_edited(project, repo)
+        son = next(p for p in points if p.id == point_id)
+        return CulturalNoteOut(son=son, note=note, project=project_out(project, points))
 
 
 @router.put("/projects/{project_id}/points/{point_id}/sme", response_model=Point)
@@ -298,18 +318,17 @@ def toggle_sme(project_id: str, point_id: str, body: SmeIn, repo: RepoDep, runne
 
 
 @router.post("/projects/{project_id}/approve-all", response_model=ApproveAllOut)
-def approve_everything(project_id: str, settings: SettingsDep, repo: RepoDep,
-                       runner: RunnerDep) -> ApproveAllOut:
+def approve_everything(project_id: str, repo: RepoDep, runner: RunnerDep) -> ApproveAllOut:
     """Proof only: approves every pending point. The passport flags it."""
     with runner.lock(project_id):
         project = load_project(project_id, repo)
         ensure_editable(project)
         points = repo.load_points(project_id)
-        decisions, created = approve_all(points, *_references(settings))
+        decisions = approve_all(points)
         repo.save_points(project_id, points)
         repo.append_decisions(project_id, decisions)
         mark_edited(project, repo)
-        return ApproveAllOut(decisions=len(decisions), created=created, project=project_out(project, points))
+        return ApproveAllOut(decisions=len(decisions), project=project_out(project, points))
 
 
 # --- export ---------------------------------------------------------------------------------

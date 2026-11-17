@@ -2,7 +2,7 @@ import pytest
 from pydantic import ValidationError
 
 from asaru.core.schemas import GlossaryEntry, LibrarySound, Point, PointType, Status
-from asaru.validation.links import LINK_MODULE, apply_link_rules, approve_all, decide, set_sme
+from asaru.validation.links import LINK_MODULE, add_cultural_note, approve_all, decide, set_sme
 
 LIB = {
     "youyous": LibrarySound(id="youyous", fichier="y.wav", titre="Youyous",
@@ -20,11 +20,20 @@ def son(pid, chosen, status=Status.a_valider):
                  nature="ia", status=status, source_module="foley")
 
 
-def test_approved_son_creates_linked_sens_only():
+@pytest.mark.parametrize("chosen", ["youyous", "souk"])
+def test_deciding_a_son_never_creates_a_sens_point(chosen):
+    """Even a sound that references the glossary gets no note unless the user asks for one."""
+    points = [son("pp_001", chosen)]
+    decide(points, "pp_001", "approuve")
+    assert len(points) == 1 and points[0].linked_to == []
+    decide(points, "pp_001", "reecrit", {"gain_db": -10.0})
+    assert len(points) == 1 and points[0].linked_to == []
+
+
+def test_cultural_note_is_created_on_request_only():
     points = [son("pp_001", "youyous", Status.approuve)]
-    created = apply_link_rules(points, LIB, GLO)
-    assert [p.type for p in created] == [PointType.sens]  # the SME is not a point
-    sens = created[0]
+    sens = add_cultural_note(points, "pp_001", LIB, GLO)
+    assert sens.type == PointType.sens and points == [points[0], sens]  # the SME is not a point
     assert (sens.start, sens.end) == (1.0, 2.5)
     assert sens.proposal["glossary_id"] == "zgharit" and sens.proposal["in_glossary"]
     assert sens.linked_to == ["pp_001"] and points[0].linked_to == [sens.id]
@@ -32,34 +41,35 @@ def test_approved_son_creates_linked_sens_only():
     assert sens.id == "pp_002"
 
 
-def test_rewritten_son_also_creates_links():
+def test_cultural_note_also_works_on_a_rewritten_son():
     points = [son("pp_001", "youyous")]
     decide(points, "pp_001", "reecrit", {"gain_db": -10.0})
-    assert [p.type for p in apply_link_rules(points, LIB, GLO)] == [PointType.sens]
+    assert add_cultural_note(points, "pp_001", LIB, GLO).type == PointType.sens
 
 
-def test_son_without_glossary_ref_creates_nothing():
-    points = [son("pp_001", "souk", Status.approuve)]
-    assert apply_link_rules(points, LIB, GLO) == []
-
-
-def test_applying_twice_creates_no_duplicates():
+def test_asking_twice_returns_the_same_note():
     points = [son("pp_001", "youyous", Status.approuve)]
-    apply_link_rules(points, LIB, GLO)
-    assert apply_link_rules(points, LIB, GLO) == []
-    assert len(points) == 2
-    assert len(points[0].linked_to) == 1
+    first = add_cultural_note(points, "pp_001", LIB, GLO)
+    assert add_cultural_note(points, "pp_001", LIB, GLO) is first
+    assert len(points) == 2 and len(points[0].linked_to) == 1
 
 
-@pytest.mark.parametrize("status", [Status.rejete, Status.a_valider])
-def test_rejected_or_pending_points_create_nothing(status):
-    points = [son("pp_001", "youyous", status)]
-    assert apply_link_rules(points, LIB, GLO) == []
-    assert points[0].linked_to == []
+@pytest.mark.parametrize("chosen, status", [
+    ("souk", Status.approuve),      # sound with no glossary entry
+    (None, Status.approuve),        # nothing chosen
+    ("youyous", Status.a_valider),  # not placed yet
+    ("youyous", Status.rejete),     # not placed
+])
+def test_cultural_note_refused_when_not_possible(chosen, status):
+    points = [son("pp_001", chosen, status)]
+    with pytest.raises(ValueError):
+        add_cultural_note(points, "pp_001", LIB, GLO)
+    assert len(points) == 1 and points[0].linked_to == []
 
 
-def test_no_choice_creates_nothing():
-    assert apply_link_rules([son("pp_001", None, Status.approuve)], LIB, GLO) == []
+def test_cultural_note_unknown_point():
+    with pytest.raises(KeyError):
+        add_cultural_note([], "pp_001", LIB, GLO)
 
 
 @pytest.mark.parametrize("sme", [None, ""])
@@ -71,15 +81,13 @@ def test_library_sound_cannot_exist_without_sme(sme):
         LibrarySound.model_validate(data)
 
 
-def test_approve_all_approves_linked_points_too():
+def test_approve_all_creates_no_linked_points():
     points = [son("pp_001", "youyous"), son("pp_002", "souk")]
-    decisions, created = approve_all(points, LIB, GLO)
-    assert len(created) == 1
+    decisions = approve_all(points)
+    assert len(points) == 2 and all(p.linked_to == [] for p in points)
     assert all(p.status == Status.approuve for p in points)
-    assert len(decisions) == 3 and all(d.mode == "approve_all" for d in decisions)
-    # idempotent
-    decisions2, created2 = approve_all(points, LIB, GLO)
-    assert decisions2 == [] and created2 == []
+    assert len(decisions) == 2 and all(d.mode == "approve_all" for d in decisions)
+    assert approve_all(points) == []  # idempotent
 
 
 def test_rewrite_keeps_ai_proposal_and_marks_human():
@@ -103,6 +111,6 @@ def test_sme_can_be_unchecked_without_changing_the_decision():
 
 def test_sme_toggle_refuses_sens_points():
     points = [son("pp_001", "youyous", Status.approuve)]
-    apply_link_rules(points, LIB, GLO)
+    add_cultural_note(points, "pp_001", LIB, GLO)
     with pytest.raises(ValueError):
         set_sme(points, "pp_002", False)
