@@ -29,6 +29,13 @@ export function date(iso: string): string {
   return dateFormat.format(d)
 }
 
+const dayFormat = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+
+/** A publication date ("2026-12-01") or an ISO instant, as a long French date; always read in UTC. */
+export function publicationDay(iso: string): string {
+  return dayFormat.format(new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso))
+}
+
 export function bytes(n: number): string {
   if (n < 1024) return `${n} o`
   if (n < 1024 ** 2) return `${(n / 1024).toFixed(0)} Ko`

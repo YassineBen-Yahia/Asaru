@@ -151,8 +151,11 @@ La documentation interactive est servie sur http://localhost:8000/docs.
 | `GET` | `/api/projects/{id}/export/devis` | récapitulatif avant export : frais, sons à licencier, total, solde |
 | `GET`, `POST` | `/api/projects/{id}/export` | lire ; produire le kit et payer (`total_accepte`, 409 si un prix a changé, 402 si le solde ne suffit pas) |
 | `GET` | `/api/projects/{id}/export/files/{nom}`, `/passport` | télécharger un fichier du kit ; passeport |
+| `GET` | `/api/registre?q=&page=`, `/api/registre/{id}` | **public (sans session)** : chercher dans le registre des passeports ; lire une entrée (404 si inconnue ou sous embargo) |
 
-Toutes les routes, sauf `/api/system` et les trois routes d'authentification, demandent une session ; le projet d'un autre compte répond 404.
+L'export accepte aussi `publication_differee` (date, premier export seulement, 3 ans au plus) : la date de publication de l'entrée du registre.
+
+Toutes les routes, sauf `/api/system`, les trois routes d'authentification et `/api/registre*`, demandent une session ; le projet d'un autre compte répond 404.
 
 Le kit est écrit dans `apps/api/storage/projects/<id>/export/` :
 

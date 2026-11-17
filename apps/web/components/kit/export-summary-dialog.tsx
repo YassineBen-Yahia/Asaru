@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { useState } from "react"
 import { PackageIcon } from "lucide-react"
 
 import { Alert, AlertDescription } from "@/components/ui/alert"
@@ -14,9 +15,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
 import type { QuoteSound } from "@/lib/api"
+import { publicationDay } from "@/lib/format"
 import { formatCredits } from "@/lib/labels"
 import { useExportQuote, useRunExport } from "@/lib/queries"
 
@@ -39,17 +44,30 @@ export function ExportSummaryDialog({
   const quote = useExportQuote(projectId, open)
   const run = useRunExport(projectId)
   const q = quote.data
+  // Publication in the public registry: immediate, or on a chosen day (first export only, UTC like the API).
+  const [mode, setMode] = useState<"now" | "date">("now")
+  const [day, setDay] = useState("")
+  const today = new Date().toISOString().slice(0, 10)
+  const embargo = q?.embargo_possible === true && mode === "date"
+  const dayValid = !embargo || (day !== "" && day >= today && day <= (q?.embargo_max ?? ""))
 
   function confirm() {
     if (!q) return
-    run.mutate(q.total, { onSuccess: () => onOpenChange(false) })
+    run.mutate(
+      { total: q.total, publicationDifferee: embargo ? day : undefined },
+      { onSuccess: () => onOpenChange(false) }
+    )
   }
 
   return (
     <Dialog
       open={open}
       onOpenChange={(next) => {
-        if (!next) run.reset()
+        if (!next) {
+          run.reset()
+          setMode("now")
+          setDay("")
+        }
         onOpenChange(next)
       }}
     >
@@ -120,6 +138,41 @@ export function ExportSummaryDialog({
               </p>
             )}
 
+            {q.embargo_possible && (
+              <fieldset className="flex flex-col gap-2 border-t pt-3">
+                <legend className="mb-1 font-medium">Publication au registre public</legend>
+                <RadioGroup value={mode} onValueChange={(v) => setMode(v as "now" | "date")}>
+                  <div className="flex items-center gap-2">
+                    <RadioGroupItem value="now" id="publish-now" />
+                    <Label htmlFor="publish-now" className="font-normal">
+                      Dès l&apos;export
+                    </Label>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <RadioGroupItem value="date" id="publish-date" />
+                    <Label htmlFor="publish-date" className="font-normal">
+                      À une date
+                    </Label>
+                  </div>
+                </RadioGroup>
+                {mode === "date" && (
+                  <Input
+                    type="date"
+                    aria-label="Date de publication"
+                    value={day}
+                    min={today}
+                    max={q.embargo_max}
+                    onChange={(e) => setDay(e.target.value)}
+                    className="w-fit"
+                  />
+                )}
+                <p className="text-xs text-muted-foreground">
+                  La publication au registre est automatique. La date se fixe maintenant et ne pourra plus changer ;
+                  elle ne peut pas dépasser le {publicationDay(q.embargo_max)}.
+                </p>
+              </fieldset>
+            )}
+
             {q.manque_credits_achetes > 0 && q.solde >= q.total && (
               <Alert variant="destructive">
                 <AlertDescription>
@@ -155,7 +208,7 @@ export function ExportSummaryDialog({
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Annuler
           </Button>
-          <Button onClick={confirm} disabled={!q || !q.suffisant || run.isPending}>
+          <Button onClick={confirm} disabled={!q || !q.suffisant || run.isPending || !dayValid}>
             {run.isPending ? <Spinner data-icon="inline-start" /> : <PackageIcon data-icon="inline-start" />}
             {q && q.total > 0 ? `Confirmer et payer ${formatCredits(q.total)}` : "Exporter"}
           </Button>

@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 from collections import Counter
+from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from asaru.accounts.store import Account
+from asaru.billing.export import ExportQuote
 from asaru.billing.pricing import AnalysisQuote, SoundPrice
 from asaru.core.schemas import LibrarySound, Point, Project, Status, SubtitleLine
 from asaru.export.passport import processing_mode
@@ -175,6 +177,8 @@ class PriceIn(BaseModel):
 
 class ExportIn(BaseModel):
     total_accepte: int  # the quote's total shown to the user; 409 with the new quote if it changed
+    # Deferred publication in the public registry (embargo): first export only, at most `registre.embargo_max_annees`.
+    publication_differee: date | None = None
 
 
 class ExportFile(BaseModel):
@@ -182,10 +186,82 @@ class ExportFile(BaseModel):
     size: int
 
 
+class RegistreStatut(BaseModel):
+    """The project's registry entry, as its owner sees it (the public id is public anyway)."""
+
+    id: str
+    lien: str
+    publie_le: str
+    publie: bool  # false while the embargo lasts
+
+
 class ExportOut(BaseModel):
     info: dict  # passport["export"]: video, audio, pistes, fichiers, avertissements, duree_s
     files: list[ExportFile]
     stale: bool  # decisions changed after the last export
+    registre: RegistreStatut | None = None
+
+
+# --- public registry (no session): only what the reference doc says is public ----------------------------
+
+REGISTRY_LIMIT = ("Le registre atteste uniquement de ce qu'Asaru a fait. "
+                  "Il ne prouve pas qu'un film n'utilise pas d'IA ailleurs.")
+
+
+class _Public(BaseModel):
+    model_config = ConfigDict(extra="forbid")  # a private field added by mistake fails instead of leaking
+
+
+class RegistreSon(_Public):
+    titre: str
+    nature: str
+    auteur: str | None
+    licence_id: str | None
+
+
+class RegistreFait(_Public):
+    element: str
+    mention: str
+    detail: str
+    ia: bool
+
+
+class RegistreCard(_Public):
+    id: str
+    titre: str
+    cineaste: str | None
+    publie_le: str
+    nb_sons: int
+    usage_ia: bool
+
+
+class RegistreListOut(_Public):
+    items: list[RegistreCard]
+    page: int
+    pages: int
+    total: int
+
+
+class RegistreEntryOut(_Public):
+    id: str
+    titre: str
+    cineaste: str | None
+    publie_le: str
+    exporte_le: str
+    asaru_version: str
+    sons: list[RegistreSon]
+    qui_a_fait_quoi: list[RegistreFait]
+    energie: dict
+    empreinte: str
+    statut: str
+    limite: str = REGISTRY_LIMIT
+
+
+class ExportQuoteOut(ExportQuote):
+    """The quote plus what the export dialog needs for the embargo field (only the quote route sends it)."""
+
+    embargo_possible: bool  # no registry entry yet: the date can still be chosen
+    embargo_max: date
 
 
 def project_stats(project: Project, points: list[Point]) -> ProjectStats:

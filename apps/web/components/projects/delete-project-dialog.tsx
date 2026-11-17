@@ -35,7 +35,7 @@ export function DeleteProjectDialog({
           <AlertDialogTitle>Supprimer « {title} » ?</AlertDialogTitle>
           <AlertDialogDescription>
             Le clip importé, l&apos;analyse, vos décisions et le kit exporté seront effacés de ce poste. Cette
-            action est définitive.
+            action est définitive. Si le projet a été exporté, son entrée du registre public reste.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

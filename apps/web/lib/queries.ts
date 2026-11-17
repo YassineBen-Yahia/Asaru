@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 
@@ -33,6 +33,8 @@ export const keys = {
   export: (id: string) => ["projects", id, "export"] as const,
   exportQuote: (id: string) => ["projects", id, "export-quote"] as const,
   passport: (id: string) => ["projects", id, "passport"] as const,
+  registry: (q: string, page: number) => ["registry", q, page] as const,
+  registryEntry: (id: string) => ["registry", id] as const,
 }
 
 export const useSystem = () =>
@@ -284,7 +286,9 @@ export function useRunExport(projectId: string) {
   const qc = useQueryClient()
   return useMutation({
     // `total` is the one the user confirmed: the API answers 409 (with the new quote) if a price moved.
-    mutationFn: (total: number) => api.runExport(projectId, total),
+    // `publicationDifferee` (YYYY-MM-DD) is only sent at the first export.
+    mutationFn: ({ total, publicationDifferee }: { total: number; publicationDifferee?: string }) =>
+      api.runExport(projectId, total, publicationDifferee),
     onSuccess: (out) => {
       qc.setQueryData(keys.export(projectId), out)
       qc.invalidateQueries({ queryKey: keys.me })
@@ -329,3 +333,14 @@ export function useDeleteProject() {
     onError: (e) => toast.error(e.message),
   })
 }
+
+/** The public registry, searched by title, filmmaker or sound creator. Needs no session. */
+export const useRegistry = (q: string, page: number) =>
+  useQuery({
+    queryKey: keys.registry(q, page),
+    queryFn: () => api.registry(q, page),
+    placeholderData: keepPreviousData,
+  })
+
+export const useRegistryEntry = (id: string) =>
+  useQuery({ queryKey: keys.registryEntry(id), queryFn: () => api.registryEntry(id) })

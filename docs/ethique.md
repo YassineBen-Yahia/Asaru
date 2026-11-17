@@ -13,7 +13,7 @@ ASARU prépare une œuvre pour des publics étrangers **sans la modifier**. L'IA
 
 - Les sons ajoutés sont des **enregistrements réels** : CC0 depuis Freesound, enregistrements de l'équipe avec accord écrit, ou sons publiés dans Asaru par leur créateur.
 - Pour publier, le créateur **garantit** que l'enregistrement lui appartient, que les voix reconnaissables ont donné leur consentement et qu'aucune musique d'un tiers n'y figure. Il n'y a pas de modération : ces garanties sont la seule barrière, et elles sont horodatées sur la fiche.
-- Le **consentement à l'entraînement** est demandé pour chaque son, sans réponse par défaut. Il peut être retiré à tout moment ; le formulaire dit qu'un entraînement déjà fait ne peut pas être défait, et qu'Asaru n'entraîne aucun modèle aujourd'hui. Le passeport affiche le statut du consentement de chaque son.
+- Le **consentement à l'entraînement** est demandé pour chaque son, sans réponse par défaut. Il peut être retiré à tout moment ; le formulaire dit qu'un entraînement déjà fait ne peut pas être défait, et qu'Asaru n'entraîne aucun modèle aujourd'hui. Ce statut est visible sur la fiche du son : il ne figure ni dans le passeport du film ni dans le registre public, puisqu'il concerne la relation entre le créateur et Asaru, pas l'usage de l'IA dans le film.
 - Un créateur peut retirer son son : il n'est plus proposé, mais les projets qui l'ont déjà placé le gardent et peuvent encore acheter sa licence à l'export, et les licences déjà vendues restent valables.
 - **Chaque son placé dans un film reçoit une licence** par projet, perpétuelle et non exclusive, dont l'identifiant figure dans le passeport. Le créateur est rémunéré en gains à chaque licence vendue ; la commission d'Asaru est comprise dans le prix affiché au cinéaste et réduite si le créateur consent à l'entraînement (le classement des sons proposés n'en dépend jamais). Aucun prix n'apparaît dans le passeport.
 - Ce qui est simulé est dit comme tel : l'achat de crédits et le retrait des gains ne font circuler aucun argent réel dans ce prototype, et les montants sont provisoires.
@@ -48,7 +48,9 @@ ASARU prépare une œuvre pour des publics étrangers **sans la modifier**. L'IA
   - les temps **mesurés** ;
   - les sons et leurs licences (jamais leur prix) ;
   - le statut du glossaire ;
-  - les notes non affichées.
+  - les notes non affichées ;
+  - le « qui a fait quoi » par élément (sous-titres « générés par IA, aucune relecture enregistrée », notes, sons, SME), le statut `valide`, l'énergie (« non mesurée »), et l'**empreinte SHA-256** des fichiers du kit, hors passeport, qui permet de vérifier qu'un kit correspond à son passeport.
+- Le **registre public** (`/registre`) réunit une entrée par projet exporté : titre, pseudonyme du cinéaste, sons avec leurs créateurs et identifiants de licence, « qui a fait quoi », empreinte, statut. Le film, les sous-titres, les notes et les prix n'y sont jamais. La publication est automatique à l'export ; une date différée (embargo, 3 ans au plus) se fixe au premier export. Il n'existe pas d'option « ne jamais publier », et l'entrée reste si le projet est supprimé. Le registre atteste uniquement de ce qu'Asaru a fait : il ne prouve pas qu'un film n'utilise pas d'IA ailleurs.
 - **Aucun résultat n'est inventé.** Ce qui n'est pas mesuré est noté **[à mesurer]**.
 
 ## 6. Planète

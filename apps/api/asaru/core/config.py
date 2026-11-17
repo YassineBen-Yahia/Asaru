@@ -148,6 +148,11 @@ class AuthCfg(BaseModel):
     cookie_secure: bool = False
 
 
+class RegistreCfg(BaseModel):
+    embargo_max_annees: int = Field(3, ge=1)  # plafond de la publication différée, après le premier export
+    public_base_url: str = "http://localhost:3000"  # base du lien et du QR code du passeport
+
+
 class Settings(BaseModel):
     privacy: Privacy = Privacy()
     providers: Providers = Providers()
@@ -163,6 +168,7 @@ class Settings(BaseModel):
     library: LibraryCfg = LibraryCfg()
     billing: BillingCfg = Field(default_factory=BillingCfg)
     auth: AuthCfg = AuthCfg()
+    registre: RegistreCfg = Field(default_factory=RegistreCfg)
 
     def model_name(self, provider: str, role: str) -> str:
         try:

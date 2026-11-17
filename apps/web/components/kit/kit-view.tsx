@@ -11,6 +11,7 @@ import {
   FilmIcon,
   IdCardIcon,
   InfoIcon,
+  LibraryBigIcon,
   PackageIcon,
   TriangleAlertIcon,
 } from "lucide-react"
@@ -25,7 +26,7 @@ import { Separator } from "@/components/ui/separator"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
 import { ApiError, urls, type ExportOut, type Passport, type ProjectOut } from "@/lib/api"
-import { bytes, duration } from "@/lib/format"
+import { bytes, duration, publicationDay } from "@/lib/format"
 import { POINT_STATUS_LABELS, POINT_TYPE_LABELS, isAnalysing } from "@/lib/labels"
 import { useExport, usePassport, useProject } from "@/lib/queries"
 
@@ -96,6 +97,7 @@ export function KitView({ id }: { id: string }) {
               <AlertDescription>{kit.error.message}</AlertDescription>
             </Alert>
           )}
+          {kit.data && <RegistryState kit={kit.data} />}
           {kit.data && <KitFiles id={id} kit={kit.data} />}
           {passport.data && <PassportSummary passport={passport.data} />}
         </div>
@@ -143,6 +145,34 @@ function BeforeExport({ data, kit }: { data: ProjectOut; kit?: ExportOut }) {
         </Alert>
       )}
     </div>
+  )
+}
+
+function RegistryState({ kit }: { kit: ExportOut }) {
+  const entry = kit.registre
+  if (!entry) return null
+  return (
+    <Alert>
+      <LibraryBigIcon />
+      <AlertTitle>
+        {entry.publie ? "Publié dans le registre public" : "Publication au registre public différée"}
+      </AlertTitle>
+      <AlertDescription>
+        {entry.publie ? (
+          <p>
+            Le passeport est consultable par tous depuis le {publicationDay(entry.publie_le)}.{" "}
+            <Link href={`/registre/${encodeURIComponent(entry.id)}`} className="underline underline-offset-4">
+              Voir l&apos;entrée
+            </Link>
+          </p>
+        ) : (
+          <p>
+            Le passeport sera visible dans le registre à partir du {publicationDay(entry.publie_le)}. D&apos;ici là,
+            son adresse publique répond comme une page inexistante.
+          </p>
+        )}
+      </AlertDescription>
+    </Alert>
   )
 }
 
@@ -233,6 +263,17 @@ function PassportSummary({ passport }: { passport: Passport }) {
             )
             .join(", ")
         : "Aucun : bande-son d'origine",
+    ],
+    ["Statut", passport.statut],
+    [
+      "Empreinte du kit",
+      passport.empreinte ? (
+        <span className="font-mono text-xs break-all" title={passport.empreinte.valeur}>
+          {passport.empreinte.algorithme.toUpperCase()} {passport.empreinte.valeur.slice(0, 12)}…
+        </span>
+      ) : (
+        "Non calculée"
+      ),
     ],
     [
       "Dictionnaire culturel",

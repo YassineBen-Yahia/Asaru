@@ -11,9 +11,10 @@ from asaru.core import media
 from asaru.core.config import Settings
 from asaru.core.schemas import PointType, Status, SubtitleLine
 from asaru.core.storage import ProjectRepository, write_json
+from asaru.export.fingerprint import kit_fingerprint
 from asaru.export.mixdown import SoundPlacement, mix
 from asaru.export.mux import mux
-from asaru.export.passport import IssuedLicence, build_passport, write_passport
+from asaru.export.passport import IssuedLicence, PublicInfo, build_passport, write_passport
 from asaru.export.subtitles import context_cues, line_cues, sme_cues, write_srt, write_vtt
 from asaru.modules.culture.glossary import load_glossary
 from asaru.modules.foley.library import load_library, sound_path
@@ -84,8 +85,10 @@ def publish_kit(project_id: str, repo: ProjectRepository, built: Path, info: dic
 
 
 def build_kit(project_id: str, settings: Settings, repo: ProjectRepository, out_dir: Path,
-              licences: dict[str, IssuedLicence], cineaste: str | None) -> dict:
-    """Writes the whole kit into `out_dir` (passport included) without touching the project's status."""
+              licences: dict[str, IssuedLicence], cineaste: str | None, public: PublicInfo | None = None) -> dict:
+    """Writes the whole kit into `out_dir` (passport included) without touching the project's status.
+
+    `public` (the registry entry of the export) is None for exports outside the registry: no link, no QR."""
     t0 = time.perf_counter()
     project = repo.load_project(project_id)
     points = repo.load_points(project_id)
@@ -183,7 +186,9 @@ def build_kit(project_id: str, settings: Settings, repo: ProjectRepository, out_
         "fichiers": files, "avertissements": warnings,
         "duree_s": round(time.perf_counter() - t0, 3),
     }
-    passport = build_passport(project, points, decisions, sounds_used, glossary, export_info, licences, cineaste)
+    empreinte = kit_fingerprint(out, files)  # every file but the passport, which carries the fingerprint
+    passport = build_passport(project, points, decisions, sounds_used, glossary, export_info, licences, cineaste,
+                              public=public, empreinte=empreinte)
     write_passport(passport, out)
     export_info["fichiers"] += ["passport.json", "passport.html"]
     return export_info

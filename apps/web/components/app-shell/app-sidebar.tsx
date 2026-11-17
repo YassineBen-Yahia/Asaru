@@ -2,7 +2,16 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { AudioLinesIcon, CoinsIcon, FilmIcon, PlusIcon, TrendingUpIcon, UploadIcon, UserRoundIcon } from "lucide-react"
+import {
+  AudioLinesIcon,
+  CoinsIcon,
+  FilmIcon,
+  LibraryBigIcon,
+  PlusIcon,
+  TrendingUpIcon,
+  UploadIcon,
+  UserRoundIcon,
+} from "lucide-react"
 
 import { AccountMenu } from "@/components/app-shell/account-menu"
 import { Logo, LogoMark } from "@/components/brand/logo"
@@ -85,6 +94,14 @@ export function AppSidebar() {
                   <Link href="/sons/publier">
                     <UploadIcon />
                     <span>Publier un son</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="Registre public">
+                  <Link href="/registre">
+                    <LibraryBigIcon />
+                    <span>Registre public</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>

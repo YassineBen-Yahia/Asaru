@@ -239,6 +239,10 @@ export interface ExportQuote {
   /** Credits that may pay paying sounds, and how many purchased credits this export's paying sounds lack. */
   solde_sons: number
   manque_credits_achetes: number
+  /** No registry entry yet: the publication date can still be chosen (first export only). */
+  embargo_possible: boolean
+  /** Latest publication date (YYYY-MM-DD). */
+  embargo_max: string
 }
 
 export interface Pack {
@@ -318,6 +322,63 @@ export interface ExportOut {
   }
   files: { name: string; size: number }[]
   stale: boolean
+  registre: RegistryStatus | null
+}
+
+/** The project's entry in the public registry, as its owner sees it. */
+export interface RegistryStatus {
+  id: string
+  lien: string
+  /** YYYY-MM-DD, UTC. */
+  publie_le: string
+  /** False while the embargo lasts. */
+  publie: boolean
+}
+
+export interface RegistryFact {
+  element: string
+  mention: string
+  detail: string
+  ia: boolean
+}
+
+export interface RegistrySound {
+  titre: string
+  nature: string
+  auteur: string | null
+  licence_id: string | null
+}
+
+export interface RegistryCard {
+  id: string
+  titre: string
+  cineaste: string | null
+  publie_le: string
+  nb_sons: number
+  usage_ia: boolean
+}
+
+export interface RegistryList {
+  items: RegistryCard[]
+  page: number
+  pages: number
+  total: number
+}
+
+/** What the public registry shows of a passport; nothing else leaves the server. */
+export interface RegistryEntry {
+  id: string
+  titre: string
+  cineaste: string | null
+  publie_le: string
+  exporte_le: string
+  asaru_version: string
+  sons: RegistrySound[]
+  qui_a_fait_quoi: RegistryFact[]
+  energie: { estimation: number | null; mention: string }
+  empreinte: string
+  statut: string
+  limite: string
 }
 
 export interface DecisionOut {
@@ -358,10 +419,15 @@ export interface Passport {
     /** Team sounds only: the recording's own licence (CC0, team-recorded...). */
     licence_origine?: string | null
     origine?: SoundOrigin
-    consentement_entrainement?: string
     usage: string
   }[]
   glossaire: { id: string; statut: string; valide_par: string | null }[]
+  statut: string
+  energie: { estimation: number | null; mention: string }
+  /** SHA-256 of every file of the kit but the passport itself. */
+  empreinte: { algorithme: string; valeur: string; fichiers: Record<string, string> } | null
+  qui_a_fait_quoi: RegistryFact[]
+  public: { id: string; lien: string; publie_le: string } | null
 }
 
 export class ApiError extends Error {
@@ -466,9 +532,19 @@ export const api = {
   approveAll: (id: string) => request<ApproveAllOut>(`/api/projects/${id}/approve-all`, { method: "POST" }),
   export: (id: string) => request<ExportOut>(`/api/projects/${id}/export`),
   exportQuote: (id: string) => request<ExportQuote>(`/api/projects/${id}/export/devis`),
-  runExport: (id: string, total: number) =>
-    request<ExportOut>(`/api/projects/${id}/export`, { method: "POST", body: json({ total_accepte: total }) }),
+  runExport: (id: string, total: number, publicationDifferee?: string) =>
+    request<ExportOut>(`/api/projects/${id}/export`, {
+      method: "POST",
+      body: json({ total_accepte: total, ...(publicationDifferee ? { publication_differee: publicationDifferee } : {}) }),
+    }),
   passport: (id: string) => request<Passport>(`/api/projects/${id}/passport`),
+  /** Public: no session needed. */
+  registry: (q: string, page: number) => {
+    const params = new URLSearchParams({ page: String(page) })
+    if (q.trim()) params.set("q", q.trim())
+    return request<RegistryList>(`/api/registre?${params}`)
+  },
+  registryEntry: (id: string) => request<RegistryEntry>(`/api/registre/${encodeURIComponent(id)}`),
 }
 
 export const urls = {

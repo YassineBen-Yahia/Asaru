@@ -26,6 +26,7 @@ Les noms de modèles sont définis uniquement dans `apps/api/config/settings.yam
 | httpx | appels API | BSD-3-Clause |
 | rapidfuzz | correspondance floue avec le glossaire | MIT |
 | Jinja2 | passeport HTML | BSD-3-Clause |
+| segno | QR code du passeport (SVG) | BSD (classifieur de la distribution ; licence exacte à vérifier) |
 | PyYAML | configuration, glossaire, bibliothèque | MIT |
 | python-dotenv | secrets | BSD-3-Clause |
 | jiwer | WER / CER | Apache 2.0 |
@@ -38,6 +39,7 @@ Les noms de modèles sont définis uniquement dans `apps/api/config/settings.yam
 | `data/library/records.yaml` + `sounds/` | 3 sons : souk, pas sur la pierre, youyous | CC0 uniquement (ou équipe) | Freesound (https://freesound.org) via `scripts/fetch_freesound.py`, ou enregistrements de l'équipe | **fichiers à ajouter** ; importés en base au démarrage |
 | `storage/asaru.db` + `storage/library/` | sons publiés par leurs créateurs dans l'application | licence par projet émise à l'export (identifiant dans le passeport) ; garanties du créateur | créateurs (pseudonymes) | non versionné |
 | `storage/asaru.db` (comptes, grand livre) | adresses e-mail, pseudonymes, empreintes de mots de passe, écritures de crédits, licences, achats et retraits **simulés** | données des utilisateurs | les utilisateurs | non versionné ; à supprimer avec `storage/` après la mise à jour qui a introduit les comptes |
+| `storage/asaru.db` (registre public) | pour chaque projet exporté : titre, pseudonyme du cinéaste, sons avec pseudonyme du créateur et identifiant de licence, « qui a fait quoi », empreinte du kit, statut, date de publication | instantané des seules données publiques du passeport (jamais prix, sous-titres, notes, film, consentement à l'entraînement) | l'export du projet | non versionné ; l'entrée **reste** si le projet est supprimé |
 | `samples/scene1.mp4` | scène de test fournie par l'équipe | droits de l'équipe | équipe | non versionné |
 | Références de transcription darija (WER) | transcriptions humaines de scènes | à définir | à constituer | **[à mesurer]** |
 

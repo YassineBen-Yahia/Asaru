@@ -27,9 +27,11 @@ from asaru.api.models import (
     ExportFile,
     ExportIn,
     ExportOut,
+    ExportQuoteOut,
     LibrarySoundOut,
     PriceIn,
     ProjectOut,
+    RegistreStatut,
     RelaunchIn,
     SmeIn,
     SubtitlesOut,
@@ -54,6 +56,7 @@ from asaru.core.pipeline import build_registry, create_project, resolve
 from asaru.core.schemas import Job, LibrarySound, Point, PointType, Project, SoundNote, utcnow
 from asaru.core.storage import ProjectRepository, read_json
 from asaru.export.kit import STAGING, build_kit, publish_kit, restore_kit, set_aside_kit, staging_dir
+from asaru.export.passport import PublicInfo
 from asaru.library.note import NoteRequest, NoteSuggestion, suggest_note
 from asaru.library.preview import tagged_preview
 from asaru.library.publish import (
@@ -68,6 +71,7 @@ from asaru.library.publish import (
 from asaru.library.store import sound_store
 from asaru.modules.culture.glossary import load_glossary
 from asaru.modules.foley.library import load_library, sound_path
+from asaru.registry import store as registry
 from asaru.validation.links import SoundWithdrawnError, approve_all, decide, set_sme, sync_sound_notes
 
 # Every route here needs a session (401 otherwise); the public ones live in public_routes.py.
@@ -525,14 +529,24 @@ def _kit_files(repo: ProjectRepository, project_id: str) -> list[str] | None:
     return [*passport["export"]["fichiers"], *PASSPORT_FILES]
 
 
-def _export_out(project: Project, repo: ProjectRepository) -> ExportOut:
+def _registry_status(project_id: str, settings: Settings) -> RegistreStatut | None:
+    with database_for(settings).connect() as con:
+        entry = registry.get_entry(con, project_id)
+    if entry is None:
+        return None
+    return RegistreStatut(id=entry.public_id, lien=registry.public_link(settings.registre, entry.public_id),
+                          publie_le=entry.publie_le, publie=registry.is_visible(entry, registry.today_utc()))
+
+
+def _export_out(project: Project, repo: ProjectRepository, settings: Settings) -> ExportOut:
     out_dir = repo.paths(project.id).export
     names = _kit_files(repo, project.id)
     if names is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Ce projet n'a pas encore été exporté.")
     passport = read_json(out_dir / "passport.json")
     files = [ExportFile(name=n, size=(out_dir / n).stat().st_size) for n in names if (out_dir / n).is_file()]
-    return ExportOut(info=passport["export"], files=files, stale=project.status != "exporte")
+    return ExportOut(info=passport["export"], files=files, stale=project.status != "exporte",
+                     registre=_registry_status(project.id, settings))
 
 
 def _export_quote(con: sqlite3.Connection, project: Project, account: Account, settings: Settings,
@@ -542,12 +556,17 @@ def _export_quote(con: sqlite3.Connection, project: Project, account: Account, s
     return quote_export(con, project, sounds, account.id, settings.billing)
 
 
-@router.get("/projects/{project_id}/export/devis", response_model=ExportQuote)
-def export_quote(project_id: str, settings: SettingsDep, repo: RepoDep, account: AccountDep) -> ExportQuote:
-    """What the next export costs: fees (first export only), each sound placed, total and balance after."""
+@router.get("/projects/{project_id}/export/devis", response_model=ExportQuoteOut)
+def export_quote(project_id: str, settings: SettingsDep, repo: RepoDep, account: AccountDep) -> ExportQuoteOut:
+    """What the next export costs: fees (first export only), each sound placed, total and balance after, and
+    whether the publication date can still be chosen (first export only) and its latest value."""
     project = load_project(project_id, repo, account)
+    today = registry.today_utc()
     with database_for(settings).connect() as con:
-        return _export_quote(con, project, account, settings, repo)
+        quote = _export_quote(con, project, account, settings, repo)
+        first_export = registry.get_entry(con, project_id) is None
+    return ExportQuoteOut(**quote.model_dump(), embargo_possible=first_export,
+                          embargo_max=registry.max_publication_date(today, settings.registre))
 
 
 @router.post("/projects/{project_id}/export", response_model=ExportOut)
@@ -561,15 +580,20 @@ def export(project_id: str, body: ExportIn, settings: SettingsDep, repo: RepoDep
         ensure_editable(project)
         db = database_for(settings)
         with db.connect() as con:
+            # The publication date is checked first: a refused date costs nothing and builds nothing (422).
+            public_id, publie_le = registry.resolve_publication(
+                con, project_id, body.publication_differee, registry.today_utc(), settings.registre)
             quote = _export_quote(con, project, account, settings, repo)
             licences = plan_licences(quote, licences_for_project(con, project_id))
         _accept_export_quote(quote, body.total_accepte)
+        public = PublicInfo(public_id, registry.public_link(settings.registre, public_id), publie_le)
 
         built = repo.paths(project_id).root / STAGING
         old = None
         try:
             staging_dir(repo, project_id)
-            info = build_kit(project_id, settings, repo, built, licences, account.pseudonyme)
+            info = build_kit(project_id, settings, repo, built, licences, account.pseudonyme, public)
+            passport = read_json(built / "passport.json")
             # The fallible filesystem step (a file of the current kit held open) happens before any charge.
             old = set_aside_kit(repo, project_id)
             with db.connect(immediate=True) as con:
@@ -577,7 +601,10 @@ def export(project_id: str, body: ExportIn, settings: SettingsDep, repo: RepoDep
                 again = _export_quote(con, project, account, settings, repo)
                 if again.model_dump(exclude=BALANCE_FIELDS) != quote.model_dump(exclude=BALANCE_FIELDS):
                     raise QuoteChanged(again.model_dump())
-                charge_export(con, project, account.id, again, licences, settings.billing, utcnow())
+                now = utcnow()
+                charge_export(con, project, account.id, again, licences, settings.billing, now)
+                # Same transaction as the charge: no entry without a paid export, no paid export without its entry.
+                registry.upsert_entry(con, project_id, public_id, publie_le, passport, now)
         except BaseException as exc:
             _abandon_export(repo, project_id, built, old)
             if isinstance(exc, OSError):
@@ -594,7 +621,7 @@ def export(project_id: str, body: ExportIn, settings: SettingsDep, repo: RepoDep
             raise HTTPException(status.HTTP_500_INTERNAL_SERVER_ERROR,
                                 "L'export est payé, mais le kit n'a pas pu être enregistré : relancez l'export, "
                                 "il ne vous sera pas facturé de nouveau.") from exc
-        return _export_out(repo.load_project(project_id), repo)
+        return _export_out(repo.load_project(project_id), repo, settings)
 
 
 def _abandon_export(repo: ProjectRepository, project_id: str, built: Path, old: Path | None) -> None:
@@ -616,8 +643,8 @@ def _accept_export_quote(quote: ExportQuote, total_accepte: int) -> None:
 
 
 @router.get("/projects/{project_id}/export", response_model=ExportOut)
-def get_export(project_id: str, repo: RepoDep, account: AccountDep) -> ExportOut:
-    return _export_out(load_project(project_id, repo, account), repo)
+def get_export(project_id: str, settings: SettingsDep, repo: RepoDep, account: AccountDep) -> ExportOut:
+    return _export_out(load_project(project_id, repo, account), repo, settings)
 
 
 @router.get("/projects/{project_id}/export/files/{name}")

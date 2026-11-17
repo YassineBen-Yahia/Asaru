@@ -2,7 +2,7 @@
  
 > **Nom définitif.** « Asaru » est le nom retenu par l'équipe pour la solution. Il remplace le nom de travail « SAFAR » (« voyage » en arabe), utilisé dans la version 1.0 de ce document.
 >
-> **Statut :** version 1.3, idée, problème et solution **figés**. Ce document est mis à jour au fil du projet (voir le journal des versions à la fin).
+> **Statut :** version 1.4, idée, problème et solution **figés**. Ce document est mis à jour au fil du projet (voir le journal des versions à la fin).
 >
 > **À quoi sert ce document.** Il décrit le problème que nous traitons et la solution que nous construisons, de façon pratique et détaillée. Il sert à trois choses :
 > 1. que les quatre membres de l'équipe aient **la même compréhension** de l'idée ;
@@ -339,7 +339,7 @@ Le consentement s'applique à **tous les sons**, avec ou sans voix. Ses conditio
 | Usage interdit | le **clonage** ou la synthèse de voix, la vente ou le partage des données à des tiers |
 | Voix de tiers | le créateur doit avoir le consentement **à l'entraînement** des personnes enregistrées |
 | Retrait | le créateur peut retirer son consentement à tout moment. Le retrait arrête **les entraînements futurs**. Un entraînement déjà fait ne peut pas être défait, et Asaru le dit clairement. |
-| Transparence | le statut de consentement de chaque son est visible dans le registre public |
+| Transparence | le statut de consentement de chaque son est visible sur sa fiche dans la bibliothèque (il ne figure ni dans le passeport ni dans le registre public) |
 | Contrepartie | une réduction de la commission Asaru (taux à définir). Aucun avantage de classement. |
  
 ### 8.6 La rémunération des créateurs
@@ -400,9 +400,9 @@ Le passeport dit **qui a fait quoi : l'IA ou l'humain**. Il ne dit que ce qui es
 |---|---|
 | Sous-titres | « générés par IA ». Si l'utilisateur les a marqués comme relus : « relus par l'utilisateur », avec le nombre de lignes modifiées. |
 | Notes culturelles | « brouillon IA, rédigé ou approuvé par l'auteur·rice » |
-| Sons ajoutés | « proposé par IA, choisi par l'auteur·rice », avec la nature (réel ou généré), le créateur, l'identifiant de licence et le statut de consentement à l'entraînement |
+| Sons ajoutés | « proposé par IA, choisi par l'auteur·rice », avec la nature (réel ou généré), le créateur et l'identifiant de licence |
 | SME | « écrits par le créateur du son » |
-| Énergie | une estimation du coût énergétique du traitement, présentée comme une estimation |
+| Énergie | une estimation du coût énergétique du traitement, présentée comme une estimation. Dans le prototype, aucune mesure n'existe : le passeport écrit « non mesurée » |
 | Empreinte | une empreinte (hash) des fichiers du kit, pour vérifier qu'un kit correspond à son passeport |
 | Statut | valide / révoqué |
  
@@ -419,14 +419,13 @@ Le **registre public** est une page publique du site, où l'on peut chercher lib
 **Les règles :**
  
 - **Seuls les exports** créent une entrée publique. Les brouillons et les essais restent privés.
-- La publication est **automatique à l'export**. L'utilisateur peut cependant fixer une **date de publication différée** (embargo), par exemple pour respecter l'exigence de première d'un festival. Il n'existe **pas d'option « ne jamais publier »**.
+- La publication est **automatique à l'export**. L'utilisateur peut cependant fixer une **date de publication différée** (embargo), par exemple pour respecter l'exigence de première d'un festival. Il n'existe **pas d'option « ne jamais publier »** : la date ne peut pas dépasser **3 ans** après le premier export, se fixe au premier export seulement et ne change plus ensuite. Un projet exporté a **une seule entrée**, mise à jour à chaque ré-export (empreinte et passeport du dernier export), et cette entrée **reste** si le projet est supprimé.
 - **Ce qui est public :**
   - le titre (un titre de travail est accepté) ;
   - le pseudonyme du cinéaste ;
   - les sons utilisés, avec le pseudonyme de leurs créateurs et les identifiants de licence ;
   - le « qui a fait quoi » (IA ou humain) ;
   - l'estimation énergétique ;
-  - le statut de consentement à l'entraînement de chaque son ;
   - le statut du passeport.
 - **Ce qui n'est jamais public :** le film, les sous-titres, les notes et les prix.
 - Les pseudonymes sont autorisés.
@@ -661,3 +660,4 @@ Ces sujets ne sont pas encore tranchés. Chacun est rattaché au travail qui le 
 | 1.1 | 15/11/2026 | Nom définitif : « Asaru » remplace le nom de travail « SAFAR » dans tout le document. Le point « Le nom définitif du projet » est retiré des décisions ouvertes. Aucun autre changement. |
 | 1.2 | 17/11/2026 | Suppression de la modération : un son est publié dès que son créateur a rempli la fiche et donné ses garanties (statuts « publié » et « retiré »). La qualité des SME est encadrée par les consignes de rédaction à l'import. La procédure de retrait est conservée. |
 | 1.3 | 17/11/2026 | La monnaie interne s'appelle **crédits** (et non plus « pièces ») dans tout le document. Comptes (un seul type de compte, session par cookie) ; deux soldes distincts, crédits et gains ; pack Hobbyist offert une seule fois à l'inscription ; achat de crédits et retrait des gains **simulés** dans le prototype. Cas limites tranchés et reportés dans leurs sections : solde insuffisant à l'export (refusé, rien n'est débité), analyse en échec (remboursée automatiquement), prix modifiable par le créateur (prix au moment de l'export, récapitulatif confirmé avant tout débit), créateur qui utilise son propre son (licence à 0 crédit), son retiré mais déjà placé (vendu à l'export de ce projet). Les chiffres restent à définir. |
+| 1.4 | 18/11/2026 | Le **consentement à l'entraînement** sort du passeport et du registre public : il concerne la relation entre le créateur et Asaru, pas l'usage de l'IA dans le film ; il reste sur la fiche du son dans la bibliothèque. Registre public : une entrée par projet (mise à jour au ré-export, conservée si le projet est supprimé) ; embargo plafonné à 3 ans, fixé au premier export. Passeport : empreinte SHA-256 des fichiers du kit (hors passeport), statut « valide », « qui a fait quoi » par élément, lien et QR code vers la page publique ; énergie « non mesurée » tant qu'aucune mesure n'existe. |

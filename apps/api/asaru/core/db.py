@@ -124,6 +124,19 @@ MIGRATIONS: list[str] = [
     UPDATE ledger SET label = REPLACE(label, 'Retrait simulé de', 'Retrait de')
         WHERE label LIKE 'Retrait simulé de%';
     """,
+    # 4. Registre public : une entrée par projet exporté, instantané des seules données publiques du passeport.
+    #    Ni clé étrangère ni cascade : l'entrée survit à la suppression du projet.
+    """
+    CREATE TABLE registre (
+        project_id TEXT PRIMARY KEY,
+        public_id TEXT NOT NULL UNIQUE,
+        publie_le TEXT NOT NULL,
+        premier_export_le TEXT NOT NULL,
+        mis_a_jour_le TEXT NOT NULL,
+        statut TEXT NOT NULL,
+        data TEXT NOT NULL
+    );
+    """,
 ]
 
 

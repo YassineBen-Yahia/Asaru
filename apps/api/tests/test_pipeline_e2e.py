@@ -1,3 +1,4 @@
+import hashlib
 import json
 import subprocess
 from pathlib import Path
@@ -74,6 +75,10 @@ def test_full_pipeline_all_modules(settings, repo, test_video):
     assert any("SYNTHÉTIQUE" in w for w in info["avertissements"])
     assert "Passeport éthique" in (out / "passport.html").read_text(encoding="utf-8")
     assert set(passport["traitement"]["temps_par_module_s"]) == set(project.modules_resolved)
+    # the fingerprint covers every file of the kit but the passport, and matches the files on disk
+    assert set(passport["empreinte"]["fichiers"]) == set(info["fichiers"]) - {"passport.json", "passport.html"}
+    for name, digest in passport["empreinte"]["fichiers"].items():
+        assert hashlib.sha256((out / name).read_bytes()).hexdigest() == digest, name
 
     srt = (out / "fr_contexte.srt").read_text(encoding="utf-8")
     assert "<i>ℹ " in srt

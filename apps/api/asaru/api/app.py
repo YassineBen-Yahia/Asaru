@@ -14,7 +14,7 @@ from pydantic import ValidationError
 
 from asaru import __version__
 from asaru.accounts.store import AccountError, AuthError
-from asaru.api import account_routes, public_routes, routes
+from asaru.api import account_routes, public_routes, registre_routes, routes
 from asaru.api.runner import AnalysisRunner, refund_failed_analysis
 from asaru.billing.errors import BillingConflict, BillingError, InsufficientCredits, PaidSoundLocked, QuoteChanged
 from asaru.core.config import Settings, load_settings
@@ -23,6 +23,7 @@ from asaru.core.media import MediaError
 from asaru.core.pipeline import DependencyError, recover_interrupted
 from asaru.core.storage import open_repository
 from asaru.library.publish import LibraryConflict, NotOwner, PublishError
+from asaru.registry.store import RegistryError
 
 log = logging.getLogger("asaru.api")
 
@@ -84,6 +85,10 @@ def create_app(settings: Settings | None = None, executor: Executor | None = Non
     async def _publish(_: Request, exc: PublishError) -> JSONResponse:
         return _error(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc))
 
+    @app.exception_handler(RegistryError)
+    async def _registry(_: Request, exc: RegistryError) -> JSONResponse:
+        return _error(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc))
+
     @app.exception_handler(LibraryConflict)
     async def _library_conflict(_: Request, exc: LibraryConflict) -> JSONResponse:
         return _error(status.HTTP_409_CONFLICT, str(exc))
@@ -136,6 +141,7 @@ def create_app(settings: Settings | None = None, executor: Executor | None = Non
         return _error(status.HTTP_502_BAD_GATEWAY, str(exc))
 
     app.include_router(public_routes.router)
+    app.include_router(registre_routes.router)  # open without a session, like public_routes
     app.include_router(account_routes.router)
     app.include_router(routes.router)
     return app

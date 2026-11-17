@@ -13,17 +13,35 @@
   th, td { text-align:left; padding:.35rem .5rem; border-bottom:1px solid var(--line); vertical-align:top }
   .warn { color:var(--warn); font-weight:600 } .ok { color:var(--ok) }
   .box { border:1px solid var(--line); padding:.75rem 1rem; border-radius:6px; background:#fff }
+  .mono { font-family: ui-monospace, monospace; word-break: break-all; font-size:.85rem }
+  .qr svg { width:132px; height:132px; display:block }
 </style>
 </head>
 <body>
 <h1>Passeport éthique</h1>
-<p class="muted">Projet <strong>{{ p.projet.id }}</strong>{% if p.projet.cineaste %} · cinéaste {{ p.projet.cineaste }}{% endif %} · vidéo {{ p.projet.video_source }}
+<p class="muted">Projet <strong>{{ p.projet.titre or p.projet.id }}</strong> ({{ p.projet.id }}){% if p.projet.cineaste %} · cinéaste {{ p.projet.cineaste }}{% endif %} · vidéo {{ p.projet.video_source }}
   · {{ "%.1f"|format(p.projet.duree_s or 0) }} s · généré le {{ p.genere_le }} (ASARU {{ p.asaru_version }})</p>
 
 {% if p.validation_complete_par_approve_all %}
-<p class="box warn">Attention : des points ont été approuvés en bloc (--approve-all), sans relecture humaine
+<p class="box warn">Attention : des points ont été approuvés en bloc (« tout accepter »), sans relecture humaine
   point par point. Ce kit est une preuve technique, pas une version validée.</p>
 {% endif %}
+
+<h2>Statut</h2>
+<table>
+  <tr><th>Passeport</th><td>{{ p.statut }}</td></tr>
+  <tr><th>Énergie</th><td>{{ p.energie.mention }} : aucune estimation de la consommation n'est donnée.</td></tr>
+</table>
+
+<h2>Qui a fait quoi</h2>
+<table>
+  <tr><th>Élément</th><th>Mention</th><th>Détail</th><th>IA ?</th></tr>
+  {% for f in p.qui_a_fait_quoi %}
+  <tr><td>{{ f.element }}</td><td>{{ f.mention }}</td><td>{{ f.detail }}</td><td>{{ "oui" if f.ia else "non" }}</td></tr>
+  {% else %}
+  <tr><td colspan="4" class="muted">Rien à signaler.</td></tr>
+  {% endfor %}
+</table>
 
 <h2>Traitement</h2>
 <table>
@@ -69,7 +87,7 @@
 
 <h2>Sons ajoutés</h2>
 <table>
-  <tr><th>Son</th><th>Nature</th><th>Créateur</th><th>Licence</th><th>Consentement à l'entraînement</th><th>SME</th><th>Source</th><th>Usage</th></tr>
+  <tr><th>Son</th><th>Nature</th><th>Créateur</th><th>Licence</th><th>SME</th><th>Source</th><th>Usage</th></tr>
   {% for s in p.sons %}
   <tr>
     <td>{{ s.titre }}</td>
@@ -77,12 +95,12 @@
     <td>{{ s.auteur or "[à compléter]" }}{% if s.origine == "createur" %} <span class="muted">(publié dans Asaru)</span>{% endif %}</td>
     <td>{% if s.licence %}{{ s.licence.id }}<br><span class="muted">{{ s.licence.type }}{% if s.licence.gratuite %}, gratuite{% endif %}</span>{% else %}<span class="muted">aucune licence émise</span>{% endif %}
       {% if s.licence_origine is defined %}<br><span class="muted">licence d'origine : {{ s.licence_origine or "[à compléter]" }}</span>{% endif %}</td>
-    <td>{{ s.consentement_entrainement }}</td><td>{{ s.sme }}</td>
+    <td>{{ s.sme }}</td>
     <td>{% if s.source_url %}<a href="{{ s.source_url }}">{{ s.source_url }}</a>{% else %}—{% endif %}</td>
     <td>{{ s.usage }}</td>
   </tr>
   {% else %}
-  <tr><td colspan="8" class="muted">Aucun son ajouté : bande sonore d'origine conservée.</td></tr>
+  <tr><td colspan="7" class="muted">Aucun son ajouté : bande sonore d'origine conservée.</td></tr>
   {% endfor %}
 </table>
 
@@ -104,6 +122,29 @@
   <tr><th>Avertissement</th><td class="warn">{{ w }}</td></tr>
   {% endfor %}
 </table>
+<h2>Empreinte du kit</h2>
+{% if p.empreinte %}
+<table>
+  <tr><th>{{ p.empreinte.algorithme|upper }}</th><td class="mono">{{ p.empreinte.valeur }}</td></tr>
+  <tr><th>Fichiers couverts</th><td>{{ p.empreinte.fichiers|length }} (tous les fichiers du kit sauf le passeport lui-même)</td></tr>
+</table>
+<p class="muted">Pour vérifier un fichier : comparer son SHA-256 (par exemple <code>sha256sum &lt;fichier&gt;</code>) à la
+  valeur de <code>empreinte.fichiers</code> dans <code>passport.json</code>. La valeur ci-dessus est le SHA-256 de la liste
+  triée « nom:hash » de ces fichiers, un par ligne.</p>
+{% else %}
+<p class="muted">Aucune empreinte calculée.</p>
+{% endif %}
+
+<h2>Registre public</h2>
+{% if p.public %}
+<div class="qr">{{ qr|safe }}</div>
+<p><a href="{{ p.public.lien }}">{{ p.public.lien }}</a><br>
+  <span class="muted">Visible dans le registre à partir du {{ p.public.publie_le }}.</span></p>
+{% else %}
+<p class="muted">Ce kit n'a pas été publié dans le registre.</p>
+{% endif %}
+<p class="muted">Le registre atteste uniquement de ce qu'Asaru a fait. Il ne prouve pas qu'un film n'utilise pas d'IA ailleurs.</p>
+
 <p class="muted">Les propositions de l'IA (« IA ») ne valent pas validation : seul le statut posé par un humain fait foi.</p>
 </body>
 </html>

@@ -86,6 +86,11 @@ billing:
     seuil_retrait: 100         # en crédits (provisoire)
     retention_jours: 14        # (provisoire)
 
+# Registre public des passeports
+registre:
+  embargo_max_annees: 3        # la publication différée ne peut pas dépasser ce délai après l'export
+  public_base_url: http://localhost:3000   # base du lien public et du QR code du passeport
+
 # Sessions des comptes
 auth:
   session_jours: 30            # durée d'une session (provisoire)

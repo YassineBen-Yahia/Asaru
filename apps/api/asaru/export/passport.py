@@ -11,10 +11,12 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from asaru import __version__
 from asaru.core.schemas import Decision, GlossaryEntry, LibrarySound, Point, Project, utcnow
 from asaru.core.storage import write_json
-from asaru.library.store import consent_label
+from asaru.export.qr import qr_svg
+from asaru.validation.links import PLACED
 
 TEMPLATES = Path(__file__).parent / "templates"
 LICENCE_TYPE = "par projet, perpétuelle, non exclusive"
+NOTE_ELEMENT = "Note culturelle"  # the registry never shows the detail of these rows (notes are never public)
 
 
 class IssuedLicence(NamedTuple):
@@ -23,6 +25,15 @@ class IssuedLicence(NamedTuple):
 
     id: str
     gratuite: bool
+
+
+class PublicInfo(NamedTuple):
+    """Where the passport is published: the public id, the link (QR code target) and the first day it is visible."""
+
+    id: str
+    lien: str
+    publie_le: str
+
 
 STATUS_FR = {"a_valider": "à valider", "approuve": "approuvé", "reecrit": "réécrit",
              "rejete": "rejeté"}
@@ -46,6 +57,8 @@ def build_passport(
     export_info: dict,
     licences: dict[str, IssuedLicence],
     cineaste: str | None,
+    public: PublicInfo | None = None,
+    empreinte: dict | None = None,
 ) -> dict:
     """`licences` maps a sound id to its licence in this project (none when exported without billing)."""
     last_decision = {d.point_id: d for d in decisions}
@@ -89,7 +102,6 @@ def build_passport(
             **({"licence_origine": rec.licence} if rec.origine == "equipe" else {}),
             "source_url": rec.source_url, "lieu": rec.lieu,
             "voix_identifiables": rec.voix_identifiables,
-            "consentement_entrainement": consent_label(rec),
             "sme": "écrit par le créateur du son" if rec.origine == "createur" else "rédigé par l'équipe",
             "usage": usage,
         } for rec, usage in sounds_used],
@@ -97,7 +109,42 @@ def build_passport(
                        "valide_par": glossary[gid].valide_par if gid in glossary else None}
                       for gid in glossary_used],
         "export": export_info,
+        "empreinte": empreinte,
+        "statut": "valide",
+        "energie": {"estimation": None, "mention": "non mesurée"},
+        "public": public._asdict() if public else None,
+        "qui_a_fait_quoi": _who_did_what(project, points, sounds_used),
     }
+
+
+def _fait(element: str, mention: str, detail: str, ia: bool) -> dict:
+    return {"element": element, "mention": mention, "detail": detail, "ia": ia}
+
+
+def _who_did_what(project: Project, points: list[Point], sounds_used: list[tuple[LibrarySound, str]]) -> list[dict]:
+    """What the AI did and what the human decided, per element of the film (spec 7.1). Only what is true:
+    subtitles are never marked as reviewed (line-by-line review is not built)."""
+    facts: list[dict] = []
+    if "subtitles" in project.modules_resolved:
+        facts.append(_fait("Sous-titres", "générés par IA", "aucune relecture enregistrée", True))
+    for p in points:
+        if p.type.value == "sens" and p.status in PLACED:
+            ia = p.nature == "ia"
+            facts.append(_fait(NOTE_ELEMENT,
+                               "brouillon IA, approuvé par l'auteur·rice" if ia else "réécrite par l'auteur·rice",
+                               f"{p.id} : « {p.proposal.get('term', '')} »", ia))
+    used = {rec.id: rec for rec, _ in sounds_used}
+    placed = [(p, used[p.proposal.get("chosen")]) for p in points
+              if p.type.value == "son" and p.status in PLACED and p.proposal.get("chosen") in used]
+    for p, rec in placed:
+        ia = p.nature == "ia"
+        facts.append(_fait("Son", "proposé par IA, choisi par l'auteur·rice" if ia
+                           else "choisi par l'auteur·rice hors proposition", rec.titre, ia))
+    for p, rec in placed:
+        if p.proposal.get("sme_actif", True):
+            facts.append(_fait("SME", "écrits par le créateur du son" if rec.origine == "createur"
+                               else "rédigés par l'équipe", rec.titre, False))
+    return facts
 
 
 def _licence(lic: IssuedLicence | None) -> dict | None:
@@ -108,7 +155,8 @@ def write_passport(passport: dict, out_dir: Path) -> tuple[Path, Path]:
     json_path = out_dir / "passport.json"
     write_json(json_path, passport)
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html", "j2"]))
-    html = env.get_template("passport.html.j2").render(p=passport, STATUS_FR=STATUS_FR)
+    qr = qr_svg(passport["public"]["lien"]) if passport.get("public") else None
+    html = env.get_template("passport.html.j2").render(p=passport, STATUS_FR=STATUS_FR, qr=qr)
     html_path = out_dir / "passport.html"
     html_path.write_text(html, encoding="utf-8")
     return json_path, html_path
