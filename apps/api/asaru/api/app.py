@@ -13,8 +13,10 @@ from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
 from asaru import __version__
-from asaru.api.routes import router
+from asaru.accounts.store import AccountError, AuthError
+from asaru.api import account_routes, public_routes, routes
 from asaru.api.runner import AnalysisRunner
+from asaru.billing.errors import BillingConflict, BillingError, InsufficientCredits, QuoteChanged
 from asaru.core.config import Settings, load_settings
 from asaru.core.http import CloudNotAllowedError, ProviderError
 from asaru.core.media import MediaError
@@ -52,6 +54,7 @@ def create_app(settings: Settings | None = None, executor: Executor | None = Non
     app.add_middleware(
         CORSMiddleware,
         allow_origins=origins,
+        allow_credentials=True,  # the session cookie; origins are listed, never "*"
         allow_methods=["*"],
         allow_headers=["*"],
         expose_headers=["Content-Disposition", "Content-Range", "Accept-Ranges"],
@@ -76,6 +79,32 @@ def create_app(settings: Settings | None = None, executor: Executor | None = Non
     async def _library_conflict(_: Request, exc: LibraryConflict) -> JSONResponse:
         return _error(status.HTTP_409_CONFLICT, str(exc))
 
+    # Handlers are picked by the exception's MRO: AccountError, BillingError and PublishError all subclass
+    # ValueError, and each has its own handler (none is registered for ValueError itself).
+    @app.exception_handler(AccountError)
+    async def _account(_: Request, exc: AccountError) -> JSONResponse:
+        return _error(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc))
+
+    @app.exception_handler(AuthError)
+    async def _auth(_: Request, exc: AuthError) -> JSONResponse:
+        return _error(status.HTTP_401_UNAUTHORIZED, str(exc))
+
+    @app.exception_handler(InsufficientCredits)
+    async def _insufficient(_: Request, exc: InsufficientCredits) -> JSONResponse:
+        return _error(status.HTTP_402_PAYMENT_REQUIRED, str(exc))
+
+    @app.exception_handler(BillingError)
+    async def _billing(_: Request, exc: BillingError) -> JSONResponse:
+        return _error(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc))
+
+    @app.exception_handler(BillingConflict)
+    async def _billing_conflict(_: Request, exc: BillingConflict) -> JSONResponse:
+        return _error(status.HTTP_409_CONFLICT, str(exc))
+
+    @app.exception_handler(QuoteChanged)
+    async def _quote_changed(_: Request, exc: QuoteChanged) -> JSONResponse:
+        return JSONResponse(status_code=status.HTTP_409_CONFLICT, content={"detail": str(exc), "devis": exc.quote})
+
     @app.exception_handler(MediaError)
     async def _media(_: Request, exc: MediaError) -> JSONResponse:
         log.error("Erreur ffmpeg : %s", exc)
@@ -89,5 +118,7 @@ def create_app(settings: Settings | None = None, executor: Executor | None = Non
     async def _provider(_: Request, exc: ProviderError) -> JSONResponse:
         return _error(status.HTTP_502_BAD_GATEWAY, str(exc))
 
-    app.include_router(router)
+    app.include_router(public_routes.router)
+    app.include_router(account_routes.router)
+    app.include_router(routes.router)
     return app

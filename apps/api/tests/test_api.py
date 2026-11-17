@@ -6,10 +6,11 @@ from concurrent.futures import Executor, Future
 import pytest
 from fastapi.testclient import TestClient
 
+from asaru.accounts.store import account_store
 from asaru.api.app import create_app
 from asaru.core.schemas import Job, Project
 
-from .conftest import needs_ffmpeg
+from .conftest import needs_ffmpeg, register
 
 MODULES = ["subtitles", "culture", "foley"]
 
@@ -27,6 +28,7 @@ class InlineExecutor(Executor):
 @pytest.fixture
 def client(settings):
     with TestClient(create_app(settings, executor=InlineExecutor())) as c:
+        register(c)
         yield c
 
 
@@ -207,11 +209,14 @@ def test_failed_analysis_can_be_relaunched(client, test_video, settings):
 
 
 def test_interrupted_analysis_is_marked_failed_at_startup(settings, repo):
-    project = Project(id="coupe", source_video="x.mp4", status="en_analyse",
+    # The project exists before the app starts (recovery runs at start-up), so its owner is created directly.
+    owner = account_store(settings).register("amel@test.tn", "motdepasse", "Amel", settings)
+    project = Project(id="coupe", source_video="x.mp4", status="en_analyse", owner_id=owner.id,
                       jobs=[Job(module="prepare", status="termine"), Job(module="transcription", status="en_cours"),
                             Job(module="subtitles")])
     repo.create(project)
     with TestClient(create_app(settings, executor=InlineExecutor())) as c:
+        assert c.post("/api/auth/connexion", json={"email": "amel@test.tn", "password": "motdepasse"}).is_success
         data = c.get("/api/projects/coupe").json()["project"]
     assert data["status"] == "echec"
     assert [j["status"] for j in data["jobs"]] == ["termine", "echec", "en_attente"]

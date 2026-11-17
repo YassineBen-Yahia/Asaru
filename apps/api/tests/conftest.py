@@ -71,3 +71,10 @@ def settings(tmp_path, test_library):
 @pytest.fixture
 def repo(settings):
     return open_repository(settings)
+
+
+def register(client, email="amel@test.tn", pseudonyme="Amel", password="motdepasse") -> dict:
+    """Crée un compte par l'API ; le client garde le cookie de session pour les requêtes suivantes."""
+    r = client.post("/api/auth/inscription", json={"email": email, "pseudonyme": pseudonyme, "password": password})
+    assert r.status_code == 201, r.text
+    return r.json()

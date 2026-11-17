@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from asaru.api.app import create_app
 from asaru.library.publish import new_sound_id
 
-from .conftest import needs_ffmpeg
+from .conftest import needs_ffmpeg, register
 
 ALL_GUARANTEES = ["proprietaire", "voix_consentement", "pas_de_musique_tiers"]
 
@@ -16,6 +16,7 @@ ALL_GUARANTEES = ["proprietaire", "voix_consentement", "pas_de_musique_tiers"]
 @pytest.fixture
 def client(settings):
     with TestClient(create_app(settings)) as c:
+        register(c)
         yield c
 
 

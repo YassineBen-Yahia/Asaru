@@ -3,7 +3,12 @@
 import pytest
 from pydantic import ValidationError
 
+from asaru.core import config, pipeline
 from asaru.core.config import BillingCfg, load_settings
+
+
+def test_selectable_modules_mirror_the_pipeline():
+    assert set(pipeline.SELECTABLE) == config.SELECTABLE_MODULES
 
 
 def test_defaults_match_settings_yaml():

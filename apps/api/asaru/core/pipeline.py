@@ -94,6 +94,7 @@ def create_project(
     project_id: str | None = None,
     title: str | None = None,
     rights_declared: bool = False,
+    owner_id: str | None = None,
 ) -> Project:
     """Validate the module choice, create the project folder and import the video. No analysis."""
     media.check_ffmpeg()
@@ -117,6 +118,7 @@ def create_project(
         jobs=[Job(module=m) for m in order],
         cloud_allowed=settings.privacy.cloud_allowed,
         rights_declared_at=utcnow() if rights_declared else None,
+        owner_id=owner_id,
     )
     paths = repo.create(project)
     try:

@@ -5,12 +5,33 @@ from __future__ import annotations
 from collections import Counter
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
+from asaru.accounts.store import Account
 from asaru.core.schemas import LibrarySound, Point, Project, Status, SubtitleLine
 from asaru.export.passport import processing_mode
 
 TERMINAL_STATUSES = {"analyse", "valide", "exporte", "echec"}
+
+
+# Passwords are bounded so an unauthenticated request cannot make scrypt hash an arbitrarily long input.
+# Other rules (e-mail format, lengths) are checked by AccountStore, with French messages.
+class RegisterIn(BaseModel):
+    email: str
+    password: str = Field(max_length=256)
+    pseudonyme: str
+
+
+class LoginIn(BaseModel):
+    email: str
+    password: str = Field(max_length=256)
+
+
+class MeOut(BaseModel):
+    account: Account
+    credits: int
+    gains_disponibles: int
+    gains_en_attente: int
 
 
 class ModuleInfo(BaseModel):
