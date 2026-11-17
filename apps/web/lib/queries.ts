@@ -20,6 +20,9 @@ import { isAnalysing } from "@/lib/labels"
 export const keys = {
   system: ["system"] as const,
   me: ["me"] as const,
+  packs: ["packs"] as const,
+  ledger: ["ledger"] as const,
+  gains: ["gains"] as const,
   library: ["library"] as const,
   sound: (id: string) => ["library", id] as const,
   projects: ["projects"] as const,
@@ -64,6 +67,40 @@ export function useLogout() {
       qc.clear()
       router.replace("/connexion")
     },
+  })
+}
+
+export const usePacks = () => useQuery({ queryKey: keys.packs, queryFn: api.packs, staleTime: 60_000 })
+
+export const useLedger = () => useQuery({ queryKey: keys.ledger, queryFn: api.history })
+
+export const useGains = () => useQuery({ queryKey: keys.gains, queryFn: api.gains })
+
+/** Buying a pack is simulated by the API: it credits the account, no payment takes place. */
+export function useBuyPack() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (packId: string) => api.buyPack(packId),
+    onSuccess: (me) => {
+      qc.setQueryData(keys.me, me)
+      qc.invalidateQueries({ queryKey: keys.ledger })
+      toast.success("Crédits ajoutés (achat simulé).")
+    },
+    onError: (e) => toast.error(e.message),
+  })
+}
+
+export function useWithdrawGains() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (credits: number) => api.withdrawGains(credits),
+    onSuccess: (gains) => {
+      qc.setQueryData(keys.gains, gains)
+      qc.invalidateQueries({ queryKey: keys.me })
+      qc.invalidateQueries({ queryKey: keys.ledger })
+      toast.success("Retrait enregistré (simulé : aucun virement n'est effectué).")
+    },
+    onError: (e) => toast.error(e.message),
   })
 }
 
