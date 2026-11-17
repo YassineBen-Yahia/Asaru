@@ -10,6 +10,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from asaru import __version__
 from asaru.core.schemas import Decision, GlossaryEntry, LibrarySound, Point, Project, utcnow
 from asaru.core.storage import write_json
+from asaru.library.store import LICENCE_NON_EMISE, consent_label
 
 TEMPLATES = Path(__file__).parent / "templates"
 
@@ -69,9 +70,14 @@ def build_passport(
         },
         "validation_complete_par_approve_all": any(d.mode == "approve_all" for d in decisions),
         "sons": [{
-            "id": rec.id, "titre": rec.titre, "nature": rec.nature, "auteur": rec.auteur,
-            "licence": rec.licence, "source_url": rec.source_url, "lieu": rec.lieu,
-            "voix_identifiables": rec.voix_identifiables, "usage": usage,
+            "id": rec.id, "titre": rec.titre, "nature": rec.nature, "origine": rec.origine,
+            "auteur": rec.auteur,
+            "licence": LICENCE_NON_EMISE if rec.origine == "createur" else rec.licence,
+            "source_url": rec.source_url, "lieu": rec.lieu,
+            "voix_identifiables": rec.voix_identifiables,
+            "consentement_entrainement": consent_label(rec),
+            "sme": "écrit par le créateur du son" if rec.origine == "createur" else "rédigé par l'équipe",
+            "usage": usage,
         } for rec, usage in sounds_used],
         "glossaire": [{"id": gid, "statut": glossary[gid].statut if gid in glossary else "inconnu",
                        "valide_par": glossary[gid].valide_par if gid in glossary else None}

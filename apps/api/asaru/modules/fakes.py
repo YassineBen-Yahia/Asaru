@@ -54,7 +54,7 @@ class FakeLLM(LLMClient):
     def _chat(self, messages: list[dict], task: str) -> str:
         payload = json.loads(messages[-1]["content"])
         handler = {"subtitles": _fake_subtitles, "culture_notes": _fake_notes,
-                   "culture_detect": _fake_detect}[task]
+                   "culture_detect": _fake_detect, "sound_note": _fake_sound_note}[task]
         return json.dumps(handler(payload), ensure_ascii=False)
 
 
@@ -73,6 +73,12 @@ def _fake_notes(payload: dict) -> dict:
          "note_long": it["glossaire"]["note_longue"]}
         for it in payload["items"]
     ]}
+
+
+def _fake_sound_note(payload: dict) -> dict:
+    return {"reference": True, "term": payload["titre"],
+            "note_short": "Note simulée : référence culturelle à vérifier.",
+            "note_long": "(Note simulée pour les tests et la démonstration hors ligne.)"}
 
 
 def _fake_detect(payload: dict) -> dict:
@@ -107,7 +113,8 @@ def fake_foley_search(query: str, library: dict[str, LibrarySound], k: int = 3) 
     words = set(query.lower().split())
     scored = []
     for rec in library.values():
-        vocab = {t.lower() for t in rec.tags} | set(rec.titre.lower().split())
+        vocab = ({t.lower() for t in rec.tags} | set(rec.titre.lower().split())
+                 | set((rec.description or "").lower().split()))
         overlap = len(words & vocab)
         if overlap:
             scored.append({"library_id": rec.id, "score": round(overlap / len(words), 3)})

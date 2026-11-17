@@ -69,17 +69,19 @@
 
 <h2>Sons ajoutés</h2>
 <table>
-  <tr><th>Son</th><th>Nature</th><th>Auteur</th><th>Licence</th><th>Source</th><th>Usage</th></tr>
+  <tr><th>Son</th><th>Nature</th><th>Créateur</th><th>Licence</th><th>Consentement à l'entraînement</th><th>SME</th><th>Source</th><th>Usage</th></tr>
   {% for s in p.sons %}
   <tr>
     <td>{{ s.titre }}</td>
     <td>{% if s.nature == "reel" %}<span class="ok">enregistrement réel</span>{% else %}<span class="warn">SYNTHÉTIQUE (test uniquement)</span>{% endif %}</td>
-    <td>{{ s.auteur or "[à compléter]" }}</td><td>{{ s.licence or "[à compléter]" }}</td>
+    <td>{{ s.auteur or "[à compléter]" }}{% if s.origine == "createur" %} <span class="muted">(publié dans Asaru)</span>{% endif %}</td>
+    <td>{{ s.licence or "[à compléter]" }}</td>
+    <td>{{ s.consentement_entrainement }}</td><td>{{ s.sme }}</td>
     <td>{% if s.source_url %}<a href="{{ s.source_url }}">{{ s.source_url }}</a>{% else %}—{% endif %}</td>
     <td>{{ s.usage }}</td>
   </tr>
   {% else %}
-  <tr><td colspan="6" class="muted">Aucun son ajouté : bande sonore d'origine conservée.</td></tr>
+  <tr><td colspan="8" class="muted">Aucun son ajouté : bande sonore d'origine conservée.</td></tr>
   {% endfor %}
 </table>
 

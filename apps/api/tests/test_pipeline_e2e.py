@@ -33,9 +33,11 @@ def test_full_pipeline_all_modules(settings, repo, test_video):
                            project_id="e2e", echo=lambda *_: None)
     assert [j.status for j in project.jobs] == ["termine"] * 6
     paths = repo.paths("e2e")
-    for f in ("project.json", "video.mp4", "audio.wav", "transcript.json",
-              "subtitles_fr.json", "points.json", "sound_events.json"):
+    for f in ("video.mp4", "audio.wav", "transcript.json", "subtitles_fr.json", "sound_events.json"):
         assert (paths.root / f).exists(), f
+    # Project and points live in the database, not in JSON files.
+    assert not (paths.root / "project.json").exists() and not (paths.root / "points.json").exists()
+    assert repo.load_points("e2e")
     assert list(paths.keyframes.glob("*.jpg"))
 
     points = repo.load_points("e2e")

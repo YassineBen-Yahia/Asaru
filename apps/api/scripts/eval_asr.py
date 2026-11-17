@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from asaru.core.config import load_settings  # noqa: E402
-from asaru.core.storage import ProjectRepository  # noqa: E402
+from asaru.core.storage import open_repository  # noqa: E402
 from asaru.modules.culture.glossary import normalize  # noqa: E402
 
 
@@ -41,7 +41,7 @@ def main(argv=None) -> int:
         hyp, source = Path(args.hyp).read_text(encoding="utf-8"), args.hyp
     else:
         settings = load_settings()
-        repo = ProjectRepository(settings.resolve(settings.paths.storage))
+        repo = open_repository(settings)
         transcript = repo.load_artifact(args.project, "transcript.json")
         if transcript is None:
             print(f"transcript.json absent pour {args.project}", file=sys.stderr)

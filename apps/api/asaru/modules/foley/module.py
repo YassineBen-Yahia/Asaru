@@ -5,7 +5,7 @@ from __future__ import annotations
 from asaru.core.schemas import Point, PointType, SoundEvent
 from asaru.modules.base import Context
 from asaru.modules.fakes import fake_foley_search
-from asaru.modules.foley.library import load_library
+from asaru.modules.foley.library import load_library, searchable
 
 
 class FoleyModule:
@@ -13,7 +13,7 @@ class FoleyModule:
     requires = ["sound_analysis"]
 
     def run(self, ctx: Context) -> list[Point]:
-        library = load_library(ctx.settings)
+        library = searchable(load_library(ctx.settings))
         gain = ctx.settings.export.foley_default_gain_db
         points = []
         for ev in (SoundEvent.model_validate(e) for e in ctx.outputs["sound_analysis"]["events"]):

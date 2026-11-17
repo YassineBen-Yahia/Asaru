@@ -1,7 +1,7 @@
 """Background analysis jobs and per-project locks.
 
 Analyses run in a small thread pool so the HTTP request returns at once; progress is
-persisted to project.json after every module and streamed to the UI over SSE.
+persisted to the database after every module and streamed to the UI over SSE.
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ class AnalysisRunner:
             analyse_project(project_id, self.settings, self.repo,
                             echo=lambda msg: log.info("[%s] %s", project_id, msg))
         except Exception:
-            # The failure (module, error) is already recorded in project.json by the pipeline.
+            # The failure (module, error) is already recorded in the project by the pipeline.
             log.exception("Analyse du projet %s en échec", project_id)
         finally:
             self._running.discard(project_id)

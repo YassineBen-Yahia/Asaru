@@ -1,8 +1,15 @@
 import pytest
 from pydantic import ValidationError
 
-from asaru.core.schemas import GlossaryEntry, LibrarySound, Point, PointType, Status
-from asaru.validation.links import LINK_MODULE, approve_all, decide, set_sme, sync_sound_notes
+from asaru.core.schemas import GlossaryEntry, LibrarySound, Point, PointType, SoundNote, Status
+from asaru.validation.links import (
+    LINK_MODULE,
+    SoundWithdrawnError,
+    approve_all,
+    decide,
+    set_sme,
+    sync_sound_notes,
+)
 
 LIB = {
     "youyous": LibrarySound(id="youyous", fichier="y.wav", titre="Youyous",
@@ -148,3 +155,51 @@ def test_sme_toggle_refuses_sens_points():
     sync_sound_notes(points, LIB, GLO)
     with pytest.raises(ValueError):
         set_sme(points, "pp_002", False)
+
+
+# --- marketplace: note written on the sound's fiche, withdrawn sounds ---------------------------
+
+CREATED_NOTE = SoundNote(term="chéchia", note_short="Bonnet rouge traditionnel.", note_long="",
+                         redigee_par="ia_reecrite", modele="groq/llama")
+LIB_M = {
+    **LIB,
+    "chechia": LibrarySound(id="chechia", fichier="c/c.wav", titre="Atelier de chéchia", origine="createur",
+                            sme_fr="[Battage de la laine]", note=CREATED_NOTE, glossary_ref="zgharit"),
+    "retire": LibrarySound(id="retire", fichier="r/r.wav", titre="Son retiré", origine="createur",
+                           sme_fr="[Vent]", statut="retire"),
+}
+
+
+def test_note_from_sound_fiche():
+    points = [son("pp_001", "chechia")]
+    decide(points, "pp_001", "approuve")
+    (note,), _ = sync_sound_notes(points, LIB_M, GLO)
+    # The fiche's own note wins over glossary_ref.
+    assert note.proposal["term"] == "chéchia" and note.proposal["note_source"] == "fiche_du_son"
+    assert note.proposal["redigee_par"] == "ia_reecrite" and note.proposal["in_glossary"] is False
+    assert note.proposal["note_long"] == "Bonnet rouge traditionnel."  # falls back on the short note
+    assert note.proposal["sound_id"] == "chechia" and note.nature == "ia"
+
+
+def test_cannot_place_retired_sound():
+    points = [son("pp_001", "retire")]
+    with pytest.raises(SoundWithdrawnError, match="retiré"):
+        decide(points, "pp_001", "approuve", library=LIB_M)
+    assert points[0].status == Status.a_valider
+    points = [son("pp_001", "souk")]
+    with pytest.raises(SoundWithdrawnError, match="retiré"):
+        decide(points, "pp_001", "reecrit", {"chosen": "retire"}, library=LIB_M)
+    assert points[0].proposal["chosen"] == "souk"
+
+
+def test_retired_sound_already_placed_can_be_decided_again():
+    points = [son("pp_001", "retire", Status.approuve)]
+    decide(points, "pp_001", "reecrit", {"gain_db": -3.0}, library=LIB_M)
+    assert points[0].status == Status.reecrit
+
+
+def test_approve_all_skips_retired_sound():
+    points = [son("pp_001", "retire"), son("pp_002", "souk")]
+    decisions, _ = approve_all(points, LIB_M, GLO)
+    assert [p.status for p in points] == [Status.a_valider, Status.approuve]
+    assert [d.point_id for d in decisions] == ["pp_002"]

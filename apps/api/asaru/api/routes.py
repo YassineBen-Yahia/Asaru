@@ -34,16 +34,26 @@ from asaru.api.runner import AnalysisRunner
 from asaru.core import media
 from asaru.core.config import Settings
 from asaru.core.pipeline import SELECTABLE, build_registry, create_project, resolve
-from asaru.core.schemas import Job, Point, Project
+from asaru.core.schemas import Job, LibrarySound, Point, Project, SoundNote
 from asaru.core.storage import ProjectRepository, read_json
 from asaru.export.kit import export_project
+from asaru.library.note import NoteRequest, NoteSuggestion, suggest_note
+from asaru.library.publish import (
+    PublishError,
+    SoundSubmission,
+    publish_sound,
+    withdraw_consent,
+    withdraw_sound,
+)
+from asaru.library.store import sound_store
 from asaru.modules.culture.glossary import load_glossary
 from asaru.modules.foley.library import load_library, sound_path
-from asaru.validation.links import approve_all, decide, set_sme, sync_sound_notes
+from asaru.validation.links import SoundWithdrawnError, approve_all, decide, set_sme, sync_sound_notes
 
 router = APIRouter(prefix="/api")
 
 PROJECT_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}$")
+SOUND_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,80}$")
 SSE_POLL_S = 0.4
 
 
@@ -107,10 +117,99 @@ def system_info(settings: SettingsDep) -> SystemInfo:
     )
 
 
+# --- sound library ----------------------------------------------------------------------------
+
+
+def sound_out(rec: LibrarySound, settings: Settings) -> LibrarySoundOut:
+    return LibrarySoundOut(**rec.model_dump(), file_available=sound_path(rec, settings).exists())
+
+
+def load_sound(sound_id: str, settings: Settings) -> LibrarySound:
+    rec = sound_store(settings).get(sound_id) if SOUND_ID.match(sound_id) else None
+    if rec is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"Son introuvable : {sound_id}")
+    return rec
+
+
 @router.get("/library", response_model=list[LibrarySoundOut])
 def library(settings: SettingsDep) -> list[LibrarySoundOut]:
-    return [LibrarySoundOut(**rec.model_dump(), file_available=sound_path(rec, settings).exists())
-            for rec in load_library(settings).values()]
+    """Every sound, withdrawn ones included (with their status)."""
+    return [sound_out(rec, settings) for rec in load_library(settings).values()]
+
+
+@router.post("/library", response_model=LibrarySoundOut, status_code=status.HTTP_201_CREATED)
+def publish(
+    settings: SettingsDep,
+    audio: Annotated[UploadFile, File(description="Enregistrement (WAV, MP3, FLAC, OGG, M4A)")],
+    titre: Annotated[str, Form()] = "",
+    description: Annotated[str, Form()] = "",
+    tags: Annotated[list[str] | None, Form(description="Mots-clés (répétés ou séparés par des virgules)")] = None,
+    lieu: Annotated[str, Form()] = "",
+    contexte: Annotated[str | None, Form()] = None,
+    auteur: Annotated[str, Form(description="Pseudonyme public")] = "",
+    sme_fr: Annotated[str, Form(description="Sous-titre SME, entre crochets")] = "",
+    voix_identifiables: Annotated[bool | None, Form()] = None,
+    consentement_entrainement: Annotated[bool | None, Form()] = None,
+    garanties: Annotated[list[str] | None, Form()] = None,
+    note: Annotated[str | None, Form(description="Note culturelle décidée (JSON), facultative")] = None,
+) -> LibrarySoundOut:
+    """Publish a sound at once (no moderation). Every rule refused answers 422 in French."""
+    try:
+        decided = SoundNote.model_validate_json(note) if note else None
+    except ValueError as exc:
+        raise PublishError("La note culturelle est incomplète : terme et note courte sont obligatoires.") from exc
+    sub = SoundSubmission(
+        titre=titre, description=description, lieu=lieu, contexte=contexte, auteur=auteur, sme_fr=sme_fr,
+        tags=[t for item in tags or [] for t in item.split(",")],
+        voix_identifiables=voix_identifiables, consentement_entrainement=consentement_entrainement,
+        garanties=garanties or [], note=decided,
+    )
+    upload_dir = settings.resolve(settings.paths.library_uploads) / ".uploads" / uuid.uuid4().hex
+    upload_dir.mkdir(parents=True, exist_ok=True)
+    name = Path(audio.filename or "son.wav").name
+    tmp = upload_dir / "envoi"
+    try:
+        with tmp.open("wb") as fh:
+            shutil.copyfileobj(audio.file, fh, length=1024 * 1024)
+        rec = publish_sound(tmp, name, sub, settings)
+    finally:
+        shutil.rmtree(upload_dir, ignore_errors=True)
+    return sound_out(rec, settings)
+
+
+@router.post("/library/note-suggestion", response_model=NoteSuggestion)
+def note_suggestion(body: NoteRequest, settings: SettingsDep) -> NoteSuggestion:
+    """Proposes a cultural note for a sound being published. Nothing is saved."""
+    if not body.titre.strip():
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Donnez d'abord un titre au son.")
+    return suggest_note(body, settings)
+
+
+@router.get("/library/{sound_id}", response_model=LibrarySoundOut)
+def get_sound(sound_id: str, settings: SettingsDep) -> LibrarySoundOut:
+    return sound_out(load_sound(sound_id, settings), settings)
+
+
+@router.get("/library/{sound_id}/audio")
+def sound_audio(sound_id: str, settings: SettingsDep) -> FileResponse:
+    """The clean recording (no audible preview tag yet), served with Range."""
+    path = sound_path(load_sound(sound_id, settings), settings)
+    if not path.is_file():
+        raise HTTPException(status.HTTP_404_NOT_FOUND,
+                            "Fichier audio introuvable : l'enregistrement de ce son n'a pas encore été ajouté.")
+    return FileResponse(path)
+
+
+@router.post("/library/{sound_id}/retirer", response_model=LibrarySoundOut)
+def withdraw(sound_id: str, settings: SettingsDep) -> LibrarySoundOut:
+    load_sound(sound_id, settings)
+    return sound_out(withdraw_sound(sound_id, settings), settings)
+
+
+@router.post("/library/{sound_id}/retirer-consentement", response_model=LibrarySoundOut)
+def withdraw_training_consent(sound_id: str, settings: SettingsDep) -> LibrarySoundOut:
+    load_sound(sound_id, settings)
+    return sound_out(withdraw_consent(sound_id, settings), settings)
 
 
 # --- projects -------------------------------------------------------------------------------
@@ -271,9 +370,13 @@ def decide_point(project_id: str, point_id: str, body: DecisionIn,
         if body.decision == "reecrit" and not body.proposal:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
                                 "Une réécriture demande une nouvelle proposition.")
-        decision = decide(points, point_id, body.decision, body.proposal)
+        library, glossary = _references(settings)
+        try:
+            decision = decide(points, point_id, body.decision, body.proposal, library=library)
+        except SoundWithdrawnError as exc:
+            raise HTTPException(status.HTTP_409_CONFLICT, str(exc)) from exc
         # A placed sound brings its cultural note; a rejected or replaced one takes it away.
-        created, removed = sync_sound_notes(points, *_references(settings), reserved=_used_ids(repo, project_id))
+        created, removed = sync_sound_notes(points, library, glossary, reserved=_used_ids(repo, project_id))
         repo.save_points(project_id, points)
         repo.append_decisions(project_id, [decision])
         mark_edited(project, repo)

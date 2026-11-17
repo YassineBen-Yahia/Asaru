@@ -126,13 +126,28 @@ class Decision(BaseModel):
 # Données de référence.
 
 
+class SoundNote(BaseModel):
+    """Note culturelle fournie avec un son, telle que son créateur l'a décidée à la publication."""
+
+    term: str = Field(min_length=1)
+    note_short: str = Field(min_length=1)
+    note_long: str = ""
+    # glossaire : reprise telle quelle d'une entrée du glossaire ; ia : proposition de l'IA approuvée ;
+    # ia_reecrite : proposition de l'IA réécrite par le créateur ; createur : écrite par le créateur.
+    redigee_par: Literal["glossaire", "ia", "ia_reecrite", "createur"]
+    glossary_id: str | None = None
+    in_glossary: bool = False
+    modele: str | None = None  # "fournisseur/modèle" quand l'IA a proposé la note
+
+
 class LibrarySound(BaseModel):
     id: str
-    fichier: str  # relative to data/library/sounds (or absolute)
+    # equipe : relatif à data/library/sounds ; createur : relatif à storage/library (ou absolu)
+    fichier: str
     titre: str
     tags: list[str] = []
     lieu: str | None = None
-    auteur: str | None = None
+    auteur: str | None = None  # pseudonyme public du créateur
     licence: str | None = None
     # Cette valeur est réservée aux fixtures de test et ne peut pas désigner un enregistrement de la bibliothèque.
     nature: Literal["reel", "synthetique_test"] = "reel"
@@ -141,6 +156,19 @@ class LibrarySound(BaseModel):
     sme_fr: str = Field(min_length=1)
     glossary_ref: str | None = None
     source_url: str | None = None
+    # equipe : importé de data/library/records.yaml ; createur : publié dans l'application.
+    origine: Literal["equipe", "createur"] = "equipe"
+    description: str | None = None
+    contexte: str | None = None  # moment, circonstance (ex. : matinée, jour de marché)
+    note: SoundNote | None = None
+    consentement_entrainement: bool | None = None  # None : non renseigné (sons de l'équipe)
+    consentement_retire_le: str | None = None
+    garanties: list[str] = []  # clés de asaru.library.publish.GARANTIES
+    garanties_le: str | None = None
+    # Pas de modération : un son est publié dès qu'il est envoyé (document de référence v1.2).
+    statut: Literal["publie", "retire"] = "publie"
+    publie_le: str | None = None
+    retire_le: str | None = None
 
 
 class GlossaryEntry(BaseModel):

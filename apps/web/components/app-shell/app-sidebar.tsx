@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { FilmIcon, PlusIcon } from "lucide-react"
+import { AudioLinesIcon, FilmIcon, PlusIcon, UploadIcon } from "lucide-react"
 
 import { Logo, LogoMark } from "@/components/brand/logo"
 import { SystemStatus } from "@/components/app-shell/system-status"
@@ -62,6 +62,26 @@ export function AppSidebar() {
                   <Link href="/projets">
                     <FilmIcon />
                     <span>Projets</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  asChild
+                  isActive={pathname === "/sons" || (pathname.startsWith("/sons/") && pathname !== "/sons/publier")}
+                  tooltip="Bibliothèque sonore"
+                >
+                  <Link href="/sons">
+                    <AudioLinesIcon />
+                    <span>Bibliothèque sonore</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={pathname === "/sons/publier"} tooltip="Publier un son">
+                  <Link href="/sons/publier">
+                    <UploadIcon />
+                    <span>Publier un son</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>

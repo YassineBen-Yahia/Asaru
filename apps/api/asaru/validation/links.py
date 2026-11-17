@@ -28,9 +28,13 @@ DecisionKind = Literal["approuve", "reecrit", "rejete"]
 PLACED = (Status.approuve, Status.reecrit)
 
 
+class SoundWithdrawnError(ValueError):
+    """The sound to place was withdrawn from the library (and was not already placed on this point)."""
+
+
 def id_factory(points: list[Point], reserved: Iterable[str] = ()) -> Callable[[], str]:
     """Next free point ID. `reserved` holds IDs that must never be reused (e.g. those of removed
-    notes still named in decisions.json), so a decision log entry never points to another point."""
+    notes still named in the decision log), so a decision log entry never points to another point."""
     n = max((int(i.split("_")[1]) for i in [*(p.id for p in points), *reserved]), default=0)
 
     def next_id() -> str:
@@ -42,11 +46,17 @@ def id_factory(points: list[Point], reserved: Iterable[str] = ()) -> Callable[[]
 
 
 def decide(points: list[Point], point_id: str, decision: DecisionKind,
-           new_proposal: dict | None = None, mode: str = "manuel") -> Decision:
-    """Applique une décision et conserve la proposition initiale lors d'une réécriture."""
+           new_proposal: dict | None = None, mode: str = "manuel",
+           library: dict[str, LibrarySound] | None = None) -> Decision:
+    """Applique une décision et conserve la proposition initiale lors d'une réécriture.
+
+    Avec `library`, refuse de placer un son retiré de la bibliothèque, sauf s'il était déjà placé
+    sur ce point (les projets qui l'ont placé le gardent)."""
     pt = next((p for p in points if p.id == point_id), None)
     if pt is None:
         raise KeyError(f"Point introuvable : {point_id}")
+    if library is not None and pt.type == PointType.son and decision != "rejete":
+        _ensure_placeable(pt, (new_proposal or {}) if decision == "reecrit" else {}, library)
     if decision == "reecrit":
         if not new_proposal:
             raise ValueError("Une réécriture demande une nouvelle proposition.")
@@ -58,6 +68,17 @@ def decide(points: list[Point], point_id: str, decision: DecisionKind,
     else:
         pt.status = Status.rejete
     return Decision(point_id=pt.id, decision=decision, mode=mode)
+
+
+def _ensure_placeable(pt: Point, new_proposal: dict, library: dict[str, LibrarySound]) -> None:
+    target = new_proposal.get("chosen", pt.proposal.get("chosen"))
+    record = library.get(target or "")
+    if record is None or record.statut != "retire":
+        return
+    if pt.status in PLACED and pt.proposal.get("chosen") == target:
+        return  # already placed before it was withdrawn: the project keeps it
+    raise SoundWithdrawnError(f"Le son « {record.titre} » a été retiré de la bibliothèque : "
+                              "il ne peut plus être placé.")
 
 
 def set_sme(points: list[Point], point_id: str, active: bool) -> Point:
@@ -75,9 +96,17 @@ def set_sme(points: list[Point], point_id: str, active: bool) -> Point:
 def sound_note(record: LibrarySound, glossary: dict[str, GlossaryEntry]) -> dict | None:
     """La note culturelle fournie avec un son, ou None s'il n'en a pas.
 
-    Seul endroit qui dit d'où vient la note d'un son. Aujourd'hui : l'entrée du glossaire
-    désignée par `glossary_ref` sur la fiche du son.
+    Seul endroit qui dit d'où vient la note d'un son : d'abord la note décidée par son créateur à la
+    publication (`record.note`), sinon l'entrée du glossaire désignée par `glossary_ref` (sons de
+    l'équipe).
     """
+    if record.note is not None:
+        n = record.note
+        entry = glossary.get(n.glossary_id or "")
+        return {"glossary_id": n.glossary_id, "term": n.term, "note_short": n.note_short,
+                "note_long": n.note_long or n.note_short, "in_glossary": n.in_glossary,
+                "note_source": "fiche_du_son", "redigee_par": n.redigee_par,
+                "glossary_statut": entry.statut if entry else None, "sound_id": record.id}
     entry = glossary.get(record.glossary_ref or "")
     if entry is None:
         return None
@@ -146,7 +175,10 @@ def approve_all(points: list[Point], library: dict[str, LibrarySound],
     while True:
         for p in points:
             if p.status == Status.a_valider:
-                decisions.append(decide(points, p.id, "approuve", mode="approve_all"))
+                try:
+                    decisions.append(decide(points, p.id, "approuve", mode="approve_all", library=library))
+                except SoundWithdrawnError:
+                    continue  # a withdrawn sound: left for the user to replace or reject
         created, _ = sync_sound_notes(points, library, glossary, reserved)
         if not created:
             return decisions, created_all

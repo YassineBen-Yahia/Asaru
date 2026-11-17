@@ -11,14 +11,17 @@ ASARU prépare une œuvre pour des publics étrangers **sans la modifier**. L'IA
 
 ## 2. Droits
 
-- Les sons ajoutés sont des **enregistrements réels** : CC0 depuis Freesound, ou enregistrements de l'équipe avec accord écrit.
+- Les sons ajoutés sont des **enregistrements réels** : CC0 depuis Freesound, enregistrements de l'équipe avec accord écrit, ou sons publiés dans Asaru par leur créateur.
+- Pour publier, le créateur **garantit** que l'enregistrement lui appartient, que les voix reconnaissables ont donné leur consentement et qu'aucune musique d'un tiers n'y figure. Il n'y a pas de modération : ces garanties sont la seule barrière, et elles sont horodatées sur la fiche.
+- Le **consentement à l'entraînement** est demandé pour chaque son, sans réponse par défaut. Il peut être retiré à tout moment ; le formulaire dit qu'un entraînement déjà fait ne peut pas être défait, et qu'Asaru n'entraîne aucun modèle aujourd'hui. Le passeport affiche le statut du consentement de chaque son.
+- Un créateur peut retirer son son : il n'est plus proposé, mais les projets qui l'ont déjà placé le gardent. Aucune licence n'est émise tant que les pièces n'existent pas, et le passeport le dit.
 - **Aucun son synthétique n'est présenté comme réel.** Le champ `nature` vaut `reel`. Les sinusoïdes des tests sont marquées `synthetique_test`, vivent dans un dossier temporaire et déclenchent un avertissement si elles arrivent à l'export.
 - Le passeport indique, pour chaque son, l'auteur, la licence et l'URL source. `fetch_freesound.py` refuse toute licence autre que CC0.
 - Le champ `voix_identifiables` doit être vérifié à l'écoute avant usage, car une voix reconnaissable relève du droit à l'image et à la voix.
 
 ## 3. Données
 
-- Tout est stocké en local (`storage/`). Rien n'est envoyé ailleurs que vers les fournisseurs configurés.
+- Tout est stocké en local (`storage/`) : une base SQLite pour les projets, les points, les décisions et les sons, et des fichiers pour les médias. Rien n'est envoyé ailleurs que vers les fournisseurs configurés.
 - Avec `privacy.cloud_allowed: false`, les fournisseurs cloud refusent de s'exécuter et l'expliquent. Le passeport inscrit le mode réellement utilisé : cloud, local ou simulé.
 - Chaque réponse d'API est mise en cache par hash de l'entrée : une relance n'envoie pas une seconde fois l'audio ou le texte.
 - Les clés restent dans `.env`, jamais versionné.
@@ -34,7 +37,7 @@ ASARU prépare une œuvre pour des publics étrangers **sans la modifier**. L'IA
 ## 5. Transparence
 
 - Chaque point porte `nature` (`ia` ou `humain`), `source_module` et `status`. Les notes culturelles jointes à un son placé portent `source_module: regle_de_lien` et `linked_to`.
-- `decisions.json` journalise chaque décision : horodatage, mode manuel ou en bloc.
+- Le journal des décisions (table `decisions`) garde chaque décision : horodatage, mode manuel ou en bloc.
 - Le passeport liste :
   - les modules choisis et ceux ajoutés, avec la raison ;
   - les modèles et fournisseurs utilisés ;

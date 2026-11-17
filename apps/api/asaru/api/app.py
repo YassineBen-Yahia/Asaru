@@ -19,7 +19,8 @@ from asaru.core.config import Settings, load_settings
 from asaru.core.http import CloudNotAllowedError, ProviderError
 from asaru.core.media import MediaError
 from asaru.core.pipeline import DependencyError, recover_interrupted
-from asaru.core.storage import ProjectRepository
+from asaru.core.storage import open_repository
+from asaru.library.publish import LibraryConflict, PublishError
 
 log = logging.getLogger("asaru.api")
 
@@ -33,7 +34,7 @@ def _error(code: int, message: str) -> JSONResponse:
 
 def create_app(settings: Settings | None = None, executor: Executor | None = None) -> FastAPI:
     settings = settings or load_settings()
-    repo = ProjectRepository(settings.resolve(settings.paths.storage))
+    repo = open_repository(settings)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -66,6 +67,14 @@ def create_app(settings: Settings | None = None, executor: Executor | None = Non
         where = ".".join(str(p) for p in first.get("loc", ()))
         return _error(status.HTTP_422_UNPROCESSABLE_CONTENT,
                       f"Proposition invalide{f' ({where})' if where else ''} : {first.get('msg', exc)}")
+
+    @app.exception_handler(PublishError)
+    async def _publish(_: Request, exc: PublishError) -> JSONResponse:
+        return _error(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc))
+
+    @app.exception_handler(LibraryConflict)
+    async def _library_conflict(_: Request, exc: LibraryConflict) -> JSONResponse:
+        return _error(status.HTTP_409_CONFLICT, str(exc))
 
     @app.exception_handler(MediaError)
     async def _media(_: Request, exc: MediaError) -> JSONResponse:

@@ -6,7 +6,7 @@ import pytest
 import yaml
 
 from asaru.core.config import load_settings
-from asaru.core.storage import ProjectRepository
+from asaru.core.storage import open_repository
 
 needs_ffmpeg = pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg absent")
 
@@ -61,6 +61,8 @@ def settings(tmp_path, test_library):
     s.providers.asr = "fake"
     s.providers.llm = "fake"
     s.paths.storage = tmp_path / "storage"
+    s.paths.database = tmp_path / "asaru.db"
+    s.paths.library_uploads = tmp_path / "library"
     s.paths.library = test_library
     s.paths.library_sounds = test_library.parent / "sounds"
     return s
@@ -68,4 +70,4 @@ def settings(tmp_path, test_library):
 
 @pytest.fixture
 def repo(settings):
-    return ProjectRepository(settings.resolve(settings.paths.storage))
+    return open_repository(settings)

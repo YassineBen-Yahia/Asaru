@@ -23,7 +23,9 @@ La langue et l'accès sont traités, mais **pas sous forme de points** :
 
 Pour chaque point, l'IA **propose** et l'utilisateur **décide** (approuver, réécrire, rejeter). Il n'y a pas de rôles : la même personne tranche tout. ASARU exporte ensuite un **kit** : la vidéo (flux vidéo jamais ré-encodé, sons ajoutés éventuels), des pistes de sous-titres et un **passeport éthique**.
 
-**Note culturelle jointe au son.** Un son de la bibliothèque peut être fourni avec une note culturelle, comme il est fourni avec son SME ; la plupart n'en ont pas. Aujourd'hui, la note vient de l'entrée du glossaire désignée par `glossary_ref` sur la fiche du son. Placer un son qui en a une ajoute la note sous forme de point `sens` lié, à décider : l'utilisateur peut la rejeter et garder le son. La note suit le son : si le son est rejeté ou remplacé par un autre, sa note est retirée du projet, même si elle avait été acceptée.
+**Note culturelle jointe au son.** Un son de la bibliothèque peut être fourni avec une note culturelle, comme il est fourni avec son SME ; la plupart n'en ont pas. Pour un son publié par son créateur, c'est la note qu'il a décidée à la publication ; pour un son de l'équipe, l'entrée du glossaire désignée par `glossary_ref` sur la fiche du son. Placer un son qui en a une ajoute la note sous forme de point `sens` lié, à décider : l'utilisateur peut la rejeter et garder le son. La note suit le son : si le son est rejeté ou remplacé par un autre, sa note est retirée du projet, même si elle avait été acceptée.
+
+**Bibliothèque ouverte aux créateurs de sons.** Tout utilisateur peut publier un enregistrement réel depuis l'écran « Publier un son ». La fiche exige un titre, une description, des mots-clés, le lieu, un pseudonyme, le **SME** (entre crochets, une ligne de 42 caractères au plus), la présence ou non de voix reconnaissables, une réponse sur le **consentement à l'entraînement** et les **garanties** du créateur (l'enregistrement lui appartient, les voix reconnaissables ont consenti, aucune musique d'un tiers). L'IA peut proposer une note culturelle (d'abord à partir du glossaire, sinon par le LLM, marquée « hors glossaire, à vérifier ») : le créateur l'approuve, la réécrit ou l'écarte avant d'envoyer. Le son est publié aussitôt, sans modération. Le créateur peut ensuite retirer le son (il n'est plus proposé, les projets qui l'ont déjà placé le gardent) ou retirer son consentement (définitif ; Asaru n'entraîne aucun modèle aujourd'hui). Il n'y a encore ni prix, ni licence, ni marque sonore sur les écoutes.
 
 **La créatrice choisit ses modules** : `subtitles`, `culture`, `foley`. Les dépendances sont résolues automatiquement et affichées. Avec seulement Sous-titres et Sens, aucun module sonore ne tourne et la vidéo exportée garde sa bande sonore d'origine.
 
@@ -68,7 +70,9 @@ Les modules sélectionnables sont `subtitles`, `culture` et `foley`. `prepare`, 
 | SME | logique **réelle** (SME obligatoire de chaque son, ajouté à l'export, décochable) ; les sons placés viennent du bruitage simulé |
 | Validation et points liés | **réel** |
 | Export : mixage, SRT/VTT, MP4 avec sous-titres activables, passeport | **réel** |
-| Fichiers audio de la bibliothèque | **à fournir** : entrées en attente, voir `apps/api/data/library/sounds/README.md` |
+| Fichiers audio de la bibliothèque | **à fournir** pour les 3 sons de l'équipe : entrées en attente, voir `apps/api/data/library/sounds/README.md` |
+| Publication de sons par leurs créateurs (fiche, SME, garanties, consentement, note proposée, retraits, écoute) | **réel** ; sans modération, sans prix, sans licence, sans marque sonore |
+| Stockage (projets, points, décisions, sons) | **réel** : SQLite local (`storage/asaru.db`) ; médias et artefacts en fichiers |
 
 Le réglage serveur `ASARU_FAKE=1` remplace l'ASR et le LLM par des réponses figées : il sert aux tests et à une démonstration hors ligne. L'interface affiche alors « Mode simulé » et le passeport l'indique.
 
@@ -121,7 +125,10 @@ La documentation interactive est servie sur http://localhost:8000/docs.
 | Méthode | Route | Rôle |
 |---|---|---|
 | `GET` | `/api/system` | mode simulé, cloud, fournisseurs, analyses disponibles et leurs dépendances |
-| `GET` | `/api/library` | sons de la bibliothèque (avec présence du fichier audio) |
+| `GET`, `POST` | `/api/library` | lister les sons (retirés compris, avec présence du fichier audio) ; publier (multipart : `audio`, fiche, `tags` et `garanties` répétés, `note` en JSON) |
+| `POST` | `/api/library/note-suggestion` | proposer une note culturelle pour un son en cours de publication (rien n'est enregistré) |
+| `GET` | `/api/library/{id}`, `/api/library/{id}/audio` | fiche d'un son ; fichier audio d'origine (lecture avec `Range`) |
+| `POST` | `/api/library/{id}/retirer`, `/api/library/{id}/retirer-consentement` | retirer le son ; retirer le consentement à l'entraînement (définitifs) |
 | `GET`, `POST` | `/api/projects` | lister ; créer (multipart : `video`, `modules`, `rights_declared`, `title`) et lancer l'analyse |
 | `GET`, `DELETE` | `/api/projects/{id}` | projet et statistiques ; supprimer |
 | `GET` | `/api/projects/{id}/events` | progression de l'analyse en direct (SSE) |
@@ -143,7 +150,7 @@ Le kit est écrit dans `apps/api/storage/projects/<id>/export/` :
 
 Les extraits ci-dessous viennent d'une analyse en mode simulé sur une vidéo de test, avec tout accepté en bloc. Ce ne sont pas des résultats de modèles.
 
-Extrait de `points.json` : un son validé et le point `sens` qu'il a créé. Son SME (`[Youyous au loin]`) n'est pas un point : il vient de la fiche du son et rejoint la piste SME à l'export tant que `sme_actif` vaut `true`.
+Extrait des points (`GET /api/projects/{id}/points`) : un son validé et le point `sens` qu'il a créé. Son SME (`[Youyous au loin]`) n'est pas un point : il vient de la fiche du son et rejoint la piste SME à l'export tant que `sme_actif` vaut `true`.
 
 ```json
 {
@@ -194,7 +201,7 @@ Les temps sont mesurés, jamais estimés. Sur `samples/scene1.mp4` avec Groq : *
 Le détail se trouve dans [`docs/ethique.md`](docs/ethique.md).
 
 - **Créateurs.** L'œuvre n'est jamais modifiée : le flux vidéo est copié tel quel, les sous-titres sont activables et les sons ajoutés sont des propositions. Chaque point est tranché par l'utilisateur. La réalisatrice choisit les modules et peut tout refuser.
-- **Droits.** Les sons sont des enregistrements réels sous CC0 ou de l'équipe, avec leur auteur, leur licence et leur source dans le passeport. ASARU ne synthétise **jamais** un son présenté comme réel. Le champ `voix_identifiables` est vérifié avant tout usage.
+- **Droits.** Les sons sont des enregistrements réels : CC0, de l'équipe, ou publiés par leur créateur qui en garantit la propriété, le consentement des voix reconnaissables et l'absence de musique d'un tiers, avec leur auteur, leur licence et leur source dans le passeport. ASARU ne synthétise **jamais** un son présenté comme réel. Le champ `voix_identifiables` est vérifié avant tout usage.
 - **Données.** La vidéo reste dans `apps/api/storage/` en local. Le mode cloud se coupe avec `privacy.cloud_allowed` et le mode utilisé est inscrit dans le passeport. Les secrets restent dans `.env`. Le cache disque évite de renvoyer les données aux API.
 - **Cultures et langues.** Le darija est traité comme une langue : transcription en écriture arabe, glossaire tunisien rédigé et **validé par des Tunisien·nes** (les entrées sont pour l'instant `brouillon`). Les notes hors glossaire sont marquées « hors glossaire, à vérifier ».
 - **Transparence.** Chaque point indique s'il vient de l'IA ou d'un humain, qui l'a validé et par quel module il est passé. Le passeport liste les modèles, les fournisseurs et les temps de traitement. L'approbation en bloc y est signalée.
@@ -211,7 +218,8 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 | LLM local | `qwen2.5:7b-instruct` (configurable) | Ollama | Apache 2.0 |
 | Vision (bouchon) | `meta-llama/llama-4-scout-17b-16e-instruct` | Groq | Llama 4 Community License |
 | Glossaire | `apps/api/data/glossary/tn_culture.yaml` | équipe | rédigé par l'équipe, à valider |
-| Sons | `apps/api/data/library/records.yaml` | Freesound (CC0) ou équipe | CC0 uniquement |
+| Sons de l'équipe | `apps/api/data/library/records.yaml` | Freesound (CC0) ou équipe | CC0 uniquement |
+| Sons publiés | base SQLite + `apps/api/storage/library/` | leurs créateurs | aucune licence émise pour l'instant (prototype sans pièces) |
 
 ## Limites connues
 
@@ -221,11 +229,12 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 - Le WER de la transcription darija n'est pas encore mesuré : **[à mesurer]** avec `scripts/eval_asr.py` et une référence humaine.
 - Les sous-titres sont en lecture seule dans l'interface : la correction ligne par ligne et le bouton « marquer comme relus » n'existent pas encore.
 - Les sons placés sont mixés dans la bande-son du MP4 exporté (au niveau d'origine), alors que le document de référence demande des pistes séparées. Le clip importé, lui, n'est jamais modifié.
-- Pas encore d'écoute des sons proposés dans l'interface (aperçu avec marque sonore).
+- Les sons s'écoutent sur leur fichier d'origine : l'aperçu avec marque sonore audible et la porte d'export n'existent pas encore.
+- Bibliothèque : pas d'authentification (n'importe qui peut publier ou retirer un son), ni prix, ni commission, ni licence. La recherche de sons reste simulée (mots-clés).
 - Les sons déjà présents dans le film ne reçoivent pas de SME (hors périmètre pour l'instant).
 - La note de contexte n'est pas affichée si l'espace avant la réplique suivante est inférieur à 1 s, ni au-delà de deux notes par réplique. Elle est alors signalée dans `notes.json`.
 - `faster_whisper`, `vosk_linto` et la vision sont des bouchons.
-- Stockage en fichiers JSON (une couche `ProjectRepository` permettra de passer à SQLite).
+- Les projets créés avant le passage à SQLite (dossiers avec `project.json`) ne se chargent plus.
 
 ## Organisation du code
 
@@ -242,7 +251,7 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 2. Ajouter les 3 sons réels (Freesound CC0 ou enregistrements de l'équipe) et vérifier les voix identifiables.
 3. Mesurer le WER de Whisper sur des scènes annotées en darija (**[à mesurer]**).
 4. Remplacer l'analyse sonore simulée (images clés + vision, CLAP pour les seuils et la recherche, notebooks 03–04).
-5. Passer le stockage sur SQLite ; ajouter l'édition des sous-titres et l'écoute des sons dans l'interface.
+5. Ajouter l'édition des sous-titres, la marque sonore des aperçus, puis les pièces et les licences.
 6. Mesurer les temps et la consommation sur des films réels.
 
 ## Tests
@@ -260,6 +269,8 @@ Les tests Python tournent hors ligne et sans clé API. Ils couvrent :
 - l'adaptateur HTTP (429, nouvelles tentatives) ;
 - le refus du cloud ;
 - le pipeline complet sur une vidéo ffmpeg de 5 s, avec vérification par ffprobe des pistes et de la copie du flux vidéo ;
-- l'API de bout en bout : import, déclaration de droits, progression SSE, décisions, SME, export, téléchargements, lecture avec `Range`, relance d'une analyse en échec, reprise après arrêt du serveur.
+- l'API de bout en bout : import, déclaration de droits, progression SSE, décisions, SME, export, téléchargements, lecture avec `Range`, relance d'une analyse en échec, reprise après arrêt du serveur ;
+- le stockage SQLite : projets, points, décisions, suppression, lecture pendant une écriture ;
+- la bibliothèque : import du YAML de l'équipe, publication et ses refus (SME, garanties, fichier non audio, taille), identifiants, note proposée, retraits, son retiré refusé ailleurs mais encore exporté là où il était placé.
 
 Les sons du test de bout en bout sont des sinusoïdes **générées pour le test**. Elles vivent dans un dossier temporaire, sont marquées `synthetique_test` et n'entrent jamais dans la bibliothèque.

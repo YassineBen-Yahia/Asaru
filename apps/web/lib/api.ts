@@ -82,7 +82,10 @@ export interface SensProposal {
   note_short: string
   note_long: string
   in_glossary: boolean
-  note_source?: "glossaire" | "llm_ancree_glossaire" | "llm"
+  note_source?: "glossaire" | "llm_ancree_glossaire" | "llm" | "fiche_du_son"
+  /** Set on a note that came with a placed sound: who wrote it when the sound was published. */
+  redigee_par?: SoundNote["redigee_par"]
+  sound_id?: string
   glossary_statut?: "brouillon" | "valide"
   match_score?: number
   proposition_ia?: Omit<SensProposal, "proposition_ia">
@@ -113,6 +116,21 @@ export interface SubtitleLine {
   segment_id: number | null
 }
 
+export type SoundOrigin = "equipe" | "createur"
+export type SoundStatus = "publie" | "retire"
+export type GuaranteeKey = "proprietaire" | "voix_consentement" | "pas_de_musique_tiers" | "voix_entrainement"
+
+/** Cultural note a sound comes with, as its creator decided it when publishing. */
+export interface SoundNote {
+  term: string
+  note_short: string
+  note_long: string
+  redigee_par: "glossaire" | "ia" | "ia_reecrite" | "createur"
+  glossary_id: string | null
+  in_glossary: boolean
+  modele: string | null
+}
+
 export interface LibrarySound {
   id: string
   fichier: string
@@ -126,7 +144,33 @@ export interface LibrarySound {
   sme_fr: string
   glossary_ref: string | null
   source_url: string | null
+  origine: SoundOrigin
+  description: string | null
+  contexte: string | null
+  note: SoundNote | null
+  consentement_entrainement: boolean | null
+  consentement_retire_le: string | null
+  garanties: GuaranteeKey[]
+  garanties_le: string | null
+  statut: SoundStatus
+  publie_le: string | null
+  retire_le: string | null
   file_available: boolean
+}
+
+export interface NoteRequest {
+  titre: string
+  description: string
+  tags: string[]
+  lieu: string
+  contexte: string
+}
+
+export interface NoteSuggestion {
+  note: SoundNote | null
+  source: "glossaire" | "llm" | "aucune"
+  glossary_statut: string | null
+  avertissement: string | null
 }
 
 export interface ExportOut {
@@ -175,6 +219,8 @@ export interface Passport {
     nature: string
     auteur: string | null
     licence: string | null
+    origine?: SoundOrigin
+    consentement_entrainement?: string
     usage: string
   }[]
   glossaire: { id: string; statut: string; valide_par: string | null }[]
@@ -226,6 +272,13 @@ const json = (body: unknown) => JSON.stringify(body)
 export const api = {
   system: () => request<SystemInfo>("/api/system"),
   library: () => request<LibrarySound[]>("/api/library"),
+  sound: (id: string) => request<LibrarySound>(`/api/library/${encodeURIComponent(id)}`),
+  suggestNote: (req: NoteRequest) =>
+    request<NoteSuggestion>("/api/library/note-suggestion", { method: "POST", body: json(req) }),
+  withdrawSound: (id: string) =>
+    request<LibrarySound>(`/api/library/${encodeURIComponent(id)}/retirer`, { method: "POST" }),
+  withdrawConsent: (id: string) =>
+    request<LibrarySound>(`/api/library/${encodeURIComponent(id)}/retirer-consentement`, { method: "POST" }),
   projects: () => request<ProjectOut[]>("/api/projects"),
   project: (id: string) => request<ProjectOut>(`/api/projects/${id}`),
   deleteProject: (id: string) => request<void>(`/api/projects/${id}`, { method: "DELETE" }),
@@ -246,6 +299,7 @@ export const api = {
 }
 
 export const urls = {
+  soundAudio: (id: string) => `${API_URL}/api/library/${encodeURIComponent(id)}/audio`,
   video: (id: string) => `${API_URL}/api/projects/${id}/video`,
   events: (id: string) => `${API_URL}/api/projects/${id}/events`,
   exportFile: (id: string, name: string) =>
@@ -271,15 +325,54 @@ export function createProject(
   form.append("rights_declared", String(input.rightsDeclared))
   for (const m of input.modules) form.append("modules", m)
 
+  return sendForm<ProjectOut>("/api/projects", form, onProgress, signal)
+}
+
+export interface PublishSoundInput {
+  audio: File
+  titre: string
+  description: string
+  tags: string[]
+  lieu: string
+  contexte: string
+  auteur: string
+  sme_fr: string
+  voix_identifiables: boolean
+  consentement_entrainement: boolean
+  garanties: GuaranteeKey[]
+  note: SoundNote | null
+}
+
+/** Publishes a sound (multipart, with upload progress). The sound is published at once. */
+export function publishSound(
+  input: PublishSoundInput,
+  onProgress: (fraction: number) => void,
+  signal?: AbortSignal
+): Promise<LibrarySound> {
+  const form = new FormData()
+  form.append("audio", input.audio)
+  for (const key of ["titre", "description", "lieu", "contexte", "auteur", "sme_fr"] as const) {
+    form.append(key, input[key].trim())
+  }
+  for (const t of input.tags) form.append("tags", t)
+  for (const g of input.garanties) form.append("garanties", g)
+  form.append("voix_identifiables", String(input.voix_identifiables))
+  form.append("consentement_entrainement", String(input.consentement_entrainement))
+  if (input.note) form.append("note", JSON.stringify(input.note))
+  return sendForm<LibrarySound>("/api/library", form, onProgress, signal)
+}
+
+/** POST a multipart form with upload progress (fetch has none). */
+function sendForm<T>(path: string, form: FormData, onProgress: (f: number) => void, signal?: AbortSignal): Promise<T> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest()
-    xhr.open("POST", `${API_URL}/api/projects`)
+    xhr.open("POST", `${API_URL}${path}`)
     xhr.responseType = "json"
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable) onProgress(e.loaded / e.total)
     }
     xhr.onload = () => {
-      if (xhr.status >= 200 && xhr.status < 300) return resolve(xhr.response as ProjectOut)
+      if (xhr.status >= 200 && xhr.status < 300) return resolve(xhr.response as T)
       const d = xhr.response?.detail
       reject(new ApiError(typeof d === "string" ? d : `Erreur ${xhr.status}`, xhr.status))
     }

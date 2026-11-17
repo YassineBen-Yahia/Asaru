@@ -10,8 +10,8 @@ import {
   TriangleAlertIcon,
 } from "lucide-react"
 
+import { SoundBadges, SoundPlayer } from "@/components/library/sound-badges"
 import { PointStatusLabel, PointTypeTag } from "@/components/points/point-badges"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldContent, FieldDescription, FieldError, FieldLabel, FieldTitle } from "@/components/ui/field"
@@ -22,7 +22,7 @@ import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import type { Decision, LibrarySound, Point, SensPoint, SonPoint } from "@/lib/api"
 import { scriptProps, timecode } from "@/lib/format"
-import { POINT_TYPE_LABELS } from "@/lib/labels"
+import { NOTE_AUTHOR_LABELS, POINT_TYPE_LABELS } from "@/lib/labels"
 import { pointTitle } from "@/lib/points"
 import { cn } from "@/lib/utils"
 
@@ -261,13 +261,14 @@ function SonDetail({
         </section>
       )}
 
-      {pickedSound?.glossary_ref && (
+      {(pickedSound?.note || pickedSound?.glossary_ref) && (
         <section className="flex flex-col gap-2">
           <h3 className="text-xs font-medium text-muted-foreground">Note culturelle</h3>
           <p className="text-sm text-muted-foreground">
-            Ce son est accompagné d&apos;une note culturelle, tirée du dictionnaire culturel. Elle est ajoutée
-            aux points quand vous placez le son : vous pouvez la rejeter et garder le son. Si le son n&apos;est
-            pas placé, la note est retirée.
+            Ce son est accompagné d&apos;une note culturelle,{" "}
+            {pickedSound.note ? NOTE_AUTHOR_LABELS[pickedSound.note.redigee_par] : "tirée du dictionnaire culturel"}.
+            Elle est ajoutée aux points quand vous placez le son : vous pouvez la rejeter et garder le son. Si le
+            son n&apos;est pas placé, la note est retirée.
           </p>
         </section>
       )}
@@ -278,45 +279,48 @@ function SonDetail({
 function SoundChoice({ id, sound }: { id: string; sound?: LibrarySound }) {
   const inputId = `sound-${id}`
   return (
-    <FieldLabel htmlFor={inputId}>
-      <Field orientation="horizontal">
-        <RadioGroupItem value={id} id={inputId} />
-        <FieldContent>
-          <FieldTitle>{sound?.titre ?? id}</FieldTitle>
-          {sound ? (
-            <FieldDescription className="flex flex-col gap-1.5">
-              <span className="flex flex-wrap items-center gap-1.5">
-                {sound.nature === "reel" ? (
-                  <Badge variant="secondary">Enregistrement réel</Badge>
-                ) : (
-                  <Badge variant="destructive">Son de test, à ne pas diffuser</Badge>
+    <div className="flex flex-col gap-1.5">
+      <FieldLabel htmlFor={inputId}>
+        <Field orientation="horizontal">
+          <RadioGroupItem value={id} id={inputId} />
+          <FieldContent>
+            <FieldTitle>{sound?.titre ?? id}</FieldTitle>
+            {sound ? (
+              <FieldDescription className="flex flex-col gap-1.5">
+                <SoundBadges sound={sound} />
+                <span>
+                  {sound.auteur ? `Par ${sound.auteur}` : "Créateur à compléter"}
+                  {sound.lieu ? `, ${sound.lieu}` : ""}
+                </span>
+                {sound.statut === "retire" && (
+                  <span className="flex items-start gap-1.5 text-destructive">
+                    <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+                    Retiré de la bibliothèque par son créateur : il ne peut plus être placé, sauf s&apos;il
+                    l&apos;était déjà ici.
+                  </span>
                 )}
-                {sound.licence && <Badge variant="outline">{sound.licence}</Badge>}
-                {sound.glossary_ref && <Badge variant="outline">Note culturelle jointe</Badge>}
-              </span>
-              <span>
-                {sound.auteur ? `Par ${sound.auteur}` : "Créateur à compléter"}
-                {sound.lieu ? `, ${sound.lieu}` : ""}
-              </span>
-              {!sound.file_available && (
-                <span className="flex items-start gap-1.5 text-destructive">
-                  <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-                  Fichier audio absent de la bibliothèque : ce son ne pourra pas être placé à l&apos;export.
-                </span>
-              )}
-              {sound.voix_identifiables == null && (
-                <span className="flex items-start gap-1.5">
-                  <CircleAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-                  Voix identifiables : non vérifié.
-                </span>
-              )}
-            </FieldDescription>
-          ) : (
-            <FieldDescription>Ce son n&apos;est plus dans la bibliothèque.</FieldDescription>
-          )}
-        </FieldContent>
-      </Field>
-    </FieldLabel>
+                {!sound.file_available && (
+                  <span className="flex items-start gap-1.5 text-destructive">
+                    <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+                    Fichier audio absent de la bibliothèque : ce son ne pourra pas être placé à l&apos;export.
+                  </span>
+                )}
+                {sound.voix_identifiables == null && (
+                  <span className="flex items-start gap-1.5">
+                    <CircleAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+                    Voix identifiables : non vérifié.
+                  </span>
+                )}
+              </FieldDescription>
+            ) : (
+              <FieldDescription>Ce son n&apos;est plus dans la bibliothèque.</FieldDescription>
+            )}
+          </FieldContent>
+        </Field>
+      </FieldLabel>
+      {/* Outside the radio label, so playing a sound never picks it. */}
+      {sound?.file_available && <SoundPlayer sound={sound} />}
+    </div>
   )
 }
 
@@ -340,6 +344,9 @@ function SensDetail({
   const tooLong = short.length > NOTE_SHORT_MAX
   const empty = short.trim().length === 0
 
+  const fromSound = p.note_source === "fiche_du_son" && p.redigee_par && (
+    <p className="text-xs text-muted-foreground">Note jointe au son placé : {NOTE_AUTHOR_LABELS[p.redigee_par]}.</p>
+  )
   const source = p.in_glossary ? (
     <p className="flex items-start gap-2 text-xs text-muted-foreground">
       <BookCheckIcon className="mt-px size-3.5 shrink-0" aria-hidden />
@@ -411,6 +418,7 @@ function SensDetail({
       </h3>
       <blockquote className="border-l-2 border-sens pl-3 text-base leading-snug">{p.note_short}</blockquote>
       <p className="text-sm leading-relaxed text-muted-foreground">{p.note_long}</p>
+      {fromSound}
       {source}
       {p.proposition_ia && (
         <div className="flex flex-col gap-2">

@@ -4,12 +4,13 @@ import { useEffect } from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 
-import { api, urls, type Decision, type Point, type ProjectOut } from "@/lib/api"
+import { api, urls, type Decision, type LibrarySound, type NoteRequest, type Point, type ProjectOut } from "@/lib/api"
 import { isAnalysing } from "@/lib/labels"
 
 export const keys = {
   system: ["system"] as const,
   library: ["library"] as const,
+  sound: (id: string) => ["library", id] as const,
   projects: ["projects"] as const,
   project: (id: string) => ["projects", id] as const,
   points: (id: string) => ["projects", id, "points"] as const,
@@ -22,6 +23,28 @@ export const useSystem = () =>
   useQuery({ queryKey: keys.system, queryFn: api.system, staleTime: 60_000, retry: 1 })
 
 export const useLibrary = () => useQuery({ queryKey: keys.library, queryFn: api.library, staleTime: 60_000 })
+
+export const useSound = (id: string) => useQuery({ queryKey: keys.sound(id), queryFn: () => api.sound(id) })
+
+/** Asks the glossary or the AI for a cultural note on a sound being published. Nothing is saved. */
+export const useSuggestNote = () => useMutation({ mutationFn: (req: NoteRequest) => api.suggestNote(req) })
+
+function useLibraryAction(action: (id: string) => Promise<LibrarySound>, done: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: action,
+    onSuccess: (sound) => {
+      qc.setQueryData(keys.sound(sound.id), sound)
+      qc.invalidateQueries({ queryKey: keys.library, exact: true })
+      toast.success(done)
+    },
+    onError: (e) => toast.error(e.message),
+  })
+}
+
+export const useWithdrawSound = () => useLibraryAction(api.withdrawSound, "Son retiré de la bibliothèque.")
+
+export const useWithdrawConsent = () => useLibraryAction(api.withdrawConsent, "Consentement à l'entraînement retiré.")
 
 export const useProjects = () => useQuery({ queryKey: keys.projects, queryFn: api.projects })
 

@@ -36,6 +36,8 @@ class Paths(BaseModel):
     glossary: Path = Path("data/glossary/tn_culture.yaml")
     library: Path = Path("data/library/records.yaml")
     library_sounds: Path = Path("data/library/sounds")
+    database: Path = Path("storage/asaru.db")
+    library_uploads: Path = Path("storage/library")  # sons publiés par leurs créateurs
 
 
 class PrepareCfg(BaseModel):
@@ -63,6 +65,10 @@ class CultureCfg(BaseModel):
     note_short_max: int = 80
 
 
+class LibraryCfg(BaseModel):
+    max_upload_mb: float = 50
+
+
 class ExportCfg(BaseModel):
     context_cue_duration_s: float = 3.5
     context_cue_min_gap_s: float = 1.0
@@ -81,6 +87,7 @@ class Settings(BaseModel):
     subtitles: SubtitlesCfg = SubtitlesCfg()
     culture: CultureCfg = CultureCfg()
     export: ExportCfg = ExportCfg()
+    library: LibraryCfg = LibraryCfg()
 
     def model_name(self, provider: str, role: str) -> str:
         try:

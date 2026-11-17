@@ -216,3 +216,28 @@ def test_interrupted_analysis_is_marked_failed_at_startup(settings, repo):
     assert data["status"] == "echec"
     assert [j["status"] for j in data["jobs"]] == ["termine", "echec", "en_attente"]
     assert "interrompue" in json.dumps(data["jobs"][1], ensure_ascii=False)
+
+
+@needs_ffmpeg
+def test_withdrawn_sound_kept_where_placed_refused_elsewhere(client, settings, test_video):
+    from asaru.library.store import sound_store
+
+    pid = upload(client, test_video, modules=["foley"]).json()["project"]["id"]
+    sons = [p for p in client.get(f"/api/projects/{pid}/points").json() if p["type"] == "son"]
+    placed = next(p for p in sons if p["proposal"]["chosen"] == "youyous")
+    pending = next(p for p in sons if p["proposal"]["chosen"] != "youyous")
+    assert client.post(f"/api/projects/{pid}/points/{placed['id']}/decision",
+                       json={"decision": "approuve"}).status_code == 200
+
+    store = sound_store(settings)
+    store.save(store.get("youyous").model_copy(update={"statut": "retire"}))
+
+    # Placing the withdrawn sound on another point is refused...
+    r = client.post(f"/api/projects/{pid}/points/{pending['id']}/decision",
+                    json={"decision": "reecrit", "proposal": {"chosen": "youyous"}})
+    assert r.status_code == 409 and "retiré" in r.json()["detail"]
+    # ...but the project that already placed it still exports it.
+    export = client.post(f"/api/projects/{pid}/export").json()
+    assert "1 son(s) mixé(s)" in export["info"]["audio"]
+    passport = client.get(f"/api/projects/{pid}/passport").json()
+    assert [s["id"] for s in passport["sons"]] == ["youyous"]
