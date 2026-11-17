@@ -68,3 +68,25 @@ export:
 
 library:
   max_upload_mb: 50     # taille maximale d'un son publié
+
+# Crédits, packs et commissions : toutes les valeurs sont provisoires. Les achats sont simulés.
+billing:
+  devise: TND                  # devise des prix en argent (provisoire)
+  packs:                       # provisoire
+    - {id: hobbyist, nom: Hobbyist, prix: 0, credits: 50, offert_a_l_inscription: true}
+    - {id: indie, nom: Indie Maker, prix: 30, credits: 400}
+    - {id: studio, nom: Professional Studio, prix: 150, credits: 2500}
+  analyse_par_minute: {subtitles: 3, culture: 2, foley: 2}   # crédits par minute de clip, par module (provisoire)
+  frais_export: 5              # crédits, au premier export d'un projet (provisoire)
+  prix_max_son: 1000           # borne haute du prix fixé par un créateur (provisoire)
+  commission: 0.10             # part ajoutée au prix du créateur (provisoire)
+  commission_consentement: 0.05  # taux réduit si le créateur consent à l'entraînement (provisoire)
+  gains:
+    taux_conversion: 0.05      # argent pour 1 crédit de gains, inférieur au prix du crédit le moins cher (provisoire)
+    seuil_retrait: 100         # en crédits (provisoire)
+    retention_jours: 14        # (provisoire)
+
+# Sessions des comptes
+auth:
+  session_jours: 30            # durée d'une session (provisoire)
+  cookie_secure: false         # mettre true derrière HTTPS

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 from dotenv import load_dotenv
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, model_validator
 
 API_ROOT = Path(__file__).resolve().parents[2]  # apps/api
 DEFAULT_CONFIG = API_ROOT / "config" / "settings.yaml"
@@ -75,6 +75,70 @@ class ExportCfg(BaseModel):
     foley_default_gain_db: float = -6.0
 
 
+class PackCfg(BaseModel):
+    id: str
+    nom: str
+    prix: float  # en argent, dans la devise de BillingCfg (provisoire)
+    credits: int
+    offert_a_l_inscription: bool = False
+
+
+class GainsCfg(BaseModel):
+    taux_conversion: float = 0.05  # argent pour 1 crédit de gains
+    seuil_retrait: int = 100  # en crédits
+    retention_jours: int = 14
+
+
+def _default_packs() -> list[PackCfg]:
+    return [
+        PackCfg(id="hobbyist", nom="Hobbyist", prix=0, credits=50, offert_a_l_inscription=True),
+        PackCfg(id="indie", nom="Indie Maker", prix=30, credits=400),
+        PackCfg(id="studio", nom="Professional Studio", prix=150, credits=2500),
+    ]
+
+
+class BillingCfg(BaseModel):
+    devise: str = "TND"
+    packs: list[PackCfg] = Field(default_factory=_default_packs)
+    analyse_par_minute: dict[str, int] = Field(default_factory=lambda: {"subtitles": 3, "culture": 2, "foley": 2})
+    frais_export: int = 5
+    prix_max_son: int = 1000
+    commission: float = 0.10
+    commission_consentement: float = 0.05
+    gains: GainsCfg = Field(default_factory=GainsCfg)
+
+    @model_validator(mode="after")
+    def _check_coherence(self) -> BillingCfg:
+        offerts = [p for p in self.packs if p.offert_a_l_inscription]
+        if len(offerts) != 1:
+            raise ValueError(
+                f"Il faut exactement un pack offert à l'inscription (trouvé : {len(offerts)}) "
+                "dans config/settings.yaml (section billing.packs)."
+            )
+        payants = [p for p in self.packs if p.prix > 0 and p.credits > 0]
+        if payants:
+            moins_cher = min(p.prix / p.credits for p in payants)
+            if self.gains.taux_conversion >= moins_cher:
+                raise ValueError(
+                    f"Le taux de conversion des gains ({self.gains.taux_conversion}) doit être strictement "
+                    f"inférieur au prix du crédit le moins cher ({moins_cher:g}) "
+                    "dans config/settings.yaml (section billing.gains)."
+                )
+        return self
+
+    def pack(self, pack_id: str) -> PackCfg | None:
+        return next((p for p in self.packs if p.id == pack_id), None)
+
+    @property
+    def signup_pack(self) -> PackCfg:
+        return next(p for p in self.packs if p.offert_a_l_inscription)
+
+
+class AuthCfg(BaseModel):
+    session_jours: int = 30
+    cookie_secure: bool = False
+
+
 class Settings(BaseModel):
     privacy: Privacy = Privacy()
     providers: Providers = Providers()
@@ -88,6 +152,8 @@ class Settings(BaseModel):
     culture: CultureCfg = CultureCfg()
     export: ExportCfg = ExportCfg()
     library: LibraryCfg = LibraryCfg()
+    billing: BillingCfg = Field(default_factory=BillingCfg)
+    auth: AuthCfg = AuthCfg()
 
     def model_name(self, provider: str, role: str) -> str:
         try:
