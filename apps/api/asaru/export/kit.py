@@ -17,9 +17,11 @@ from asaru.export.passport import IssuedLicence, build_passport, write_passport
 from asaru.export.subtitles import context_cues, line_cues, sme_cues, write_srt, write_vtt
 from asaru.modules.culture.glossary import load_glossary
 from asaru.modules.foley.library import load_library, sound_path
+from asaru.validation.links import PLACED
 
-KEPT = (Status.approuve, Status.reecrit)
+KEPT = PLACED  # the same statuses decide what is mixed (here) and what is charged (billing.export.placed_sounds)
 STAGING = "export.tmp"
+SET_ASIDE = "export.old"
 
 
 def staging_dir(repo: ProjectRepository, project_id: str) -> Path:
@@ -34,25 +36,51 @@ def staging_dir(repo: ProjectRepository, project_id: str) -> Path:
 def export_project(project_id: str, settings: Settings, repo: ProjectRepository, echo=print) -> dict:
     """Builds and publishes the kit without billing (pipeline tests); the API bills (asaru/api/routes.py)."""
     built = staging_dir(repo, project_id)
+    old = None
     try:
         info = build_kit(project_id, settings, repo, built, licences={}, cineaste=None)
+        old = set_aside_kit(repo, project_id)
     except BaseException:
+        restore_kit(repo, project_id, old)
         shutil.rmtree(built, ignore_errors=True)
         raise
     publish_kit(project_id, repo, built, info)
     return info
 
 
-def publish_kit(project_id: str, repo: ProjectRepository, built: Path, info: dict) -> None:
-    """Replaces `export/` by the kit just built (no file of a previous kit survives), then marks it exported."""
+def set_aside_kit(repo: ProjectRepository, project_id: str) -> Path | None:
+    """Moves the current `export/` to `export.old`, so that publishing is a rename onto a free name.
+
+    This is the step that fails when a file of the kit is held open (download in progress, sync lock on
+    Windows): the API runs it before charging, so such a failure costs nothing. None if there was no kit."""
+    paths = repo.paths(project_id)
+    old = paths.root / SET_ASIDE
+    shutil.rmtree(old, ignore_errors=True)  # leftover of a crash
+    if old.exists():
+        raise OSError(f"Impossible de vider l'ancien kit mis de côté : {old}")
+    if not paths.export.exists():
+        return None
+    paths.export.rename(old)
+    return old
+
+
+def restore_kit(repo: ProjectRepository, project_id: str, old: Path | None) -> None:
+    """Puts the kit set aside back in place (the export was abandoned before being charged)."""
     export = repo.paths(project_id).export
-    if export.exists():
-        shutil.rmtree(export)  # Windows cannot rename onto an existing folder
-    built.rename(export)
+    if old is not None and old.exists() and not export.exists():
+        old.rename(export)
+
+
+def publish_kit(project_id: str, repo: ProjectRepository, built: Path, info: dict) -> None:
+    """Moves the kit just built to `export/` (set aside first, see `set_aside_kit`), marks the project exported,
+    then deletes the previous kit: no file of it survives."""
+    paths = repo.paths(project_id)
+    built.rename(paths.export)
     project = repo.load_project(project_id)
     project.export_duration_s = info["duree_s"]
     project.status = "exporte"
     repo.save_project(project)
+    shutil.rmtree(paths.root / SET_ASIDE, ignore_errors=True)
 
 
 def build_kit(project_id: str, settings: Settings, repo: ProjectRepository, out_dir: Path,

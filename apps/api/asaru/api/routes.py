@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 import re
 import shutil
 import sqlite3
@@ -51,7 +52,7 @@ from asaru.core.db import database_for
 from asaru.core.pipeline import build_registry, create_project, resolve
 from asaru.core.schemas import Job, LibrarySound, Point, Project, SoundNote, utcnow
 from asaru.core.storage import ProjectRepository, read_json
-from asaru.export.kit import build_kit, publish_kit, staging_dir
+from asaru.export.kit import STAGING, build_kit, publish_kit, restore_kit, set_aside_kit, staging_dir
 from asaru.library.note import NoteRequest, NoteSuggestion, suggest_note
 from asaru.library.preview import tagged_preview
 from asaru.library.publish import (
@@ -70,6 +71,7 @@ from asaru.validation.links import SoundWithdrawnError, approve_all, decide, set
 
 # Every route here needs a session (401 otherwise); the public ones live in public_routes.py.
 router = APIRouter(prefix="/api", dependencies=[Depends(current_account)])
+log = logging.getLogger("asaru.api")
 
 PROJECT_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}$")
 SOUND_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,80}$")
@@ -525,9 +527,13 @@ def export(project_id: str, body: ExportIn, settings: SettingsDep, repo: RepoDep
             licences = plan_licences(quote, licences_for_project(con, project_id))
         _accept_export_quote(quote, body.total_accepte)
 
-        built = staging_dir(repo, project_id)
+        built = repo.paths(project_id).root / STAGING
+        old = None
         try:
+            staging_dir(repo, project_id)
             info = build_kit(project_id, settings, repo, built, licences, account.pseudonyme)
+            # The fallible filesystem step (a file of the current kit held open) happens before any charge.
+            old = set_aside_kit(repo, project_id)
             with db.connect(immediate=True) as con:
                 # The write lock is held: no price change can commit until this transaction ends.
                 again = _export_quote(con, project, account, settings, repo)
@@ -535,12 +541,32 @@ def export(project_id: str, body: ExportIn, settings: SettingsDep, repo: RepoDep
                         != quote.model_dump(exclude={"solde", "solde_apres", "suffisant"}):
                     raise QuoteChanged(again.model_dump())
                 charge_export(con, project, account.id, again, licences, settings.billing, utcnow())
-            # If this fails once charged, the fees and licences are recorded: exporting again costs nothing.
-            publish_kit(project_id, repo, built, info)
-        except BaseException:
-            shutil.rmtree(built, ignore_errors=True)
+        except BaseException as exc:
+            _abandon_export(repo, project_id, built, old)
+            if isinstance(exc, OSError):
+                log.error("Export de %s abandonné avant le paiement : %s", project_id, exc)
+                raise HTTPException(status.HTTP_500_INTERNAL_SERVER_ERROR,
+                                    "Les fichiers du kit n'ont pas pu être écrits (un fichier de l'export est "
+                                    "peut-être ouvert) : rien n'a été débité. Réessayez.") from exc
             raise
+        try:
+            # Paid from here on: the kit just built is never deleted. publish_kit renames it onto a free name.
+            publish_kit(project_id, repo, built, info)
+        except OSError as exc:
+            log.error("Export de %s payé mais non publié : %s", project_id, exc)
+            raise HTTPException(status.HTTP_500_INTERNAL_SERVER_ERROR,
+                                "L'export est payé, mais le kit n'a pas pu être enregistré : relancez l'export, "
+                                "il ne vous sera pas facturé de nouveau.") from exc
         return _export_out(repo.load_project(project_id), repo)
+
+
+def _abandon_export(repo: ProjectRepository, project_id: str, built: Path, old: Path | None) -> None:
+    """Nothing was charged: put the previous kit back and remove the staging folder."""
+    try:
+        restore_kit(repo, project_id, old)
+    except OSError as exc:  # the error being handled matters more; the kit set aside stays in export.old
+        log.error("Ancien kit de %s non remis en place : %s", project_id, exc)
+    shutil.rmtree(built, ignore_errors=True)
 
 
 def _accept_export_quote(quote: ExportQuote, total_accepte: int) -> None:

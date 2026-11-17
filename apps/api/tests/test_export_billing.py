@@ -239,6 +239,82 @@ def test_leftover_staging_folder_is_replaced(client, other, repo, wav, test_vide
     assert not stale.exists() and not (repo.paths(pid).export / "reste.txt").exists()
 
 
+def exported_then_new_sound(client, other, repo, wav, test_video):
+    """A first export paid (27), then Bilel's second sound (10 → 11) placed: the next export costs 11."""
+    pid, _ = priced_setup(client, other, wav, test_video)
+    assert export(client, pid).status_code == 200
+    second = publish(other, wav, titre="Marché du soir", prix="10", consentement_entrainement="false").json()["id"]
+    sons = [p for p in client.get(f"/api/projects/{pid}/points").json() if p["type"] == "son"]
+    place(client, pid, sons[1], second)
+    assert quote(client, pid)["total"] == 11
+    kit = (repo.paths(pid).export / "passport.json").read_text(encoding="utf-8")
+    return pid, second, kit
+
+
+def test_locked_previous_kit_fails_before_any_charge(client, other, settings, repo, wav, test_video, monkeypatch):
+    """A file of the current kit held open (Windows): moving it aside fails, before the payment."""
+    from pathlib import Path
+
+    pid, _, kit = exported_then_new_sound(client, other, repo, wav, test_video)
+    rename = Path.rename
+
+    def locked(self, target):
+        if self.name == "export":
+            raise PermissionError("fichier ouvert (test)")
+        return rename(self, target)
+
+    monkeypatch.setattr(Path, "rename", locked)
+    r = export(client, pid, 11)
+    monkeypatch.undo()
+    assert r.status_code == 500 and "rien n'a été débité" in r.json()["detail"]
+    assert credits(client) == 48 - 27
+    assert (repo.paths(pid).export / "passport.json").read_text(encoding="utf-8") == kit
+    root = repo.paths(pid).root
+    assert not (root / "export.tmp").exists() and not (root / "export.old").exists()
+    assert len(rows(settings, "SELECT id FROM licences WHERE project_id = ?", pid)) == 1
+
+
+def test_refused_charge_puts_the_previous_kit_back(client, other, settings, repo, wav, test_video, monkeypatch):
+    import asaru.api.routes as routes
+    from asaru.library.publish import set_price
+
+    pid, second, kit = exported_then_new_sound(client, other, repo, wav, test_video)
+    real, creator = routes.build_kit, account_id(other)
+
+    def build_then_reprice(*args, **kwargs):
+        info = real(*args, **kwargs)
+        set_price(second, 30, settings, creator)
+        return info
+
+    monkeypatch.setattr(routes, "build_kit", build_then_reprice)
+    r = export(client, pid, 11)
+    assert r.status_code == 409 and r.json()["devis"]["total"] == 33
+    assert credits(client) == 48 - 27
+    assert (repo.paths(pid).export / "passport.json").read_text(encoding="utf-8") == kit
+    root = repo.paths(pid).root
+    assert not (root / "export.tmp").exists() and not (root / "export.old").exists()
+    assert client.get(f"/api/projects/{pid}/export").status_code == 200
+
+
+def test_publish_failure_after_charge_lets_a_free_reexport(client, other, repo, wav, test_video, monkeypatch):
+    import asaru.api.routes as routes
+
+    pid, _ = priced_setup(client, other, wav, test_video)
+
+    def broken_publish(*_args, **_kwargs):
+        raise OSError("disque plein (test)")
+
+    monkeypatch.setattr(routes, "publish_kit", broken_publish)
+    r = export(client, pid, 27)
+    monkeypatch.undo()
+    assert r.status_code == 500 and "payé" in r.json()["detail"] and "relancez" in r.json()["detail"]
+    assert credits(client) == 48 - 27
+    assert (repo.paths(pid).root / "export.tmp").is_dir()  # the paid kit is never deleted by the failure
+    assert quote(client, pid)["total"] == 0
+    assert export(client, pid, 0).status_code == 200
+    assert credits(client) == 48 - 27
+
+
 def test_own_and_team_sounds_are_free_but_licensed(client, settings, wav, test_video):
     mine = publish(client, wav, prix="20", consentement_entrainement="false").json()["id"]
     pid, sons = foley_project(client, test_video)
