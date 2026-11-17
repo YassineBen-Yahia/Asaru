@@ -6,16 +6,7 @@ ASARU prépare une œuvre pour des publics étrangers **sans la modifier**. L'IA
 
 - **L'œuvre est intouchable.** Le flux vidéo est copié tel quel (`-c:v copy`), ce que les tests vérifient par empreinte MD5. Les sous-titres sont des pistes activables, jamais incrustées.
 - **La réalisatrice choisit.** Elle sélectionne les modules et rien n'est imposé. Avec `--modules subtitles,culture`, aucun traitement sonore n'a lieu et la bande sonore d'origine est conservée.
-- **Chaque point a un responsable humain** selon son métier :
-
-  | Type de point | Rôle |
-  |---|---|
-  | `sens` | réalisatrice |
-  | `son` | ingénieur·e son |
-  | `langue` | sous-titreuse |
-  | `acces` | relecteur·rice SME |
-
-  Une réécriture humaine remplace la proposition de l'IA mais la conserve dans `proposition_ia`, pour la traçabilité.
+- **Chaque point est tranché par l'utilisateur.** Il n'y a pas de rôles : la personne qui prépare le film décide de chaque son et de chaque note. Une réécriture humaine remplace la proposition de l'IA mais la conserve dans `proposition_ia`, pour la traçabilité.
 - **`--approve-all` n'est pas une validation.** Cette option sert la preuve technique. Le passeport l'affiche en avertissement.
 
 ## 2. Droits
@@ -38,12 +29,12 @@ ASARU prépare une œuvre pour des publics étrangers **sans la modifier**. L'IA
 - Le **glossaire tunisien** est rédigé par l'équipe. Chaque entrée reste `brouillon` tant qu'un membre tunisien ne l'a pas validée (`valide_par`), et le passeport affiche ce statut.
 - Les notes du LLM sont **ancrées dans le glossaire** quand une entrée existe. Les autres références qu'il repère sont marquées « hors glossaire, à vérifier ». Aucune note n'est présentée comme validée.
 - Les notes doivent rester sobres : ton neutre, sans exotisme ni jugement. Le prompt l'exige et la relecture humaine le vérifie.
-- Le public sourd ou malentendant fait partie des publics étrangers : les points `acces` (SME) sont des points de passage à part entière.
+- Le public sourd ou malentendant fait partie des publics étrangers : **tout son ajouté est accessible dès sa conception**. Un son ne peut pas entrer dans la bibliothèque sans son SME (`sme_fr`), qui rejoint la couche accessibilité dès que le son est placé ; l'utilisateur peut le décocher. Les sons déjà présents dans le film ne reçoivent pas de SME (hors périmètre pour l'instant).
 
 ## 5. Transparence
 
-- Chaque point porte `nature` (`ia` ou `humain`), `source_module`, `validator_role` et `status`. Les points nés d'une règle de lien portent `source_module: regle_de_lien` et `linked_to`.
-- `decisions.json` journalise chaque décision : rôle, horodatage, mode manuel ou en bloc.
+- Chaque point porte `nature` (`ia` ou `humain`), `source_module` et `status`. Les points nés d'une règle de lien portent `source_module: regle_de_lien` et `linked_to`.
+- `decisions.json` journalise chaque décision : horodatage, mode manuel ou en bloc.
 - Le passeport liste :
   - les modules choisis et ceux ajoutés, avec la raison ;
   - les modèles et fournisseurs utilisés ;

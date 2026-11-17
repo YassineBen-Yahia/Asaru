@@ -14,10 +14,10 @@ def utcnow() -> str:
 
 
 class PointType(str, Enum):
+    # Deux types seulement. La langue (sous-titres de tout le clip) et l'accès (SME porté par
+    # chaque son de la bibliothèque) sont traités autrement, jamais sous forme de points.
     son = "son"
-    langue = "langue"
     sens = "sens"
-    acces = "acces"
 
 
 class Status(str, Enum):
@@ -25,17 +25,6 @@ class Status(str, Enum):
     approuve = "approuve"
     reecrit = "reecrit"
     rejete = "rejete"
-
-
-ValidatorRole = Literal["realisatrice", "ingenieur_son", "sous_titreuse", "relecteur_sme"]
-
-# Rôle de validation associé à chaque type de point.
-DEFAULT_ROLE: dict[PointType, ValidatorRole] = {
-    PointType.langue: "sous_titreuse",
-    PointType.sens: "realisatrice",
-    PointType.son: "ingenieur_son",
-    PointType.acces: "relecteur_sme",
-}
 
 
 class Point(BaseModel):
@@ -47,19 +36,12 @@ class Point(BaseModel):
     risk: str  # what would be lost, in French
     proposal: dict  # type-specific, see the *Proposal models below
     nature: Literal["ia", "humain"]
-    validator_role: ValidatorRole
     status: Status = Status.a_valider
     linked_to: list[str] = []
     source_module: str
 
 
 # Schémas utilisés pour valider les propositions stockées dans Point.proposal.
-
-
-class LangueProposal(BaseModel):
-    darija: str
-    fr: str
-    confidence: float
 
 
 class SensProposal(BaseModel):
@@ -80,17 +62,13 @@ class SonProposal(BaseModel):
     candidates: list[SonCandidate]
     chosen: str | None
     gain_db: float
-
-
-class AccesProposal(BaseModel):
-    text_fr: str
+    # Le SME du son choisi est ajouté à la couche accessibilité ; l'utilisateur peut le décocher.
+    sme_actif: bool = True
 
 
 PROPOSAL_MODELS: dict[PointType, type[BaseModel]] = {
-    PointType.langue: LangueProposal,
     PointType.sens: SensProposal,
     PointType.son: SonProposal,
-    PointType.acces: AccesProposal,
 }
 
 
@@ -136,7 +114,6 @@ class Project(BaseModel):
 class Decision(BaseModel):
     point_id: str
     decision: Literal["approuve", "reecrit", "rejete"]
-    role: ValidatorRole
     at: str = Field(default_factory=utcnow)
     mode: Literal["manuel", "approve_all"] = "manuel"
 
@@ -155,7 +132,8 @@ class LibrarySound(BaseModel):
     # Cette valeur est réservée aux fixtures de test et ne peut pas désigner un enregistrement de la bibliothèque.
     nature: Literal["reel", "synthetique_test"] = "reel"
     voix_identifiables: bool | None = None
-    sme_fr: str | None = None
+    # Obligatoire : un son ne peut pas entrer dans la bibliothèque sans son sous-titre SME.
+    sme_fr: str = Field(min_length=1)
     glossary_ref: str | None = None
     source_url: str | None = None
 

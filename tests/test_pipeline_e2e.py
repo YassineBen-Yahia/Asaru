@@ -10,7 +10,7 @@ from asaru.core.schemas import PointType, Status
 from asaru.export.kit import export_project, subtitle_streams
 from asaru.modules.culture.glossary import load_glossary
 from asaru.modules.foley.library import load_library
-from asaru.validation.links import approve_all
+from asaru.validation.links import approve_all, set_sme
 
 from .conftest import needs_ffmpeg
 
@@ -34,9 +34,9 @@ def approve(settings, repo, pid):
 
 @needs_ffmpeg
 def test_full_pipeline_all_modules(settings, repo, test_video):
-    project = run_pipeline(test_video, ["subtitles", "culture", "foley", "sme"], settings, repo,
+    project = run_pipeline(test_video, ["subtitles", "culture", "foley"], settings, repo,
                            project_id="e2e", echo=lambda *_: None)
-    assert [j.status for j in project.jobs] == ["termine"] * 7
+    assert [j.status for j in project.jobs] == ["termine"] * 6
     paths = repo.paths("e2e")
     for f in ("project.json", "video.mp4", "audio.wav", "transcript.json",
               "subtitles_fr.json", "points.json", "sound_events.json"):
@@ -45,14 +45,12 @@ def test_full_pipeline_all_modules(settings, repo, test_video):
 
     points = repo.load_points("e2e")
     types = {p.type for p in points}
-    assert types == {PointType.langue, PointType.sens, PointType.son, PointType.acces}
-    langue = [p for p in points if p.type == PointType.langue]
-    assert langue and all(p.proposal["fr"] for p in langue)  # filled by subtitles
+    assert types == {PointType.sens, PointType.son}  # language and access are never points
     assert any(not p.proposal["in_glossary"] and p.risk == "hors glossaire, à vérifier"
                for p in points if p.type == PointType.sens)
 
     points, created = approve(settings, repo, "e2e")
-    assert {p.type for p in created} == {PointType.acces, PointType.sens}
+    assert {p.type for p in created} == {PointType.sens}
     assert all(p.status == Status.approuve for p in points)
 
     info = export_project("e2e", settings, repo)
@@ -81,16 +79,32 @@ def test_full_pipeline_all_modules(settings, repo, test_video):
 
     srt = (out / "fr_contexte.srt").read_text(encoding="utf-8")
     assert "<i>ℹ " in srt
+    # the SME layer carries the library SME of every placed sound
+    sme = (out / "sme.srt").read_text(encoding="utf-8")
+    assert "[Youyous au loin]" in sme and "[Brouhaha du souk]" in sme
+
+
+@needs_ffmpeg
+def test_unchecked_sme_is_left_out_of_the_accessibility_layer(settings, repo, test_video):
+    run_pipeline(test_video, ["foley"], settings, repo, project_id="off", echo=lambda *_: None)
+    points, _ = approve(settings, repo, "off")
+    youyous = next(p for p in points if p.type == PointType.son and p.proposal["chosen"] == "youyous")
+    set_sme(points, youyous.id, False)
+    repo.save_points("off", points)
+    info = export_project("off", settings, repo)
+    sme = (repo.paths("off").export / "sme.srt").read_text(encoding="utf-8")
+    assert "[Youyous au loin]" not in sme and "[Brouhaha du souk]" in sme
+    assert "mixé" in info["audio"]  # the sound itself is still placed
 
 
 @needs_ffmpeg
 def test_subtitles_culture_keeps_original_audio(settings, repo, test_video):
     project = run_pipeline(test_video, ["subtitles", "culture"], settings, repo,
                            project_id="sc", echo=lambda *_: None)
-    assert not {"sound_analysis", "foley", "sme"} & set(project.modules_resolved)
+    assert not {"sound_analysis", "foley"} & set(project.modules_resolved)
     assert not (repo.paths("sc").root / "sound_events.json").exists()
     points, _ = approve(settings, repo, "sc")
-    assert not [p for p in points if p.type in (PointType.son, PointType.acces)]
+    assert not [p for p in points if p.type == PointType.son]
     info = export_project("sc", settings, repo)
     mp4 = repo.paths("sc").export / info["video"]
     assert "d'origine conservée" in info["audio"]

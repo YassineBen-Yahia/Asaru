@@ -13,8 +13,6 @@ from asaru.core.storage import write_json
 
 TEMPLATES = Path(__file__).parent / "templates"
 
-ROLE_FR = {"realisatrice": "réalisatrice", "ingenieur_son": "ingénieur·e son",
-           "sous_titreuse": "sous-titreuse", "relecteur_sme": "relecteur·rice SME"}
 STATUS_FR = {"a_valider": "à valider", "approuve": "approuvé", "reecrit": "réécrit",
              "rejete": "rejeté"}
 
@@ -62,7 +60,7 @@ def build_passport(
             "par_statut": dict(Counter(p.status.value for p in points)),
             "detail": [{
                 "id": p.id, "type": p.type.value, "debut": p.start, "fin": p.end,
-                "nature": p.nature, "statut": p.status.value, "role_validateur": p.validator_role,
+                "nature": p.nature, "statut": p.status.value,
                 "valide_via": last_decision[p.id].mode if p.id in last_decision else None,
                 "module": p.source_module, "lie_a": p.linked_to,
             } for p in points],
@@ -84,8 +82,7 @@ def write_passport(passport: dict, out_dir: Path) -> tuple[Path, Path]:
     json_path = out_dir / "passport.json"
     write_json(json_path, passport)
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html", "j2"]))
-    html = env.get_template("passport.html.j2").render(p=passport, ROLE_FR=ROLE_FR,
-                                                       STATUS_FR=STATUS_FR)
+    html = env.get_template("passport.html.j2").render(p=passport, STATUS_FR=STATUS_FR)
     html_path = out_dir / "passport.html"
     html_path.write_text(html, encoding="utf-8")
     return json_path, html_path

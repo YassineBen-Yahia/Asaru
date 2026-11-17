@@ -23,8 +23,7 @@ def sens(pid, start, end, note="Une note courte."):
     return Point(id=pid, project_id="t", type=PointType.sens, start=start, end=end, risk="r",
                  proposal={"glossary_id": None, "term": "x", "note_short": note,
                            "note_long": "long", "in_glossary": False},
-                 nature="ia", validator_role="realisatrice", status=Status.approuve,
-                 source_module="culture")
+                 nature="ia", status=Status.approuve, source_module="culture")
 
 
 def test_timestamps():
@@ -94,10 +93,7 @@ def test_context_cues_never_overlap_dialogue_random():
 
 
 def test_sme_track_merges_dialogue_and_sounds():
-    acces = Point(id="pp_009", project_id="t", type=PointType.acces, start=0.5, end=1.0, risk="r",
-                  proposal={"text_fr": "[Youyous au loin]"}, nature="ia",
-                  validator_role="relecteur_sme", status=Status.approuve, source_module="sme")
-    cues = sme_cues([line(1, 0.0, 2.0)], [acces])
+    cues = sme_cues([line(1, 0.0, 2.0)], [(0.5, 1.0, "[Youyous au loin]")])
     assert [c.text for c in cues] == ["Bonjour", "[Youyous au loin]"]
 
 

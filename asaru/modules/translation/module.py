@@ -7,7 +7,7 @@ import textwrap
 from pydantic import BaseModel
 
 from asaru.core.config import SubtitlesCfg
-from asaru.core.schemas import Point, PointType, SubtitleLine
+from asaru.core.schemas import Point, SubtitleLine
 from asaru.modules.base import Context
 from asaru.modules.translation.prompts import SYSTEM
 
@@ -78,17 +78,4 @@ class SubtitlesModule:
         lines = normalize_lines(raw, cfg, ctx.duration)
         ctx.publish(self.name, {"lines": [ln.model_dump() for ln in lines]},
                     filename="subtitles_fr.json")
-
-        # Fill the French side of the `langue` points created by transcription.
-        updated = []
-        for pt in ctx.points:
-            if pt.type != PointType.langue:
-                continue
-            overlapping = [ln for ln in lines if ln.start < pt.end and ln.end > pt.start]
-            if not overlapping:
-                continue
-            proposal = dict(pt.proposal)
-            proposal["darija"] = " ".join(dict.fromkeys(ln.darija for ln in overlapping))
-            proposal["fr"] = " ".join(ln.fr.replace("\n", " ") for ln in overlapping)
-            updated.append(pt.model_copy(update={"proposal": proposal}))
-        return updated
+        return []

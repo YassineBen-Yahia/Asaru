@@ -26,7 +26,7 @@ class FoleyModule:
                 f"de l'atmosphère de la scène.",
                 {"query": ev.query, "candidates": candidates,
                  "chosen": candidates[0]["library_id"] if candidates else None,
-                 "gain_db": gain, "label": ev.label},
+                 "gain_db": gain, "label": ev.label, "sme_actif": True},
                 source_module=self.name,
             ))
         return points

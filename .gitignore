@@ -19,3 +19,6 @@ storage/
 # Audio : seuls les sons de la bibliothèque sont versionnés
 *.wav
 !data/library/sounds/*.wav
+
+# Claude
+.claude/

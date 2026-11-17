@@ -24,13 +24,13 @@ from asaru.core.storage import ProjectRepository
 from asaru.export.kit import export_project, subtitle_streams
 from asaru.modules.culture.glossary import load_glossary
 from asaru.modules.foley.library import load_library
-from asaru.validation.links import apply_link_rules, approve_all, decide
+from asaru.validation.links import apply_link_rules, approve_all, decide, set_sme
 
 
 def parse_args(argv=None):
     ap = argparse.ArgumentParser(description="ASARU : points de passage d'un film.")
     ap.add_argument("video", nargs="?", help="vidéo à analyser (crée un projet)")
-    ap.add_argument("--modules", default="subtitles,culture,foley,sme",
+    ap.add_argument("--modules", default="subtitles,culture,foley",
                     help=f"modules à appliquer, séparés par des virgules ({', '.join(SELECTABLE)})")
     ap.add_argument("--project", help="identifiant du projet (nouveau ou existant)")
     ap.add_argument("--approve-all", action="store_true",
@@ -38,7 +38,9 @@ def parse_args(argv=None):
     ap.add_argument("--approve", help="ids à approuver, ex. pp_001,pp_004")
     ap.add_argument("--reject", help="ids à rejeter")
     ap.add_argument("--rewrite", help="id à réécrire (avec --proposal)")
-    ap.add_argument("--proposal", help="JSON de la nouvelle proposition, ex. '{\"fr\": \"…\"}'")
+    ap.add_argument("--proposal", help="JSON de la nouvelle proposition, ex. '{\"note_short\": \"…\"}'")
+    ap.add_argument("--sme-off", help="ids de points son dont le SME est décoché (couche accessibilité)")
+    ap.add_argument("--sme-on", help="ids de points son dont le SME est recoché")
     ap.add_argument("--list", action="store_true", help="affiche les points du projet")
     ap.add_argument("--export", action="store_true", help="exporte le kit")
     ap.add_argument("--fake", action="store_true", help="fournisseurs ASR/LLM simulés (hors ligne)")
@@ -50,14 +52,13 @@ def parse_args(argv=None):
 def show_points(points) -> None:
     for p in points:
         summary = {
-            "langue": lambda q: f"{q['darija']}  →  {q['fr']}",
             "sens": lambda q: f"{q['term']} : {q['note_short']}",
-            "son": lambda q: f"{q.get('label', q['query'])} → {q['chosen']}",
-            "acces": lambda q: q["text_fr"],
+            "son": lambda q: f"{q.get('label', q['query'])} → {q['chosen']}"
+                             + ("" if q.get("sme_actif", True) else "  (SME décoché)"),
         }[p.type.value](p.proposal)
         link = f"  ⇠ {','.join(p.linked_to)}" if p.linked_to else ""
-        print(f"  {p.id}  {p.type.value:<6} {p.start:6.2f}–{p.end:6.2f} s  "
-              f"{p.status.value:<9} [{p.validator_role}]  {summary}{link}")
+        print(f"  {p.id}  {p.type.value:<4} {p.start:6.2f}–{p.end:6.2f} s  "
+              f"{p.status.value:<9}  {summary}{link}")
 
 
 def main(argv=None) -> int:
@@ -110,6 +111,12 @@ def main(argv=None) -> int:
             print(f"  + {p.id} ({p.type.value}) créé par règle de lien depuis {p.linked_to[0]}")
         print(f"{len(manual)} décision(s) enregistrée(s).")
         changed = True
+    for ids, active in ((args.sme_off, False), (args.sme_on, True)):
+        for pid_ in (ids or "").split(","):
+            if pid_.strip():
+                set_sme(points, pid_.strip(), active)
+                print(f"SME {'coché' if active else 'décoché'} pour {pid_.strip()}.")
+                changed = True
     if changed:
         repo.save_points(pid, points)
         project = repo.load_project(pid)

@@ -26,6 +26,6 @@ test-video:
 
 # Exemple complet hors ligne (fournisseurs simulés)
 run-example: test-video
-	$(BIN)/python scripts/run_pipeline.py samples/test5s.mp4 --modules subtitles,culture,foley,sme --fake --project exemple
+	$(BIN)/python scripts/run_pipeline.py samples/test5s.mp4 --modules subtitles,culture,foley --fake --project exemple
 	$(BIN)/python scripts/run_pipeline.py --project exemple --approve-all
 	$(BIN)/python scripts/run_pipeline.py --project exemple --export

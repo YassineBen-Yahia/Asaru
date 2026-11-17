@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from typing import Any, Protocol, runtime_checkable
 
 from asaru.core.config import Settings
-from asaru.core.schemas import DEFAULT_ROLE, Point, PointType, Project, validate_proposal
+from asaru.core.schemas import Point, PointType, Project, validate_proposal
 from asaru.core.storage import ProjectPaths
 
 
@@ -87,7 +87,6 @@ class Context:
             risk=risk,
             proposal=proposal,
             nature=nature,
-            validator_role=DEFAULT_ROLE[type],
             linked_to=linked_to or [],
             source_module=source_module,
         )

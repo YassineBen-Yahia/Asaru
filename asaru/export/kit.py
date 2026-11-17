@@ -14,7 +14,6 @@ from asaru.export.passport import build_passport, write_passport
 from asaru.export.subtitles import context_cues, line_cues, sme_cues, write_srt, write_vtt
 from asaru.modules.culture.glossary import load_glossary
 from asaru.modules.foley.library import load_library, sound_path
-from asaru.modules.translation.module import wrap_fr
 
 KEPT = (Status.approuve, Status.reecrit)
 
@@ -35,20 +34,14 @@ def export_project(project_id: str, settings: Settings, repo: ProjectRepository,
     if pending:
         warnings.append(f"{len(pending)} point(s) encore à valider : ignorés dans l'export.")
 
-    # --- dialogue lines (+ human rewrites of `langue` points) ----------------------------
+    # --- dialogue lines --------------------------------------------------------------------
     data = repo.load_artifact(project_id, "subtitles_fr.json")
     lines = [SubtitleLine.model_validate(d) for d in data["lines"]] if data else []
-    for p in kept:
-        if p.type == PointType.langue and p.status == Status.reecrit:
-            hit = [ln for ln in lines if ln.start < p.end and ln.end > p.start]
-            if len(hit) == 1:
-                hit[0].fr = "\n".join(wrap_fr(p.proposal["fr"], settings.subtitles.max_chars_per_line)[:2])
-            else:
-                warnings.append(f"{p.id} : réécriture non reportée ({len(hit)} lignes concernées).")
 
     # --- audio ---------------------------------------------------------------------------
     audio = None
     sounds_used = []
+    sme_layer: list[tuple[float, float, str]] = []  # SME of the sounds actually placed
     son_points = [p for p in kept if p.type == PointType.son]
     if "foley" not in project.modules_resolved:
         audio_desc = "bande sonore d'origine conservée (module foley non sélectionné)"
@@ -68,6 +61,8 @@ def export_project(project_id: str, settings: Settings, repo: ProjectRepository,
             placements.append(SoundPlacement(f, p.start, p.end,
                                              float(p.proposal.get("gain_db", -6.0))))
             sounds_used.append((rec, f"{p.id} à {p.start:.2f} s"))
+            if p.proposal.get("sme_actif", True):
+                sme_layer.append((p.start, p.end, rec.sme_fr))
         if placements:
             audio = mix(paths.video, placements, paths.work / "mix.m4a", project.duration_s or 0)
             audio_desc = f"bande d'origine + {len(placements)} son(s) mixé(s) au niveau d'origine"
@@ -81,10 +76,9 @@ def export_project(project_id: str, settings: Settings, repo: ProjectRepository,
         write_vtt(line_cues(lines), out / "fr.vtt")
         tracks.append((write_srt(line_cues(lines), out / "fr.srt"), "Français"))
         files += ["fr.srt", "fr.vtt"]
-    acces = [p for p in kept if p.type == PointType.acces]
-    if acces:
-        tracks.append((write_srt(sme_cues(lines, acces), out / "sme.srt"), "SME"))
-        write_vtt(sme_cues(lines, acces), out / "sme.vtt")
+    if sme_layer:
+        tracks.append((write_srt(sme_cues(lines, sme_layer), out / "sme.srt"), "SME"))
+        write_vtt(sme_cues(lines, sme_layer), out / "sme.vtt")
         files += ["sme.srt", "sme.vtt"]
     sens = [p for p in kept if p.type == PointType.sens]
     skipped: list[dict] = []

@@ -17,21 +17,20 @@ from asaru.modules.base import Context, Module
 
 log = logging.getLogger("asaru.pipeline")
 
-SELECTABLE = ["subtitles", "culture", "foley", "sme"]
+SELECTABLE = ["subtitles", "culture", "foley"]
 
 
 def build_registry() -> dict[str, Module]:
     from asaru.modules.culture.module import CultureModule
     from asaru.modules.foley.module import FoleyModule
     from asaru.modules.prepare.module import PrepareModule
-    from asaru.modules.sme.module import SmeModule
     from asaru.modules.sound.module import SoundAnalysisModule
     from asaru.modules.transcription.module import TranscriptionModule
     from asaru.modules.translation.module import SubtitlesModule
 
     modules: list[Module] = [
         PrepareModule(), TranscriptionModule(), SubtitlesModule(), CultureModule(),
-        SoundAnalysisModule(), FoleyModule(), SmeModule(),
+        SoundAnalysisModule(), FoleyModule(),
     ]
     return {m.name: m for m in modules}
 

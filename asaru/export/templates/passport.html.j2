@@ -56,13 +56,13 @@
 
 <h2>Points de passage ({{ p.points.total }})</h2>
 <table>
-  <tr><th>Id</th><th>Type</th><th>Temps</th><th>Nature</th><th>Statut</th><th>Rôle validateur</th><th>Module</th><th>Lié à</th></tr>
+  <tr><th>Id</th><th>Type</th><th>Temps</th><th>Nature</th><th>Statut</th><th>Module</th><th>Lié à</th></tr>
   {% for pt in p.points.detail %}
   <tr>
     <td>{{ pt.id }}</td><td>{{ pt.type }}</td><td>{{ "%.2f"|format(pt.debut) }}–{{ "%.2f"|format(pt.fin) }} s</td>
     <td>{{ "IA" if pt.nature == "ia" else "humain" }}</td>
     <td>{{ STATUS_FR[pt.statut] }}{% if pt.valide_via == "approve_all" %} <span class="warn">(en bloc)</span>{% endif %}</td>
-    <td>{{ ROLE_FR[pt.role_validateur] }}</td><td>{{ pt.module }}</td><td>{{ pt.lie_a|join(", ") }}</td>
+    <td>{{ pt.module }}</td><td>{{ pt.lie_a|join(", ") }}</td>
   </tr>
   {% endfor %}
 </table>

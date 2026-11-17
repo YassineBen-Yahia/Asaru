@@ -52,9 +52,10 @@ def line_cues(lines: list[SubtitleLine]) -> list[Cue]:
     return [Cue(to_ms(ln.start), to_ms(ln.end), ln.fr) for ln in sorted(lines, key=lambda x: x.start)]
 
 
-def sme_cues(lines: list[SubtitleLine], acces: list[Point]) -> list[Cue]:
-    """SME track = dialogue (if any) + sound descriptions, sorted by time."""
-    cues = line_cues(lines) + [Cue(to_ms(p.start), to_ms(p.end), p.proposal["text_fr"]) for p in acces]
+def sme_cues(lines: list[SubtitleLine], sounds: list[tuple[float, float, str]]) -> list[Cue]:
+    """SME track = dialogue (if any) + the SME text of each placed sound, sorted by time.
+    `sounds` is [(start_s, end_s, sme_text)]."""
+    cues = line_cues(lines) + [Cue(to_ms(s), to_ms(e), text) for s, e, text in sounds]
     return sorted(cues, key=lambda c: (c.start_ms, c.end_ms))
 
 

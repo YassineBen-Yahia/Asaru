@@ -1,8 +1,9 @@
 """Décisions de validation et règles de liaison entre points.
 
-Un point `son` approuvé ou réécrit crée un point `acces` si le son choisi
-fournit un texte SME, puis un point `sens` s'il référence le glossaire. Les
-règles sont idempotentes et ne s'appliquent jamais aux points rejetés.
+Un point `son` approuvé ou réécrit crée un point `sens` lié si le son choisi
+référence le glossaire. Son SME n'est pas un point : il vient de la fiche du son
+et rejoint la couche accessibilité à l'export (voir `set_sme`). Les règles sont
+idempotentes et ne s'appliquent jamais aux points rejetés.
 """
 
 from __future__ import annotations
@@ -11,7 +12,6 @@ from collections.abc import Callable
 from typing import Literal
 
 from asaru.core.schemas import (
-    DEFAULT_ROLE,
     Decision,
     GlossaryEntry,
     LibrarySound,
@@ -52,7 +52,19 @@ def decide(points: list[Point], point_id: str, decision: DecisionKind,
         pt.status = Status.approuve
     else:
         pt.status = Status.rejete
-    return Decision(point_id=pt.id, decision=decision, role=pt.validator_role, mode=mode)
+    return Decision(point_id=pt.id, decision=decision, mode=mode)
+
+
+def set_sme(points: list[Point], point_id: str, active: bool) -> Point:
+    """Coche ou décoche le SME d'un son placé (couche accessibilité). Ce n'est pas une décision
+    sur le point : son statut ne change pas."""
+    pt = next((p for p in points if p.id == point_id), None)
+    if pt is None:
+        raise KeyError(f"Point introuvable : {point_id}")
+    if pt.type != PointType.son:
+        raise ValueError(f"{point_id} n'est pas un point son : il n'a pas de SME.")
+    pt.proposal["sme_actif"] = active
+    return pt
 
 
 def _has_link(points: list[Point], son_id: str, kind: PointType) -> bool:
@@ -69,23 +81,8 @@ def apply_link_rules(points: list[Point], library: dict[str, LibrarySound],
         if son.status not in (Status.approuve, Status.reecrit):
             continue
         record = library.get(son.proposal.get("chosen") or "")
-        if record is None or not record.sme_fr:
+        if record is None:
             continue
-
-        if not _has_link(points, son.id, PointType.acces):
-            acces = Point(
-                id=next_id(), project_id=son.project_id, type=PointType.acces,
-                start=son.start, end=son.end,
-                risk=f"Le son ajouté ({record.titre}) doit être décrit pour les spectateurs "
-                     f"sourds ou malentendants.",
-                proposal={"text_fr": record.sme_fr, "library_id": record.id},
-                # Proposition créée par une règle : elle reste à valider.
-                nature="ia", validator_role=DEFAULT_ROLE[PointType.acces],
-                linked_to=[son.id], source_module=LINK_MODULE,
-            )
-            points.append(acces)
-            created.append(acces)
-            son.linked_to.append(acces.id)
 
         entry = glossary.get(record.glossary_ref or "")
         if entry is not None and not _has_link(points, son.id, PointType.sens):
@@ -97,8 +94,8 @@ def apply_link_rules(points: list[Point], library: dict[str, LibrarySound],
                           "note_short": entry.note_courte, "note_long": entry.note_longue,
                           "in_glossary": True, "note_source": "glossaire",
                           "glossary_statut": entry.statut},
-                nature="ia", validator_role=DEFAULT_ROLE[PointType.sens],
-                linked_to=[son.id], source_module=LINK_MODULE,
+                # Proposition créée par une règle : elle reste à valider.
+                nature="ia", linked_to=[son.id], source_module=LINK_MODULE,
             )
             points.append(sens)
             created.append(sens)

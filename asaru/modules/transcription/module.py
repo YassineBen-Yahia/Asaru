@@ -1,21 +1,11 @@
-"""transcription: ASR adapter on the prepared WAV; low-confidence segments -> `langue` points."""
+"""transcription: ASR adapter on the prepared WAV. Produces the transcript, never points:
+the language is handled globally by the subtitles, which the user reviews line by line."""
 
 from __future__ import annotations
 
-import math
-
 from asaru.core import media
-from asaru.core.schemas import Point, PointType, TranscriptSegment
+from asaru.core.schemas import Point, TranscriptSegment
 from asaru.modules.base import Context
-
-RISK = ("Transcription incertaine : la réplique en darija risque d'être mal transcrite, "
-        "donc mal traduite pour le public étranger.")
-
-
-def confidence(seg: TranscriptSegment) -> float:
-    if seg.avg_logprob is None:
-        return 1.0
-    return round(min(1.0, math.exp(seg.avg_logprob)), 3)
 
 
 class TranscriptionModule:
@@ -56,12 +46,4 @@ class TranscriptionModule:
             "language": cfg.language,
             "segments": [s.model_dump() for s in segments],
         }, filename="transcript.json")
-
-        return [
-            ctx.make_point(
-                PointType.langue, s.start, s.end, RISK,
-                {"darija": s.text, "fr": "", "confidence": confidence(s)},
-                source_module=self.name,
-            )
-            for s in segments if s.low_confidence
-        ]
+        return []

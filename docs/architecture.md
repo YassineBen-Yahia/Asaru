@@ -8,7 +8,7 @@ ASARU est un seul paquet Python (`asaru/`), lancé en ligne de commande. Il n'y 
 flowchart TD
     CLI[scripts/run_pipeline.py] --> PIPE[core/pipeline.py<br/>registre + résolution + exécution]
     PIPE --> CTX[Context<br/>chemins, config, sorties, clients, journal]
-    CTX --> M1[prepare] & M2[transcription] & M3[subtitles] & M4[culture] & M5[sound_analysis] & M6[foley] & M7[sme]
+    CTX --> M1[prepare] & M2[transcription] & M3[subtitles] & M4[culture] & M5[sound_analysis] & M6[foley]
     M2 -. ASR .-> ASR[core/asr.py<br/>GroqWhisper · bouchons · Fake]
     M3 & M4 -. LLM .-> LLM[core/llm.py<br/>GroqLLM · OllamaLLM · Fake]
     ASR & LLM --> CACHE[(cache disque<br/>par hash d'entrée)]
@@ -23,8 +23,9 @@ flowchart TD
 
 Toute modification du contrat demande l'accord de l'équipe.
 
-- `Point` : `id`, `project_id`, `type` (`son` / `langue` / `sens` / `acces`), `start`, `end`, `risk`, `proposal`, `nature` (`ia` / `humain`), `validator_role`, `status`, `linked_to`, `source_module`.
-- Les formes de `proposal` sont décrites par `LangueProposal`, `SensProposal`, `SonProposal` et `AccesProposal`. Elles sont validées à la création du point. Les clés supplémentaires sont conservées : `label`, `note_source`, `proposition_ia` après une réécriture.
+- `Point` : `id`, `project_id`, `type` (`son` / `sens`, deux types seulement), `start`, `end`, `risk`, `proposal`, `nature` (`ia` / `humain`), `status`, `linked_to`, `source_module`. Il n'y a pas de rôle de validation : l'utilisateur tranche tout.
+- Les formes de `proposal` sont décrites par `SensProposal` et `SonProposal`. Elles sont validées à la création du point. Les clés supplémentaires sont conservées : `label`, `note_source`, `proposition_ia` après une réécriture. `SonProposal.sme_actif` (vrai par défaut) indique si le SME du son choisi rejoint la couche accessibilité.
+- La langue et l'accès ne sont pas des points. Les sous-titres couvrent tout le clip (`subtitles_fr.json`) ; le SME est un champ **obligatoire** de chaque son de la bibliothèque (`LibrarySound.sme_fr`).
 - `Project`, `Job`, `Decision`, `LibrarySound`, `GlossaryEntry`, plus les artefacts intermédiaires `TranscriptSegment`, `SubtitleLine` et `SoundEvent`.
 
 ## Protocole de module (`asaru/modules/base.py`)
@@ -40,14 +41,14 @@ Un module :
 
 - ne touche ni à la CLI ni au stockage ;
 - renvoie des points et publie ses artefacts avec `ctx.publish(nom, données, fichier)` ;
-- crée ses points avec `ctx.make_point(...)`, qui attribue l'identifiant et le rôle validateur et valide la proposition ;
-- peut renvoyer une version mise à jour d'un point existant (même `id`) : `subtitles` remplit ainsi la partie française des points `langue`.
+- crée ses points avec `ctx.make_point(...)`, qui attribue l'identifiant et valide la proposition ;
+- peut renvoyer une version mise à jour d'un point existant (même `id`), que le pipeline remplace.
 
 Les clients ASR et LLM sont créés **à la demande** : un projet `--modules foley` n'a besoin d'aucune clé.
 
 ## Résolution des dépendances
 
-`resolve()` parcourt les modules choisis dans un ordre canonique (`subtitles`, `culture`, `foley`, `sme`). Elle ajoute leurs prérequis en profondeur et renvoie :
+`resolve()` parcourt les modules choisis dans un ordre canonique (`subtitles`, `culture`, `foley`). Elle ajoute leurs prérequis en profondeur et renvoie :
 
 - l'ordre d'exécution ;
 - la liste des modules ajoutés, avec le module qui les a demandés.
@@ -66,7 +67,7 @@ storage/projects/<id>/
   subtitles_fr.json   # lignes de sous-titres darija + français
   sound_events.json   # (simulé) événements sonores
   points.json         # points de passage
-  decisions.json      # journal des décisions humaines (rôle, horodatage, mode)
+  decisions.json      # journal des décisions humaines (horodatage, mode)
   cache/              # réponses API par hash d'entrée
   export/             # le kit
 ```
@@ -89,7 +90,8 @@ storage/projects/<id>/
 `validation/links.py` contient :
 
 - `decide()` : approuver, réécrire ou rejeter. Une réécriture garde la proposition de l'IA dans `proposition_ia` et passe `nature` à `humain`.
-- `apply_link_rules()`, idempotente : un `son` approuvé ou réécrit dont l'enregistrement a `sme_fr` crée un point `acces` lié ; si l'enregistrement a aussi `glossary_ref`, un point `sens` est créé en plus. Les deux restent `a_valider`.
+- `apply_link_rules()`, idempotente : un `son` approuvé ou réécrit dont l'enregistrement a `glossary_ref` crée un point `sens` lié, qui reste `a_valider`.
+- `set_sme()` : coche ou décoche le SME d'un son placé (`sme_actif`), sans changer le statut du point.
 - `approve_all()` : preuve uniquement. Elle boucle jusqu'à ce qu'aucun nouveau point ne soit créé.
 
 ## Export
@@ -97,6 +99,6 @@ storage/projects/<id>/
 | Étape | Comportement |
 |---|---|
 | Mixage | Seulement si `foley` a tourné. Pour chaque son : `atrim` à la durée du point, fondu de sortie, gain, `adelay`. Puis `amix` avec `normalize=0` et `duration=first`, pour que la piste d'origine garde son niveau. |
-| Sous-titres | `fr.srt` et `fr.vtt` ; `sme.srt` (dialogue + descriptions sonores) ; `fr_contexte.srt`. Dans ce dernier, chaque note `<i>ℹ …</i>` commence à la fin de la réplique, dure 3,5 s, s'arrête avant la réplique suivante et est omise s'il reste moins de 1 s. |
+| Sous-titres | `fr.srt` et `fr.vtt` ; `sme.srt` (dialogue + SME de chaque son réellement mixé dont `sme_actif` est vrai ; absent si aucun) ; `fr_contexte.srt`. Dans ce dernier, chaque note `<i>ℹ …</i>` commence à la fin de la réplique, dure 3,5 s, s'arrête avant la réplique suivante et est omise s'il reste moins de 1 s. |
 | MP4 | `-c:v copy` (jamais de ré-encodage). Pistes `mov_text` titrées « Français », « SME », « Français + contexte », langue `fre`. |
-| Passeport | `passport.json` et `passport.html` (Jinja2) : modules, IA ou humain, rôles, modèles, mode cloud, local ou simulé, sons, glossaire, temps mesurés, avertissements. |
+| Passeport | `passport.json` et `passport.html` (Jinja2) : modules, IA ou humain, modèles, mode cloud, local ou simulé, sons, glossaire, temps mesurés, avertissements. |
