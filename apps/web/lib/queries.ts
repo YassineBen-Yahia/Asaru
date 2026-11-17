@@ -2,13 +2,24 @@
 
 import { useEffect } from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 
-import { api, urls, type Decision, type LibrarySound, type NoteRequest, type Point, type ProjectOut } from "@/lib/api"
+import {
+  api,
+  urls,
+  type Decision,
+  type LibrarySound,
+  type Me,
+  type NoteRequest,
+  type Point,
+  type ProjectOut,
+} from "@/lib/api"
 import { isAnalysing } from "@/lib/labels"
 
 export const keys = {
   system: ["system"] as const,
+  me: ["me"] as const,
   library: ["library"] as const,
   sound: (id: string) => ["library", id] as const,
   projects: ["projects"] as const,
@@ -21,6 +32,40 @@ export const keys = {
 
 export const useSystem = () =>
   useQuery({ queryKey: keys.system, queryFn: api.system, staleTime: 60_000, retry: 1 })
+
+/** The signed-in account with its balances; a 401 here sends the user to the sign-in page (providers.tsx). */
+export const useMe = () => useQuery({ queryKey: keys.me, queryFn: api.me, staleTime: 30_000 })
+
+/** Only follow a `suite` parameter that stays on this site. */
+export function safeNext(suite: string | null | undefined): string {
+  return suite && suite.startsWith("/") && !suite.startsWith("//") ? suite : "/projets"
+}
+
+function useSessionMutation<V>(call: (input: V) => Promise<Me>) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: call,
+    onSuccess: (me) => {
+      qc.clear() // another account's data never lingers in the cache
+      qc.setQueryData(keys.me, me)
+    },
+  })
+}
+
+export const useLogin = () => useSessionMutation(api.login)
+export const useRegister = () => useSessionMutation(api.register)
+
+export function useLogout() {
+  const qc = useQueryClient()
+  const router = useRouter()
+  return useMutation({
+    mutationFn: api.logout,
+    onSettled: () => {
+      qc.clear()
+      router.replace("/connexion")
+    },
+  })
+}
 
 export const useLibrary = () => useQuery({ queryKey: keys.library, queryFn: api.library, staleTime: 60_000 })
 
@@ -69,7 +114,7 @@ export function useProjectEvents(id: string, status: ProjectOut["project"]["stat
 
   useEffect(() => {
     if (!live) return
-    const source = new EventSource(urls.events(id))
+    const source = new EventSource(urls.events(id), { withCredentials: true })
     source.addEventListener("project", (e) => {
       const snapshot = JSON.parse((e as MessageEvent).data) as ProjectOut
       qc.setQueryData(keys.project(id), snapshot)
@@ -145,9 +190,11 @@ export function useApproveAll(projectId: string) {
 export function useRunExport(projectId: string) {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: () => api.runExport(projectId),
+    // The total sent is the one the API will recompute: it answers 409 if a price changed meanwhile.
+    mutationFn: async () => api.runExport(projectId, (await api.exportQuote(projectId)).total),
     onSuccess: (out) => {
       qc.setQueryData(keys.export(projectId), out)
+      qc.invalidateQueries({ queryKey: keys.me })
       qc.invalidateQueries({ queryKey: keys.project(projectId) })
       qc.invalidateQueries({ queryKey: keys.passport(projectId) })
       qc.invalidateQueries({ queryKey: keys.projects })
@@ -160,9 +207,16 @@ export function useRunExport(projectId: string) {
 export function useRetryAnalysis(projectId: string) {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: () => api.retryAnalysis(projectId),
+    mutationFn: async () => {
+      const { project } = await api.project(projectId)
+      const { quote } = await api.analysisQuote(project.duration_s ?? 0, project.modules_selected)
+      return api.retryAnalysis(projectId, quote.total)
+    },
     // The new status ("cree") switches the page back to live progress and reopens the SSE stream.
-    onSuccess: (out) => qc.setQueryData(keys.project(projectId), out),
+    onSuccess: (out) => {
+      qc.setQueryData(keys.project(projectId), out)
+      qc.invalidateQueries({ queryKey: keys.me })
+    },
     onError: (e) => toast.error(e.message),
   })
 }

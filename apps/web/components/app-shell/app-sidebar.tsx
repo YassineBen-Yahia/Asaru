@@ -2,8 +2,9 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { AudioLinesIcon, FilmIcon, PlusIcon, UploadIcon } from "lucide-react"
+import { AudioLinesIcon, CoinsIcon, FilmIcon, PlusIcon, TrendingUpIcon, UploadIcon } from "lucide-react"
 
+import { AccountMenu } from "@/components/app-shell/account-menu"
 import { Logo, LogoMark } from "@/components/brand/logo"
 import { SystemStatus } from "@/components/app-shell/system-status"
 import { ThemeMenu } from "@/components/app-shell/theme-menu"
@@ -22,13 +23,15 @@ import {
 } from "@/components/ui/sidebar"
 import { ProjectStatusDot } from "@/components/projects/project-status"
 import { Skeleton } from "@/components/ui/skeleton"
-import { useProjects } from "@/lib/queries"
+import { formatCredits } from "@/lib/labels"
+import { useMe, useProjects } from "@/lib/queries"
 
 const RECENT_COUNT = 6
 
 export function AppSidebar() {
   const pathname = usePathname()
   const projects = useProjects()
+  const me = useMe().data
   const recent = projects.data?.slice(0, RECENT_COUNT) ?? []
 
   return (
@@ -89,6 +92,42 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
+        <SidebarGroup>
+          <SidebarGroupLabel>Mon compte</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  asChild
+                  isActive={pathname === "/credits"}
+                  tooltip={me ? `Crédits : ${formatCredits(me.credits)}` : "Crédits"}
+                >
+                  <Link href="/credits">
+                    <CoinsIcon />
+                    <span>Crédits</span>
+                    {me && <span className="tabular ml-auto text-xs text-muted-foreground">{me.credits}</span>}
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  asChild
+                  isActive={pathname === "/gains"}
+                  tooltip={me ? `Gains : ${formatCredits(me.gains_disponibles)} disponibles` : "Gains"}
+                >
+                  <Link href="/gains">
+                    <TrendingUpIcon />
+                    <span>Mes gains</span>
+                    {me && me.gains_disponibles + me.gains_en_attente > 0 && (
+                      <span className="tabular ml-auto text-xs text-muted-foreground">{me.gains_disponibles}</span>
+                    )}
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
         <SidebarGroup className="group-data-[collapsible=icon]:hidden">
           <SidebarGroupLabel>Récents</SidebarGroupLabel>
           <SidebarGroupContent>
@@ -125,6 +164,7 @@ export function AppSidebar() {
       <SidebarFooter>
         <SystemStatus />
         <ThemeMenu />
+        <AccountMenu />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

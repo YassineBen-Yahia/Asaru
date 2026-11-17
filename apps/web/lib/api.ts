@@ -43,6 +43,7 @@ export interface Project {
   cloud_allowed: boolean
   status: ProjectStatus
   export_duration_s: number | null
+  owner_id: string | null
 }
 
 export interface ProjectStats {
@@ -131,6 +132,13 @@ export interface SoundNote {
   modele: string | null
 }
 
+/** What a sound costs the buyer: the creator's share, the commission and the total (whole credits). */
+export interface SoundPrice {
+  createur: number
+  commission: number
+  total: number
+}
+
 export interface LibrarySound {
   id: string
   fichier: string
@@ -155,7 +163,12 @@ export interface LibrarySound {
   statut: SoundStatus
   publie_le: string | null
   retire_le: string | null
+  /** The creator's price in credits (0 = free); `prix_detail` is what the buyer pays. */
+  prix: number
   file_available: boolean
+  prix_detail: SoundPrice
+  /** The signed-in account published it. The API never sends the owner's id. */
+  est_a_moi: boolean
 }
 
 export interface NoteRequest {
@@ -171,6 +184,121 @@ export interface NoteSuggestion {
   source: "glossaire" | "llm" | "aucune"
   glossary_statut: string | null
   avertissement: string | null
+}
+
+export interface Account {
+  id: string
+  email: string
+  pseudonyme: string
+  created_at: string
+}
+
+/** `GET /api/auth/moi` and the answer of sign-up, sign-in and pack purchase. */
+export interface Me {
+  account: Account
+  credits: number
+  gains_disponibles: number
+  gains_en_attente: number
+}
+
+export interface AnalysisQuote {
+  minutes: number
+  detail: Record<string, number>
+  total: number
+}
+
+export interface AnalysisQuoteOut {
+  quote: AnalysisQuote
+  solde: number
+  suffisant: boolean
+}
+
+export interface QuoteSound {
+  sound_id: string
+  titre: string
+  auteur: string | null
+  createur: number
+  commission: number
+  total: number
+  deja_licencie: boolean
+  est_a_moi: boolean
+  retire: boolean
+}
+
+export interface ExportQuote {
+  frais_export: number
+  sons: QuoteSound[]
+  total: number
+  solde: number
+  solde_apres: number
+  suffisant: boolean
+}
+
+export interface Pack {
+  id: string
+  nom: string
+  /** Provisional amount, in `devise`. */
+  prix: number
+  devise: string
+  credits: number
+  offert_a_l_inscription: boolean
+  prix_par_credit: number
+}
+
+export type LedgerWallet = "credits" | "gains"
+export type LedgerKind =
+  | "pack_offert"
+  | "achat_pack"
+  | "analyse"
+  | "remboursement_analyse"
+  | "export"
+  | "licence"
+  | "vente"
+  | "retrait"
+
+export interface LedgerEntry {
+  id: number
+  account_id: string
+  wallet: LedgerWallet
+  amount: number
+  kind: LedgerKind
+  project_id: string | null
+  sound_id: string | null
+  licence_id: string | null
+  pack_id: string | null
+  refunds: number | null
+  label: string
+  available_at: string | null
+  created_at: string
+}
+
+export interface Sale {
+  sound_id: string
+  titre: string
+  credits: number
+  le: string
+  disponible_le: string | null
+}
+
+export interface Withdrawal {
+  credits: number
+  /** Decimal as text, provisional. */
+  montant: string
+  devise: string
+  le: string
+  /** "simule": no transfer is made. */
+  statut: string
+}
+
+export interface Gains {
+  disponibles: number
+  en_attente: number
+  prochaine_disponibilite: string | null
+  seuil_retrait: number
+  taux_conversion: number
+  devise: string
+  ventes: Sale[]
+  retraits: Withdrawal[]
 }
 
 export interface ExportOut {
@@ -203,6 +331,7 @@ export interface ApproveAllOut {
 // Passport is a free-form document (export/passport.py); only the fields the UI reads are typed.
 export interface Passport {
   genere_le: string
+  projet: { id: string; titre: string; cineaste: string | null }
   modules: { selectionnes: string[]; executes: string[] }
   traitement: {
     mode: string
@@ -218,7 +347,10 @@ export interface Passport {
     titre: string
     nature: string
     auteur: string | null
-    licence: string | null
+    /** The project's licence for this sound (never a price); null when exported without billing. */
+    licence: { id: string; type: string; gratuite: boolean } | null
+    /** Team sounds only: the recording's own licence (CC0, team-recorded...). */
+    licence_origine?: string | null
     origine?: SoundOrigin
     consentement_entrainement?: string
     usage: string
@@ -229,7 +361,9 @@ export interface Passport {
 export class ApiError extends Error {
   constructor(
     message: string,
-    readonly status: number
+    readonly status: number,
+    /** On a 409 (cost or quote changed): the new quote, as the API sends it. */
+    readonly devis?: unknown
   ) {
     super(message)
     this.name = "ApiError"
@@ -238,16 +372,22 @@ export class ApiError extends Error {
 
 const OFFLINE_MESSAGE = "Le serveur Asaru ne répond pas. Vérifiez qu'il est lancé, puis réessayez."
 
-async function detail(res: Response): Promise<string> {
+/** The French message of an error body, `{detail}` (a string, or FastAPI's validation list of {loc, msg}). */
+function detailOf(body: unknown, status: number): string {
+  const d = (body as { detail?: unknown } | null)?.detail
+  if (typeof d === "string") return d
+  if (Array.isArray(d) && typeof d[0]?.msg === "string") return d[0].msg
+  return `Erreur ${status}`
+}
+
+async function errorFrom(res: Response): Promise<ApiError> {
+  let body: unknown = null
   try {
-    const body = await res.json()
-    if (typeof body?.detail === "string") return body.detail
-    // FastAPI request validation: a list of {loc, msg}
-    if (Array.isArray(body?.detail) && body.detail[0]?.msg) return body.detail[0].msg
+    body = await res.json()
   } catch {
     // not JSON
   }
-  return `Erreur ${res.status}`
+  return new ApiError(detailOf(body, res.status), res.status, (body as { devis?: unknown } | null)?.devis)
 }
 
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -255,6 +395,7 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     res = await fetch(`${API_URL}${path}`, {
       ...init,
+      credentials: "include", // the session cookie (`asaru_session`) travels with every call
       headers: init?.body && !(init.body instanceof FormData)
         ? { "Content-Type": "application/json", ...init.headers }
         : init?.headers,
@@ -262,7 +403,7 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   } catch {
     throw new ApiError(OFFLINE_MESSAGE, 0)
   }
-  if (!res.ok) throw new ApiError(await detail(res), res.status)
+  if (!res.ok) throw await errorFrom(res)
   if (res.status === 204) return undefined as T
   return (await res.json()) as T
 }
@@ -271,6 +412,25 @@ const json = (body: unknown) => JSON.stringify(body)
 
 export const api = {
   system: () => request<SystemInfo>("/api/system"),
+  me: () => request<Me>("/api/auth/moi"),
+  register: (input: { email: string; password: string; pseudonyme: string }) =>
+    request<Me>("/api/auth/inscription", { method: "POST", body: json(input) }),
+  login: (input: { email: string; password: string }) =>
+    request<Me>("/api/auth/connexion", { method: "POST", body: json(input) }),
+  logout: () => request<void>("/api/auth/deconnexion", { method: "POST" }),
+  packs: () => request<Pack[]>("/api/packs"),
+  buyPack: (id: string) => request<Me>(`/api/packs/${encodeURIComponent(id)}/achat`, { method: "POST" }),
+  history: () => request<LedgerEntry[]>("/api/compte/historique"),
+  gains: () => request<Gains>("/api/compte/gains"),
+  withdrawGains: (credits: number) =>
+    request<Gains>("/api/compte/gains/retrait", { method: "POST", body: json({ credits }) }),
+  analysisQuote: (durationS: number, modules: ModuleId[]) => {
+    const q = new URLSearchParams({ duree_s: String(durationS) })
+    for (const m of modules) q.append("modules", m)
+    return request<AnalysisQuoteOut>(`/api/billing/devis-analyse?${q}`)
+  },
+  setSoundPrice: (id: string, prix: number) =>
+    request<LibrarySound>(`/api/library/${encodeURIComponent(id)}/prix`, { method: "PUT", body: json({ prix }) }),
   library: () => request<LibrarySound[]>("/api/library"),
   sound: (id: string) => request<LibrarySound>(`/api/library/${encodeURIComponent(id)}`),
   suggestNote: (req: NoteRequest) =>
@@ -282,7 +442,8 @@ export const api = {
   projects: () => request<ProjectOut[]>("/api/projects"),
   project: (id: string) => request<ProjectOut>(`/api/projects/${id}`),
   deleteProject: (id: string) => request<void>(`/api/projects/${id}`, { method: "DELETE" }),
-  retryAnalysis: (id: string) => request<ProjectOut>(`/api/projects/${id}/analyse`, { method: "POST" }),
+  retryAnalysis: (id: string, cout: number) =>
+    request<ProjectOut>(`/api/projects/${id}/analyse`, { method: "POST", body: json({ cout_accepte: cout }) }),
   points: (id: string) => request<Point[]>(`/api/projects/${id}/points`),
   subtitles: (id: string) => request<{ lines: SubtitleLine[] }>(`/api/projects/${id}/subtitles`),
   decide: (id: string, pointId: string, decision: Decision, proposal?: Record<string, unknown>) =>
@@ -294,12 +455,17 @@ export const api = {
     request<Point>(`/api/projects/${id}/points/${pointId}/sme`, { method: "PUT", body: json({ active }) }),
   approveAll: (id: string) => request<ApproveAllOut>(`/api/projects/${id}/approve-all`, { method: "POST" }),
   export: (id: string) => request<ExportOut>(`/api/projects/${id}/export`),
-  runExport: (id: string) => request<ExportOut>(`/api/projects/${id}/export`, { method: "POST" }),
+  exportQuote: (id: string) => request<ExportQuote>(`/api/projects/${id}/export/devis`),
+  runExport: (id: string, total: number) =>
+    request<ExportOut>(`/api/projects/${id}/export`, { method: "POST", body: json({ total_accepte: total }) }),
   passport: (id: string) => request<Passport>(`/api/projects/${id}/passport`),
 }
 
 export const urls = {
+  /** The tagged preview. */
   soundAudio: (id: string) => `${API_URL}/api/library/${encodeURIComponent(id)}/audio`,
+  /** The clean recording, for the sound's creator only. */
+  soundFile: (id: string) => `${API_URL}/api/library/${encodeURIComponent(id)}/fichier`,
   video: (id: string) => `${API_URL}/api/projects/${id}/video`,
   events: (id: string) => `${API_URL}/api/projects/${id}/events`,
   exportFile: (id: string, name: string) =>
@@ -311,6 +477,8 @@ export interface CreateProjectInput {
   title: string
   modules: ModuleId[]
   rightsDeclared: boolean
+  /** The analysis cost shown to the user, in credits; the API answers 409 if it changed. */
+  coutAccepte: number
 }
 
 /** Upload with progress (fetch has no upload progress), resolves with the created project. */
@@ -323,6 +491,7 @@ export function createProject(
   form.append("video", input.video)
   if (input.title.trim()) form.append("title", input.title.trim())
   form.append("rights_declared", String(input.rightsDeclared))
+  form.append("cout_accepte", String(input.coutAccepte))
   for (const m of input.modules) form.append("modules", m)
 
   return sendForm<ProjectOut>("/api/projects", form, onProgress, signal)
@@ -335,7 +504,6 @@ export interface PublishSoundInput {
   tags: string[]
   lieu: string
   contexte: string
-  auteur: string
   sme_fr: string
   voix_identifiables: boolean
   consentement_entrainement: boolean
@@ -351,7 +519,7 @@ export function publishSound(
 ): Promise<LibrarySound> {
   const form = new FormData()
   form.append("audio", input.audio)
-  for (const key of ["titre", "description", "lieu", "contexte", "auteur", "sme_fr"] as const) {
+  for (const key of ["titre", "description", "lieu", "contexte", "sme_fr"] as const) {
     form.append(key, input[key].trim())
   }
   for (const t of input.tags) form.append("tags", t)
@@ -367,14 +535,14 @@ function sendForm<T>(path: string, form: FormData, onProgress: (f: number) => vo
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest()
     xhr.open("POST", `${API_URL}${path}`)
+    xhr.withCredentials = true
     xhr.responseType = "json"
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable) onProgress(e.loaded / e.total)
     }
     xhr.onload = () => {
       if (xhr.status >= 200 && xhr.status < 300) return resolve(xhr.response as T)
-      const d = xhr.response?.detail
-      reject(new ApiError(typeof d === "string" ? d : `Erreur ${xhr.status}`, xhr.status))
+      reject(new ApiError(detailOf(xhr.response, xhr.status), xhr.status, xhr.response?.devis))
     }
     xhr.onerror = () => reject(new ApiError(OFFLINE_MESSAGE, 0))
     xhr.onabort = () => reject(new DOMException("Envoi annulé", "AbortError"))

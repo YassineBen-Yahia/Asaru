@@ -82,7 +82,13 @@ export function NewProjectView() {
     abort.current = new AbortController()
     try {
       const created = await createProject(
-        { video: file, title: title || file.name.replace(/\.[^.]+$/, ""), modules: [...selected], rightsDeclared: rights },
+        {
+          video: file,
+          title: title || file.name.replace(/\.[^.]+$/, ""),
+          modules: [...selected],
+          rightsDeclared: rights,
+          coutAccepte: 0, // replaced by the cost shown on the form (next change): the API answers 409 with the real one
+        },
         setProgress,
         abort.current.signal
       )

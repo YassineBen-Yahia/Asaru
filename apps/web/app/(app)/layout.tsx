@@ -1,5 +1,6 @@
 import { cookies } from "next/headers"
 
+import { AccountGuard } from "@/components/app-shell/account-guard"
 import { AppSidebar } from "@/components/app-shell/app-sidebar"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 
@@ -8,9 +9,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const defaultOpen = (await cookies()).get("sidebar_state")?.value !== "false"
 
   return (
-    <SidebarProvider defaultOpen={defaultOpen}>
-      <AppSidebar />
-      <SidebarInset className="h-svh min-w-0 overflow-hidden">{children}</SidebarInset>
-    </SidebarProvider>
+    <AccountGuard>
+      <SidebarProvider defaultOpen={defaultOpen}>
+        <AppSidebar />
+        <SidebarInset className="h-svh min-w-0 overflow-hidden">{children}</SidebarInset>
+      </SidebarProvider>
+    </AccountGuard>
   )
 }

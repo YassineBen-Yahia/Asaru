@@ -44,7 +44,6 @@ type FieldName =
   | "description"
   | "tags"
   | "lieu"
-  | "auteur"
   | "sme"
   | "note"
   | "voix"
@@ -74,7 +73,6 @@ export function PublishSoundView() {
   const [tagsText, setTagsText] = useState("")
   const [lieu, setLieu] = useState("")
   const [contexte, setContexte] = useState("")
-  const [auteur, setAuteur] = useState("")
   const [sme, setSme] = useState("")
   const [note, setNote] = useState<SoundNote | null>(null)
   const [noteUndecided, setNoteUndecided] = useState(false)
@@ -109,8 +107,6 @@ export function PublishSoundView() {
       found.tags =
         "Ajoutez au moins un mot-clé : ils servent à proposer le son."
     if (!lieu.trim()) found.lieu = "Indiquez où le son a été enregistré."
-    if (!auteur.trim())
-      found.auteur = "Indiquez le pseudonyme qui sera affiché."
     const sError = smeError(sme)
     if (sError) found.sme = sError
     if (noteUndecided)
@@ -144,7 +140,6 @@ export function PublishSoundView() {
           tags,
           lieu,
           contexte,
-          auteur,
           sme_fr: sme,
           voix_identifiables: voix === "oui",
           consentement_entrainement: consent === "oui",
@@ -291,19 +286,6 @@ export function PublishSoundView() {
                   onChange={setContexte}
                 />
               </div>
-              <TextField
-                id="auteur"
-                label="Votre pseudonyme public"
-                value={auteur}
-                max={80}
-                error={errors.auteur}
-                disabled={uploading}
-                description="Affiché sur la fiche, dans le passeport des films qui utilisent le son."
-                onChange={(v) => {
-                  setAuteur(v)
-                  clear("auteur")
-                }}
-              />
             </FieldGroup>
           </FieldSet>
 
