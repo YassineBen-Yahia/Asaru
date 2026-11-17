@@ -24,11 +24,13 @@ from asaru.api.models import (
     ExportFile,
     ExportOut,
     LibrarySoundOut,
+    PriceIn,
     ProjectOut,
     SmeIn,
     SubtitlesOut,
     project_out,
 )
+from asaru.billing.pricing import sound_price
 from asaru.core import media
 from asaru.core.config import Settings
 from asaru.core.pipeline import build_registry, create_project, resolve
@@ -37,9 +39,11 @@ from asaru.core.storage import ProjectRepository, read_json
 from asaru.export.kit import export_project
 from asaru.library.note import NoteRequest, NoteSuggestion, suggest_note
 from asaru.library.publish import (
+    NotOwner,
     PublishError,
     SoundSubmission,
     publish_sound,
+    set_price,
     withdraw_consent,
     withdraw_sound,
 )
@@ -91,8 +95,12 @@ def mark_edited(project: Project, repo: ProjectRepository) -> None:
 # --- sound library ----------------------------------------------------------------------------
 
 
-def sound_out(rec: LibrarySound, settings: Settings) -> LibrarySoundOut:
-    return LibrarySoundOut(**rec.model_dump(), file_available=sound_path(rec, settings).exists())
+def sound_out(rec: LibrarySound, settings: Settings, account: Account) -> LibrarySoundOut:
+    return LibrarySoundOut(
+        **rec.model_dump(), file_available=sound_path(rec, settings).exists(),
+        prix_detail=sound_price(rec, settings.billing),
+        est_a_moi=rec.owner_id is not None and rec.owner_id == account.id,
+    )
 
 
 def load_sound(sound_id: str, settings: Settings) -> LibrarySound:
@@ -103,21 +111,22 @@ def load_sound(sound_id: str, settings: Settings) -> LibrarySound:
 
 
 @router.get("/library", response_model=list[LibrarySoundOut])
-def library(settings: SettingsDep) -> list[LibrarySoundOut]:
+def library(settings: SettingsDep, account: AccountDep) -> list[LibrarySoundOut]:
     """Every sound, withdrawn ones included (with their status)."""
-    return [sound_out(rec, settings) for rec in load_library(settings).values()]
+    return [sound_out(rec, settings, account) for rec in load_library(settings).values()]
 
 
 @router.post("/library", response_model=LibrarySoundOut, status_code=status.HTTP_201_CREATED)
 def publish(
     settings: SettingsDep,
+    account: AccountDep,
     audio: Annotated[UploadFile, File(description="Enregistrement (WAV, MP3, FLAC, OGG, M4A)")],
     titre: Annotated[str, Form()] = "",
     description: Annotated[str, Form()] = "",
     tags: Annotated[list[str] | None, Form(description="Mots-clés (répétés ou séparés par des virgules)")] = None,
     lieu: Annotated[str, Form()] = "",
     contexte: Annotated[str | None, Form()] = None,
-    auteur: Annotated[str, Form(description="Pseudonyme public")] = "",
+    prix: Annotated[str | None, Form(description="Prix en crédits : 0 (gratuit) ou un entier")] = None,
     sme_fr: Annotated[str, Form(description="Sous-titre SME, entre crochets")] = "",
     voix_identifiables: Annotated[bool | None, Form()] = None,
     consentement_entrainement: Annotated[bool | None, Form()] = None,
@@ -130,7 +139,7 @@ def publish(
     except ValueError as exc:
         raise PublishError("La note culturelle est incomplète : terme et note courte sont obligatoires.") from exc
     sub = SoundSubmission(
-        titre=titre, description=description, lieu=lieu, contexte=contexte, auteur=auteur, sme_fr=sme_fr,
+        titre=titre, description=description, lieu=lieu, contexte=contexte, prix=prix, sme_fr=sme_fr,
         tags=[t for item in tags or [] for t in item.split(",")],
         voix_identifiables=voix_identifiables, consentement_entrainement=consentement_entrainement,
         garanties=garanties or [], note=decided,
@@ -142,10 +151,10 @@ def publish(
     try:
         with tmp.open("wb") as fh:
             shutil.copyfileobj(audio.file, fh, length=1024 * 1024)
-        rec = publish_sound(tmp, name, sub, settings)
+        rec = publish_sound(tmp, name, sub, settings, account)
     finally:
         shutil.rmtree(upload_dir, ignore_errors=True)
-    return sound_out(rec, settings)
+    return sound_out(rec, settings, account)
 
 
 @router.post("/library/note-suggestion", response_model=NoteSuggestion)
@@ -157,8 +166,8 @@ def note_suggestion(body: NoteRequest, settings: SettingsDep) -> NoteSuggestion:
 
 
 @router.get("/library/{sound_id}", response_model=LibrarySoundOut)
-def get_sound(sound_id: str, settings: SettingsDep) -> LibrarySoundOut:
-    return sound_out(load_sound(sound_id, settings), settings)
+def get_sound(sound_id: str, settings: SettingsDep, account: AccountDep) -> LibrarySoundOut:
+    return sound_out(load_sound(sound_id, settings), settings, account)
 
 
 @router.get("/library/{sound_id}/audio")
@@ -171,16 +180,35 @@ def sound_audio(sound_id: str, settings: SettingsDep) -> FileResponse:
     return FileResponse(path)
 
 
+@router.get("/library/{sound_id}/fichier")
+def sound_file(sound_id: str, settings: SettingsDep, account: AccountDep) -> FileResponse:
+    """The clean recording, for its creator only. Team sounds have no owner, so nobody comes through here."""
+    rec = load_sound(sound_id, settings)
+    if rec.owner_id is None or rec.owner_id != account.id:
+        raise NotOwner
+    path = sound_path(rec, settings)
+    if not path.is_file():
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Fichier audio introuvable.")
+    return FileResponse(path, filename=path.name)
+
+
 @router.post("/library/{sound_id}/retirer", response_model=LibrarySoundOut)
-def withdraw(sound_id: str, settings: SettingsDep) -> LibrarySoundOut:
+def withdraw(sound_id: str, settings: SettingsDep, account: AccountDep) -> LibrarySoundOut:
     load_sound(sound_id, settings)
-    return sound_out(withdraw_sound(sound_id, settings), settings)
+    return sound_out(withdraw_sound(sound_id, settings, account.id), settings, account)
 
 
 @router.post("/library/{sound_id}/retirer-consentement", response_model=LibrarySoundOut)
-def withdraw_training_consent(sound_id: str, settings: SettingsDep) -> LibrarySoundOut:
+def withdraw_training_consent(sound_id: str, settings: SettingsDep, account: AccountDep) -> LibrarySoundOut:
     load_sound(sound_id, settings)
-    return sound_out(withdraw_consent(sound_id, settings), settings)
+    return sound_out(withdraw_consent(sound_id, settings, account.id), settings, account)
+
+
+@router.put("/library/{sound_id}/prix", response_model=LibrarySoundOut)
+def change_price(sound_id: str, body: PriceIn, settings: SettingsDep, account: AccountDep) -> LibrarySoundOut:
+    """The creator's price in credits. Licences already sold keep theirs."""
+    load_sound(sound_id, settings)
+    return sound_out(set_price(sound_id, body.prix, settings, account.id), settings, account)
 
 
 # --- projects -------------------------------------------------------------------------------

@@ -8,6 +8,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from asaru.accounts.store import Account
+from asaru.billing.pricing import SoundPrice
 from asaru.core.schemas import LibrarySound, Point, Project, Status, SubtitleLine
 from asaru.export.passport import processing_mode
 
@@ -90,6 +91,12 @@ class SubtitlesOut(BaseModel):
 
 class LibrarySoundOut(LibrarySound):
     file_available: bool
+    prix_detail: SoundPrice  # `prix` stays the creator's whole number; this is what the buyer sees
+    est_a_moi: bool  # the signed-in account published it: the UI shows the creator's actions
+
+
+class PriceIn(BaseModel):
+    prix: int
 
 
 class ExportFile(BaseModel):

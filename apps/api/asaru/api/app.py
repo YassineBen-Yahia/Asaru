@@ -22,7 +22,7 @@ from asaru.core.http import CloudNotAllowedError, ProviderError
 from asaru.core.media import MediaError
 from asaru.core.pipeline import DependencyError, recover_interrupted
 from asaru.core.storage import open_repository
-from asaru.library.publish import LibraryConflict, PublishError
+from asaru.library.publish import LibraryConflict, NotOwner, PublishError
 
 log = logging.getLogger("asaru.api")
 
@@ -81,6 +81,10 @@ def create_app(settings: Settings | None = None, executor: Executor | None = Non
     @app.exception_handler(LibraryConflict)
     async def _library_conflict(_: Request, exc: LibraryConflict) -> JSONResponse:
         return _error(status.HTTP_409_CONFLICT, str(exc))
+
+    @app.exception_handler(NotOwner)
+    async def _not_owner(_: Request, exc: NotOwner) -> JSONResponse:
+        return _error(status.HTTP_403_FORBIDDEN, str(exc))
 
     # Handlers are picked by the exception's MRO: AccountError, BillingError and PublishError all subclass
     # ValueError, and each has its own handler (none is registered for ValueError itself).

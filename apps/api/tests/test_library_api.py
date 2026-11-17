@@ -14,10 +14,23 @@ ALL_GUARANTEES = ["proprietaire", "voix_consentement", "pas_de_musique_tiers"]
 
 
 @pytest.fixture
-def client(settings):
-    with TestClient(create_app(settings)) as c:
+def app(settings):
+    return create_app(settings)
+
+
+@pytest.fixture
+def client(app):
+    with TestClient(app) as c:
         register(c)
         yield c
+
+
+@pytest.fixture
+def other(app, client):
+    """A second account (Bilel), with its own cookie jar; the app's lifespan already runs in `client`."""
+    c = TestClient(app)
+    register(c, email="bilel@test.tn", pseudonyme="Bilel")
+    return c
 
 
 @pytest.fixture
@@ -31,7 +44,7 @@ def wav(settings):
 def form(**kw):
     data = {"titre": "Souk El Attarine", "description": "Matinée au souk, marchands et passants.",
             "tags": ["souk", "foule"], "lieu": "Tunis, médina", "contexte": "matinée, jour de marché",
-            "auteur": "Hédi", "sme_fr": "[Brouhaha du souk]", "voix_identifiables": "false",
+            "prix": "0", "sme_fr": "[Brouhaha du souk]", "voix_identifiables": "false",
             "consentement_entrainement": "true", "garanties": ALL_GUARANTEES}
     data.update(kw)
     return {k: v for k, v in data.items() if v is not None}
@@ -56,12 +69,12 @@ def test_publish_ok(client, settings, wav):
     assert sound["statut"] == "publie" and sound["origine"] == "createur" and sound["nature"] == "reel"
     assert sound["file_available"] is True and sound["publie_le"]
     assert sound["garanties"] == ALL_GUARANTEES and sound["garanties_le"]
-    assert sound["licence"] is None
+    assert sound["licence"] is None and sound["auteur"] == "Amel" and sound["prix"] == 0
     assert (settings.resolve(settings.paths.library_uploads) / "souk-el-attarine").is_dir()
     audio = client.get("/api/library/souk-el-attarine/audio")
     assert audio.status_code == 200 and audio.content == wav.read_bytes()
     listed = {s["id"]: s for s in client.get("/api/library").json()}
-    assert listed["souk-el-attarine"]["auteur"] == "Hédi"
+    assert listed["souk-el-attarine"]["auteur"] == "Amel"
     assert client.get("/api/library/souk-el-attarine").json()["sme_fr"] == "[Brouhaha du souk]"
 
 
@@ -81,7 +94,6 @@ def test_publish_with_note(client, wav):
     ("sme_fr", "[" + "x" * 41 + "]", "42"),
     ("titre", " ", "titre"),
     ("tags", None, "mot-clé"),
-    ("auteur", None, "pseudonyme"),
     ("consentement_entrainement", None, "entraînement"),
     ("voix_identifiables", None, "voix"),
 ])
@@ -200,3 +212,75 @@ def test_publish_skips_id_of_leftover_folder(client, settings, wav):
     r = publish(client, wav)
     assert r.status_code == 201, r.text
     assert r.json()["id"] == "souk-el-attarine-2"
+
+
+@needs_ffmpeg
+def test_publish_uses_account_pseudonym_and_price(client, other, wav):
+    r = publish(client, wav, auteur="Quelqu'un d'autre", prix="20")
+    assert r.status_code == 201, r.text
+    sound = r.json()
+    assert sound["auteur"] == "Amel" and sound["prix"] == 20
+    assert sound["prix_detail"] == {"createur": 20, "commission": 1, "total": 21}
+    assert sound["est_a_moi"] is True
+    seen = other.get(f"/api/library/{sound['id']}").json()
+    assert seen["est_a_moi"] is False and seen["auteur"] == "Amel"
+    listed = {s["id"]: s for s in other.get("/api/library").json()}
+    assert listed[sound["id"]]["est_a_moi"] is False
+    assert listed["youyous"]["est_a_moi"] is False and listed["youyous"]["prix_detail"]["total"] == 0
+
+
+@needs_ffmpeg
+@pytest.mark.parametrize("prix", [None, "-1", "1001", "abc", "1.5", ""])
+def test_publish_price_rules(client, settings, wav, prix):
+    r = publish(client, wav, prix=prix)
+    assert r.status_code == 422 and isinstance(r.json()["detail"], str), r.text
+    assert "prix" in r.json()["detail"].lower()
+    assert uploaded_files(settings) == []
+
+
+@needs_ffmpeg
+def test_publish_price_bounds_are_accepted(client, wav):
+    assert publish(client, wav, prix="0").status_code == 201
+    assert publish(client, wav, titre="Cher", prix="1000").status_code == 201
+
+
+@needs_ffmpeg
+def test_only_owner_can_withdraw_or_change_price_or_download(client, other, wav):
+    sid = publish(client, wav, prix="10").json()["id"]
+    refused = "Seul le créateur de ce son peut faire cela."
+    for method, url, body in [
+        ("POST", f"/api/library/{sid}/retirer", None),
+        ("POST", f"/api/library/{sid}/retirer-consentement", None),
+        ("PUT", f"/api/library/{sid}/prix", {"prix": 5}),
+        ("GET", f"/api/library/{sid}/fichier", None),
+    ]:
+        r = other.request(method, url, json=body)
+        assert r.status_code == 403 and r.json()["detail"] == refused, (method, url, r.status_code)
+    assert client.get(f"/api/library/{sid}").json()["prix"] == 10  # nothing changed
+    file = client.get(f"/api/library/{sid}/fichier")
+    assert file.status_code == 200 and file.content == wav.read_bytes()
+    assert client.put(f"/api/library/{sid}/prix", json={"prix": 5}).status_code == 200
+    assert client.post(f"/api/library/{sid}/retirer-consentement").status_code == 200
+    assert client.post(f"/api/library/{sid}/retirer").status_code == 200
+
+
+@needs_ffmpeg
+def test_change_price(client, wav):
+    # Without training consent the normal 10 % commission applies (with it: 5 %, 40 -> 42).
+    sid = publish(client, wav, prix="10", consentement_entrainement="false").json()["id"]
+    r = client.put(f"/api/library/{sid}/prix", json={"prix": 40})
+    assert r.status_code == 200, r.text
+    assert r.json()["prix"] == 40 and r.json()["prix_detail"]["total"] == 44
+    for bad in (-1, 1001):
+        r = client.put(f"/api/library/{sid}/prix", json={"prix": bad})
+        assert r.status_code == 422 and isinstance(r.json()["detail"], str)
+    assert client.put(f"/api/library/{sid}/prix", json={"prix": "abc"}).status_code == 422
+    client.post(f"/api/library/{sid}/retirer")
+    assert client.put(f"/api/library/{sid}/prix", json={"prix": 1}).status_code == 409
+
+
+def test_team_sounds_have_no_owner(client):
+    assert client.put("/api/library/youyous/prix", json={"prix": 3}).status_code == 409
+    assert client.get("/api/library/youyous/fichier").status_code == 403
+    assert client.put("/api/library/inconnu/prix", json={"prix": 3}).status_code == 404
+    assert client.get("/api/library/inconnu/fichier").status_code == 404
