@@ -1,0 +1,205 @@
+"""HTTP API, end to end, with fake providers and the analysis run inline (no thread)."""
+
+import json
+from concurrent.futures import Executor, Future
+
+import pytest
+from fastapi.testclient import TestClient
+
+from asaru.api.app import create_app
+from asaru.core.schemas import Job, Project
+
+from .conftest import needs_ffmpeg
+
+MODULES = ["subtitles", "culture", "foley"]
+
+
+class InlineExecutor(Executor):
+    def submit(self, fn, /, *args, **kwargs):
+        future = Future()
+        try:
+            future.set_result(fn(*args, **kwargs))
+        except Exception as exc:  # pragma: no cover - the runner swallows errors itself
+            future.set_exception(exc)
+        return future
+
+
+@pytest.fixture
+def client(settings):
+    with TestClient(create_app(settings, executor=InlineExecutor())) as c:
+        yield c
+
+
+def upload(client, video, modules=MODULES, rights=True, title="Scène du souk"):
+    with open(video, "rb") as fh:
+        return client.post("/api/projects", files={"video": ("scene.mp4", fh, "video/mp4")},
+                           data={"modules": modules, "rights_declared": str(rights).lower(), "title": title})
+
+
+def test_system_reports_fake_mode_and_module_dependencies(client):
+    info = client.get("/api/system").json()
+    assert info["fake_mode"] is True
+    modules = {m["id"]: m["requires"] for m in info["modules"]}
+    assert modules == {"subtitles": [], "culture": ["subtitles"], "foley": []}
+
+
+def test_library_lists_sounds_with_file_availability(client):
+    sounds = {s["id"]: s for s in client.get("/api/library").json()}
+    assert sounds["youyous"]["sme_fr"] == "[Youyous au loin]"
+    assert sounds["youyous"]["file_available"] is True
+
+
+@needs_ffmpeg
+def test_upload_requires_rights_declaration(client, test_video):
+    r = upload(client, test_video, rights=False)
+    assert r.status_code == 422 and "droits" in r.json()["detail"]
+    assert client.get("/api/projects").json() == []
+
+
+@needs_ffmpeg
+def test_upload_rejects_unknown_module(client, test_video):
+    r = upload(client, test_video, modules=["sme"])
+    assert r.status_code == 422 and "inconnu" in r.json()["detail"]
+
+
+def test_upload_rejects_non_video(client, tmp_path):
+    bad = tmp_path / "notes.mp4"
+    bad.write_text("pas une vidéo", encoding="utf-8")
+    r = upload(client, bad)
+    assert r.status_code == 422 and "vidéo" in r.json()["detail"]
+    assert client.get("/api/projects").json() == []
+
+
+@needs_ffmpeg
+def test_full_flow_analyse_decide_export(client, test_video):
+    r = upload(client, test_video)
+    assert r.status_code == 201, r.text
+    created = r.json()
+    pid = created["project"]["id"]
+    assert created["project"]["title"] == "Scène du souk"
+    assert created["project"]["rights_declared_at"]
+    assert created["project"]["status"] == "analyse"  # inline executor: already analysed
+    assert created["stats"]["jobs_done"] == created["stats"]["jobs_total"] == 6
+
+    # progress stream: one snapshot, then "done", then the stream closes
+    with client.stream("GET", f"/api/projects/{pid}/events") as stream:
+        body = "".join(stream.iter_text())
+    assert "event: project" in body and "event: done" in body
+
+    assert [p["project"]["id"] for p in client.get("/api/projects").json()] == [pid]
+    points = client.get(f"/api/projects/{pid}/points").json()
+    assert {p["type"] for p in points} == {"son", "sens"}
+    assert client.get(f"/api/projects/{pid}/subtitles").json()["lines"]
+
+    youyous = next(p for p in points if p["type"] == "son" and p["proposal"]["chosen"] == "youyous")
+    r = client.post(f"/api/projects/{pid}/points/{youyous['id']}/decision", json={"decision": "approuve"})
+    assert r.status_code == 200
+    out = r.json()
+    assert out["point"]["status"] == "approuve"
+    assert [p["type"] for p in out["created"]] == ["sens"]  # linked glossary note, to decide
+
+    r = client.put(f"/api/projects/{pid}/points/{youyous['id']}/sme", json={"active": False})
+    assert r.json()["proposal"]["sme_actif"] is False
+
+    sens = next(p for p in points if p["type"] == "sens")
+    r = client.post(f"/api/projects/{pid}/points/{sens['id']}/decision",
+                    json={"decision": "reecrit", "proposal": {"note_short": "Note réécrite."}})
+    assert r.json()["point"]["nature"] == "humain"
+    assert r.json()["point"]["proposal"]["proposition_ia"]["note_short"] == sens["proposal"]["note_short"]
+
+    assert client.get(f"/api/projects/{pid}/export").status_code == 404
+    r = client.post(f"/api/projects/{pid}/export")
+    assert r.status_code == 200, r.text
+    export = r.json()
+    names = {f["name"] for f in export["files"]}
+    assert {"fr.srt", "passport.json", "passport.html"} <= names and export["stale"] is False
+
+    srt = client.get(f"/api/projects/{pid}/export/files/fr.srt")
+    assert srt.status_code == 200 and "attachment" in srt.headers["content-disposition"]
+    assert client.get(f"/api/projects/{pid}/export/files/..%2Fproject.json").status_code == 404
+    passport = client.get(f"/api/projects/{pid}/passport").json()
+    assert passport["projet"]["titre"] == "Scène du souk"
+    assert passport["validation_complete_par_approve_all"] is False
+
+    # a decision after the export makes the kit stale
+    other = next(p for p in points if p["type"] == "son" and p["id"] != youyous["id"])
+    client.post(f"/api/projects/{pid}/points/{other['id']}/decision", json={"decision": "rejete"})
+    assert client.get(f"/api/projects/{pid}/export").json()["stale"] is True
+
+
+@needs_ffmpeg
+def test_reexport_removes_files_of_the_previous_kit(client, test_video):
+    pid = upload(client, test_video, modules=["foley"]).json()["project"]["id"]
+    sons = client.get(f"/api/projects/{pid}/points").json()
+    for p in sons:
+        client.post(f"/api/projects/{pid}/points/{p['id']}/decision", json={"decision": "approuve"})
+    first = {f["name"] for f in client.post(f"/api/projects/{pid}/export").json()["files"]}
+    assert "sme.srt" in first
+    for p in sons:
+        client.put(f"/api/projects/{pid}/points/{p['id']}/sme", json={"active": False})
+    second = {f["name"] for f in client.post(f"/api/projects/{pid}/export").json()["files"]}
+    assert "sme.srt" not in second
+    assert client.get(f"/api/projects/{pid}/export/files/sme.srt").status_code == 404
+
+
+@needs_ffmpeg
+def test_decision_errors(client, test_video):
+    pid = upload(client, test_video).json()["project"]["id"]
+    sens = next(p for p in client.get(f"/api/projects/{pid}/points").json() if p["type"] == "sens")
+    url = f"/api/projects/{pid}/points"
+    assert client.post(f"{url}/pp_999/decision", json={"decision": "approuve"}).status_code == 404
+    assert client.post(f"{url}/{sens['id']}/decision", json={"decision": "reecrit"}).status_code == 422
+    r = client.post(f"{url}/{sens['id']}/decision",
+                    json={"decision": "reecrit", "proposal": {"note_short": 12}})
+    assert r.status_code == 422 and "Proposition invalide" in r.json()["detail"]
+    assert client.put(f"{url}/{sens['id']}/sme", json={"active": False}).status_code == 422
+    assert client.get("/api/projects/inconnu/points").status_code == 404
+
+
+@needs_ffmpeg
+def test_approve_all_is_flagged_in_the_passport(client, test_video):
+    pid = upload(client, test_video).json()["project"]["id"]
+    r = client.post(f"/api/projects/{pid}/approve-all").json()
+    assert r["decisions"] > 0 and r["project"]["stats"]["by_status"]["a_valider"] == 0
+    client.post(f"/api/projects/{pid}/export")
+    assert client.get(f"/api/projects/{pid}/passport").json()["validation_complete_par_approve_all"] is True
+
+
+@needs_ffmpeg
+def test_video_supports_range_requests_for_seeking(client, test_video):
+    pid = upload(client, test_video).json()["project"]["id"]
+    r = client.get(f"/api/projects/{pid}/video", headers={"Range": "bytes=0-99"})
+    assert r.status_code == 206 and len(r.content) == 100
+
+
+@needs_ffmpeg
+def test_delete_project(client, test_video):
+    pid = upload(client, test_video).json()["project"]["id"]
+    assert client.delete(f"/api/projects/{pid}").status_code == 204
+    assert client.get(f"/api/projects/{pid}").status_code == 404
+
+
+@needs_ffmpeg
+def test_failed_analysis_can_be_relaunched(client, test_video, settings):
+    settings.providers.llm = "inexistant"  # subtitles will fail when the LLM client is created
+    project = upload(client, test_video, modules=["subtitles"]).json()["project"]
+    assert project["status"] == "echec"
+    assert next(j for j in project["jobs"] if j["status"] == "echec")["module"] == "subtitles"
+
+    settings.providers.llm = "fake"  # cause fixed
+    r = client.post(f"/api/projects/{project['id']}/analyse")
+    assert r.status_code == 200 and r.json()["project"]["status"] == "analyse"
+    # only a failed analysis can be relaunched
+    assert client.post(f"/api/projects/{project['id']}/analyse").status_code == 409
+
+
+def test_interrupted_analysis_is_marked_failed_at_startup(settings, repo):
+    project = Project(id="coupe", source_video="x.mp4", status="en_analyse",
+                      jobs=[Job(module="prepare", status="termine"), Job(module="transcription", status="en_cours"),
+                            Job(module="subtitles")])
+    repo.create(project)
+    with TestClient(create_app(settings, executor=InlineExecutor())) as c:
+        data = c.get("/api/projects/coupe").json()["project"]
+    assert data["status"] == "echec"
+    assert [j["status"] for j in data["jobs"]] == ["termine", "echec", "en_attente"]
+    assert "interrompue" in json.dumps(data["jobs"][1], ensure_ascii=False)

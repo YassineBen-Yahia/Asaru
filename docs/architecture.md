@@ -2,20 +2,22 @@
 
 ## Vue d'ensemble
 
-ASARU est un seul paquet Python (`asaru/`), lancé en ligne de commande. Il n'y a ni microservice, ni file de tâches, ni base de données serveur : un projet est un dossier, et les points de passage sont un fichier JSON derrière une petite couche de stockage, remplaçable par SQLite.
+ASARU a deux applications : un paquet Python (`apps/api/asaru/`) exposé par une API FastAPI, et une interface Next.js (`apps/web/`) qui l'appelle. Il n'y a ni microservice, ni file de tâches externe, ni base de données serveur : un projet est un dossier, et les points de passage sont un fichier JSON derrière une petite couche de stockage, remplaçable par SQLite. Les chemins de ce document sont relatifs à `apps/api/` sauf mention contraire.
 
 ```mermaid
 flowchart TD
-    CLI[scripts/run_pipeline.py] --> PIPE[core/pipeline.py<br/>registre + résolution + exécution]
+    WEB[apps/web<br/>Next.js] -- HTTP + SSE --> API[api/routes.py<br/>FastAPI]
+    API --> RUN[api/runner.py<br/>analyse en tâche de fond]
+    RUN --> PIPE[core/pipeline.py<br/>registre + résolution + exécution]
     PIPE --> CTX[Context<br/>chemins, config, sorties, clients, journal]
     CTX --> M1[prepare] & M2[transcription] & M3[subtitles] & M4[culture] & M5[sound_analysis] & M6[foley]
     M2 -. ASR .-> ASR[core/asr.py<br/>GroqWhisper · bouchons · Fake]
     M3 & M4 -. LLM .-> LLM[core/llm.py<br/>GroqLLM · OllamaLLM · Fake]
     ASR & LLM --> CACHE[(cache disque<br/>par hash d'entrée)]
     PIPE --> REPO[core/storage.py<br/>ProjectRepository]
-    CLI --> VAL[validation/links.py<br/>décisions + règles de lien]
+    API --> VAL[validation/links.py<br/>décisions + règles de lien]
     VAL --> REPO
-    CLI --> EXP[export/kit.py]
+    API --> EXP[export/kit.py]
     EXP --> MIX[mixdown.py<br/>adelay + amix] & SUB[subtitles.py<br/>SRT / VTT] & MUX[mux.py<br/>MP4 mov_text] & PASS[passport.py<br/>JSON + HTML]
 ```
 
@@ -39,7 +41,7 @@ class Module(Protocol):
 
 Un module :
 
-- ne touche ni à la CLI ni au stockage ;
+- ne touche ni à l'API ni au stockage ;
 - renvoie des points et publie ses artefacts avec `ctx.publish(nom, données, fichier)` ;
 - crée ses points avec `ctx.make_point(...)`, qui attribue l'identifiant et valide la proposition ;
 - peut renvoyer une version mise à jour d'un point existant (même `id`), que le pipeline remplace.
@@ -53,12 +55,12 @@ Les clients ASR et LLM sont créés **à la demande** : un projet `--modules fol
 - l'ordre d'exécution ;
 - la liste des modules ajoutés, avec le module qui les a demandés.
 
-La CLI l'affiche en français. Un module interne (`prepare`, `transcription`, `sound_analysis`) ne peut pas être demandé directement.
+`GET /api/system` expose, pour chaque analyse, celles qu'elle entraîne : l'interface coche Sous-titres dès que Sens est choisi. Un module interne (`prepare`, `transcription`, `sound_analysis`) ne peut pas être demandé directement.
 
 ## Dossier projet
 
 ```
-storage/projects/<id>/
+storage/projects/<id>/   # apps/api/storage, ignoré par git
   project.json        # modules, jobs (temps mesurés), fournisseurs utilisés, statut
   video.mp4           # copie de la vidéo source
   audio.wav           # mono 16 kHz
@@ -102,3 +104,21 @@ storage/projects/<id>/
 | Sous-titres | `fr.srt` et `fr.vtt` ; `sme.srt` (dialogue + SME de chaque son réellement mixé dont `sme_actif` est vrai ; absent si aucun) ; `fr_contexte.srt`. Dans ce dernier, chaque note `<i>ℹ …</i>` commence à la fin de la réplique, dure 3,5 s, s'arrête avant la réplique suivante et est omise s'il reste moins de 1 s. |
 | MP4 | `-c:v copy` (jamais de ré-encodage). Pistes `mov_text` titrées « Français », « SME », « Français + contexte », langue `fre`. |
 | Passeport | `passport.json` et `passport.html` (Jinja2) : modules, IA ou humain, modèles, mode cloud, local ou simulé, sons, glossaire, temps mesurés, avertissements. |
+
+## API (`asaru/api/`)
+
+- `app.py` : `create_app(settings, executor)`. Au démarrage, `recover_interrupted()` marque en échec les analyses coupées par un arrêt du serveur. CORS ouvert aux origines de `ASARU_CORS_ORIGINS`.
+- `routes.py` : toutes les routes sous `/api` (liste dans le README). Les erreurs ont toujours la forme `{"detail": "message en français"}`.
+- `runner.py` : `AnalysisRunner`. L'import (`POST /api/projects`) crée le projet et copie la vidéo de façon synchrone, puis `analyse_project()` tourne dans un pool de deux threads. Un verrou par projet sérialise les écritures (décisions, SME, export, suppression).
+- Progression : `analyse_project()` enregistre `project.json` après chaque module ; `GET /api/projects/{id}/events` relit ce fichier et envoie un événement SSE `project` à chaque changement, puis `done`. Le flux survit donc à un rechargement de la page.
+- Mode simulé : `ASARU_FAKE=1` force les fournisseurs `fake` (réglage serveur, jamais choisi par l'interface).
+- Toute décision après un export repasse le projet en `valide` : le kit est alors signalé comme périmé (`stale`). Un nouvel export vide d'abord le dossier `export/`.
+
+## Interface (`apps/web/`)
+
+- Next.js 16 (App Router), shadcn/ui sur Radix, Tailwind v4, TanStack Query. Tout le texte est en français.
+- `lib/api.ts` : client typé (types alignés sur les modèles Pydantic) ; l'URL de l'API vient de `NEXT_PUBLIC_API_URL`.
+- `lib/queries.ts` : requêtes et mutations ; `useProjectEvents` suit l'analyse en SSE et met à jour le cache.
+- Écrans : `/projets` (liste), `/projets/nouveau` (import), `/projets/[id]` (analyse en direct, puis espace de travail), `/projets/[id]/kit` (export, fichiers, passeport).
+- Espace de travail : liste des points (filtres type et statut), lecteur avec couches (sous-titres, SME, notes acceptées), ligne de temps des points (une piste par type ; creux = à traiter, plein = accepté, pointillé = rejeté), panneau de décision. Raccourcis : `J`/`K`, `Espace`, `A`, `E`, `R`.
+- Thème : jetons de couleur dans `app/globals.css` (teal, encre, papier de la marque ; bleu pour Son, ocre pour Sens), clair et sombre, contrastes vérifiés AA.

@@ -1,0 +1,369 @@
+"""HTTP routes. Every user-facing message is in French, like the rest of Asaru."""
+
+from __future__ import annotations
+
+import asyncio
+import re
+import shutil
+import uuid
+from collections.abc import AsyncIterator
+from pathlib import Path
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
+from fastapi.responses import FileResponse
+from fastapi.sse import EventSourceResponse, ServerSentEvent
+
+from asaru import __version__
+from asaru.api.models import (
+    TERMINAL_STATUSES,
+    ApproveAllOut,
+    DecisionIn,
+    DecisionOut,
+    ExportFile,
+    ExportOut,
+    LibrarySoundOut,
+    ModuleInfo,
+    ProjectOut,
+    SmeIn,
+    SubtitlesOut,
+    SystemInfo,
+    project_out,
+)
+from asaru.api.runner import AnalysisRunner
+from asaru.core import media
+from asaru.core.config import Settings
+from asaru.core.pipeline import SELECTABLE, build_registry, create_project, resolve
+from asaru.core.schemas import Job, Point, Project
+from asaru.core.storage import ProjectRepository, read_json
+from asaru.export.kit import export_project
+from asaru.modules.culture.glossary import load_glossary
+from asaru.modules.foley.library import load_library, sound_path
+from asaru.validation.links import apply_link_rules, approve_all, decide, set_sme
+
+router = APIRouter(prefix="/api")
+
+PROJECT_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}$")
+SSE_POLL_S = 0.4
+
+
+# --- dependencies -------------------------------------------------------------------------
+
+
+def get_settings(request: Request) -> Settings:
+    return request.app.state.settings
+
+
+def get_repo(request: Request) -> ProjectRepository:
+    return request.app.state.repo
+
+
+def get_runner(request: Request) -> AnalysisRunner:
+    return request.app.state.runner
+
+
+SettingsDep = Annotated[Settings, Depends(get_settings)]
+RepoDep = Annotated[ProjectRepository, Depends(get_repo)]
+RunnerDep = Annotated[AnalysisRunner, Depends(get_runner)]
+
+
+def load_project(project_id: str, repo: ProjectRepository) -> Project:
+    if not PROJECT_ID.match(project_id) or not repo.exists(project_id):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"Projet introuvable : {project_id}")
+    return repo.load_project(project_id)
+
+
+def ensure_editable(project: Project) -> None:
+    if project.status in ("cree", "en_analyse"):
+        raise HTTPException(status.HTTP_409_CONFLICT,
+                            "L'analyse est en cours : les points ne peuvent pas encore être modifiés.")
+    if project.status == "echec":
+        raise HTTPException(status.HTTP_409_CONFLICT,
+                            "L'analyse a échoué : ce projet ne peut pas être modifié.")
+
+
+def mark_edited(project: Project, repo: ProjectRepository) -> None:
+    """Any decision after an export makes the kit stale until the next export."""
+    project.status = "valide"
+    repo.save_project(project)
+
+
+# --- system ---------------------------------------------------------------------------------
+
+
+@router.get("/system", response_model=SystemInfo)
+def system_info(settings: SettingsDep) -> SystemInfo:
+    registry = build_registry()
+    modules = []
+    for name in SELECTABLE:
+        order, _ = resolve([name], registry)
+        modules.append(ModuleInfo(id=name, requires=[m for m in order if m in SELECTABLE and m != name]))
+    return SystemInfo(
+        version=__version__,
+        fake_mode=settings.fake_mode,
+        cloud_allowed=settings.privacy.cloud_allowed,
+        providers={"asr": settings.providers.asr, "llm": settings.providers.llm},
+        modules=modules,
+    )
+
+
+@router.get("/library", response_model=list[LibrarySoundOut])
+def library(settings: SettingsDep) -> list[LibrarySoundOut]:
+    return [LibrarySoundOut(**rec.model_dump(), file_available=sound_path(rec, settings).exists())
+            for rec in load_library(settings).values()]
+
+
+# --- projects -------------------------------------------------------------------------------
+
+
+@router.get("/projects", response_model=list[ProjectOut])
+def list_projects(repo: RepoDep) -> list[ProjectOut]:
+    out = [project_out(repo.load_project(pid), repo.load_points(pid)) for pid in repo.list_ids()]
+    return sorted(out, key=lambda p: p.project.created_at, reverse=True)
+
+
+@router.post("/projects", response_model=ProjectOut, status_code=status.HTTP_201_CREATED)
+def create(
+    settings: SettingsDep,
+    repo: RepoDep,
+    runner: RunnerDep,
+    video: Annotated[UploadFile, File(description="Clip vidéo à analyser")],
+    modules: Annotated[list[str], Form(description="Analyses choisies : subtitles, culture, foley")],
+    rights_declared: Annotated[bool, Form(description="L'utilisateur déclare avoir les droits sur le clip")],
+    title: Annotated[str | None, Form(max_length=200)] = None,
+) -> ProjectOut:
+    if not rights_declared:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
+                            "Déclarez vos droits sur le clip avant de l'importer.")
+    selected = [m.strip() for item in modules for m in item.split(",") if m.strip()]
+    resolve(selected, build_registry())  # fail fast on an invalid choice, before saving the upload
+
+    name = Path(video.filename or "clip.mp4").name
+    upload_dir = repo.root / ".uploads" / uuid.uuid4().hex
+    upload_dir.mkdir(parents=True, exist_ok=True)
+    tmp = upload_dir / name
+    try:
+        with tmp.open("wb") as fh:
+            shutil.copyfileobj(video.file, fh, length=1024 * 1024)
+        try:
+            info = media.probe(tmp)
+        except media.MediaError as exc:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
+                                "Ce fichier n'est pas une vidéo lisible.") from exc
+        if not any(s.get("codec_type") == "video" for s in info.get("streams", [])):
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
+                                "Ce fichier ne contient pas de piste vidéo.")
+        project = create_project(tmp, selected, settings, repo,
+                                 title=(title or "").strip() or None, rights_declared=True)
+    finally:
+        shutil.rmtree(upload_dir, ignore_errors=True)
+
+    runner.start(project.id)
+    return project_out(repo.load_project(project.id), repo.load_points(project.id))
+
+
+@router.get("/projects/{project_id}", response_model=ProjectOut)
+def get_project(project_id: str, repo: RepoDep) -> ProjectOut:
+    project = load_project(project_id, repo)
+    return project_out(project, repo.load_points(project_id))
+
+
+@router.delete("/projects/{project_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_project(project_id: str, repo: RepoDep, runner: RunnerDep) -> None:
+    load_project(project_id, repo)
+    if runner.is_running(project_id):
+        raise HTTPException(status.HTTP_409_CONFLICT,
+                            "L'analyse est en cours : attendez la fin avant de supprimer le projet.")
+    with runner.lock(project_id):
+        repo.delete(project_id)
+
+
+@router.post("/projects/{project_id}/analyse", response_model=ProjectOut)
+def retry_analysis(project_id: str, repo: RepoDep, runner: RunnerDep) -> ProjectOut:
+    """Relaunch a failed analysis on the clip already imported (e.g. after fixing an API key)."""
+    with runner.lock(project_id):
+        project = load_project(project_id, repo)
+        if project.status != "echec" or runner.is_running(project_id):
+            raise HTTPException(status.HTTP_409_CONFLICT, "Seule une analyse en échec peut être relancée.")
+        project.jobs = [Job(module=j.module) for j in project.jobs]
+        project.status = "cree"
+        repo.save_project(project)
+        repo.save_points(project_id, [])  # nothing could have been decided on a failed analysis
+    runner.start(project_id)
+    return project_out(repo.load_project(project_id), repo.load_points(project_id))
+
+
+@router.get("/projects/{project_id}/events", response_class=EventSourceResponse)
+async def project_events(project_id: str, request: Request, repo: RepoDep) -> AsyncIterator[ServerSentEvent]:
+    """Streams the project (with progress stats) each time it changes; ends once analysis is over."""
+    load_project(project_id, repo)
+
+    def read() -> ProjectOut | None:
+        if not repo.exists(project_id):
+            return None
+        return project_out(repo.load_project(project_id), repo.load_points(project_id))
+
+    last = None
+    while not await request.is_disconnected():
+        snapshot = await asyncio.to_thread(read)
+        if snapshot is None:
+            yield ServerSentEvent(event="deleted", data={"id": project_id})
+            return
+        dumped = snapshot.model_dump(mode="json")
+        if dumped != last:
+            last = dumped
+            yield ServerSentEvent(event="project", data=dumped)
+        if snapshot.project.status in TERMINAL_STATUSES:
+            yield ServerSentEvent(event="done", data={"status": snapshot.project.status})
+            return
+        await asyncio.sleep(SSE_POLL_S)
+
+
+@router.get("/projects/{project_id}/video")
+def project_video(project_id: str, repo: RepoDep) -> FileResponse:
+    load_project(project_id, repo)
+    path = repo.paths(project_id).video
+    if not path.exists():
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Vidéo introuvable.")
+    return FileResponse(path, media_type="video/mp4")
+
+
+@router.get("/projects/{project_id}/subtitles", response_model=SubtitlesOut)
+def project_subtitles(project_id: str, repo: RepoDep) -> SubtitlesOut:
+    load_project(project_id, repo)
+    data = repo.load_artifact(project_id, "subtitles_fr.json") or {"lines": []}
+    return SubtitlesOut.model_validate(data)
+
+
+@router.get("/projects/{project_id}/transcript")
+def project_transcript(project_id: str, repo: RepoDep) -> dict:
+    load_project(project_id, repo)
+    data = repo.load_artifact(project_id, "transcript.json")
+    if data is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Pas de transcription pour ce projet.")
+    return data
+
+
+# --- points and decisions -------------------------------------------------------------------
+
+
+@router.get("/projects/{project_id}/points", response_model=list[Point])
+def list_points(project_id: str, repo: RepoDep) -> list[Point]:
+    load_project(project_id, repo)
+    return repo.load_points(project_id)
+
+
+def _references(settings: Settings):
+    library = load_library(settings)
+    glossary = {g.id: g for g in load_glossary(settings.resolve(settings.paths.glossary))}
+    return library, glossary
+
+
+@router.post("/projects/{project_id}/points/{point_id}/decision", response_model=DecisionOut)
+def decide_point(project_id: str, point_id: str, body: DecisionIn,
+                 settings: SettingsDep, repo: RepoDep, runner: RunnerDep) -> DecisionOut:
+    with runner.lock(project_id):
+        project = load_project(project_id, repo)
+        ensure_editable(project)
+        points = repo.load_points(project_id)
+        if not any(p.id == point_id for p in points):
+            raise HTTPException(status.HTTP_404_NOT_FOUND, f"Point introuvable : {point_id}")
+        if body.decision == "reecrit" and not body.proposal:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
+                                "Une réécriture demande une nouvelle proposition.")
+        decision = decide(points, point_id, body.decision, body.proposal)
+        created = apply_link_rules(points, *_references(settings))
+        repo.save_points(project_id, points)
+        repo.append_decisions(project_id, [decision])
+        mark_edited(project, repo)
+        point = next(p for p in points if p.id == point_id)
+        return DecisionOut(point=point, created=created, project=project_out(project, points))
+
+
+@router.put("/projects/{project_id}/points/{point_id}/sme", response_model=Point)
+def toggle_sme(project_id: str, point_id: str, body: SmeIn, repo: RepoDep, runner: RunnerDep) -> Point:
+    with runner.lock(project_id):
+        project = load_project(project_id, repo)
+        ensure_editable(project)
+        points = repo.load_points(project_id)
+        try:
+            point = set_sme(points, point_id, body.active)
+        except KeyError as exc:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, f"Point introuvable : {point_id}") from exc
+        except ValueError as exc:  # not a sound point
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+        repo.save_points(project_id, points)
+        mark_edited(project, repo)
+        return point
+
+
+@router.post("/projects/{project_id}/approve-all", response_model=ApproveAllOut)
+def approve_everything(project_id: str, settings: SettingsDep, repo: RepoDep,
+                       runner: RunnerDep) -> ApproveAllOut:
+    """Proof only: approves every pending point. The passport flags it."""
+    with runner.lock(project_id):
+        project = load_project(project_id, repo)
+        ensure_editable(project)
+        points = repo.load_points(project_id)
+        decisions, created = approve_all(points, *_references(settings))
+        repo.save_points(project_id, points)
+        repo.append_decisions(project_id, decisions)
+        mark_edited(project, repo)
+        return ApproveAllOut(decisions=len(decisions), created=created, project=project_out(project, points))
+
+
+# --- export ---------------------------------------------------------------------------------
+
+
+PASSPORT_FILES = ("passport.json", "passport.html")
+
+
+def _kit_files(repo: ProjectRepository, project_id: str) -> list[str] | None:
+    """Names of the files of the current kit, or None if the project was never exported."""
+    passport = read_json(repo.paths(project_id).export / "passport.json")
+    if passport is None:
+        return None
+    return [*passport["export"]["fichiers"], *PASSPORT_FILES]
+
+
+def _export_out(project: Project, repo: ProjectRepository) -> ExportOut:
+    out_dir = repo.paths(project.id).export
+    names = _kit_files(repo, project.id)
+    if names is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Ce projet n'a pas encore été exporté.")
+    passport = read_json(out_dir / "passport.json")
+    files = [ExportFile(name=n, size=(out_dir / n).stat().st_size) for n in names if (out_dir / n).is_file()]
+    return ExportOut(info=passport["export"], files=files, stale=project.status != "exporte")
+
+
+@router.post("/projects/{project_id}/export", response_model=ExportOut)
+def export(project_id: str, settings: SettingsDep, repo: RepoDep, runner: RunnerDep) -> ExportOut:
+    with runner.lock(project_id):
+        project = load_project(project_id, repo)
+        ensure_editable(project)
+        export_project(project_id, settings, repo, echo=lambda *_: None)
+        return _export_out(repo.load_project(project_id), repo)
+
+
+@router.get("/projects/{project_id}/export", response_model=ExportOut)
+def get_export(project_id: str, repo: RepoDep) -> ExportOut:
+    return _export_out(load_project(project_id, repo), repo)
+
+
+@router.get("/projects/{project_id}/export/files/{name}")
+def export_file(project_id: str, name: str, repo: RepoDep) -> FileResponse:
+    load_project(project_id, repo)
+    out_dir = repo.paths(project_id).export
+    # Only files listed in the current kit are served: no path traversal possible.
+    if name not in (_kit_files(repo, project_id) or []) or not (out_dir / name).is_file():
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"Fichier introuvable : {name}")
+    return FileResponse(out_dir / name, filename=name)
+
+
+@router.get("/projects/{project_id}/passport")
+def passport(project_id: str, repo: RepoDep) -> dict:
+    load_project(project_id, repo)
+    data = read_json(repo.paths(project_id).export / "passport.json")
+    if data is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Ce projet n'a pas encore été exporté.")
+    return data

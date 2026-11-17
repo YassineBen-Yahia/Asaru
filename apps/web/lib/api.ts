@@ -1,0 +1,289 @@
+// Typed client for the Asaru FastAPI backend (apps/api, asaru/api/routes.py).
+// Types mirror the Pydantic models; keep them in sync when the API contract changes.
+
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "")
+
+export type ModuleId = "subtitles" | "culture" | "foley"
+export type PointType = "son" | "sens"
+export type PointStatus = "a_valider" | "approuve" | "reecrit" | "rejete"
+export type ProjectStatus = "cree" | "en_analyse" | "analyse" | "valide" | "exporte" | "echec"
+export type JobStatus = "en_attente" | "en_cours" | "termine" | "echec"
+export type Decision = "approuve" | "reecrit" | "rejete"
+
+export interface SystemInfo {
+  version: string
+  fake_mode: boolean
+  cloud_allowed: boolean
+  providers: { asr: string; llm: string }
+  modules: { id: ModuleId; requires: ModuleId[] }[]
+}
+
+export interface Job {
+  module: string
+  status: JobStatus
+  started_at: string | null
+  finished_at: string | null
+  duration_s: number | null
+  n_points: number
+  error: string | null
+}
+
+export interface Project {
+  id: string
+  title: string
+  created_at: string
+  source_video: string
+  rights_declared_at: string | null
+  duration_s: number | null
+  modules_selected: ModuleId[]
+  modules_resolved: string[]
+  modules_added: { module: string; required_by: string }[]
+  jobs: Job[]
+  providers_used: { role: string; provider: string; model: string; cloud: boolean }[]
+  cloud_allowed: boolean
+  status: ProjectStatus
+  export_duration_s: number | null
+}
+
+export interface ProjectStats {
+  jobs_total: number
+  jobs_done: number
+  current_job: string | null
+  points_total: number
+  by_type: Partial<Record<PointType, number>>
+  by_status: Record<PointStatus, number>
+  processing_mode: string | null
+  exported: boolean
+}
+
+export interface ProjectOut {
+  project: Project
+  stats: ProjectStats
+}
+
+export interface SonCandidate {
+  library_id: string
+  score: number
+}
+
+export interface SonProposal {
+  query: string
+  candidates: SonCandidate[]
+  chosen: string | null
+  gain_db: number
+  label?: string
+  sme_actif?: boolean
+  proposition_ia?: Omit<SonProposal, "proposition_ia">
+}
+
+export interface SensProposal {
+  glossary_id: string | null
+  term: string
+  note_short: string
+  note_long: string
+  in_glossary: boolean
+  note_source?: "glossaire" | "llm_ancree_glossaire" | "llm"
+  glossary_statut?: "brouillon" | "valide"
+  match_score?: number
+  proposition_ia?: Omit<SensProposal, "proposition_ia">
+}
+
+interface PointBase {
+  id: string
+  project_id: string
+  start: number
+  end: number
+  risk: string
+  nature: "ia" | "humain"
+  status: PointStatus
+  linked_to: string[]
+  source_module: string
+}
+
+export type SonPoint = PointBase & { type: "son"; proposal: SonProposal }
+export type SensPoint = PointBase & { type: "sens"; proposal: SensProposal }
+export type Point = SonPoint | SensPoint
+
+export interface SubtitleLine {
+  index: number
+  start: number
+  end: number
+  darija: string
+  fr: string
+  segment_id: number | null
+}
+
+export interface LibrarySound {
+  id: string
+  fichier: string
+  titre: string
+  tags: string[]
+  lieu: string | null
+  auteur: string | null
+  licence: string | null
+  nature: "reel" | "synthetique_test"
+  voix_identifiables: boolean | null
+  sme_fr: string
+  glossary_ref: string | null
+  source_url: string | null
+  file_available: boolean
+}
+
+export interface ExportOut {
+  info: {
+    video: string
+    audio: string
+    pistes: string[]
+    fichiers: string[]
+    avertissements: string[]
+    duree_s: number
+  }
+  files: { name: string; size: number }[]
+  stale: boolean
+}
+
+export interface DecisionOut {
+  point: Point
+  created: Point[]
+  project: ProjectOut
+}
+
+export interface ApproveAllOut {
+  decisions: number
+  created: Point[]
+  project: ProjectOut
+}
+
+// Passport is a free-form document (export/passport.py); only the fields the UI reads are typed.
+export interface Passport {
+  genere_le: string
+  modules: { selectionnes: string[]; executes: string[] }
+  traitement: {
+    mode: string
+    cloud_autorise: boolean
+    modeles: { role: string; provider: string; model: string; cloud: boolean }[]
+    temps_par_module_s: Record<string, number | null>
+    temps_export_s: number | null
+  }
+  points: { total: number; par_type: Record<string, number>; par_statut: Record<string, number> }
+  validation_complete_par_approve_all: boolean
+  sons: {
+    id: string
+    titre: string
+    nature: string
+    auteur: string | null
+    licence: string | null
+    usage: string
+  }[]
+  glossaire: { id: string; statut: string; valide_par: string | null }[]
+}
+
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number
+  ) {
+    super(message)
+    this.name = "ApiError"
+  }
+}
+
+const OFFLINE_MESSAGE = "Le serveur Asaru ne répond pas. Vérifiez qu'il est lancé, puis réessayez."
+
+async function detail(res: Response): Promise<string> {
+  try {
+    const body = await res.json()
+    if (typeof body?.detail === "string") return body.detail
+    // FastAPI request validation: a list of {loc, msg}
+    if (Array.isArray(body?.detail) && body.detail[0]?.msg) return body.detail[0].msg
+  } catch {
+    // not JSON
+  }
+  return `Erreur ${res.status}`
+}
+
+export async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  let res: Response
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      ...init,
+      headers: init?.body && !(init.body instanceof FormData)
+        ? { "Content-Type": "application/json", ...init.headers }
+        : init?.headers,
+    })
+  } catch {
+    throw new ApiError(OFFLINE_MESSAGE, 0)
+  }
+  if (!res.ok) throw new ApiError(await detail(res), res.status)
+  if (res.status === 204) return undefined as T
+  return (await res.json()) as T
+}
+
+const json = (body: unknown) => JSON.stringify(body)
+
+export const api = {
+  system: () => request<SystemInfo>("/api/system"),
+  library: () => request<LibrarySound[]>("/api/library"),
+  projects: () => request<ProjectOut[]>("/api/projects"),
+  project: (id: string) => request<ProjectOut>(`/api/projects/${id}`),
+  deleteProject: (id: string) => request<void>(`/api/projects/${id}`, { method: "DELETE" }),
+  retryAnalysis: (id: string) => request<ProjectOut>(`/api/projects/${id}/analyse`, { method: "POST" }),
+  points: (id: string) => request<Point[]>(`/api/projects/${id}/points`),
+  subtitles: (id: string) => request<{ lines: SubtitleLine[] }>(`/api/projects/${id}/subtitles`),
+  decide: (id: string, pointId: string, decision: Decision, proposal?: Record<string, unknown>) =>
+    request<DecisionOut>(`/api/projects/${id}/points/${pointId}/decision`, {
+      method: "POST",
+      body: json({ decision, proposal }),
+    }),
+  setSme: (id: string, pointId: string, active: boolean) =>
+    request<Point>(`/api/projects/${id}/points/${pointId}/sme`, { method: "PUT", body: json({ active }) }),
+  approveAll: (id: string) => request<ApproveAllOut>(`/api/projects/${id}/approve-all`, { method: "POST" }),
+  export: (id: string) => request<ExportOut>(`/api/projects/${id}/export`),
+  runExport: (id: string) => request<ExportOut>(`/api/projects/${id}/export`, { method: "POST" }),
+  passport: (id: string) => request<Passport>(`/api/projects/${id}/passport`),
+}
+
+export const urls = {
+  video: (id: string) => `${API_URL}/api/projects/${id}/video`,
+  events: (id: string) => `${API_URL}/api/projects/${id}/events`,
+  exportFile: (id: string, name: string) =>
+    `${API_URL}/api/projects/${id}/export/files/${encodeURIComponent(name)}`,
+}
+
+export interface CreateProjectInput {
+  video: File
+  title: string
+  modules: ModuleId[]
+  rightsDeclared: boolean
+}
+
+/** Upload with progress (fetch has no upload progress), resolves with the created project. */
+export function createProject(
+  input: CreateProjectInput,
+  onProgress: (fraction: number) => void,
+  signal?: AbortSignal
+): Promise<ProjectOut> {
+  const form = new FormData()
+  form.append("video", input.video)
+  if (input.title.trim()) form.append("title", input.title.trim())
+  form.append("rights_declared", String(input.rightsDeclared))
+  for (const m of input.modules) form.append("modules", m)
+
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest()
+    xhr.open("POST", `${API_URL}/api/projects`)
+    xhr.responseType = "json"
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) onProgress(e.loaded / e.total)
+    }
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) return resolve(xhr.response as ProjectOut)
+      const d = xhr.response?.detail
+      reject(new ApiError(typeof d === "string" ? d : `Erreur ${xhr.status}`, xhr.status))
+    }
+    xhr.onerror = () => reject(new ApiError(OFFLINE_MESSAGE, 0))
+    xhr.onabort = () => reject(new DOMException("Envoi annulé", "AbortError"))
+    signal?.addEventListener("abort", () => xhr.abort(), { once: true })
+    xhr.send(form)
+  })
+}

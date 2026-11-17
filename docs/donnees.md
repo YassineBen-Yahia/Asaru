@@ -15,7 +15,7 @@ Ce document liste chaque modèle et chaque jeu de données utilisés ou prévus,
 | ASR darija | modèle Vosk de LINTO | local | à vérifier | https://linto.ai | bouchon |
 | Audio-texte | CLAP (seuils, recherche) | local | à vérifier | notebook 04 | prévu |
 
-Les noms de modèles sont définis uniquement dans `config/settings.yaml`.
+Les noms de modèles sont définis uniquement dans `apps/api/config/settings.yaml`.
 
 ## Bibliothèques logicielles
 

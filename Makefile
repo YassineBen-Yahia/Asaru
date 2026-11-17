@@ -1,31 +1,49 @@
-PY ?= python3.11
-VENV = .venv
-BIN = $(VENV)/bin
+# Asaru : apps/api (FastAPI, Python) + apps/web (Next.js, pnpm).
+# Fonctionne sous Linux, macOS et Git Bash (Windows).
 
-.PHONY: setup test lint run-example test-video
+PY ?= $(shell command -v python3.11 || command -v python3 || command -v python)
+API = apps/api
+WEB = apps/web
+VENV = $(API)/.venv
+BIN = $(if $(wildcard $(VENV)/Scripts),$(VENV)/Scripts,$(VENV)/bin)
+
+.PHONY: setup api demo web dev test lint test-video
 
 setup:
-	$(PY) -m venv $(VENV)
-	$(BIN)/pip install -e ".[dev]"
-	@test -f .env || cp .env.example .env
-	@echo "Pensez à renseigner GROQ_API_KEY dans .env"
+	cd $(API) && $(PY) -m venv .venv
+	$(BIN)/python -m pip install -e "$(API)[dev]"
+	@test -f $(API)/.env || cp $(API)/.env.example $(API)/.env
+	cd $(WEB) && pnpm install
+	@echo "Renseignez GROQ_API_KEY dans $(API)/.env (ou lancez 'make demo' pour le mode simulé)."
+
+# API sur http://localhost:8000 (modèles réels, selon config/settings.yaml)
+api:
+	cd $(API) && $(CURDIR)/$(BIN)/python -m uvicorn asaru.api.main:app --reload --port 8000
+
+# API en mode simulé : aucune clé, aucun modèle appelé
+demo:
+	cd $(API) && ASARU_FAKE=1 $(CURDIR)/$(BIN)/python -m uvicorn asaru.api.main:app --reload --port 8000
+
+# Interface sur http://localhost:3000
+web:
+	cd $(WEB) && pnpm dev
+
+# Les deux à la fois (Ctrl+C arrête tout)
+dev:
+	$(MAKE) -j2 api web
 
 test:
-	$(BIN)/pytest -q
+	cd $(API) && $(CURDIR)/$(BIN)/python -m pytest -q
+	cd $(WEB) && pnpm typecheck
 
 lint:
-	$(BIN)/ruff check asaru scripts tests
+	cd $(API) && $(CURDIR)/$(BIN)/python -m ruff check asaru scripts tests
+	cd $(WEB) && pnpm lint
 
-# Vidéo de test de 5 s (mire + sinusoïde), utile sans samples/scene1.mp4
+# Vidéo de test de 30 s (mire + sinusoïde) à importer depuis l'interface
 test-video:
-	@mkdir -p samples
-	ffmpeg -y -loglevel error -f lavfi -i testsrc=duration=5:size=640x360:rate=25 \
-	  -f lavfi -i sine=frequency=440:duration=5 -c:v libx264 -pix_fmt yuv420p \
-	  -c:a aac -shortest samples/test5s.mp4
-	@echo "samples/test5s.mp4 créé"
-
-# Exemple complet hors ligne (fournisseurs simulés)
-run-example: test-video
-	$(BIN)/python scripts/run_pipeline.py samples/test5s.mp4 --modules subtitles,culture,foley --fake --project exemple
-	$(BIN)/python scripts/run_pipeline.py --project exemple --approve-all
-	$(BIN)/python scripts/run_pipeline.py --project exemple --export
+	@mkdir -p $(API)/samples
+	ffmpeg -y -loglevel error -f lavfi -i testsrc2=duration=30:size=1280x720:rate=25 \
+	  -f lavfi -i sine=frequency=330:duration=30 -c:v libx264 -pix_fmt yuv420p \
+	  -c:a aac -shortest $(API)/samples/test30s.mp4
+	@echo "$(API)/samples/test30s.mp4 créé"

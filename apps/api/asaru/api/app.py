@@ -1,0 +1,84 @@
+"""FastAPI application factory."""
+
+from __future__ import annotations
+
+import logging
+import os
+from concurrent.futures import Executor
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, Request, status
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from pydantic import ValidationError
+
+from asaru import __version__
+from asaru.api.routes import router
+from asaru.api.runner import AnalysisRunner
+from asaru.core.config import Settings, load_settings
+from asaru.core.http import CloudNotAllowedError, ProviderError
+from asaru.core.media import MediaError
+from asaru.core.pipeline import DependencyError, recover_interrupted
+from asaru.core.storage import ProjectRepository
+
+log = logging.getLogger("asaru.api")
+
+DEFAULT_ORIGINS = "http://localhost:3000,http://127.0.0.1:3000"
+
+
+def _error(code: int, message: str) -> JSONResponse:
+    # Same shape as FastAPI's HTTPException body, so the UI reads `detail` everywhere.
+    return JSONResponse(status_code=code, content={"detail": message})
+
+
+def create_app(settings: Settings | None = None, executor: Executor | None = None) -> FastAPI:
+    settings = settings or load_settings()
+    repo = ProjectRepository(settings.resolve(settings.paths.storage))
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        for pid in recover_interrupted(repo):
+            log.warning("Analyse interrompue marquée en échec : %s", pid)
+        yield
+        app.state.runner.shutdown()
+
+    app = FastAPI(title="Asaru API", version=__version__, lifespan=lifespan)
+    app.state.settings = settings
+    app.state.repo = repo
+    app.state.runner = AnalysisRunner(settings, repo, executor)
+
+    origins = [o.strip() for o in os.environ.get("ASARU_CORS_ORIGINS", DEFAULT_ORIGINS).split(",") if o.strip()]
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=origins,
+        allow_methods=["*"],
+        allow_headers=["*"],
+        expose_headers=["Content-Disposition", "Content-Range", "Accept-Ranges"],
+    )
+
+    @app.exception_handler(DependencyError)
+    async def _dependency(_: Request, exc: DependencyError) -> JSONResponse:
+        return _error(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc))
+
+    @app.exception_handler(ValidationError)
+    async def _validation(_: Request, exc: ValidationError) -> JSONResponse:
+        first = exc.errors()[0] if exc.errors() else {}
+        where = ".".join(str(p) for p in first.get("loc", ()))
+        return _error(status.HTTP_422_UNPROCESSABLE_CONTENT,
+                      f"Proposition invalide{f' ({where})' if where else ''} : {first.get('msg', exc)}")
+
+    @app.exception_handler(MediaError)
+    async def _media(_: Request, exc: MediaError) -> JSONResponse:
+        log.error("Erreur ffmpeg : %s", exc)
+        return _error(status.HTTP_422_UNPROCESSABLE_CONTENT, "Le traitement vidéo (ffmpeg) a échoué.")
+
+    @app.exception_handler(CloudNotAllowedError)
+    async def _cloud(_: Request, exc: CloudNotAllowedError) -> JSONResponse:
+        return _error(status.HTTP_409_CONFLICT, str(exc))
+
+    @app.exception_handler(ProviderError)
+    async def _provider(_: Request, exc: ProviderError) -> JSONResponse:
+        return _error(status.HTTP_502_BAD_GATEWAY, str(exc))
+
+    app.include_router(router)
+    return app

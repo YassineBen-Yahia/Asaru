@@ -1,0 +1,112 @@
+"use client"
+
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { FilmIcon, PlusIcon } from "lucide-react"
+
+import { Logo, LogoMark } from "@/components/brand/logo"
+import { SystemStatus } from "@/components/app-shell/system-status"
+import { ThemeMenu } from "@/components/app-shell/theme-menu"
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarRail,
+} from "@/components/ui/sidebar"
+import { ProjectStatusDot } from "@/components/projects/project-status"
+import { Skeleton } from "@/components/ui/skeleton"
+import { useProjects } from "@/lib/queries"
+
+const RECENT_COUNT = 6
+
+export function AppSidebar() {
+  const pathname = usePathname()
+  const projects = useProjects()
+  const recent = projects.data?.slice(0, RECENT_COUNT) ?? []
+
+  return (
+    <Sidebar collapsible="icon">
+      <SidebarHeader className="h-12 justify-center px-4 group-data-[collapsible=icon]:px-2">
+        {/* plain link: the menu-button styles would force the logo down to icon size */}
+        <Link
+          href="/projets"
+          aria-label="Asaru, projets"
+          className="flex w-fit items-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring group-data-[collapsible=icon]:mx-auto"
+        >
+          <Logo className="h-[18px] group-data-[collapsible=icon]:hidden" />
+          <LogoMark className="hidden h-[18px] group-data-[collapsible=icon]:block" />
+        </Link>
+      </SidebarHeader>
+
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={pathname === "/projets/nouveau"} tooltip="Nouveau projet">
+                  <Link href="/projets/nouveau">
+                    <PlusIcon />
+                    <span>Nouveau projet</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={pathname === "/projets"} tooltip="Projets">
+                  <Link href="/projets">
+                    <FilmIcon />
+                    <span>Projets</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup className="group-data-[collapsible=icon]:hidden">
+          <SidebarGroupLabel>Récents</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {/* fixed widths: the stock menu skeleton picks random ones and breaks hydration */}
+              {projects.isPending &&
+                ["70%", "55%", "62%"].map((w) => (
+                  <SidebarMenuItem key={w} className="flex h-8 items-center gap-2 px-2">
+                    <Skeleton className="size-2 rounded-full" />
+                    <Skeleton className="h-3.5" style={{ width: w }} />
+                  </SidebarMenuItem>
+                ))}
+              {recent.map(({ project }) => {
+                const href = `/projets/${project.id}`
+                return (
+                  <SidebarMenuItem key={project.id}>
+                    <SidebarMenuButton asChild isActive={pathname.startsWith(href)}>
+                      <Link href={href}>
+                        <ProjectStatusDot status={project.status} />
+                        <span>{project.title || project.source_video}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                )
+              })}
+              {projects.isSuccess && recent.length === 0 && (
+                <p className="px-2 py-1 text-xs text-muted-foreground">Vos projets apparaîtront ici.</p>
+              )}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+
+      <SidebarFooter>
+        <SystemStatus />
+        <ThemeMenu />
+      </SidebarFooter>
+      <SidebarRail />
+    </Sidebar>
+  )
+}

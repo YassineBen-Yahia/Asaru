@@ -1,0 +1,54 @@
+"""Background analysis jobs and per-project locks.
+
+Analyses run in a small thread pool so the HTTP request returns at once; progress is
+persisted to project.json after every module and streamed to the UI over SSE.
+"""
+
+from __future__ import annotations
+
+import logging
+import threading
+from collections import defaultdict
+from concurrent.futures import Executor, Future, ThreadPoolExecutor
+
+from asaru.core.config import Settings
+from asaru.core.pipeline import analyse_project
+from asaru.core.storage import ProjectRepository
+
+log = logging.getLogger("asaru.api.runner")
+
+
+class AnalysisRunner:
+    def __init__(self, settings: Settings, repo: ProjectRepository, executor: Executor | None = None):
+        self.settings = settings
+        self.repo = repo
+        # Two analyses at once: ffmpeg and model calls are heavy, more would only queue at the providers.
+        self.executor = executor or ThreadPoolExecutor(max_workers=2, thread_name_prefix="asaru-analyse")
+        self._locks: dict[str, threading.Lock] = defaultdict(threading.Lock)
+        self._locks_guard = threading.Lock()
+        self._running: set[str] = set()
+
+    def lock(self, project_id: str) -> threading.Lock:
+        """Serialises every write to one project (decisions, export, deletion)."""
+        with self._locks_guard:
+            return self._locks[project_id]
+
+    def is_running(self, project_id: str) -> bool:
+        return project_id in self._running
+
+    def start(self, project_id: str) -> Future:
+        self._running.add(project_id)
+        return self.executor.submit(self._run, project_id)
+
+    def _run(self, project_id: str) -> None:
+        try:
+            analyse_project(project_id, self.settings, self.repo,
+                            echo=lambda msg: log.info("[%s] %s", project_id, msg))
+        except Exception:
+            # The failure (module, error) is already recorded in project.json by the pipeline.
+            log.exception("Analyse du projet %s en échec", project_id)
+        finally:
+            self._running.discard(project_id)
+
+    def shutdown(self) -> None:
+        self.executor.shutdown(wait=False, cancel_futures=True)

@@ -1,0 +1,82 @@
+"""ffmpeg / ffprobe helpers."""
+
+from __future__ import annotations
+
+import json
+import math
+import shutil
+import subprocess
+from pathlib import Path
+
+
+class MediaError(RuntimeError):
+    pass
+
+
+def check_ffmpeg() -> None:
+    for tool in ("ffmpeg", "ffprobe"):
+        if shutil.which(tool) is None:
+            raise MediaError(f"{tool} introuvable : installez ffmpeg (apt install ffmpeg / brew install ffmpeg).")
+
+
+def run(cmd: list[str]) -> subprocess.CompletedProcess:
+    # ffmpeg/ffprobe print UTF-8; without an explicit encoding Windows decodes with cp1252.
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if proc.returncode != 0:
+        raise MediaError(f"Échec de la commande {' '.join(cmd[:3])}… :\n{proc.stderr[-2000:]}")
+    return proc
+
+
+def ffmpeg(*args: str) -> None:
+    run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *args])
+
+
+def probe(path: Path) -> dict:
+    proc = run([
+        "ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", str(path),
+    ])
+    return json.loads(proc.stdout)
+
+
+def duration(path: Path) -> float:
+    return float(probe(path)["format"]["duration"])
+
+
+def has_audio(path: Path) -> bool:
+    return any(s.get("codec_type") == "audio" for s in probe(path)["streams"])
+
+
+def import_video(src: Path, dst: Path) -> None:
+    """Copy the source into the project as video.mp4 without re-encoding."""
+    if src.suffix.lower() == ".mp4":
+        shutil.copyfile(src, dst)
+    else:
+        ffmpeg("-i", str(src), "-map", "0", "-c", "copy", str(dst))
+
+
+def extract_audio(video: Path, wav: Path, sample_rate: int = 16000) -> None:
+    ffmpeg("-i", str(video), "-vn", "-ac", "1", "-ar", str(sample_rate), "-c:a", "pcm_s16le", str(wav))
+
+
+def extract_keyframes(video: Path, out_dir: Path, interval_s: float) -> list[Path]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ffmpeg("-i", str(video), "-vf", f"fps=1/{interval_s}", "-q:v", "3", str(out_dir / "kf_%04d.jpg"))
+    return sorted(out_dir.glob("kf_*.jpg"))
+
+
+def split_audio(wav: Path, out_dir: Path, max_bytes: int) -> list[tuple[Path, float]]:
+    """Split a WAV into chunks under max_bytes. Returns [(chunk_path, offset_s)]."""
+    size = wav.stat().st_size
+    if size <= max_bytes:
+        return [(wav, 0.0)]
+    total = duration(wav)
+    n = math.ceil(size / (max_bytes * 0.95))
+    chunk_s = total / n
+    out_dir.mkdir(parents=True, exist_ok=True)
+    chunks = []
+    for i in range(n):
+        offset = i * chunk_s
+        out = out_dir / f"chunk_{i:03d}.wav"
+        ffmpeg("-ss", f"{offset:.3f}", "-t", f"{chunk_s:.3f}", "-i", str(wav), "-c:a", "pcm_s16le", str(out))
+        chunks.append((out, offset))
+    return chunks

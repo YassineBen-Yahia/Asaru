@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Asaru tokens. Brand: teal #2E6F6A, ink #1A1D1C, paper #F4F0E8, light teal #5FA8A0.
+ * Paper is the chrome (sidebar), content panes sit on a lighter paper so the tool reads calm.
+ * Two point types carry their own hue, never used for anything else:
+ *   son  = Sidi Bou Saïd blue      sens = saffron ochre
+ * Every text/background pair below is >= 4.5:1 (WCAG AA) in both themes.
+ */
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), var(--font-manrope), sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-son: var(--son);
+  --color-son-soft: var(--son-soft);
+  --color-sens: var(--sens);
+  --color-sens-soft: var(--sens-soft);
+  --color-stage: var(--stage);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(0.988 0.004 91.4); /* #FCFBF8 */
+  --foreground: oklch(0.227 0.005 173.9); /* ink #1A1D1C */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.227 0.005 173.9);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.227 0.005 173.9);
+  --primary: oklch(0.498 0.066 188.4); /* teal #2E6F6A */
+  --primary-foreground: oklch(0.983 0.006 84.6);
+  --secondary: oklch(0.944 0.012 84.6);
+  --secondary-foreground: oklch(0.227 0.005 173.9);
+  --muted: oklch(0.944 0.012 84.6); /* #F0ECE4 */
+  --muted-foreground: oklch(0.497 0.009 164.7); /* #5E6461 */
+  --accent: oklch(0.932 0.014 84.6); /* #EDE8DE */
+  --accent-foreground: oklch(0.227 0.005 173.9);
+  --destructive: oklch(0.537 0.15 32.6); /* brick #B4442F */
+  --border: oklch(0.902 0.017 84.6); /* #E4DED2 */
+  --input: oklch(0.902 0.017 84.6);
+  --ring: oklch(0.498 0.066 188.4 / 55%);
+  --son: oklch(0.469 0.096 251); /* #2D5D8E */
+  --son-soft: oklch(0.945 0.014 248); /* #E6EEF6 */
+  --sens: oklch(0.533 0.11 70.9); /* #94600F */
+  --sens-soft: oklch(0.946 0.025 81.1); /* #F6ECDB */
+  --stage: oklch(0.205 0.005 173.9); /* the video always sits on ink */
+  --chart-1: oklch(0.498 0.066 188.4);
+  --chart-2: oklch(0.469 0.096 251);
+  --chart-3: oklch(0.533 0.11 70.9);
+  --chart-4: oklch(0.682 0.074 186.5);
+  --chart-5: oklch(0.497 0.009 164.7);
+  --radius: 0.5rem;
+  --sidebar: oklch(0.956 0.011 84.6); /* paper #F4F0E8 */
+  --sidebar-foreground: oklch(0.227 0.005 173.9);
+  --sidebar-primary: oklch(0.498 0.066 188.4);
+  --sidebar-primary-foreground: oklch(0.983 0.006 84.6);
+  --sidebar-accent: oklch(0.917 0.016 84.6);
+  --sidebar-accent-foreground: oklch(0.227 0.005 173.9);
+  --sidebar-border: oklch(0.902 0.017 84.6);
+  --sidebar-ring: oklch(0.498 0.066 188.4 / 55%);
+}
+
+.dark {
+  --background: oklch(0.227 0.005 173.9); /* ink #1A1D1C */
+  --foreground: oklch(0.956 0.011 84.6); /* paper #F4F0E8 */
+  --card: oklch(0.26 0.006 179.2); /* #212524 */
+  --card-foreground: oklch(0.956 0.011 84.6);
+  --popover: oklch(0.26 0.006 179.2);
+  --popover-foreground: oklch(0.956 0.011 84.6);
+  --primary: oklch(0.682 0.074 186.5); /* light teal #5FA8A0 */
+  --primary-foreground: oklch(0.24 0.023 186.3);
+  --secondary: oklch(0.3 0.008 169.9);
+  --secondary-foreground: oklch(0.956 0.011 84.6);
+  --muted: oklch(0.3 0.008 169.9); /* #2A2F2D */
+  --muted-foreground: oklch(0.729 0.008 164.9); /* #A3A9A6 */
+  --accent: oklch(0.311 0.009 173.7);
+  --accent-foreground: oklch(0.956 0.011 84.6);
+  --destructive: oklch(0.706 0.129 32.3); /* #E5806C */
+  --border: oklch(0.319 0.008 169.9); /* #2F3432 */
+  --input: oklch(0.345 0.008 169.9);
+  --ring: oklch(0.682 0.074 186.5 / 55%);
+  --son: oklch(0.739 0.081 252.9); /* #86AEDD */
+  --son-soft: oklch(0.288 0.031 250.8);
+  --sens: oklch(0.768 0.123 74); /* #E2A752 */
+  --sens-soft: oklch(0.31 0.034 77.1);
+  --stage: oklch(0.17 0.004 173.9);
+  --chart-1: oklch(0.682 0.074 186.5);
+  --chart-2: oklch(0.739 0.081 252.9);
+  --chart-3: oklch(0.768 0.123 74);
+  --chart-4: oklch(0.498 0.066 188.4);
+  --chart-5: oklch(0.729 0.008 164.9);
+  --sidebar: oklch(0.205 0.005 173.9); /* #151817 */
+  --sidebar-foreground: oklch(0.956 0.011 84.6);
+  --sidebar-primary: oklch(0.682 0.074 186.5);
+  --sidebar-primary-foreground: oklch(0.24 0.023 186.3);
+  --sidebar-accent: oklch(0.28 0.007 173.9);
+  --sidebar-accent-foreground: oklch(0.956 0.011 84.6);
+  --sidebar-border: oklch(0.29 0.007 173.9);
+  --sidebar-ring: oklch(0.682 0.074 186.5 / 55%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01";
+  }
+  html {
+    @apply font-sans;
+  }
+  /* Darija is shown in Arabic script, right to left, in a face designed for it. */
+  [lang="ar"] {
+    font-family: var(--font-arabic);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}

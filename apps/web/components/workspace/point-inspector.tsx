@@ -1,0 +1,470 @@
+"use client"
+
+import { useState } from "react"
+import {
+  BookCheckIcon,
+  CircleAlertIcon,
+  LinkIcon,
+  MousePointerClickIcon,
+  PlayIcon,
+  TriangleAlertIcon,
+} from "lucide-react"
+
+import { PointStatusLabel, PointTypeTag } from "@/components/points/point-badges"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Field, FieldContent, FieldDescription, FieldError, FieldLabel, FieldTitle } from "@/components/ui/field"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Separator } from "@/components/ui/separator"
+import { Spinner } from "@/components/ui/spinner"
+import { Switch } from "@/components/ui/switch"
+import { Textarea } from "@/components/ui/textarea"
+import type { Decision, LibrarySound, Point, SensPoint, SonPoint } from "@/lib/api"
+import { scriptProps, timecode } from "@/lib/format"
+import { POINT_TYPE_LABELS } from "@/lib/labels"
+import { pointTitle } from "@/lib/points"
+import { cn } from "@/lib/utils"
+
+const NOTE_SHORT_MAX = 80
+
+export interface InspectorActions {
+  decide: (decision: Decision, proposal?: Record<string, unknown>) => void
+  setSme: (active: boolean) => void
+  pending: boolean
+  playPassage: () => void
+  select: (id: string) => void
+}
+
+export function PointInspector({
+  point,
+  points,
+  library,
+  editing,
+  onEditingChange,
+  actions,
+}: {
+  point: Point | null
+  points: Point[]
+  library: Record<string, LibrarySound>
+  editing: boolean
+  onEditingChange: (editing: boolean) => void
+  actions: InspectorActions
+}) {
+  if (!point) {
+    return (
+      <Empty className="flex-1 border-0">
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <MousePointerClickIcon />
+          </EmptyMedia>
+          <EmptyTitle>Aucun point sélectionné</EmptyTitle>
+          <EmptyDescription>Choisissez un point dans la liste ou sur la ligne de temps.</EmptyDescription>
+        </EmptyHeader>
+      </Empty>
+    )
+  }
+
+  return (
+    <PointPanel
+      key={point.id}
+      point={point}
+      points={points}
+      library={library}
+      editing={editing}
+      onEditingChange={onEditingChange}
+      actions={actions}
+    />
+  )
+}
+
+function PointPanel({
+  point,
+  points,
+  library,
+  editing,
+  onEditingChange,
+  actions,
+}: {
+  point: Point
+  points: Point[]
+  library: Record<string, LibrarySound>
+  editing: boolean
+  onEditingChange: (editing: boolean) => void
+  actions: InspectorActions
+}) {
+  const title = pointTitle(point)
+  const linked = point.linked_to.map((id) => points.find((p) => p.id === id)).filter((p): p is Point => !!p)
+  // Sound to place: the AI's choice until the user picks another candidate.
+  const chosen = point.type === "son" ? point.proposal.chosen : null
+  const [pick, setPick] = useState<string | null>(chosen)
+  const changed = pick !== chosen
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-4">
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center gap-2">
+            <PointTypeTag type={point.type} />
+            <Button variant="ghost" size="xs" className="tabular -ml-1 text-muted-foreground" onClick={actions.playPassage}>
+              <PlayIcon data-icon="inline-start" />
+              {timecode(point.start, true)} – {timecode(point.end, true)}
+            </Button>
+            <span className="ml-auto">
+              <PointStatusLabel status={point.status} />
+            </span>
+          </div>
+          <h2 className="text-left text-lg leading-snug font-semibold" {...scriptProps(title)}>
+            {title}
+          </h2>
+          {point.nature === "humain" && (
+            <p className="text-xs text-muted-foreground">Proposition réécrite par vous.</p>
+          )}
+        </div>
+
+        <section aria-labelledby="risk-heading" className="flex flex-col gap-1">
+          <h3 id="risk-heading" className="text-xs font-medium text-muted-foreground">
+            Ce qui se perdrait
+          </h3>
+          <p className="text-sm">{point.risk}</p>
+        </section>
+
+        <Separator />
+
+        {point.type === "son" ? (
+          <SonDetail point={point} library={library} pick={pick} onPick={setPick} actions={actions} />
+        ) : (
+          <SensDetail
+            point={point}
+            editing={editing}
+            onEditingChange={onEditingChange}
+            actions={actions}
+          />
+        )}
+
+        {linked.length > 0 && (
+          <>
+            <Separator />
+            <section className="flex flex-col gap-2">
+              <h3 className="text-xs font-medium text-muted-foreground">Points liés</h3>
+              <div className="flex flex-wrap gap-1.5">
+                {linked.map((l) => (
+                  <Button key={l.id} variant="outline" size="xs" onClick={() => actions.select(l.id)}>
+                    <LinkIcon data-icon="inline-start" />
+                    {POINT_TYPE_LABELS[l.type]} : {pointTitle(l)}
+                  </Button>
+                ))}
+              </div>
+            </section>
+          </>
+        )}
+      </div>
+
+      {point.type === "son" && (
+        <DecisionBar
+          status={point.status}
+          pending={actions.pending}
+          acceptLabel={changed ? "Placer ce son" : "Placer le son"}
+          acceptDisabled={!pick}
+          onAccept={() => (changed ? actions.decide("reecrit", { chosen: pick }) : actions.decide("approuve"))}
+          rejectLabel="Ne rien placer"
+          onReject={() => actions.decide("rejete")}
+        />
+      )}
+      {point.type === "sens" && !editing && (
+        <DecisionBar
+          status={point.status}
+          pending={actions.pending}
+          acceptLabel="Accepter"
+          onAccept={() => actions.decide("approuve")}
+          onReject={() => actions.decide("rejete")}
+          rejectLabel="Rejeter"
+          extra={
+            <Button
+              variant="outline"
+              data-decision="edit"
+              aria-keyshortcuts="E"
+              title="Réécrire (E)"
+              onClick={() => onEditingChange(true)}
+              disabled={actions.pending}
+            >
+              Réécrire
+            </Button>
+          }
+        />
+      )}
+    </div>
+  )
+}
+
+/* ---------------------------------------------------------------------------------------------- */
+
+function SonDetail({
+  point,
+  library,
+  pick,
+  onPick,
+  actions,
+}: {
+  point: SonPoint
+  library: Record<string, LibrarySound>
+  pick: string | null
+  onPick: (id: string) => void
+  actions: InspectorActions
+}) {
+  const { candidates } = point.proposal
+  const pickedSound = pick ? library[pick] : undefined
+
+  return (
+    <>
+      <section className="flex flex-col gap-2">
+        <h3 className="text-xs font-medium text-muted-foreground">
+          Sons proposés{candidates.length > 1 ? `, du plus au moins pertinent` : ""}
+        </h3>
+        {candidates.length === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            Aucun son de la bibliothèque ne correspond à ce moment. Vous pouvez ne rien placer.
+          </p>
+        ) : (
+          <RadioGroup value={pick ?? ""} onValueChange={onPick} aria-label="Son à placer">
+            {candidates.map((c) => (
+              <SoundChoice key={c.library_id} id={c.library_id} sound={library[c.library_id]} />
+            ))}
+          </RadioGroup>
+        )}
+      </section>
+
+      {pickedSound && (
+        <section className="flex flex-col gap-2">
+          <h3 className="text-xs font-medium text-muted-foreground">Accessibilité</h3>
+          <Field orientation="horizontal">
+            <FieldContent>
+              <FieldLabel htmlFor="sme-switch">Sous-titre SME</FieldLabel>
+              <FieldDescription>
+                « {pickedSound.sme_fr} », écrit par le créateur du son, ajouté à la couche SME quand le son est
+                placé.
+              </FieldDescription>
+            </FieldContent>
+            <Switch
+              id="sme-switch"
+              checked={point.proposal.sme_actif !== false}
+              disabled={actions.pending}
+              onCheckedChange={actions.setSme}
+            />
+          </Field>
+        </section>
+      )}
+    </>
+  )
+}
+
+function SoundChoice({ id, sound }: { id: string; sound?: LibrarySound }) {
+  const inputId = `sound-${id}`
+  return (
+    <FieldLabel htmlFor={inputId}>
+      <Field orientation="horizontal">
+        <RadioGroupItem value={id} id={inputId} />
+        <FieldContent>
+          <FieldTitle>{sound?.titre ?? id}</FieldTitle>
+          {sound ? (
+            <FieldDescription className="flex flex-col gap-1.5">
+              <span className="flex flex-wrap items-center gap-1.5">
+                {sound.nature === "reel" ? (
+                  <Badge variant="secondary">Enregistrement réel</Badge>
+                ) : (
+                  <Badge variant="destructive">Son de test, à ne pas diffuser</Badge>
+                )}
+                {sound.licence && <Badge variant="outline">{sound.licence}</Badge>}
+              </span>
+              <span>
+                {sound.auteur ? `Par ${sound.auteur}` : "Créateur à compléter"}
+                {sound.lieu ? `, ${sound.lieu}` : ""}
+              </span>
+              {!sound.file_available && (
+                <span className="flex items-start gap-1.5 text-destructive">
+                  <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+                  Fichier audio absent de la bibliothèque : ce son ne pourra pas être placé à l&apos;export.
+                </span>
+              )}
+              {sound.voix_identifiables == null && (
+                <span className="flex items-start gap-1.5">
+                  <CircleAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+                  Voix identifiables : non vérifié.
+                </span>
+              )}
+            </FieldDescription>
+          ) : (
+            <FieldDescription>Ce son n&apos;est plus dans la bibliothèque.</FieldDescription>
+          )}
+        </FieldContent>
+      </Field>
+    </FieldLabel>
+  )
+}
+
+/* ---------------------------------------------------------------------------------------------- */
+
+function SensDetail({
+  point,
+  editing,
+  onEditingChange,
+  actions,
+}: {
+  point: SensPoint
+  editing: boolean
+  onEditingChange: (editing: boolean) => void
+  actions: InspectorActions
+}) {
+  const p = point.proposal
+  const [short, setShort] = useState(p.note_short)
+  const [long, setLong] = useState(p.note_long)
+  const [showOriginal, setShowOriginal] = useState(false)
+  const tooLong = short.length > NOTE_SHORT_MAX
+  const empty = short.trim().length === 0
+
+  const source = p.in_glossary ? (
+    <p className="flex items-start gap-2 text-xs text-muted-foreground">
+      <BookCheckIcon className="mt-px size-3.5 shrink-0" aria-hidden />
+      <span>
+        Rédigée à partir du dictionnaire culturel
+        {p.glossary_statut !== "valide" && ", entrée encore en brouillon (non relue par un locuteur tunisien)"}.
+      </span>
+    </p>
+  ) : (
+    <p className="flex items-start gap-2 rounded-md bg-sens-soft px-2.5 py-2 text-xs text-sens">
+      <TriangleAlertIcon className="mt-px size-3.5 shrink-0" aria-hidden />
+      <span>
+        <strong className="font-semibold">Non vérifié.</strong> Cette référence n&apos;est pas dans le
+        dictionnaire culturel : contrôlez la note vous-même.
+      </span>
+    </p>
+  )
+
+  if (editing) {
+    return (
+      <form
+        className="flex flex-col gap-4"
+        onSubmit={(e) => {
+          e.preventDefault()
+          if (tooLong || empty) return
+          actions.decide("reecrit", { note_short: short.trim(), note_long: long.trim() })
+          onEditingChange(false)
+        }}
+      >
+        <Field data-invalid={tooLong || empty || undefined}>
+          <div className="flex items-baseline justify-between">
+            <FieldLabel htmlFor="note-short">Note courte</FieldLabel>
+            <span className={cn("tabular text-xs text-muted-foreground", tooLong && "text-destructive")}>
+              {short.length} / {NOTE_SHORT_MAX}
+            </span>
+          </div>
+          <Textarea
+            id="note-short"
+            autoFocus
+            rows={2}
+            value={short}
+            aria-invalid={tooLong || empty || undefined}
+            onChange={(e) => setShort(e.target.value)}
+          />
+          <FieldDescription>Affichée sous le sous-titre, signée comme une note de l&apos;auteur·rice.</FieldDescription>
+          {tooLong && <FieldError>La note courte ne doit pas dépasser {NOTE_SHORT_MAX} caractères.</FieldError>}
+          {empty && <FieldError>Écrivez une note courte, ou rejetez le point.</FieldError>}
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="note-long">Note longue</FieldLabel>
+          <Textarea id="note-long" rows={5} value={long} onChange={(e) => setLong(e.target.value)} />
+        </Field>
+        <div className="flex justify-end gap-2">
+          <Button type="button" variant="ghost" onClick={() => onEditingChange(false)}>
+            Annuler
+          </Button>
+          <Button type="submit" disabled={tooLong || empty || actions.pending}>
+            Enregistrer la note
+          </Button>
+        </div>
+      </form>
+    )
+  }
+
+  return (
+    <section className="flex flex-col gap-3">
+      <h3 className="text-xs font-medium text-muted-foreground">
+        {point.nature === "humain" ? "Votre note" : "Brouillon de note"}
+      </h3>
+      <blockquote className="border-l-2 border-sens pl-3 text-base leading-snug">{p.note_short}</blockquote>
+      <p className="text-sm leading-relaxed text-muted-foreground">{p.note_long}</p>
+      {source}
+      {p.proposition_ia && (
+        <div className="flex flex-col gap-2">
+          <Button
+            variant="link"
+            size="xs"
+            className="self-start px-0"
+            aria-expanded={showOriginal}
+            onClick={() => setShowOriginal((v) => !v)}
+          >
+            {showOriginal ? "Masquer" : "Voir"} la proposition initiale de l&apos;IA
+          </Button>
+          {showOriginal && (
+            <div className="rounded-md border border-dashed p-3 text-sm text-muted-foreground">
+              <p>{p.proposition_ia.note_short}</p>
+              <p className="mt-2 text-xs">{p.proposition_ia.note_long}</p>
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------------------------------------------- */
+
+function DecisionBar({
+  status,
+  pending,
+  acceptLabel,
+  acceptDisabled,
+  onAccept,
+  rejectLabel,
+  onReject,
+  extra,
+}: {
+  status: Point["status"]
+  pending: boolean
+  acceptLabel: string
+  acceptDisabled?: boolean
+  onAccept: () => void
+  rejectLabel: string
+  onReject: () => void
+  extra?: React.ReactNode
+}) {
+  const accepted = status === "approuve" || status === "reecrit"
+  return (
+    <div className="flex shrink-0 gap-2 border-t bg-background p-3">
+      <Button
+        data-decision="accept"
+        aria-keyshortcuts="A"
+        title={`${acceptLabel} (A)`}
+        onClick={onAccept}
+        disabled={pending || acceptDisabled}
+        aria-pressed={accepted}
+        className="flex-1"
+      >
+        {pending && <Spinner data-icon="inline-start" />}
+        {acceptLabel}
+      </Button>
+      {extra}
+      <Button
+        variant="outline"
+        data-decision="reject"
+        aria-keyshortcuts="R"
+        title={`${rejectLabel} (R)`}
+        onClick={onReject}
+        disabled={pending}
+        aria-pressed={status === "rejete"}
+      >
+        {rejectLabel}
+      </Button>
+    </div>
+  )
+}
