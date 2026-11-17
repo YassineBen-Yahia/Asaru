@@ -289,8 +289,9 @@ def create(
 
     try:
         _debit_analysis(project, account, cost, settings)
-    except InsufficientCredits:
-        repo.delete(project.id)  # the balance was spent meanwhile (another request): nothing is created
+    except Exception:
+        # Balance spent meanwhile (InsufficientCredits) or any other failure: no debit happened, so nothing is kept.
+        repo.delete(project.id)
         raise
     runner.start(project.id)
     return project_out(repo.load_project(project.id), repo.load_points(project.id))

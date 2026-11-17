@@ -151,7 +151,9 @@ def withdraw(body: WithdrawIn, account: AccountDep, settings: SettingsDep) -> Ga
 def analysis_quote_route(
     account: AccountDep,
     settings: SettingsDep,
-    duree_s: Annotated[float, Query(gt=0, description="Durée du clip en secondes, lue par le navigateur")],
+    duree_s: Annotated[
+        float, Query(gt=0, allow_inf_nan=False, description="Durée du clip en secondes, lue par le navigateur")
+    ],
     modules: Annotated[list[str], Query(description="Analyses choisies : subtitles, culture, foley")],
 ) -> AnalysisQuoteOut:
     """Cost of an analysis before the upload: the form calls it as soon as the browser knows the clip's length."""

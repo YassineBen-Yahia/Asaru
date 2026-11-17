@@ -138,6 +138,27 @@ def test_upload_refuses_when_balance_is_short(client, settings, repo, test_video
     assert credits(client) == 5
 
 
+def test_analysis_quote_refuses_an_infinite_duration(client):
+    # float("inf") would overflow the minute count: a French 422, never a 500
+    r = client.get("/api/billing/devis-analyse", params={"duree_s": "inf", "modules": ["foley"]})
+    assert r.status_code == 422
+
+
+@needs_ffmpeg
+def test_failed_debit_leaves_no_project_and_no_charge(client, settings, repo, test_video, monkeypatch):
+    # Any failure while debiting (not only a spent balance) must not leave an imported, unpaid project behind.
+    def broken(*_args, **_kwargs):
+        raise RuntimeError("base verrouillée")
+
+    monkeypatch.setattr("asaru.api.routes._debit_analysis", broken)
+    with pytest.raises(RuntimeError):
+        upload(client, test_video, cost=7)
+    monkeypatch.undo()
+    assert client.get("/api/projects").json() == []
+    assert [p.name for p in repo.root.iterdir() if p.name != ".uploads"] == []
+    assert credits(client) == 50
+
+
 @needs_ffmpeg
 def test_full_flow_analyse_decide_export(client, test_video):
     r = upload(client, test_video)

@@ -41,5 +41,8 @@ def tagged_preview(rec: LibrarySound, settings: Settings) -> Path:
     own = re.compile(rf"{re.escape(rec.id)}-\d+-\d+\.m4a")
     for old in folder.iterdir():
         if old != out and own.fullmatch(old.name):
-            old.unlink(missing_ok=True)
+            try:
+                old.unlink(missing_ok=True)
+            except OSError:
+                pass  # Windows: a client is still streaming this older preview; it is harmless and removed next time
     return out

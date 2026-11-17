@@ -259,6 +259,34 @@ def test_preview_regenerates_when_source_changes(client, settings, wav):
 
 
 @needs_ffmpeg
+def test_stale_preview_that_cannot_be_removed_does_not_fail_the_new_one(client, settings, wav, monkeypatch):
+    # Windows: an older preview may still be open (a client is streaming it). Regenerating must still succeed.
+    from pathlib import Path
+
+    from asaru.library.preview import tagged_preview
+    from asaru.library.store import sound_store
+
+    rec = sound_store(settings).all()["souk_ambiance"]
+    first = tagged_preview(rec, settings)
+    original = wav.read_bytes()
+    real_unlink = Path.unlink
+
+    def locked(self, *args, **kwargs):
+        if self == first:
+            raise PermissionError("fichier ouvert par un autre processus")
+        return real_unlink(self, *args, **kwargs)
+
+    try:
+        wav.write_bytes(original + b"\0\0" * 100)
+        monkeypatch.setattr(Path, "unlink", locked)
+        second = tagged_preview(rec, settings)
+    finally:
+        monkeypatch.undo()
+        wav.write_bytes(original)
+    assert second != first and second.exists()
+
+
+@needs_ffmpeg
 def test_publish_skips_id_of_leftover_folder(client, settings, wav):
     # A folder left behind (e.g. a crash between the move and the database write) must not block the title.
     (settings.resolve(settings.paths.library_uploads) / "souk-el-attarine").mkdir(parents=True)
