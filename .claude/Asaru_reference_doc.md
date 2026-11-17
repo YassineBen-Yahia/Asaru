@@ -2,7 +2,7 @@
  
 > **Nom définitif.** « Asaru » est le nom retenu par l'équipe pour la solution. Il remplace le nom de travail « SAFAR » (« voyage » en arabe), utilisé dans la version 1.0 de ce document.
 >
-> **Statut :** version 1.2, idée, problème et solution **figés**. Ce document est mis à jour au fil du projet (voir le journal des versions à la fin).
+> **Statut :** version 1.3, idée, problème et solution **figés**. Ce document est mis à jour au fil du projet (voir le journal des versions à la fin).
 >
 > **À quoi sert ce document.** Il décrit le problème que nous traitons et la solution que nous construisons, de façon pratique et détaillée. Il sert à trois choses :
 > 1. que les quatre membres de l'équipe aient **la même compréhension** de l'idée ;
@@ -141,7 +141,7 @@ Les quatre pertes sont toutes traitées, **mais pas toutes de la même manière*
 ```
 Import du clip (+ script optionnel, + déclaration de droits)
         ↓
-Choix des analyses : [Sous-titres] [Son] [Sens]   → coût en pièces affiché
+Choix des analyses : [Sous-titres] [Son] [Sens]   → coût en crédits affiché
         ↓
 Analyse par l'IA (le film est lu une seule fois)
         ↓
@@ -153,7 +153,7 @@ Résolution des points : écouter et placer un son / rédiger une note
         ↓
 Lecteur : on rejoue le film avec ses couches
         ↓
-Export : kit de voyage + passeport   → pièces débitées (export + sons)
+Export : kit de voyage + passeport   → crédits débités (export + sons)
         ↓
 Registre public : le passeport devient consultable
 ```
@@ -174,7 +174,7 @@ L'utilisateur active une ou plusieurs analyses :
 | **Son** | Les points Son | aucune |
 | **Sens** | Les points Sens | **exige** les sous-titres, car elle lit la transcription |
  
-Le coût en pièces est affiché **avant** de lancer l'analyse. Il dépend de la durée du clip, de sa qualité et des analyses activées (voir section 13). Importer et analyser ne déclenche pas l'export : l'utilisateur peut donc expérimenter à moindre coût.
+Le coût en crédits est affiché **avant** de lancer l'analyse. Il dépend de la durée du clip, de sa qualité et des analyses activées (voir section 13). Importer et analyser ne déclenche pas l'export : l'utilisateur peut donc expérimenter à moindre coût.
  
 ### 4.3 Écran de travail
  
@@ -224,7 +224,7 @@ Un point a **un seul type** et **un seul intervalle**. Ajouter un nouveau type p
 **Ce qu'Asaru propose :**
  
 - une liste de sons de la bibliothèque, classés **d'abord par pertinence, avec les enregistrements réels avant les sons générés par IA** ;
-- pour chaque son : sa description, son origine (lieu, moment), sa nature (réel ou généré par IA), son créateur, son prix en pièces et son sous-titre SME.
+- pour chaque son : sa description, son origine (lieu, moment), sa nature (réel ou généré par IA), son créateur, son prix en crédits et son sous-titre SME.
 **Ce que fait l'utilisateur :**
  
 - il **écoute** gratuitement, autant de fois qu'il le veut, un aperçu mixé avec la scène et marqué d'une marque sonore audible (section 9) ;
@@ -296,7 +296,7 @@ Les **SME** sont les sous-titres pour sourds et malentendants. Ils décrivent le
 | Nature | **enregistrement réel** ou **généré par IA** |
 | Créateur | son pseudonyme public |
 | Licence | la licence Asaru, par projet et perpétuelle (section 8.4) |
-| Prix | gratuit, ou un nombre de pièces fixé par le créateur |
+| Prix | gratuit, ou un nombre de crédits fixé par le créateur |
 | **Sous-titre SME** | **obligatoire pour publier** |
 | Consentement à l'entraînement | oui / non (section 8.5) |
 | Statut | publié / retiré |
@@ -307,7 +307,7 @@ Tout utilisateur connecté peut publier un son. Il n'existe pas de compte « cr�
  
 1. importe le fichier ;
 2. remplit la fiche, **SME compris** ;
-3. fixe le prix : gratuit, ou **N pièces** ;
+3. fixe le prix : gratuit, ou **N crédits** ;
 4. indique s'il consent à l'entraînement ;
 5. **garantit** que :
    - l'enregistrement lui appartient ;
@@ -316,7 +316,8 @@ Tout utilisateur connecté peut publier un son. Il n'existe pas de compte « cr�
 6. le son est **publié** aussitôt.
 ### 8.3 Prix et commission
  
-- Le créateur fixe son prix. Asaru ajoute sa commission, et **le prix affiché au cinéaste inclut cette commission**. L'application est transparente sur ce point. *Exemple :* le créateur fixe 20 pièces, et le cinéaste voit 22 pièces. Le taux réel est à définir.
+- Le créateur fixe son prix. Asaru ajoute sa commission, et **le prix affiché au cinéaste inclut cette commission**, arrondi au crédit supérieur. L'application est transparente sur ce point. *Exemple :* le créateur fixe 20 crédits, et le cinéaste voit 22 crédits. Le taux réel est à définir.
+- Le créateur **peut modifier son prix à tout moment**. Le prix qui s'applique est celui **au moment de l'export** : l'export affiche d'abord un récapitulatif (frais, chaque son avec son prix, total, solde) que l'utilisateur confirme avant tout débit. Une licence déjà achetée n'est jamais touchée par un changement de prix.
 - Si le créateur **consent à l'entraînement**, Asaru applique une **réduction sur sa commission** pour ce son. Le pourcentage est à définir.
 - Le classement des sons proposés **ne dépend ni du prix, ni de la commission, ni du consentement à l'entraînement**. Il dépend seulement de la pertinence, avec la règle « le réel avant le généré ».
 ### 8.4 La licence
@@ -326,7 +327,7 @@ Acheter un son donne une licence :
 - **par projet** : elle couvre un film ;
 - **perpétuelle** : elle reste valable pour toujours dans ce projet, y compris pour les ré-exports ;
 - **non exclusive** : le même son peut servir à d'autres films.
-Une licence est **attestée** par un identifiant, qui figure dans le passeport du film et dans le registre public. Si un créateur retire son son de la bibliothèque, **les licences déjà vendues restent valables**. Seules les nouvelles ventes s'arrêtent.
+Une licence est **attestée** par un identifiant, qui figure dans le passeport du film et dans le registre public. Si un créateur retire son son de la bibliothèque, **les licences déjà vendues restent valables**. Seules les nouvelles ventes s'arrêtent, avec une exception : un son déjà **placé** dans un projet reste vendu à l'export de ce projet, car un retrait arrête les propositions, pas l'export d'un film qui l'avait déjà placé. Un créateur qui utilise **son propre son** obtient la licence pour **0 crédit**, sans commission.
  
 ### 8.5 Le consentement à l'entraînement
  
@@ -343,8 +344,8 @@ Le consentement s'applique à **tous les sons**, avec ou sans voix. Ses conditio
  
 ### 8.6 La rémunération des créateurs
  
-- Les pièces que gagnent les créateurs sont converties en **argent réel**, à **un taux unique et fixe**, **inférieur au prix de la pièce la moins chère**. Cela évite qu'on achète des pièces bon marché pour les revendre plus cher.
-- Les pièces ne circulent entre utilisateurs **que par la vente de sons**. Il n'y a pas de transfert direct.
+- Ce que gagnent les créateurs arrive dans un solde à part, les **gains**, qui ne se dépensent pas dans Asaru : les crédits d'un compte (offerts ou achetés, dépensés) et ses gains (reçus des ventes, retirables) ne se mélangent pas. Les gains sont convertis en **argent réel**, à **un taux unique et fixe**, **inférieur au prix du crédit le moins cher**. Cela évite qu'on achète des crédits bon marché pour les revendre plus cher.
+- Les crédits ne circulent entre utilisateurs **que par la vente de sons**. Il n'y a pas de transfert direct.
 - Un **seuil minimum** de retrait et une **période de rétention** s'appliquent. La rétention protège contre les litiges et les retraits de sons contrefaisants.
 - La politique de conversion est **affichée clairement** dans l'application. Les montants sont à définir.
 ### 8.7 La confiance
@@ -361,7 +362,7 @@ Le consentement s'applique à **tous les sons**, avec ou sans voix. Ses conditio
  
 1. Les **aperçus sont gratuits et illimités**, pour qu'on puisse expérimenter librement.
 2. Les aperçus portent une **marque sonore audible** (« tag »), qui les rend inutilisables dans un film final.
-3. **La porte d'export** : un projet ne peut pas être exporté avec un son non licencié. L'export débite les pièces des sons, puis remplace les aperçus par les fichiers propres.
+3. **La porte d'export** : un projet ne peut pas être exporté avec un son non licencié. L'export débite les crédits des sons, puis remplace les aperçus par les fichiers propres.
 Le **tatouage numérique inaudible** (« watermark ») **n'est pas retenu**. Il ne bloque pas l'usage : il sert seulement à tracer une fuite après coup, et il peut souvent être retiré.
  
 ---
@@ -434,19 +435,21 @@ Le **registre public** est une page publique du site, où l'on peut chercher lib
  
 ## 13. Le modèle économique
  
-### 13.1 Les pièces
+### 13.1 Les crédits
  
-Toutes les actions payantes dans Asaru se règlent en **pièces**. Les pièces s'achètent en **packs** :
+Toutes les actions payantes dans Asaru se règlent en **crédits**. Les crédits s'achètent en **packs** :
  
-| Pack | Prix | Pièces | Particularités |
+| Pack | Prix | Crédits | Particularités |
 |---|---|---|---|
 | **Hobbyist** | gratuit | un nombre limité | pour découvrir et expérimenter |
-| **Indie Maker** | payant | plus de pièces | prix par pièce plus bas |
-| **Professional Studio** | payant | le plus de pièces | prix par pièce le plus bas, **application de bureau**, **plusieurs postes** |
+| **Indie Maker** | payant | plus de crédits | prix par crédit plus bas |
+| **Professional Studio** | payant | le plus de crédits | prix par crédit le plus bas, **application de bureau**, **plusieurs postes** |
  
-Plus le pack est avancé, plus **le prix de la pièce baisse**. Les montants sont à définir.
+Plus le pack est avancé, plus **le prix du crédit baisse**. Les montants sont à définir.
  
-### 13.2 Ce qui coûte des pièces
+Le pack Hobbyist est offert **une seule fois, à l'inscription**. Les packs Indie Maker et Professional Studio s'achètent autant de fois qu'on le souhaite. Dans le prototype, l'achat est **simulé** (aucun paiement réel) et le pack Professional Studio donne seulement plus de crédits : l'application de bureau et les postes multiples restent à venir.
+ 
+### 13.2 Ce qui coûte des crédits
  
 | Action | Coût |
 |---|---|
@@ -454,7 +457,10 @@ Plus le pack est avancé, plus **le prix de la pièce baisse**. Les montants son
 | **Aperçu des sons** | **gratuit et illimité** |
 | **Export** | des frais d'export, à part de l'analyse : on peut donc expérimenter sans exporter |
 | **Sons sous licence** | le prix du son, commission comprise, **débité à l'export** |
-| **Ré-export** d'un projet | **gratuit** pour les sons déjà licenciés. Seuls les sons nouveaux ou changés sont débités. |
+| **Ré-export** d'un projet | **gratuit** pour les sons déjà licenciés. Seuls les sons nouveaux ou changés sont débités. Les frais d'export ne sont dus qu'au premier export. |
+ 
+- **Solde insuffisant** à l'export : l'export est refusé, le message indique ce qui manque et **rien n'est débité** : tous les débits d'un export forment une seule opération.
+- **Analyse qui échoue** : les crédits de l'analyse sont **remboursés automatiquement**. Relancer une analyse échouée coûte de nouveau son prix, affiché avant.
  
 Comme le coût de l'analyse suit le calcul réellement effectué, le prix rejoint l'angle « planète » : le passeport affiche l'énergie consommée.
  
@@ -467,7 +473,7 @@ L'application de bureau est **réservée au pack Professional Studio**. Le proto
 - Elle gère **plusieurs postes**.
 ### 13.4 Les sources de revenu
  
-1. La **vente de packs** de pièces.
+1. La **vente de packs** de crédits.
 2. La **commission** sur chaque son sous licence, réduite pour les sons dont le créateur consent à l'entraînement.
 ### 13.5 Ce qui fait vivre les créateurs
  
@@ -538,7 +544,7 @@ Asaru **assemble des modèles existants** autour d'un objet central, le point de
 - Lecteur à couches activables (sous-titres, SME, notes).
 - Kit de voyage et passeport.
 - Registre public, avec publication différée possible.
-- Modèle économique en pièces, packs, commission et rémunération des créateurs.
+- Modèle économique en crédits, packs, commission et rémunération des créateurs.
 ### Plus tard
  
 - L'application de bureau (Professional Studio), avec l'analyse locale et plusieurs postes.
@@ -604,23 +610,19 @@ Ces sujets ne sont pas encore tranchés. Chacun est rattaché au travail qui le 
 **Les entretiens et les témoignages :**
 - les preuves du problème et leur étiquetage (constaté, documenté, hypothèse).
 **Le modèle économique (les chiffres) :**
-- le prix et le nombre de pièces de chaque pack, et l'allocation gratuite ;
+- le prix et le nombre de crédits de chaque pack, et l'allocation gratuite ;
 - la formule du coût d'analyse (durée, qualité, analyses activées) ;
 - les frais d'export ;
 - le taux de commission, et la réduction accordée en cas de consentement à l'entraînement ;
-- le taux de conversion des pièces des créateurs, le seuil de retrait et la durée de rétention ;
-- l'expiration éventuelle des pièces.
+- le taux de conversion des crédits des créateurs, le seuil de retrait et la durée de rétention ;
+- l'expiration éventuelle des crédits.
 **Les cas limites à trancher :**
-- un solde insuffisant au moment de l'export ;
-- une analyse qui échoue : remboursement des pièces ;
 - le changement d'analyses après l'import ;
-- un prix de son qui change entre le placement et l'export : quel prix s'applique ;
-- un rejet de paiement après que des pièces ont été dépensées ;
-- un créateur qui achète son propre son ;
+- un rejet de paiement après que des crédits ont été dépensés ;
 - un son reconnu contrefaisant **après** la sortie d'un film qui l'utilise : sort de la licence, révocation du passeport ;
 - un studio qui prépare le film d'un client : qui détient la licence.
 **Les vérifications juridiques :**
-- la conversion des pièces en argent : réglementation, fiscalité, devises (Tunisie et étranger) ;
+- la conversion des crédits en argent : réglementation, fiscalité, devises (Tunisie et étranger) ;
 - la rédaction de la licence, y compris son étendue territoriale ;
 - les données personnelles publiées dans le registre public.
 ---
@@ -642,8 +644,8 @@ Ces sujets ne sont pas encore tranchés. Chacun est rattaché au travail qui le 
 | **Kit de voyage** | Le livrable unique du film : sous-titres, SME, sons en pistes séparées, notes, lien de visionnage, passeport. |
 | **Passeport** | Le document qui retrace qui a fait quoi (IA ou humain), les licences, l'énergie et l'empreinte du kit. |
 | **Registre public** | La page publique où l'on peut chercher les passeports des projets exportés. |
-| **Pièces** | La monnaie interne d'Asaru, qui sert à payer l'analyse, l'export et les sons. |
-| **Pack** | Une offre de pièces : Hobbyist (gratuit), Indie Maker, Professional Studio. |
+| **Crédits** | La monnaie interne d'Asaru, qui sert à payer l'analyse, l'export et les sons. |
+| **Pack** | Une offre de crédits : Hobbyist (gratuit), Indie Maker, Professional Studio. |
 | **Commission** | La part d'Asaru sur chaque son vendu, incluse dans le prix affiché. Elle est réduite si le créateur consent à l'entraînement. |
 | **Consentement à l'entraînement** | L'accord d'un créateur pour qu'Asaru utilise son son afin d'améliorer ses propres modèles, dans des limites strictes. |
 | **Darija** | L'arabe tunisien parlé, souvent mêlé de français. |
@@ -655,6 +657,7 @@ Ces sujets ne sont pas encore tranchés. Chacun est rattaché au travail qui le 
  
 | Version | Date | Changements |
 |---|---|---|
-| 1.0 | 15/11/2026 | Première version de référence. Elle intègre les décisions suivantes : points Son et Sens uniquement ; sous-titres générés pour tout le clip avec script optionnel ; SME obligatoire sur les sons de la bibliothèque ; suppression des rôles ; pas de niveaux de contexte ; modèle en pièces et packs ; licence par projet et perpétuelle ; consentement à l'entraînement avec réduction de commission ; aperçus avec marque sonore audible ; registre public. |
+| 1.0 | 15/11/2026 | Première version de référence. Elle intègre les décisions suivantes : points Son et Sens uniquement ; sous-titres générés pour tout le clip avec script optionnel ; SME obligatoire sur les sons de la bibliothèque ; suppression des rôles ; pas de niveaux de contexte ; modèle en crédits et packs ; licence par projet et perpétuelle ; consentement à l'entraînement avec réduction de commission ; aperçus avec marque sonore audible ; registre public. |
 | 1.1 | 15/11/2026 | Nom définitif : « Asaru » remplace le nom de travail « SAFAR » dans tout le document. Le point « Le nom définitif du projet » est retiré des décisions ouvertes. Aucun autre changement. |
 | 1.2 | 17/11/2026 | Suppression de la modération : un son est publié dès que son créateur a rempli la fiche et donné ses garanties (statuts « publié » et « retiré »). La qualité des SME est encadrée par les consignes de rédaction à l'import. La procédure de retrait est conservée. |
+| 1.3 | 17/11/2026 | La monnaie interne s'appelle **crédits** (et non plus « pièces ») dans tout le document. Comptes (un seul type de compte, session par cookie) ; deux soldes distincts, crédits et gains ; pack Hobbyist offert une seule fois à l'inscription ; achat de crédits et retrait des gains **simulés** dans le prototype. Cas limites tranchés et reportés dans leurs sections : solde insuffisant à l'export (refusé, rien n'est débité), analyse en échec (remboursée automatiquement), prix modifiable par le créateur (prix au moment de l'export, récapitulatif confirmé avant tout débit), créateur qui utilise son propre son (licence à 0 crédit), son retiré mais déjà placé (vendu à l'export de ce projet). Les chiffres restent à définir. |
