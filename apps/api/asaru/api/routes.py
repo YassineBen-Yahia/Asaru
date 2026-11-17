@@ -38,6 +38,7 @@ from asaru.core.schemas import Job, LibrarySound, Point, Project, SoundNote
 from asaru.core.storage import ProjectRepository, read_json
 from asaru.export.kit import export_project
 from asaru.library.note import NoteRequest, NoteSuggestion, suggest_note
+from asaru.library.preview import tagged_preview
 from asaru.library.publish import (
     NotOwner,
     PublishError,
@@ -172,12 +173,15 @@ def get_sound(sound_id: str, settings: SettingsDep, account: AccountDep) -> Libr
 
 @router.get("/library/{sound_id}/audio")
 def sound_audio(sound_id: str, settings: SettingsDep) -> FileResponse:
-    """The clean recording (no audible preview tag yet), served with Range."""
-    path = sound_path(load_sound(sound_id, settings), settings)
-    if not path.is_file():
-        raise HTTPException(status.HTTP_404_NOT_FOUND,
-                            "Fichier audio introuvable : l'enregistrement de ce son n'a pas encore été ajouté.")
-    return FileResponse(path)
+    """The preview with its audible tag (never the clean file), served with Range."""
+    try:
+        path = tagged_preview(load_sound(sound_id, settings), settings)
+    except FileNotFoundError:
+        raise HTTPException(
+            status.HTTP_404_NOT_FOUND,
+            "Fichier audio introuvable : l'enregistrement de ce son n'a pas encore été ajouté.",
+        ) from None
+    return FileResponse(path, media_type="audio/mp4")
 
 
 @router.get("/library/{sound_id}/fichier")

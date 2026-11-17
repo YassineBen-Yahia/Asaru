@@ -1,6 +1,9 @@
 """Publishing sounds over the API: fiche, SME, guarantees, audio, note suggestion, withdrawals."""
 
 import json
+import math
+import subprocess
+from array import array
 
 import pytest
 from fastapi.testclient import TestClient
@@ -72,7 +75,9 @@ def test_publish_ok(client, settings, wav):
     assert sound["licence"] is None and sound["auteur"] == "Amel" and sound["prix"] == 0
     assert (settings.resolve(settings.paths.library_uploads) / "souk-el-attarine").is_dir()
     audio = client.get("/api/library/souk-el-attarine/audio")
-    assert audio.status_code == 200 and audio.content == wav.read_bytes()
+    assert audio.status_code == 200 and audio.content != wav.read_bytes()  # the preview carries the tag
+    clean = client.get("/api/library/souk-el-attarine/fichier")
+    assert clean.status_code == 200 and clean.content == wav.read_bytes()
     listed = {s["id"]: s for s in client.get("/api/library").json()}
     assert listed["souk-el-attarine"]["auteur"] == "Amel"
     assert client.get("/api/library/souk-el-attarine").json()["sme_fr"] == "[Brouhaha du souk]"
@@ -203,6 +208,54 @@ def test_audio_missing_404(client, settings):
     r = client.get("/api/library/youyous/audio")
     assert r.status_code == 404 and "introuvable" in r.json()["detail"]
     assert client.get("/api/library/inconnu/audio").status_code == 404
+
+
+def _pcm_rms(path, seconds=0.25):
+    """RMS of the first `seconds` of a file decoded to mono 44.1 kHz s16 PCM."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "s16le", "-ac", "1", "-ar", "44100", "-"],
+                         capture_output=True, check=True).stdout
+    samples = array("h")
+    samples.frombytes(raw[: int(44100 * seconds) * 2])
+    return math.sqrt(sum(s * s for s in samples) / len(samples))
+
+
+@needs_ffmpeg
+def test_audio_serves_tagged_preview(client, settings, wav):
+    # A team sound: any signed-in account gets the tagged preview, never the clean file.
+    r = client.get("/api/library/souk_ambiance/audio")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("audio/")
+    assert r.content != wav.read_bytes()
+    cached = list((settings.resolve(settings.paths.library_uploads) / "apercus").glob("souk_ambiance-*.m4a"))
+    assert len(cached) == 1
+    first = cached[0].stat().st_mtime_ns
+    again = client.get("/api/library/souk_ambiance/audio")
+    assert again.status_code == 200 and again.content == r.content
+    assert cached[0].stat().st_mtime_ns == first
+
+
+@needs_ffmpeg
+def test_preview_contains_the_beep(client, settings, wav, tmp_path):
+    r = client.get("/api/library/souk_ambiance/audio")
+    preview = tmp_path / "preview.m4a"
+    preview.write_bytes(r.content)
+    assert _pcm_rms(preview) > _pcm_rms(wav)  # the 1 kHz tag adds energy in the first 0.25 s
+
+
+@needs_ffmpeg
+def test_preview_regenerates_when_source_changes(client, settings, wav):
+    from asaru.library.preview import tagged_preview
+    from asaru.library.store import sound_store
+
+    rec = sound_store(settings).all()["souk_ambiance"]
+    first = tagged_preview(rec, settings)
+    src = wav
+    original = src.read_bytes()
+    try:
+        src.write_bytes(original + b"\0\0" * 100)
+        second = tagged_preview(rec, settings)
+    finally:
+        src.write_bytes(original)
+    assert second != first and second.exists() and not first.exists()
 
 
 @needs_ffmpeg
