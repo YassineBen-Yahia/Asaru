@@ -19,7 +19,3 @@ storage/
 # Audio : seuls les sons de la bibliothèque sont versionnés
 *.wav
 !apps/api/data/library/sounds/*.wav
-
-# Claude
-.claude/
-skills-lock.json
