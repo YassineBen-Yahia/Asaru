@@ -304,6 +304,22 @@ def test_interrupted_analysis_is_refunded_at_startup(settings, repo):
     assert refund_analysis(db, "coupe") is None
 
 
+def test_failed_analysis_left_unrefunded_is_refunded_at_startup(settings, repo):
+    # E.g. the refund hit a locked database, or the process stopped after the pipeline saved `echec`.
+    owner = account_store(settings).register("amel@test.tn", "motdepasse", "Amel", settings)
+    repo.create(Project(id="rate", source_video="x.mp4", status="echec", owner_id=owner.id,
+                        jobs=[Job(module="prepare", status="echec")]))
+    db = database_for(settings)
+    with db.connect(immediate=True) as con:
+        debit_analysis(con, owner.id, "rate", 3, "Raté")
+    login = {"email": "amel@test.tn", "password": "motdepasse"}
+    for _ in range(2):  # a second start refunds nothing more
+        with TestClient(create_app(settings, executor=InlineExecutor())) as c:
+            assert c.post("/api/auth/connexion", json=login).is_success
+            assert credits(c) == 50
+    assert [e.kind for e in history(db, owner.id)].count("remboursement_analyse") == 1
+
+
 @needs_ffmpeg
 def test_withdrawn_sound_kept_where_placed_refused_elsewhere(client, settings, test_video):
     from asaru.library.store import sound_store

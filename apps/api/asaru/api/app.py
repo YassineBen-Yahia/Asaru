@@ -42,7 +42,12 @@ def create_app(settings: Settings | None = None, executor: Executor | None = Non
     async def lifespan(app: FastAPI):
         for pid in recover_interrupted(repo):
             log.warning("Analyse interrompue marquée en échec : %s", pid)
-            refund_failed_analysis(settings, pid)
+        # Every failed project, not only the ones just recovered: a refund that failed earlier (database locked,
+        # process stopped after the pipeline saved `echec`) is retried here. A project in `echec` only holds
+        # debits of failed runs, and a debit is never refunded twice.
+        for pid in repo.list_ids():
+            if repo.load_project(pid).status == "echec":
+                refund_failed_analysis(settings, pid)
         yield
         app.state.runner.shutdown()
 
