@@ -17,7 +17,7 @@
 </head>
 <body>
 <h1>Passeport éthique</h1>
-<p class="muted">Projet <strong>{{ p.projet.id }}</strong> · vidéo {{ p.projet.video_source }}
+<p class="muted">Projet <strong>{{ p.projet.id }}</strong>{% if p.projet.cineaste %} · cinéaste {{ p.projet.cineaste }}{% endif %} · vidéo {{ p.projet.video_source }}
   · {{ "%.1f"|format(p.projet.duree_s or 0) }} s · généré le {{ p.genere_le }} (ASARU {{ p.asaru_version }})</p>
 
 {% if p.validation_complete_par_approve_all %}
@@ -75,7 +75,8 @@
     <td>{{ s.titre }}</td>
     <td>{% if s.nature == "reel" %}<span class="ok">enregistrement réel</span>{% else %}<span class="warn">SYNTHÉTIQUE (test uniquement)</span>{% endif %}</td>
     <td>{{ s.auteur or "[à compléter]" }}{% if s.origine == "createur" %} <span class="muted">(publié dans Asaru)</span>{% endif %}</td>
-    <td>{{ s.licence or "[à compléter]" }}</td>
+    <td>{% if s.licence %}{{ s.licence.id }}<br><span class="muted">{{ s.licence.type }}{% if s.licence.gratuite %}, gratuite{% endif %}</span>{% else %}<span class="muted">aucune licence émise</span>{% endif %}
+      {% if s.licence_origine is defined %}<br><span class="muted">licence d'origine : {{ s.licence_origine or "[à compléter]" }}</span>{% endif %}</td>
     <td>{{ s.consentement_entrainement }}</td><td>{{ s.sme }}</td>
     <td>{% if s.source_url %}<a href="{{ s.source_url }}">{{ s.source_url }}</a>{% else %}—{% endif %}</td>
     <td>{{ s.usage }}</td>

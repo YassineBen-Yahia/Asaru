@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import re
 import shutil
+import sqlite3
 import uuid
 from collections.abc import AsyncIterator
 from pathlib import Path
@@ -23,6 +24,7 @@ from asaru.api.models import (
     DecisionIn,
     DecisionOut,
     ExportFile,
+    ExportIn,
     ExportOut,
     LibrarySoundOut,
     PriceIn,
@@ -32,16 +34,24 @@ from asaru.api.models import (
     SubtitlesOut,
     project_out,
 )
-from asaru.billing.errors import InsufficientCredits
+from asaru.billing.errors import InsufficientCredits, QuoteChanged
+from asaru.billing.export import (
+    ExportQuote,
+    charge_export,
+    licences_for_project,
+    placed_sounds,
+    plan_licences,
+    quote_export,
+)
 from asaru.billing.ledger import debit_analysis
 from asaru.billing.pricing import sound_price
 from asaru.core import media
 from asaru.core.config import Settings
 from asaru.core.db import database_for
 from asaru.core.pipeline import build_registry, create_project, resolve
-from asaru.core.schemas import Job, LibrarySound, Point, Project, SoundNote
+from asaru.core.schemas import Job, LibrarySound, Point, Project, SoundNote, utcnow
 from asaru.core.storage import ProjectRepository, read_json
-from asaru.export.kit import export_project
+from asaru.export.kit import build_kit, publish_kit, staging_dir
 from asaru.library.note import NoteRequest, NoteSuggestion, suggest_note
 from asaru.library.preview import tagged_preview
 from asaru.library.publish import (
@@ -485,14 +495,59 @@ def _export_out(project: Project, repo: ProjectRepository) -> ExportOut:
     return ExportOut(info=passport["export"], files=files, stale=project.status != "exporte")
 
 
+def _export_quote(con: sqlite3.Connection, project: Project, account: Account, settings: Settings,
+                  repo: ProjectRepository) -> ExportQuote:
+    """The quote from the points and the library as they are now (prices of the moment)."""
+    sounds = placed_sounds(project, repo.load_points(project.id), load_library(settings), settings)
+    return quote_export(con, project, sounds, account.id, settings.billing)
+
+
+@router.get("/projects/{project_id}/export/devis", response_model=ExportQuote)
+def export_quote(project_id: str, settings: SettingsDep, repo: RepoDep, account: AccountDep) -> ExportQuote:
+    """What the next export costs: fees (first export only), each sound placed, total and balance after."""
+    project = load_project(project_id, repo, account)
+    with database_for(settings).connect() as con:
+        return _export_quote(con, project, account, settings, repo)
+
+
 @router.post("/projects/{project_id}/export", response_model=ExportOut)
-def export(project_id: str, settings: SettingsDep, repo: RepoDep, runner: RunnerDep,
+def export(project_id: str, body: ExportIn, settings: SettingsDep, repo: RepoDep, runner: RunnerDep,
            account: AccountDep) -> ExportOut:
+    """Spec 7.8, under the project lock: check the accepted total (409) and the balance (402), build the kit in
+    a staging folder, then charge in one BEGIN IMMEDIATE transaction that checks the quote again, and only then
+    replace `export/`. Any failure before the charge removes the staging folder and debits nothing."""
     with runner.lock(project_id):
         project = load_project(project_id, repo, account)
         ensure_editable(project)
-        export_project(project_id, settings, repo, echo=lambda *_: None)
+        db = database_for(settings)
+        with db.connect() as con:
+            quote = _export_quote(con, project, account, settings, repo)
+            licences = plan_licences(quote, licences_for_project(con, project_id))
+        _accept_export_quote(quote, body.total_accepte)
+
+        built = staging_dir(repo, project_id)
+        try:
+            info = build_kit(project_id, settings, repo, built, licences, account.pseudonyme)
+            with db.connect(immediate=True) as con:
+                # The write lock is held: no price change can commit until this transaction ends.
+                again = _export_quote(con, project, account, settings, repo)
+                if again.model_dump(exclude={"solde", "solde_apres", "suffisant"}) \
+                        != quote.model_dump(exclude={"solde", "solde_apres", "suffisant"}):
+                    raise QuoteChanged(again.model_dump())
+                charge_export(con, project, account.id, again, licences, settings.billing, utcnow())
+            # If this fails once charged, the fees and licences are recorded: exporting again costs nothing.
+            publish_kit(project_id, repo, built, info)
+        except BaseException:
+            shutil.rmtree(built, ignore_errors=True)
+            raise
         return _export_out(repo.load_project(project_id), repo)
+
+
+def _accept_export_quote(quote: ExportQuote, total_accepte: int) -> None:
+    if quote.total != total_accepte:
+        raise QuoteChanged(quote.model_dump())
+    if not quote.suffisant:
+        raise InsufficientCredits(quote.total - quote.solde)
 
 
 @router.get("/projects/{project_id}/export", response_model=ExportOut)

@@ -2,33 +2,69 @@
 
 from __future__ import annotations
 
+import shutil
 import time
+from pathlib import Path
 
+from asaru.billing.export import placed_sounds
 from asaru.core import media
 from asaru.core.config import Settings
 from asaru.core.schemas import PointType, Status, SubtitleLine
 from asaru.core.storage import ProjectRepository, write_json
 from asaru.export.mixdown import SoundPlacement, mix
 from asaru.export.mux import mux
-from asaru.export.passport import build_passport, write_passport
+from asaru.export.passport import IssuedLicence, build_passport, write_passport
 from asaru.export.subtitles import context_cues, line_cues, sme_cues, write_srt, write_vtt
 from asaru.modules.culture.glossary import load_glossary
 from asaru.modules.foley.library import load_library, sound_path
 
 KEPT = (Status.approuve, Status.reecrit)
+STAGING = "export.tmp"
+
+
+def staging_dir(repo: ProjectRepository, project_id: str) -> Path:
+    """The folder a kit is built in before it replaces `export/`; a leftover of a crash is removed first."""
+    path = repo.paths(project_id).root / STAGING
+    shutil.rmtree(path, ignore_errors=True)
+    if path.exists():
+        raise OSError(f"Impossible de vider le dossier temporaire d'export : {path}")
+    return path
 
 
 def export_project(project_id: str, settings: Settings, repo: ProjectRepository, echo=print) -> dict:
+    """Builds and publishes the kit without billing (pipeline tests); the API bills (asaru/api/routes.py)."""
+    built = staging_dir(repo, project_id)
+    try:
+        info = build_kit(project_id, settings, repo, built, licences={}, cineaste=None)
+    except BaseException:
+        shutil.rmtree(built, ignore_errors=True)
+        raise
+    publish_kit(project_id, repo, built, info)
+    return info
+
+
+def publish_kit(project_id: str, repo: ProjectRepository, built: Path, info: dict) -> None:
+    """Replaces `export/` by the kit just built (no file of a previous kit survives), then marks it exported."""
+    export = repo.paths(project_id).export
+    if export.exists():
+        shutil.rmtree(export)  # Windows cannot rename onto an existing folder
+    built.rename(export)
+    project = repo.load_project(project_id)
+    project.export_duration_s = info["duree_s"]
+    project.status = "exporte"
+    repo.save_project(project)
+
+
+def build_kit(project_id: str, settings: Settings, repo: ProjectRepository, out_dir: Path,
+              licences: dict[str, IssuedLicence], cineaste: str | None) -> dict:
+    """Writes the whole kit into `out_dir` (passport included) without touching the project's status."""
     t0 = time.perf_counter()
     project = repo.load_project(project_id)
     points = repo.load_points(project_id)
     decisions = repo.load_decisions(project_id)
     paths = repo.paths(project_id)
-    out = paths.export
+    out = out_dir
     out.mkdir(parents=True, exist_ok=True)
-    for old in out.iterdir():  # a re-export starts clean: no file of a previous kit survives
-        if old.is_file():
-            old.unlink()
     library = load_library(settings)
     glossary = {g.id: g for g in load_glossary(settings.resolve(settings.paths.glossary))}
     warnings: list[str] = []
@@ -50,13 +86,14 @@ def export_project(project_id: str, settings: Settings, repo: ProjectRepository,
         audio_desc = "bande sonore d'origine conservée (module foley non sélectionné)"
     else:
         placements = []
+        mixable = {rec.id for rec in placed_sounds(project, points, library, settings)}  # = what is charged
         for p in son_points:
             rec = library.get(p.proposal.get("chosen") or "")
             if rec is None:
                 warnings.append(f"{p.id} : aucun son choisi, ignoré.")
                 continue
             f = sound_path(rec, settings)
-            if not f.exists():
+            if rec.id not in mixable:
                 warnings.append(f"{p.id} : fichier manquant {f.name} ({rec.id}), son non mixé.")
                 continue
             if rec.nature != "reel":
@@ -118,12 +155,9 @@ def export_project(project_id: str, settings: Settings, repo: ProjectRepository,
         "fichiers": files, "avertissements": warnings,
         "duree_s": round(time.perf_counter() - t0, 3),
     }
-    project.export_duration_s = export_info["duree_s"]
-    project.status = "exporte"
-    passport = build_passport(project, points, decisions, sounds_used, glossary, export_info)
+    passport = build_passport(project, points, decisions, sounds_used, glossary, export_info, licences, cineaste)
     write_passport(passport, out)
     export_info["fichiers"] += ["passport.json", "passport.html"]
-    repo.save_project(project)
     return export_info
 
 

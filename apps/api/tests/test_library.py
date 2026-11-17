@@ -6,8 +6,8 @@ import yaml
 
 from asaru.core.schemas import LibrarySound, Project
 from asaru.core.storage import ProjectPaths
-from asaru.export.passport import build_passport
-from asaru.library.store import LICENCE_NON_EMISE, consent_label, sound_store
+from asaru.export.passport import IssuedLicence, build_passport
+from asaru.library.store import consent_label, sound_store
 from asaru.modules.base import Context
 from asaru.modules.foley.library import load_library, searchable, sound_path
 from asaru.modules.foley.module import FoleyModule
@@ -84,11 +84,19 @@ def test_consent_label():
 def test_passport_lists_consent_and_licence():
     project = Project(id="p", source_video="v.mp4")
     team = LibrarySound(id="youyous", fichier="y.wav", titre="Youyous", sme_fr="[Youyous]", licence="CC0")
+    licences = {"souk-attarine": IssuedLicence("LIC-0123456789", False), "youyous": IssuedLicence("LIC-AB", True)}
     passport = build_passport(project, [], [], [(creator_sound(), "pp_001 à 1.00 s"), (team, "pp_002")],
-                              {}, {})
+                              {}, {}, licences, "Amel")
+    assert passport["projet"]["cineaste"] == "Amel"
     mine, theirs = passport["sons"]
     assert mine["origine"] == "createur"
     assert mine["consentement_entrainement"] == "oui"
-    assert mine["licence"] == LICENCE_NON_EMISE
+    assert mine["licence"] == {"id": "LIC-0123456789", "type": "par projet, perpétuelle, non exclusive",
+                               "gratuite": False}
+    assert "licence_origine" not in mine
     assert mine["sme"] == "écrit par le créateur du son"
-    assert theirs["licence"] == "CC0" and theirs["consentement_entrainement"] == "non renseigné"
+    assert theirs["licence"]["id"] == "LIC-AB" and theirs["licence"]["gratuite"] is True
+    assert theirs["licence_origine"] == "CC0" and theirs["consentement_entrainement"] == "non renseigné"
+    # Exported without billing (pipeline tests): no licence issued, and still no price.
+    unbilled = build_passport(project, [], [], [(creator_sound(), "pp_001")], {}, {}, {}, None)
+    assert unbilled["sons"][0]["licence"] is None and unbilled["projet"]["cineaste"] is None

@@ -153,6 +153,10 @@ class PriceIn(BaseModel):
     prix: int
 
 
+class ExportIn(BaseModel):
+    total_accepte: int  # the quote's total shown to the user; 409 with the new quote if it changed
+
+
 class ExportFile(BaseModel):
     name: str
     size: int

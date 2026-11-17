@@ -45,6 +45,12 @@ def upload(client, video, modules=MODULES, rights=True, title="Scène du souk", 
                                  "cout_accepte": str(cost)})
 
 
+def export(client, pid):
+    """Exporte en acceptant le total du récapitulatif."""
+    total = client.get(f"/api/projects/{pid}/export/devis").json()["total"]
+    return client.post(f"/api/projects/{pid}/export", json={"total_accepte": total})
+
+
 def credits(client) -> int:
     return client.get("/api/auth/moi").json()["credits"]
 
@@ -183,11 +189,13 @@ def test_full_flow_analyse_decide_export(client, test_video):
     assert r.json()["point"]["proposal"]["proposition_ia"]["note_short"] == sens["proposal"]["note_short"]
 
     assert client.get(f"/api/projects/{pid}/export").status_code == 404
-    r = client.post(f"/api/projects/{pid}/export")
+    assert client.post(f"/api/projects/{pid}/export", json={}).status_code == 422  # the accepted total is required
+    r = export(client, pid)
     assert r.status_code == 200, r.text
-    export = r.json()
-    names = {f["name"] for f in export["files"]}
-    assert {"fr.srt", "passport.json", "passport.html"} <= names and export["stale"] is False
+    kit = r.json()
+    names = {f["name"] for f in kit["files"]}
+    assert {"fr.srt", "passport.json", "passport.html"} <= names and kit["stale"] is False
+    assert credits(client) == 50 - 7 - 5  # analysis, then the export fees (the team sound is free)
 
     srt = client.get(f"/api/projects/{pid}/export/files/fr.srt")
     assert srt.status_code == 200 and "attachment" in srt.headers["content-disposition"]
@@ -208,11 +216,11 @@ def test_reexport_removes_files_of_the_previous_kit(client, test_video):
     sons = client.get(f"/api/projects/{pid}/points").json()
     for p in sons:
         client.post(f"/api/projects/{pid}/points/{p['id']}/decision", json={"decision": "approuve"})
-    first = {f["name"] for f in client.post(f"/api/projects/{pid}/export").json()["files"]}
+    first = {f["name"] for f in export(client, pid).json()["files"]}
     assert "sme.srt" in first
     for p in sons:
         client.put(f"/api/projects/{pid}/points/{p['id']}/sme", json={"active": False})
-    second = {f["name"] for f in client.post(f"/api/projects/{pid}/export").json()["files"]}
+    second = {f["name"] for f in export(client, pid).json()["files"]}
     assert "sme.srt" not in second
     assert client.get(f"/api/projects/{pid}/export/files/sme.srt").status_code == 404
 
@@ -236,7 +244,7 @@ def test_approve_all_is_flagged_in_the_passport(client, test_video):
     pid = upload(client, test_video).json()["project"]["id"]
     r = client.post(f"/api/projects/{pid}/approve-all").json()
     assert r["decisions"] > 0 and r["project"]["stats"]["by_status"]["a_valider"] == 0
-    client.post(f"/api/projects/{pid}/export")
+    assert export(client, pid).status_code == 200
     assert client.get(f"/api/projects/{pid}/passport").json()["validation_complete_par_approve_all"] is True
 
 
@@ -339,7 +347,7 @@ def test_withdrawn_sound_kept_where_placed_refused_elsewhere(client, settings, t
                     json={"decision": "reecrit", "proposal": {"chosen": "youyous"}})
     assert r.status_code == 409 and "retiré" in r.json()["detail"]
     # ...but the project that already placed it still exports it.
-    export = client.post(f"/api/projects/{pid}/export").json()
-    assert "1 son(s) mixé(s)" in export["info"]["audio"]
+    kit = export(client, pid).json()
+    assert "1 son(s) mixé(s)" in kit["info"]["audio"]
     passport = client.get(f"/api/projects/{pid}/passport").json()
     assert [s["id"] for s in passport["sons"]] == ["youyous"]

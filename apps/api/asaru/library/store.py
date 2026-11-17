@@ -15,9 +15,6 @@ from asaru.core.config import Settings
 from asaru.core.db import Database, database_for
 from asaru.core.schemas import LibrarySound, utcnow
 
-# Pas de pièces ni de licence dans le prototype : le passeport le dit tel quel.
-LICENCE_NON_EMISE = "aucune licence émise (prototype sans pièces)"
-
 
 def consent_label(rec: LibrarySound) -> str:
     if rec.consentement_retire_le:
