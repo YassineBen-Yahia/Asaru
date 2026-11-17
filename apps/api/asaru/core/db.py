@@ -47,6 +47,75 @@ MIGRATIONS: list[str] = [
         data TEXT NOT NULL
     );
     """,
+    # 2. Comptes, sessions, grand livre (ajout seul), licences, achats et retraits simulés ; propriétaires
+    #    des projets et des sons (nuls : sons de l'équipe, ou données d'avant les comptes).
+    """
+    CREATE TABLE accounts (
+        id TEXT PRIMARY KEY,
+        email TEXT NOT NULL UNIQUE,
+        pseudonyme TEXT NOT NULL UNIQUE COLLATE NOCASE,
+        password_hash TEXT NOT NULL,
+        created_at TEXT NOT NULL
+    );
+    CREATE TABLE sessions (
+        token_hash TEXT PRIMARY KEY,
+        account_id TEXT NOT NULL REFERENCES accounts(id),
+        created_at TEXT NOT NULL,
+        expires_at TEXT NOT NULL
+    );
+    CREATE TABLE ledger (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        account_id TEXT NOT NULL REFERENCES accounts(id),
+        wallet TEXT NOT NULL,
+        amount INTEGER NOT NULL,
+        kind TEXT NOT NULL,
+        project_id TEXT,
+        sound_id TEXT,
+        licence_id TEXT,
+        pack_id TEXT,
+        refunds INTEGER UNIQUE,
+        label TEXT NOT NULL,
+        available_at TEXT,
+        created_at TEXT NOT NULL
+    );
+    CREATE INDEX ledger_account_wallet ON ledger(account_id, wallet);
+    CREATE INDEX ledger_project ON ledger(project_id);
+    CREATE TABLE licences (
+        id TEXT PRIMARY KEY,
+        project_id TEXT NOT NULL,
+        sound_id TEXT NOT NULL,
+        buyer_id TEXT NOT NULL,
+        creator_id TEXT,
+        prix_createur INTEGER NOT NULL,
+        commission INTEGER NOT NULL,
+        total INTEGER NOT NULL,
+        created_at TEXT NOT NULL,
+        UNIQUE (project_id, sound_id)
+    );
+    CREATE TABLE purchases (
+        id TEXT PRIMARY KEY,
+        account_id TEXT NOT NULL REFERENCES accounts(id),
+        pack_id TEXT NOT NULL,
+        credits INTEGER NOT NULL,
+        prix TEXT NOT NULL,
+        devise TEXT NOT NULL,
+        mode TEXT NOT NULL,
+        created_at TEXT NOT NULL
+    );
+    CREATE TABLE withdrawals (
+        id TEXT PRIMARY KEY,
+        account_id TEXT NOT NULL REFERENCES accounts(id),
+        credits INTEGER NOT NULL,
+        montant TEXT NOT NULL,
+        devise TEXT NOT NULL,
+        taux TEXT NOT NULL,
+        statut TEXT NOT NULL,
+        created_at TEXT NOT NULL
+    );
+    ALTER TABLE projects ADD COLUMN owner_id TEXT;
+    ALTER TABLE sounds ADD COLUMN owner_id TEXT;
+    CREATE INDEX projects_owner ON projects(owner_id);
+    """,
 ]
 
 
@@ -62,10 +131,15 @@ class Database:
         return con
 
     @contextmanager
-    def connect(self) -> Iterator[sqlite3.Connection]:
-        """A connection for one operation: committed on success, rolled back on error, then closed."""
+    def connect(self, immediate: bool = False) -> Iterator[sqlite3.Connection]:
+        """A connection for one operation: committed on success, rolled back on error, then closed.
+
+        `immediate=True` takes the write lock at once (BEGIN IMMEDIATE), so a read-then-write
+        (check a balance, then spend) is serialised with any other writer."""
         con = self._open()
         try:
+            if immediate:
+                con.execute("BEGIN IMMEDIATE")
             yield con
             con.commit()
         except BaseException:

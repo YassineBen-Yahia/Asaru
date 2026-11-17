@@ -1,6 +1,9 @@
 """SQLite storage: projects, points and decisions in the database, media on disk."""
 
 import json
+import sqlite3
+
+import pytest
 
 from asaru.core.db import MIGRATIONS, Database
 from asaru.core.schemas import Decision, Point, PointType, Project
@@ -74,3 +77,57 @@ def test_new_id_avoids_existing_projects(tmp_path):
     first = repo.new_id(tmp_path / "Scène 1.mp4")
     repo.create(Project(id=first, source_video="v.mp4"))
     assert repo.new_id(tmp_path / "Scène 1.mp4") != first
+
+
+BILLING_TABLES = {"accounts", "sessions", "ledger", "licences", "purchases", "withdrawals"}
+
+
+def tables(db: Database) -> set[str]:
+    with db.connect() as con:
+        return {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+
+
+def test_migration_2_creates_billing_tables(tmp_path):
+    db = Database(tmp_path / "x.db")
+    with db.connect() as con:
+        assert con.execute("PRAGMA user_version").fetchone()[0] == 2
+    assert BILLING_TABLES <= tables(db)
+
+
+def test_migration_2_on_a_version_1_database(tmp_path):
+    path = tmp_path / "x.db"
+    con = sqlite3.connect(path)
+    con.executescript(f"BEGIN; {MIGRATIONS[0]} PRAGMA user_version = 1; COMMIT;")
+    con.execute("INSERT INTO projects (id, created_at, data) VALUES ('p1', 'now', '{}')")
+    con.commit()
+    con.close()
+
+    db = Database(path)
+    with db.connect() as con:
+        assert con.execute("PRAGMA user_version").fetchone()[0] == 2
+        assert con.execute("SELECT owner_id FROM projects WHERE id = 'p1'").fetchone() == (None,)
+    assert BILLING_TABLES <= tables(db)
+
+
+def test_list_ids_filters_by_owner(repo):
+    repo.create(Project(id="pa", source_video="v.mp4", owner_id="a"))
+    repo.create(Project(id="pb", source_video="v.mp4", owner_id="b"))
+    assert repo.list_ids("a") == ["pa"]
+    assert repo.list_ids() == ["pa", "pb"]
+    assert repo.load_project("pa").owner_id == "a"
+
+
+def test_immediate_transaction_serialises_writers(tmp_path):
+    db = Database(tmp_path / "x.db")
+    with db.connect(immediate=True):
+        other = sqlite3.connect(db.path, timeout=0.1)
+        try:
+            with pytest.raises(sqlite3.OperationalError, match="locked"):
+                other.execute("BEGIN IMMEDIATE")
+        finally:
+            other.close()
+    # Released at commit: another writer gets in.
+    other = sqlite3.connect(db.path, timeout=0.1)
+    other.execute("BEGIN IMMEDIATE")
+    other.rollback()
+    other.close()

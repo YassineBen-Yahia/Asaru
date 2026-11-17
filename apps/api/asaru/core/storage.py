@@ -90,9 +90,14 @@ class ProjectRepository:
         with self.db.connect() as con:
             return con.execute("SELECT 1 FROM projects WHERE id = ?", (project_id,)).fetchone() is not None
 
-    def list_ids(self) -> list[str]:
+    def list_ids(self, owner_id: str | None = None) -> list[str]:
+        """All project IDs, or only those of the given owner."""
         with self.db.connect() as con:
-            return [r[0] for r in con.execute("SELECT id FROM projects ORDER BY id")]
+            if owner_id is None:
+                rows = con.execute("SELECT id FROM projects ORDER BY id")
+            else:
+                rows = con.execute("SELECT id FROM projects WHERE owner_id = ? ORDER BY id", (owner_id,))
+            return [r[0] for r in rows]
 
     def delete(self, project_id: str) -> None:
         """Remove the project rows and folder (video, artifacts, export). Irreversible."""
@@ -115,9 +120,9 @@ class ProjectRepository:
     def save_project(self, project: Project) -> None:
         with self.db.connect() as con:
             con.execute(
-                "INSERT INTO projects (id, created_at, data) VALUES (?, ?, ?) "
-                "ON CONFLICT(id) DO UPDATE SET data = excluded.data",
-                (project.id, project.created_at, project.model_dump_json()),
+                "INSERT INTO projects (id, created_at, data, owner_id) VALUES (?, ?, ?, ?) "
+                "ON CONFLICT(id) DO UPDATE SET data = excluded.data, owner_id = excluded.owner_id",
+                (project.id, project.created_at, project.model_dump_json(), project.owner_id),
             )
 
     def load_project(self, project_id: str) -> Project:

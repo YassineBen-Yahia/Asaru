@@ -114,6 +114,7 @@ class Project(BaseModel):
     cloud_allowed: bool = True
     status: ProjectStatus = "cree"
     export_duration_s: float | None = None
+    owner_id: str | None = None  # compte propriétaire (nul : données d'avant les comptes)
 
 
 class Decision(BaseModel):
@@ -169,6 +170,8 @@ class LibrarySound(BaseModel):
     statut: Literal["publie", "retire"] = "publie"
     publie_le: str | None = None
     retire_le: str | None = None
+    owner_id: str | None = None  # compte du créateur ; nul pour un son de l'équipe
+    prix: int = Field(0, ge=0)  # prix fixé par le créateur, en crédits (0 : gratuit)
 
 
 class GlossaryEntry(BaseModel):

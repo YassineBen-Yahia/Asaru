@@ -48,9 +48,10 @@ class SoundStore:
     def save(self, rec: LibrarySound) -> None:
         with self.db.connect() as con:
             con.execute(
-                "INSERT INTO sounds (id, origine, statut, data) VALUES (?, ?, ?, ?) ON CONFLICT(id) "
-                "DO UPDATE SET origine = excluded.origine, statut = excluded.statut, data = excluded.data",
-                (rec.id, rec.origine, rec.statut, rec.model_dump_json()),
+                "INSERT INTO sounds (id, origine, statut, data, owner_id) VALUES (?, ?, ?, ?, ?) "
+                "ON CONFLICT(id) DO UPDATE SET origine = excluded.origine, statut = excluded.statut, "
+                "data = excluded.data, owner_id = excluded.owner_id",
+                (rec.id, rec.origine, rec.statut, rec.model_dump_json(), rec.owner_id),
             )
 
     def seed_from_yaml(self, path: Path) -> None:
