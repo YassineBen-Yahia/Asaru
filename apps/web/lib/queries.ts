@@ -60,6 +60,27 @@ function useSessionMutation<V>(call: (input: V) => Promise<Me>) {
 export const useLogin = () => useSessionMutation(api.login)
 export const useRegister = () => useSessionMutation(api.register)
 
+/** Pseudonym change: the account menu and every page read it from the `me` query. */
+export function useUpdateProfile() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (pseudonyme: string) => api.updateProfile(pseudonyme),
+    onSuccess: (me) => {
+      qc.setQueryData(keys.me, me)
+      // Sounds the account published carry its pseudonym.
+      qc.invalidateQueries({ queryKey: keys.library })
+      toast.success("Pseudonyme modifié.")
+    },
+  })
+}
+
+export function useChangePassword() {
+  return useMutation({
+    mutationFn: api.changePassword,
+    onSuccess: () => toast.success("Mot de passe modifié. Vos autres appareils sont déconnectés."),
+  })
+}
+
 export function useLogout() {
   const qc = useQueryClient()
   const router = useRouter()
@@ -87,7 +108,7 @@ export const useLedger = () => useQuery({ queryKey: keys.ledger, queryFn: api.hi
 
 export const useGains = () => useQuery({ queryKey: keys.gains, queryFn: api.gains })
 
-/** Buying a pack is simulated by the API: it credits the account, no payment takes place. */
+/** Buying a pack credits the account. */
 export function useBuyPack() {
   const qc = useQueryClient()
   return useMutation({
@@ -95,7 +116,7 @@ export function useBuyPack() {
     onSuccess: (me) => {
       qc.setQueryData(keys.me, me)
       qc.invalidateQueries({ queryKey: keys.ledger })
-      toast.success("Crédits ajoutés (achat simulé).")
+      toast.success("Crédits ajoutés.")
     },
     onError: (e) => toast.error(e.message),
   })
@@ -109,7 +130,7 @@ export function useWithdrawGains() {
       qc.setQueryData(keys.gains, gains)
       qc.invalidateQueries({ queryKey: keys.me })
       qc.invalidateQueries({ queryKey: keys.ledger })
-      toast.success("Retrait enregistré (simulé : aucun virement n'est effectué).")
+      toast.success("Retrait enregistré.")
     },
     onError: (e) => toast.error(e.message),
   })

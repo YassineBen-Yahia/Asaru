@@ -12,8 +12,8 @@ from datetime import datetime, timedelta
 
 from pydantic import BaseModel
 
-from asaru.billing.errors import InsufficientCredits
-from asaru.billing.ledger import add_entry, balance, debit
+from asaru.billing.errors import InsufficientCredits, PaidSoundLocked
+from asaru.billing.ledger import add_entry, balance, debit, sound_budget
 from asaru.billing.pricing import SoundPrice, sound_price
 from asaru.core.config import BillingCfg, Settings
 from asaru.core.schemas import LibrarySound, Point, PointType, Project
@@ -43,6 +43,19 @@ class ExportQuote(BaseModel):
     solde: int
     solde_apres: int
     suffisant: bool
+    # Credits that may pay paying sounds (the balance without the free sign-up credits still unspent), and how
+    # many purchased credits the paying sounds of this export lack: > 0 means they cannot be bought yet.
+    solde_sons: int = 0
+    manque_credits_achetes: int = 0
+
+
+def sound_cost(con: sqlite3.Connection, project_id: str, account_id: str, rec: LibrarySound,
+               cfg: BillingCfg) -> SoundPrice:
+    """What `account_id` pays for `rec` in this project: nothing if the project already holds its licence, if it is
+    the account's own sound or a team sound; else the price of the moment."""
+    if rec.id in licences_for_project(con, project_id) or rec.owner_id is None or rec.owner_id == account_id:
+        return FREE
+    return sound_price(rec, cfg)
 
 
 def placed_sounds(project: Project, points: list[Point], library: dict[str, LibrarySound],
@@ -95,10 +108,13 @@ def quote_export(con: sqlite3.Connection, project: Project, sounds: list[Library
         sons.append(QuoteSound(sound_id=rec.id, titre=rec.titre, auteur=rec.auteur, **price.model_dump(),
                                deja_licencie=deja, est_a_moi=mine, retire=rec.statut == "retire"))
     frais = 0 if _export_fees_paid(con, project.id) else cfg.frais_export
-    total = frais + sum(s.total for s in sons)
+    sons_total = sum(s.total for s in sons)
+    total = frais + sons_total
     solde = balance(con, account_id)
+    budget = sound_budget(con, account_id, processing_to_come=frais)
+    manque = max(0, sons_total - budget)
     return ExportQuote(frais_export=frais, sons=sons, total=total, solde=solde, solde_apres=solde - total,
-                       suffisant=solde >= total)
+                       suffisant=solde >= total and manque == 0, solde_sons=budget, manque_credits_achetes=manque)
 
 
 def charge_export(con: sqlite3.Connection, project: Project, account_id: str, quote: ExportQuote,
@@ -111,6 +127,9 @@ def charge_export(con: sqlite3.Connection, project: Project, account_id: str, qu
     solde = balance(con, account_id)
     if solde < quote.total:
         raise InsufficientCredits(quote.total - solde)
+    sons_total = sum(s.total for s in quote.sons if not s.deja_licencie)
+    if sons_total > sound_budget(con, account_id, processing_to_come=quote.frais_export):
+        raise PaidSoundLocked
     available_at = (datetime.fromisoformat(now) + timedelta(days=cfg.gains.retention_jours)).isoformat(
         timespec="seconds")
     if quote.frais_export > 0:

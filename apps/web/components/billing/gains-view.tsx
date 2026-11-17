@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { FlaskConicalIcon, RotateCwIcon } from "lucide-react"
+import { RotateCwIcon } from "lucide-react"
 
 import { PageHeader } from "@/components/app-shell/page-header"
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -13,7 +13,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import type { Gains } from "@/lib/api"
 import { date } from "@/lib/format"
-import { formatCredits, SIMULATED_WITHDRAWAL_NOTE } from "@/lib/labels"
+import { formatCredits } from "@/lib/labels"
 import { useGains, useWithdrawGains } from "@/lib/queries"
 
 const money = new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -89,12 +89,6 @@ function GainsContent({ gains }: { gains: Gains }) {
         disponibles.
       </p>
 
-      <Alert>
-        <FlaskConicalIcon />
-        <AlertTitle>Prototype</AlertTitle>
-        <AlertDescription>{SIMULATED_WITHDRAWAL_NOTE}</AlertDescription>
-      </Alert>
-
       <form onSubmit={submit} noValidate className="flex max-w-sm flex-col gap-3">
         <Field data-invalid={!!error || undefined}>
           <FieldLabel htmlFor="retrait">Crédits à retirer</FieldLabel>
@@ -111,13 +105,13 @@ function GainsContent({ gains }: { gains: Gains }) {
           />
           <FieldDescription>
             Minimum {formatCredits(gains.seuil_retrait)}.
-            {estimate !== null && ` Soit environ ${money.format(estimate)} ${gains.devise} (montant provisoire).`}
+            {estimate !== null && ` Soit environ ${money.format(estimate)} ${gains.devise}.`}
           </FieldDescription>
           {error && <FieldError>{error}</FieldError>}
         </Field>
         <Button type="submit" disabled={withdraw.isPending || gains.disponibles < gains.seuil_retrait}>
           {withdraw.isPending && <Spinner data-icon="inline-start" />}
-          Demander le retrait (simulé)
+          Demander le retrait
         </Button>
       </form>
 
@@ -160,7 +154,7 @@ function GainsContent({ gains }: { gains: Gains }) {
             <TableHeader>
               <TableRow>
                 <TableHead>Date</TableHead>
-                <TableHead>Montant (provisoire)</TableHead>
+                <TableHead>Montant</TableHead>
                 <TableHead>Statut</TableHead>
                 <TableHead className="text-right">Crédits</TableHead>
               </TableRow>
@@ -173,7 +167,7 @@ function GainsContent({ gains }: { gains: Gains }) {
                     {money.format(Number(r.montant))} {r.devise}
                   </TableCell>
                   <TableCell className="text-muted-foreground">
-                    {r.statut === "simule" ? "Simulé, aucun virement" : r.statut}
+                    {r.statut === "simule" ? "Enregistré" : r.statut}
                   </TableCell>
                   <TableCell className="tabular text-right font-medium">−{r.credits}</TableCell>
                 </TableRow>

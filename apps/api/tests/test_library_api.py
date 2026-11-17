@@ -75,7 +75,7 @@ def test_publish_ok(client, settings, wav):
     assert sound["licence"] is None and sound["auteur"] == "Amel" and sound["prix"] == 0
     assert (settings.resolve(settings.paths.library_uploads) / "souk-el-attarine").is_dir()
     audio = client.get("/api/library/souk-el-attarine/audio")
-    assert audio.status_code == 200 and audio.content != wav.read_bytes()  # the preview carries the tag
+    assert audio.status_code == 200 and audio.content == wav.read_bytes()  # free: no tag, the recording itself
     clean = client.get("/api/library/souk-el-attarine/fichier")
     assert clean.status_code == 200 and clean.content == wav.read_bytes()
     listed = {s["id"]: s for s in client.get("/api/library").json()}
@@ -210,7 +210,7 @@ def test_audio_missing_404(client, settings):
     assert client.get("/api/library/inconnu/audio").status_code == 404
 
 
-def _pcm_rms(path, seconds=0.25):
+def _pcm_rms(path, seconds=0.15):
     """RMS of the first `seconds` of a file decoded to mono 44.1 kHz s16 PCM."""
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "s16le", "-ac", "1", "-ar", "44100", "-"],
                          capture_output=True, check=True).stdout
@@ -220,25 +220,38 @@ def _pcm_rms(path, seconds=0.25):
 
 
 @needs_ffmpeg
-def test_audio_serves_tagged_preview(client, settings, wav):
-    # A team sound: any signed-in account gets the tagged preview, never the clean file.
-    r = client.get("/api/library/souk_ambiance/audio")
+def test_audio_serves_tagged_preview_of_a_paying_sound(client, other, settings, wav):
+    # A paying sound: any signed-in account gets the tagged preview, never the clean file.
+    sid = publish(client, wav, prix="20").json()["id"]
+    r = other.get(f"/api/library/{sid}/audio")
     assert r.status_code == 200 and r.headers["content-type"].startswith("audio/")
     assert r.content != wav.read_bytes()
-    cached = list((settings.resolve(settings.paths.library_uploads) / "apercus").glob("souk_ambiance-*.m4a"))
+    cached = list((settings.resolve(settings.paths.library_uploads) / "apercus").glob(f"{sid}-*.m4a"))
     assert len(cached) == 1
     first = cached[0].stat().st_mtime_ns
-    again = client.get("/api/library/souk_ambiance/audio")
+    again = other.get(f"/api/library/{sid}/audio")
     assert again.status_code == 200 and again.content == r.content
     assert cached[0].stat().st_mtime_ns == first
 
 
 @needs_ffmpeg
-def test_preview_contains_the_beep(client, settings, wav, tmp_path):
-    r = client.get("/api/library/souk_ambiance/audio")
+def test_audio_of_a_free_sound_is_untagged(client, other, wav):
+    # Team sound and creator sound at 0 credits: nothing to protect, so no tag.
+    assert other.get("/api/library/souk_ambiance/audio").content == wav.read_bytes()
+    sid = publish(client, wav, prix="0").json()["id"]
+    assert other.get(f"/api/library/{sid}/audio").content == wav.read_bytes()
+    # Once the creator sets a price, the preview is tagged.
+    assert client.put(f"/api/library/{sid}/prix", json={"prix": 5}).status_code == 200
+    assert other.get(f"/api/library/{sid}/audio").content != wav.read_bytes()
+
+
+@needs_ffmpeg
+def test_preview_contains_the_beep(client, other, settings, wav, tmp_path):
+    sid = publish(client, wav, prix="20").json()["id"]
+    r = other.get(f"/api/library/{sid}/audio")
     preview = tmp_path / "preview.m4a"
     preview.write_bytes(r.content)
-    assert _pcm_rms(preview) > _pcm_rms(wav)  # the 1 kHz tag adds energy in the first 0.25 s
+    assert _pcm_rms(preview) > _pcm_rms(wav)  # the tag adds energy in the first 0.15 s
 
 
 @needs_ffmpeg

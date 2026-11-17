@@ -1,6 +1,7 @@
 "use client"
 
-import { ChevronsUpDownIcon, LogOutIcon, UserRoundIcon } from "lucide-react"
+import Link from "next/link"
+import { ChevronsUpDownIcon, LogOutIcon, SettingsIcon, UserRoundIcon } from "lucide-react"
 
 import {
   DropdownMenu,
@@ -39,6 +40,12 @@ export function AccountMenu() {
               </DropdownMenuLabel>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
+            <DropdownMenuItem asChild>
+              <Link href="/profil">
+                <SettingsIcon />
+                Profil
+              </Link>
+            </DropdownMenuItem>
             <DropdownMenuItem disabled={logout.isPending} onSelect={() => logout.mutate()}>
               <LogOutIcon />
               Se déconnecter

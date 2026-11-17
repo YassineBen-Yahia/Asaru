@@ -151,6 +151,44 @@ class AccountStore:
         with self.db.connect() as con:
             con.execute("DELETE FROM sessions WHERE token_hash = ?", (_token_hash(token),))
 
+    def change_pseudonym(self, account_id: str, pseudonyme: str) -> Account:
+        """Nouveau pseudonyme, unique comme à l'inscription. L'appelant met à jour les sons déjà publiés."""
+        pseudonyme = _clean_pseudonym(pseudonyme)
+        try:
+            with self.db.connect(immediate=True) as con:
+                wanted = _fold(pseudonyme)
+                rows = con.execute("SELECT id, pseudonyme FROM accounts").fetchall()
+                if any(other != account_id and _fold(name) == wanted for other, name in rows):
+                    raise AccountError("Ce pseudonyme est déjà pris.")
+                con.execute("UPDATE accounts SET pseudonyme = ? WHERE id = ?", (pseudonyme, account_id))
+        except sqlite3.IntegrityError as exc:
+            if "accounts.pseudonyme" in str(exc):
+                raise AccountError("Ce pseudonyme est déjà pris.") from exc
+            raise
+        account = self.get(account_id)
+        if account is None:
+            raise AuthError("Connectez-vous pour continuer.")
+        return account
+
+    def change_password(self, account_id: str, current: str, new: str, keep_token: str | None) -> None:
+        """Change le mot de passe après vérification de l'actuel, et ferme les autres sessions du compte
+        (celle de `keep_token` reste ouverte). Un mauvais mot de passe actuel est un refus 422, pas un 401 :
+        le navigateur ne doit pas croire que la session a expiré."""
+        if len(new) < 8:
+            raise AccountError("Le nouveau mot de passe doit contenir au moins 8 caractères.")
+        with self.db.connect() as con:
+            row = con.execute("SELECT password_hash FROM accounts WHERE id = ?", (account_id,)).fetchone()
+        if row is None or not verify_password(current, row[0]):
+            raise AccountError("Le mot de passe actuel est incorrect.")
+        new_hash = hash_password(new)  # hors transaction : scrypt est lent
+        with self.db.connect(immediate=True) as con:
+            con.execute("UPDATE accounts SET password_hash = ? WHERE id = ?", (new_hash, account_id))
+            if keep_token:
+                con.execute("DELETE FROM sessions WHERE account_id = ? AND token_hash != ?",
+                            (account_id, _token_hash(keep_token)))
+            else:
+                con.execute("DELETE FROM sessions WHERE account_id = ?", (account_id,))
+
 
 def account_store(settings: Settings) -> AccountStore:
     return AccountStore(database_for(settings))

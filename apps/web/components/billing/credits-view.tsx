@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { CoinsIcon, FlaskConicalIcon, RotateCwIcon } from "lucide-react"
+import { CoinsIcon, RotateCwIcon } from "lucide-react"
 
 import { PageHeader } from "@/components/app-shell/page-header"
 import {
@@ -23,7 +23,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import type { Pack } from "@/lib/api"
 import { date } from "@/lib/format"
-import { formatCredits, LEDGER_KIND_LABELS, SIMULATED_PAYMENT_NOTE } from "@/lib/labels"
+import { formatCredits, LEDGER_KIND_LABELS } from "@/lib/labels"
 import { useBuyPack, useLedger, useMe, usePacks } from "@/lib/queries"
 
 const money = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 3 })
@@ -56,13 +56,15 @@ export function CreditsView() {
               Ils paient l&apos;analyse d&apos;un clip, l&apos;export du kit et les sons sous licence. Écouter un
               son reste gratuit.
             </p>
+            {me.data && me.data.credits > me.data.credits_sons && (
+              <p className="text-sm text-muted-foreground">
+                Les crédits offerts à l&apos;inscription servent à l&apos;analyse et à l&apos;export, et vous pouvez
+                utiliser tous les sons gratuits. Les sons payants se paient avec des crédits achetés :{" "}
+                <span className="tabular font-medium text-foreground">{formatCredits(me.data.credits_sons)}</span>{" "}
+                peuvent y servir aujourd&apos;hui.
+              </p>
+            )}
           </div>
-
-          <Alert>
-            <FlaskConicalIcon />
-            <AlertTitle>Prototype</AlertTitle>
-            <AlertDescription>{SIMULATED_PAYMENT_NOTE}</AlertDescription>
-          </Alert>
 
           <section className="flex flex-col gap-3">
             <h2 className="text-base font-semibold">Packs</h2>
@@ -99,7 +101,7 @@ export function CreditsView() {
                         <Badge variant="secondary">Offert à l&apos;inscription</Badge>
                       ) : (
                         <Button variant="outline" className="w-full" onClick={() => setChosen(pack)}>
-                          Acheter (simulé)
+                          Acheter
                         </Button>
                       )}
                     </CardFooter>
@@ -162,7 +164,7 @@ export function CreditsView() {
             <AlertDialogTitle>Acheter le pack {chosen?.nom} ?</AlertDialogTitle>
             <AlertDialogDescription>
               {chosen && `${formatCredits(chosen.credits)} seront ajoutés à votre solde. `}
-              Aucun paiement réel n&apos;a lieu : l&apos;achat est simulé et les montants sont provisoires.
+              {chosen && chosen.prix > 0 && `Montant : ${priceLabel(chosen)}.`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

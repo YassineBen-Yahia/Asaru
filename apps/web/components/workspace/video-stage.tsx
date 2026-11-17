@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { CaptionsIcon, EarIcon, InfoIcon, PauseIcon, PlayIcon } from "lucide-react"
+import { CaptionsIcon, CheckIcon, EarIcon, InfoIcon, PauseIcon, PlayIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
@@ -134,9 +134,15 @@ export function VideoStage({
           {LAYERS.map(({ value, label, hint, icon: Icon }) => (
             <Tooltip key={value}>
               <TooltipTrigger asChild>
-                <ToggleGroupItem value={value} aria-label={hint}>
+                <ToggleGroupItem
+                  value={value}
+                  aria-label={hint}
+                  // Off: dashed and dimmed. On: solid brand fill and a check, so the state never rests on color alone.
+                  className="gap-1.5 border-dashed text-muted-foreground aria-pressed:border-solid aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground data-[state=on]:border-solid data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary/90 data-[state=on]:hover:text-primary-foreground"
+                >
                   <Icon />
                   <span className="hidden xl:inline">{label}</span>
+                  <CheckIcon className="hidden group-data-[state=on]/toggle:block" aria-hidden />
                 </ToggleGroupItem>
               </TooltipTrigger>
               <TooltipContent>{hint}</TooltipContent>

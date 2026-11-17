@@ -1,10 +1,12 @@
 "use client"
 
+import Link from "next/link"
 import { useState } from "react"
 import {
   BookCheckIcon,
   CircleAlertIcon,
   LinkIcon,
+  LockIcon,
   MousePointerClickIcon,
   PlayIcon,
   TriangleAlertIcon,
@@ -24,7 +26,8 @@ import type { Decision, LibrarySound, Point, SensPoint, SonPoint } from "@/lib/a
 import { scriptProps, timecode } from "@/lib/format"
 import { NOTE_AUTHOR_LABELS, POINT_TYPE_LABELS } from "@/lib/labels"
 import { pointTitle } from "@/lib/points"
-import { priceLabel } from "@/lib/pricing"
+import { useMe } from "@/lib/queries"
+import { isSoundLocked, priceLabel } from "@/lib/pricing"
 import { cn } from "@/lib/utils"
 
 const NOTE_SHORT_MAX = 80
@@ -100,6 +103,12 @@ function PointPanel({
   const chosen = point.type === "son" ? point.proposal.chosen : null
   const [pick, setPick] = useState<string | null>(chosen)
   const changed = pick !== chosen
+  const creditsSons = useMe().data?.credits_sons
+  // A sound already placed here keeps its place (its licence may already be paid); only a new choice is gated.
+  const placedHere = point.type === "son" && (point.status === "approuve" || point.status === "reecrit")
+  const isLocked = (id: string | null) =>
+    !!id && !(placedHere && id === chosen && !changed) && isSoundLocked(library[id], creditsSons)
+  const pickedLocked = isLocked(pick)
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -138,6 +147,7 @@ function PointPanel({
             library={library}
             pick={pick}
             onPick={setPick}
+            isLocked={isLocked}
             actions={actions}
           />
         ) : (
@@ -172,7 +182,7 @@ function PointPanel({
           status={point.status}
           pending={actions.pending}
           acceptLabel={changed ? "Placer ce son" : "Placer le son"}
-          acceptDisabled={!pick}
+          acceptDisabled={!pick || pickedLocked}
           onAccept={() => (changed ? actions.decide("reecrit", { chosen: pick }) : actions.decide("approuve"))}
           rejectLabel="Ne rien placer"
           onReject={() => actions.decide("rejete")}
@@ -211,12 +221,14 @@ function SonDetail({
   library,
   pick,
   onPick,
+  isLocked,
   actions,
 }: {
   point: SonPoint
   library: Record<string, LibrarySound>
   pick: string | null
   onPick: (id: string) => void
+  isLocked: (id: string | null) => boolean
   actions: InspectorActions
 }) {
   const { candidates } = point.proposal
@@ -235,7 +247,12 @@ function SonDetail({
         ) : (
           <RadioGroup value={pick ?? ""} onValueChange={onPick} aria-label="Son à placer">
             {candidates.map((c) => (
-              <SoundChoice key={c.library_id} id={c.library_id} sound={library[c.library_id]} />
+              <SoundChoice
+                key={c.library_id}
+                id={c.library_id}
+                sound={library[c.library_id]}
+                locked={isLocked(c.library_id)}
+              />
             ))}
           </RadioGroup>
         )}
@@ -277,7 +294,7 @@ function SonDetail({
   )
 }
 
-function SoundChoice({ id, sound }: { id: string; sound?: LibrarySound }) {
+function SoundChoice({ id, sound, locked }: { id: string; sound?: LibrarySound; locked: boolean }) {
   const inputId = `sound-${id}`
   return (
     <div className="flex flex-col gap-1.5">
@@ -298,6 +315,16 @@ function SoundChoice({ id, sound }: { id: string; sound?: LibrarySound }) {
                     ? "Gratuit"
                     : `${priceLabel(sound.prix_detail)}, débités à l'export du kit`}
                 </span>
+                {locked && (
+                  <span className="flex items-start gap-1.5 text-destructive">
+                    <LockIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+                    Son payant : il se paie avec des crédits achetés, pas avec les crédits offerts à
+                    l&apos;inscription.{" "}
+                    <Link href="/credits" className="font-medium underline underline-offset-4">
+                      Acheter des crédits
+                    </Link>
+                  </span>
+                )}
                 {sound.statut === "retire" && (
                   <span className="flex items-start gap-1.5 text-destructive">
                     <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />

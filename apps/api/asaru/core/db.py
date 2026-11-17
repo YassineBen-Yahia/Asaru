@@ -116,6 +116,14 @@ MIGRATIONS: list[str] = [
     ALTER TABLE sounds ADD COLUMN owner_id TEXT;
     CREATE INDEX projects_owner ON projects(owner_id);
     """,
+    # 3. Les libellés d'historique ne disent plus « simulé » (l'écriture `simule` des tables purchases et
+    #    withdrawals, elle, reste : c'est l'état réel du paiement).
+    """
+    UPDATE ledger SET label = REPLACE(label, 'Achat simulé du pack', 'Achat du pack')
+        WHERE label LIKE 'Achat simulé du pack%';
+    UPDATE ledger SET label = REPLACE(label, 'Retrait simulé de', 'Retrait de')
+        WHERE label LIKE 'Retrait simulé de%';
+    """,
 ]
 
 

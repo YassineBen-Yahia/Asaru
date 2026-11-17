@@ -331,7 +331,7 @@ function CostSummary({
       {solde !== null && (
         <p className="text-xs text-muted-foreground">
           Votre solde : <span className="tabular">{formatCredits(solde)}</span>. Le coût est débité au lancement et
-          remboursé si l&apos;analyse échoue. Montants provisoires.
+          remboursé si l&apos;analyse échoue.
         </p>
       )}
       {short && (

@@ -4,15 +4,17 @@ from __future__ import annotations
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request, status
 
-from asaru.accounts.store import Account
-from asaru.api.deps import AccountDep, SettingsDep, current_account
+from asaru.accounts.store import Account, account_store
+from asaru.api.deps import SESSION_COOKIE, AccountDep, SettingsDep, current_account
 from asaru.api.models import (
     AnalysisQuoteOut,
     GainsOut,
     MeOut,
     PackOut,
+    PasswordIn,
+    ProfileIn,
     SaleOut,
     WithdrawalOut,
     WithdrawIn,
@@ -25,6 +27,7 @@ from asaru.billing.ledger import (
     gains_pending,
     history,
     purchase_pack,
+    sound_budget,
     withdraw_gains,
 )
 from asaru.billing.pricing import analysis_cost
@@ -43,9 +46,11 @@ def me_out(account: Account, settings: Settings) -> MeOut:
     now = utcnow()
     with database_for(settings).connect() as con:
         credits = balance(con, account.id)
+        pour_sons = sound_budget(con, account.id)
         disponibles = gains_available(con, account.id, now)
         en_attente, _ = gains_pending(con, account.id, now)
-    return MeOut(account=account, credits=credits, gains_disponibles=disponibles, gains_en_attente=en_attente)
+    return MeOut(account=account, credits=credits, credits_sons=pour_sons, gains_disponibles=disponibles,
+                 gains_en_attente=en_attente)
 
 
 def analysis_quote(account: Account, duration_s: float, modules_resolved: list[str],
@@ -110,6 +115,22 @@ def me(account: AccountDep, settings: SettingsDep) -> MeOut:
     return me_out(account, settings)
 
 
+@router.put("/compte/profil", response_model=MeOut)
+def update_profile(body: ProfileIn, account: AccountDep, settings: SettingsDep) -> MeOut:
+    """Changes the pseudonym. The sounds already published carry the new one; kits already exported keep the old."""
+    updated = account_store(settings).change_pseudonym(account.id, body.pseudonyme)
+    sound_store(settings).rename_author(account.id, updated.pseudonyme)
+    return me_out(updated, settings)
+
+
+@router.put("/compte/mot-de-passe", status_code=status.HTTP_204_NO_CONTENT)
+def update_password(body: PasswordIn, request: Request, account: AccountDep, settings: SettingsDep) -> None:
+    """Needs the current password. The other sessions of the account are closed; this one stays open."""
+    account_store(settings).change_password(
+        account.id, body.mot_de_passe_actuel, body.nouveau_mot_de_passe, request.cookies.get(SESSION_COOKIE)
+    )
+
+
 @router.get("/packs", response_model=list[PackOut])
 def packs(settings: SettingsDep) -> list[PackOut]:
     cfg = settings.billing
@@ -123,7 +144,7 @@ def packs(settings: SettingsDep) -> list[PackOut]:
 
 @router.post("/packs/{pack_id}/achat", response_model=MeOut)
 def buy_pack(pack_id: str, account: AccountDep, settings: SettingsDep) -> MeOut:
-    """Simulated purchase: no payment, the credits are added to the ledger."""
+    """Purchase of a pack. Simulated for now: no payment, the credits are added to the ledger."""
     purchase_pack(database_for(settings), account.id, pack_id, settings.billing)
     return me_out(account, settings)
 

@@ -16,7 +16,7 @@ from asaru import __version__
 from asaru.accounts.store import AccountError, AuthError
 from asaru.api import account_routes, public_routes, routes
 from asaru.api.runner import AnalysisRunner, refund_failed_analysis
-from asaru.billing.errors import BillingConflict, BillingError, InsufficientCredits, QuoteChanged
+from asaru.billing.errors import BillingConflict, BillingError, InsufficientCredits, PaidSoundLocked, QuoteChanged
 from asaru.core.config import Settings, load_settings
 from asaru.core.http import CloudNotAllowedError, ProviderError
 from asaru.core.media import MediaError
@@ -104,6 +104,10 @@ def create_app(settings: Settings | None = None, executor: Executor | None = Non
 
     @app.exception_handler(InsufficientCredits)
     async def _insufficient(_: Request, exc: InsufficientCredits) -> JSONResponse:
+        return _error(status.HTTP_402_PAYMENT_REQUIRED, str(exc))
+
+    @app.exception_handler(PaidSoundLocked)
+    async def _paid_sound_locked(_: Request, exc: PaidSoundLocked) -> JSONResponse:
         return _error(status.HTTP_402_PAYMENT_REQUIRED, str(exc))
 
     @app.exception_handler(BillingError)

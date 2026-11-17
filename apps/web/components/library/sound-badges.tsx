@@ -40,7 +40,7 @@ export function VoicesNotChecked({ sound }: { sound: LibrarySound }) {
   )
 }
 
-/** The tagged preview (an audible beep over the sound): the clean file only reaches a film at export. */
+/** A free sound plays as it is; a paying one plays with a soft audible tag, its clean file only reaches a film at export. */
 export function SoundPlayer({
   sound,
   className,
@@ -64,7 +64,9 @@ export function SoundPlayer({
         aria-label={`Écouter l'aperçu de « ${sound.titre} »`}
         className={cn("h-8 w-full min-w-48", className)}
       />
-      <span className="text-[11px] text-muted-foreground">Aperçu avec marque sonore</span>
+      {sound.prix > 0 && (
+        <span className="text-[11px] text-muted-foreground">Aperçu avec marque sonore</span>
+      )}
     </span>
   )
 }

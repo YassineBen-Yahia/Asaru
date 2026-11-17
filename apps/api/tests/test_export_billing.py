@@ -28,6 +28,9 @@ def client(app):
     """Amel, the filmmaker (buyer)."""
     with TestClient(app) as c:
         register(c)
+        # Amel has bought her credits: the free sign-up ones never pay a paying sound (see test_free_credits).
+        with database_for(app.state.settings).connect() as con:
+            con.execute("UPDATE ledger SET kind = 'achat_pack' WHERE kind = 'pack_offert'")
         yield c
 
 

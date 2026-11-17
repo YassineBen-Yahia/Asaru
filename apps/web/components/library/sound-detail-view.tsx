@@ -127,7 +127,7 @@ function SoundDetail({ sound }: { sound: LibrarySound }) {
           {sound.prix_detail.commission > 0 && (
             <span className="block text-xs text-muted-foreground">
               Dont {sound.prix_detail.commission} de commission Asaru ; le créateur touche{" "}
-              {sound.prix_detail.createur}. Montants provisoires.
+              {sound.prix_detail.createur}.
             </span>
           )}
         </Row>
@@ -250,8 +250,9 @@ function OwnerTools({ sound }: { sound: LibrarySound }) {
         )}
       </div>
       <p className="text-xs text-muted-foreground">
-        Les autres comptes n&apos;écoutent qu&apos;un aperçu avec marque sonore ; le fichier propre n&apos;est livré à un
-        film qu&apos;à l&apos;export, une fois la licence payée.
+        {sound.prix > 0
+          ? "Les autres comptes n'écoutent qu'un aperçu avec marque sonore ; le fichier propre n'est livré à un film qu'à l'export, une fois la licence payée."
+          : "Ce son est gratuit : les autres comptes l'écoutent tel quel."}
       </p>
       <PriceDialog sound={sound} open={editing} onOpenChange={setEditing} />
     </section>

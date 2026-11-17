@@ -57,7 +57,7 @@ export function ExportSummaryDialog({
         <DialogHeader>
           <DialogTitle>Exporter le kit de voyage</DialogTitle>
           <DialogDescription>
-            Vérifiez ce qui sera débité. Rien ne l&apos;est avant votre confirmation. Montants provisoires.
+            Vérifiez ce qui sera débité. Rien ne l&apos;est avant votre confirmation.
           </DialogDescription>
         </DialogHeader>
 
@@ -120,7 +120,19 @@ export function ExportSummaryDialog({
               </p>
             )}
 
-            {!q.suffisant && (
+            {q.manque_credits_achetes > 0 && q.solde >= q.total && (
+              <Alert variant="destructive">
+                <AlertDescription>
+                  Les sons payants se paient avec des crédits achetés : les crédits offerts à l&apos;inscription ne
+                  peuvent pas les régler. Il vous manque {formatCredits(q.manque_credits_achetes)} achetés, ou
+                  remplacez ces sons par des sons gratuits dans le projet.{" "}
+                  <Link href="/credits" className="font-medium underline underline-offset-4">
+                    Acheter des crédits
+                  </Link>
+                </AlertDescription>
+              </Alert>
+            )}
+            {q.solde < q.total && (
               <Alert variant="destructive">
                 <AlertDescription>
                   Il vous manque {formatCredits(q.total - q.solde)}.{" "}

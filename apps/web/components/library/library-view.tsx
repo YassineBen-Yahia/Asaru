@@ -107,10 +107,10 @@ export function LibraryView() {
             </h1>
             <p className="max-w-3xl text-sm text-muted-foreground">
               Des enregistrements tunisiens réels, chacun avec son sous-titre
-              SME. Asaru les propose quand un son manque dans un film. Vous
-              écoutez ici un aperçu avec une marque sonore, gratuitement et
-              autant de fois que vous voulez : le fichier propre est livré à
-              l&apos;export, une fois la licence payée.
+              SME. Asaru les propose quand un son manque dans un film. Vous les
+              écoutez ici gratuitement, autant de fois que vous voulez. Les
+              sons payants ont un aperçu avec une marque sonore : leur fichier
+              propre est livré à l&apos;export, une fois la licence payée.
             </p>
           </div>
 

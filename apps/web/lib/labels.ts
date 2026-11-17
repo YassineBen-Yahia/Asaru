@@ -117,22 +117,17 @@ export function smeError(sme: string): string | null {
   return null
 }
 
-// Credits are Asaru's currency. Purchases and withdrawals are simulated in this prototype and say so.
+// Credits are Asaru's currency.
 export const LEDGER_KIND_LABELS: Record<LedgerKind, string> = {
   pack_offert: "Pack offert",
-  achat_pack: "Achat de crédits (simulé)",
+  achat_pack: "Achat de crédits",
   analyse: "Analyse d'un clip",
   remboursement_analyse: "Remboursement d'une analyse",
   export: "Frais d'export",
   licence: "Licence d'un son",
   vente: "Vente d'un son",
-  retrait: "Retrait de gains (simulé)",
+  retrait: "Retrait de gains",
 }
-
-export const SIMULATED_PAYMENT_NOTE =
-  "Achat simulé : aucun paiement réel n'a lieu dans ce prototype. Les montants sont provisoires."
-export const SIMULATED_WITHDRAWAL_NOTE =
-  "Retrait simulé : aucun virement n'est effectué dans ce prototype. Les montants sont provisoires."
 
 export function formatCredits(n: number) {
   return `${n.toLocaleString("fr-FR")} crédit${Math.abs(n) > 1 ? "s" : ""}`

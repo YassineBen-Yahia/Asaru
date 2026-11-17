@@ -446,7 +446,7 @@ export function PublishSoundView() {
             <FieldDescription>
               Chaque licence vendue vous rapporte ce prix en gains. Asaru ajoute sa commission : le cinéaste voit le
               prix commission comprise. Vous pourrez modifier votre prix à tout moment ; les licences déjà vendues ne
-              changent pas. Montants provisoires.
+              changent pas.
             </FieldDescription>
             <Field data-invalid={!!errors.prix || undefined}>
               <FieldLabel htmlFor="prix">Votre prix, en crédits (0 = gratuit)</FieldLabel>

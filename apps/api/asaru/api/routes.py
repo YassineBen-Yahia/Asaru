@@ -35,7 +35,7 @@ from asaru.api.models import (
     SubtitlesOut,
     project_out,
 )
-from asaru.billing.errors import InsufficientCredits, QuoteChanged
+from asaru.billing.errors import InsufficientCredits, PaidSoundLocked, QuoteChanged
 from asaru.billing.export import (
     ExportQuote,
     charge_export,
@@ -43,14 +43,15 @@ from asaru.billing.export import (
     placed_sounds,
     plan_licences,
     quote_export,
+    sound_cost,
 )
-from asaru.billing.ledger import debit_analysis
+from asaru.billing.ledger import debit_analysis, free_credits_left, sound_budget
 from asaru.billing.pricing import sound_price
 from asaru.core import media
 from asaru.core.config import Settings
 from asaru.core.db import database_for
 from asaru.core.pipeline import build_registry, create_project, resolve
-from asaru.core.schemas import Job, LibrarySound, Point, Project, SoundNote, utcnow
+from asaru.core.schemas import Job, LibrarySound, Point, PointType, Project, SoundNote, utcnow
 from asaru.core.storage import ProjectRepository, read_json
 from asaru.export.kit import STAGING, build_kit, publish_kit, restore_kit, set_aside_kit, staging_dir
 from asaru.library.note import NoteRequest, NoteSuggestion, suggest_note
@@ -190,15 +191,23 @@ def get_sound(sound_id: str, settings: SettingsDep, account: AccountDep) -> Libr
 
 @router.get("/library/{sound_id}/audio")
 def sound_audio(sound_id: str, settings: SettingsDep) -> FileResponse:
-    """The preview with its audible tag (never the clean file), served with Range."""
+    """What anyone can listen to, served with Range. A free sound is the recording itself, nothing to protect; a
+    paying one carries an audible tag (the clean file only goes to its creator and into an exported film)."""
+    rec = load_sound(sound_id, settings)
     try:
-        path = tagged_preview(load_sound(sound_id, settings), settings)
+        if rec.prix <= 0:
+            path = sound_path(rec, settings)
+            if not path.is_file():
+                raise FileNotFoundError(path)
+        else:
+            path = tagged_preview(rec, settings)
     except FileNotFoundError:
         raise HTTPException(
             status.HTTP_404_NOT_FOUND,
             "Fichier audio introuvable : l'enregistrement de ce son n'a pas encore été ajouté.",
         ) from None
-    return FileResponse(path, media_type="audio/mp4")
+    # The tagged preview is always AAC in an m4a; a free sound keeps the type of its own file.
+    return FileResponse(path, media_type="audio/mp4" if rec.prix > 0 else None)
 
 
 @router.get("/library/{sound_id}/fichier")
@@ -423,6 +432,9 @@ def decide_point(project_id: str, point_id: str, body: DecisionIn,
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
                                 "Une réécriture demande une nouvelle proposition.")
         library, glossary = _references(settings)
+        if body.decision != "rejete":
+            point = next(p for p in points if p.id == point_id)
+            _check_sound_affordable(project, point, body, library, account, settings)
         try:
             decision = decide(points, point_id, body.decision, body.proposal, library=library)
         except SoundWithdrawnError as exc:
@@ -434,6 +446,29 @@ def decide_point(project_id: str, point_id: str, body: DecisionIn,
         mark_edited(project, repo)
         point = next(p for p in points if p.id == point_id)
         return DecisionOut(point=point, created=created, removed=removed, project=project_out(project, points))
+
+
+def _check_sound_affordable(project: Project, point: Point, body: DecisionIn, library: dict[str, LibrarySound],
+                            account: Account, settings: Settings) -> None:
+    """A paying sound can only be placed by an account that could pay for it with purchased credits: the free
+    sign-up credits never buy sounds (402). Free, own and already licensed sounds are always placeable. The export
+    checks the whole bill again; this is the early, per-sound refusal."""
+    if point.type != PointType.son:
+        return
+    chosen = (body.proposal or {}).get("chosen") if body.decision == "reecrit" else point.proposal.get("chosen")
+    rec = library.get(chosen or "")
+    if rec is None:
+        return
+    with database_for(settings).connect() as con:
+        price = sound_cost(con, project.id, account.id, rec, settings.billing).total
+        if price <= 0:
+            return
+        budget = sound_budget(con, account.id)
+        if budget >= price:
+            return
+        if budget == 0 and free_credits_left(con, account.id) > 0:
+            raise PaidSoundLocked
+        raise InsufficientCredits(price - budget)
 
 
 def _used_ids(repo: ProjectRepository, project_id: str) -> list[str]:
@@ -478,6 +513,8 @@ def approve_everything(project_id: str, settings: SettingsDep, repo: RepoDep,
 
 
 PASSPORT_FILES = ("passport.json", "passport.html")
+# What depends on the balance, not on the bill: a changed balance is not a changed quote.
+BALANCE_FIELDS = {"solde", "solde_apres", "suffisant", "solde_sons", "manque_credits_achetes"}
 
 
 def _kit_files(repo: ProjectRepository, project_id: str) -> list[str] | None:
@@ -538,8 +575,7 @@ def export(project_id: str, body: ExportIn, settings: SettingsDep, repo: RepoDep
             with db.connect(immediate=True) as con:
                 # The write lock is held: no price change can commit until this transaction ends.
                 again = _export_quote(con, project, account, settings, repo)
-                if again.model_dump(exclude={"solde", "solde_apres", "suffisant"}) \
-                        != quote.model_dump(exclude={"solde", "solde_apres", "suffisant"}):
+                if again.model_dump(exclude=BALANCE_FIELDS) != quote.model_dump(exclude=BALANCE_FIELDS):
                     raise QuoteChanged(again.model_dump())
                 charge_export(con, project, account.id, again, licences, settings.billing, utcnow())
         except BaseException as exc:
@@ -573,8 +609,10 @@ def _abandon_export(repo: ProjectRepository, project_id: str, built: Path, old: 
 def _accept_export_quote(quote: ExportQuote, total_accepte: int) -> None:
     if quote.total != total_accepte:
         raise QuoteChanged(quote.model_dump())
-    if not quote.suffisant:
+    if quote.solde < quote.total:
         raise InsufficientCredits(quote.total - quote.solde)
+    if quote.manque_credits_achetes > 0:
+        raise PaidSoundLocked(quote.manque_credits_achetes)
 
 
 @router.get("/projects/{project_id}/export", response_model=ExportOut)

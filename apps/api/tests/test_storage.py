@@ -90,7 +90,7 @@ def tables(db: Database) -> set[str]:
 def test_migration_2_creates_billing_tables(tmp_path):
     db = Database(tmp_path / "x.db")
     with db.connect() as con:
-        assert con.execute("PRAGMA user_version").fetchone()[0] == 2
+        assert con.execute("PRAGMA user_version").fetchone()[0] == len(MIGRATIONS)
     assert BILLING_TABLES <= tables(db)
 
 
@@ -104,7 +104,7 @@ def test_migration_2_on_a_version_1_database(tmp_path):
 
     db = Database(path)
     with db.connect() as con:
-        assert con.execute("PRAGMA user_version").fetchone()[0] == 2
+        assert con.execute("PRAGMA user_version").fetchone()[0] == len(MIGRATIONS)
         assert con.execute("SELECT owner_id FROM projects WHERE id = 'p1'").fetchone() == (None,)
     assert BILLING_TABLES <= tables(db)
 
@@ -131,3 +131,21 @@ def test_immediate_transaction_serialises_writers(tmp_path):
     other.execute("BEGIN IMMEDIATE")
     other.rollback()
     other.close()
+
+
+def test_migration_3_drops_simule_from_old_ledger_labels(tmp_path):
+    path = tmp_path / "x.db"
+    con = sqlite3.connect(path)
+    con.executescript(f"BEGIN; {MIGRATIONS[0]} {MIGRATIONS[1]} PRAGMA user_version = 2; COMMIT;")
+    con.execute("INSERT INTO accounts (id, email, pseudonyme, password_hash, created_at) "
+                "VALUES ('a', 'a@x.tn', 'A', 'h', 'n')")
+    old = [("achat_pack", "Achat simulé du pack Indie Maker"),
+           ("retrait", "Retrait simulé de 100 crédits de gains")]
+    for kind, label in old:
+        con.execute("INSERT INTO ledger (account_id, wallet, amount, kind, label, created_at) "
+                    "VALUES ('a', 'credits', 1, ?, ?, 'n')", (kind, label))
+    con.commit()
+    con.close()
+    with Database(path).connect() as con:
+        labels = [r[0] for r in con.execute("SELECT label FROM ledger ORDER BY id")]
+    assert labels == ["Achat du pack Indie Maker", "Retrait de 100 crédits de gains"]

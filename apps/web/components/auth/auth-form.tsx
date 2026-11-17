@@ -80,7 +80,8 @@ export function AuthForm({ mode }: { mode: Mode }) {
               }}
             />
             <FieldDescription>
-              Il signe vos notes et les sons que vous publiez. Il est unique et ne se modifie pas.
+              Il signe vos notes et les sons que vous publiez. Il est unique, et vous pourrez le modifier dans votre
+              profil.
             </FieldDescription>
             {errors.pseudonyme && <FieldError>{errors.pseudonyme}</FieldError>}
           </Field>
@@ -119,10 +120,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
             }}
           />
           {mode === "inscription" && (
-            <FieldDescription>
-              8 caractères au moins. Dans ce prototype, il n&apos;y a ni vérification de l&apos;e-mail ni mot de
-              passe oublié : gardez-le précieusement.
-            </FieldDescription>
+            <FieldDescription>8 caractères au moins.</FieldDescription>
           )}
           {errors.password && <FieldError>{errors.password}</FieldError>}
         </Field>

@@ -28,9 +28,19 @@ class LoginIn(BaseModel):
     password: str = Field(max_length=256)
 
 
+class ProfileIn(BaseModel):
+    pseudonyme: str = Field(max_length=200)  # the length rule (2 to 40) is checked by AccountStore, in French
+
+
+class PasswordIn(BaseModel):
+    mot_de_passe_actuel: str = Field(max_length=256)
+    nouveau_mot_de_passe: str = Field(max_length=256)
+
+
 class MeOut(BaseModel):
     account: Account
     credits: int
+    credits_sons: int  # the part of `credits` that can pay paying sounds (not the free sign-up credits)
     gains_disponibles: int
     gains_en_attente: int
 

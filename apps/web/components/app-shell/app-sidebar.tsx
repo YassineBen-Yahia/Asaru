@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { AudioLinesIcon, CoinsIcon, FilmIcon, PlusIcon, TrendingUpIcon, UploadIcon } from "lucide-react"
+import { AudioLinesIcon, CoinsIcon, FilmIcon, PlusIcon, TrendingUpIcon, UploadIcon, UserRoundIcon } from "lucide-react"
 
 import { AccountMenu } from "@/components/app-shell/account-menu"
 import { Logo, LogoMark } from "@/components/brand/logo"
@@ -96,6 +96,14 @@ export function AppSidebar() {
           <SidebarGroupLabel>Mon compte</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={pathname === "/profil"} tooltip="Profil">
+                  <Link href="/profil">
+                    <UserRoundIcon />
+                    <span>Profil</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton
                   asChild

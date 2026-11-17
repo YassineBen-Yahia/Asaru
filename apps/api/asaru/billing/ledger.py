@@ -63,6 +63,27 @@ def balance(con: sqlite3.Connection, account_id: str) -> int:
     return _sum(con, account_id, "credits")
 
 
+PROCESSING_KINDS = ("analyse", "export", "remboursement_analyse")
+
+
+def free_credits_left(con: sqlite3.Connection, account_id: str) -> int:
+    """Crédits offerts (pack d'inscription) pas encore dépensés. Ils paient le traitement (analyses, frais d'export)
+    et d'abord : un son payant, lui, ne se paie jamais avec eux, sinon un compte gratuit ferait de l'argent
+    en achetant les sons de ses propres autres comptes. Calculé depuis le grand livre, sans colonne en plus."""
+    granted = _sum(con, account_id, "credits", "AND kind = 'pack_offert'")
+    marks = ", ".join("?" for _ in PROCESSING_KINDS)
+    processing = -_sum(con, account_id, "credits", f"AND kind IN ({marks})", PROCESSING_KINDS)
+    return max(0, granted - processing)
+
+
+def sound_budget(con: sqlite3.Connection, account_id: str, processing_to_come: int = 0) -> int:
+    """Crédits qui peuvent payer des sons payants : le solde moins les crédits offerts restants. Les frais de
+    traitement à venir (`processing_to_come`, par exemple les frais d'export) consomment d'abord les offerts."""
+    free = free_credits_left(con, account_id)
+    solde = balance(con, account_id) - processing_to_come
+    return max(0, solde - max(0, free - processing_to_come))
+
+
 # Les dates sont des chaînes ISO de `utcnow()` (même format, même fuseau) : le tri du texte suit le temps.
 # `available_at` nul = disponible (les retraits sont des écritures négatives sans rétention).
 def gains_available(con: sqlite3.Connection, account_id: str, now: str) -> int:
@@ -138,7 +159,7 @@ def refund_analysis(db: Database, project_id: str) -> int | None:
 
 
 def purchase_pack(db: Database, account_id: str, pack_id: str, cfg: BillingCfg) -> dict:
-    """Achat simulé d'un pack : écriture `achat_pack` + ligne `purchases` (aucun paiement réel)."""
+    """Achat d'un pack : écriture `achat_pack` + ligne `purchases`, mode `simule` (aucun paiement réel)."""
     pack = cfg.pack(pack_id)
     if pack is None:
         raise BillingError("Pack inconnu.")
@@ -149,7 +170,7 @@ def purchase_pack(db: Database, account_id: str, pack_id: str, cfg: BillingCfg) 
     with db.connect(immediate=True) as con:
         entry_id = add_entry(
             con, account_id=account_id, wallet="credits", amount=pack.credits, kind="achat_pack",
-            pack_id=pack.id, label=f"Achat simulé du pack {pack.nom}",
+            pack_id=pack.id, label=f"Achat du pack {pack.nom}",
         )
         con.execute(
             "INSERT INTO purchases (id, account_id, pack_id, credits, prix, devise, mode, created_at) "
@@ -184,7 +205,7 @@ def withdraw_gains(db: Database, account_id: str, credits: int, cfg: BillingCfg,
             raise BillingError(f"Vos gains disponibles ne couvrent pas ce retrait ({disponibles} crédits).")
         add_entry(
             con, account_id=account_id, wallet="gains", amount=-credits, kind="retrait",
-            label=f"Retrait simulé de {credits} crédits de gains",
+            label=f"Retrait de {credits} crédits de gains",
         )
         con.execute(
             "INSERT INTO withdrawals (id, account_id, credits, montant, devise, taux, statut, created_at) "

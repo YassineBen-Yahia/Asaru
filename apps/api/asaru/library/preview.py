@@ -1,4 +1,4 @@
-"""Tagged previews: what a listener hears before placing a sound (a short beep over the recording).
+"""Tagged previews of paying sounds: what a listener hears before buying (a soft blip over the recording).
 
 The clean file never leaves through `/audio`; it is only served to its creator (`/fichier`) and mixed at export.
 """
@@ -15,8 +15,11 @@ from asaru.core.config import Settings
 from asaru.core.schemas import LibrarySound
 from asaru.modules.foley.library import sound_path
 
-# 1 kHz beep, 0.25 s every 3 s, quiet enough not to hide the sound but impossible to miss.
-_BEEP = r"aevalsrc=0.35*sin(2*PI*1000*t)*lt(mod(t\,3)\,0.25):s=44100"
+# Only paying sounds are tagged (free ones are served as they are). A soft 800 Hz blip, 0.15 s every 1.2 s: low
+# enough not to hurt or hide the sound, frequent enough that no stretch of it can be cut out and used clean.
+# Bump VERSION when the tag changes: it is part of the cached file name, so old previews are regenerated.
+VERSION = 2
+_BEEP = r"aevalsrc=0.12*sin(2*PI*800*t)*lt(mod(t\,1.2)\,0.15):s=44100"
 _FILTER = f"{_BEEP}[tag];[0:a]aresample=44100[src];[src][tag]amix=inputs=2:duration=first:normalize=0"
 
 
@@ -27,7 +30,7 @@ def tagged_preview(rec: LibrarySound, settings: Settings) -> Path:
         raise FileNotFoundError(source)
     stat = source.stat()
     folder = settings.resolve(settings.paths.library_uploads) / "apercus"
-    out = folder / f"{rec.id}-{stat.st_mtime_ns}-{stat.st_size}.m4a"
+    out = folder / f"{rec.id}-v{VERSION}-{stat.st_mtime_ns}-{stat.st_size}.m4a"
     if out.exists():
         return out
     folder.mkdir(parents=True, exist_ok=True)
@@ -38,7 +41,7 @@ def tagged_preview(rec: LibrarySound, settings: Settings) -> Path:
         os.replace(tmp, out)
     finally:
         tmp.unlink(missing_ok=True)
-    own = re.compile(rf"{re.escape(rec.id)}-\d+-\d+\.m4a")
+    own = re.compile(rf"{re.escape(rec.id)}-(v\d+-)?\d+-\d+\.m4a")
     for old in folder.iterdir():
         if old != out and own.fullmatch(old.name):
             try:

@@ -199,6 +199,8 @@ export interface Account {
 export interface Me {
   account: Account
   credits: number
+  /** The part of `credits` that can pay paying sounds: the free sign-up credits never can. */
+  credits_sons: number
   gains_disponibles: number
   gains_en_attente: number
 }
@@ -234,6 +236,9 @@ export interface ExportQuote {
   solde: number
   solde_apres: number
   suffisant: boolean
+  /** Credits that may pay paying sounds, and how many purchased credits this export's paying sounds lack. */
+  solde_sons: number
+  manque_credits_achetes: number
 }
 
 export interface Pack {
@@ -288,7 +293,6 @@ export interface Withdrawal {
   montant: string
   devise: string
   le: string
-  /** "simule": no transfer is made. */
   statut: string
 }
 
@@ -422,6 +426,10 @@ export const api = {
   logout: () => request<void>("/api/auth/deconnexion", { method: "POST" }),
   packs: () => request<Pack[]>("/api/packs"),
   buyPack: (id: string) => request<Me>(`/api/packs/${encodeURIComponent(id)}/achat`, { method: "POST" }),
+  updateProfile: (pseudonyme: string) =>
+    request<Me>("/api/compte/profil", { method: "PUT", body: json({ pseudonyme }) }),
+  changePassword: (input: { mot_de_passe_actuel: string; nouveau_mot_de_passe: string }) =>
+    request<void>("/api/compte/mot-de-passe", { method: "PUT", body: json(input) }),
   history: () => request<LedgerEntry[]>("/api/compte/historique"),
   gains: () => request<Gains>("/api/compte/gains"),
   withdrawGains: (credits: number) =>
@@ -464,7 +472,7 @@ export const api = {
 }
 
 export const urls = {
-  /** The tagged preview. */
+  /** What anyone can hear: the recording of a free sound, the tagged preview of a paying one. */
   soundAudio: (id: string) => `${API_URL}/api/library/${encodeURIComponent(id)}/audio`,
   /** The clean recording, for the sound's creator only. */
   soundFile: (id: string) => `${API_URL}/api/library/${encodeURIComponent(id)}/fichier`,

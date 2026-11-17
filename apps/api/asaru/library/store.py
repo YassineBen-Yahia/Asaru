@@ -51,6 +51,12 @@ class SoundStore:
                 (rec.id, rec.origine, rec.statut, rec.model_dump_json(), rec.owner_id),
             )
 
+    def rename_author(self, owner_id: str, auteur: str) -> None:
+        """A creator changed their pseudonym: their published sounds carry the new one."""
+        for rec in self.all().values():
+            if rec.owner_id == owner_id and rec.auteur != auteur:
+                self.save(rec.model_copy(update={"auteur": auteur}))
+
     def seed_from_yaml(self, path: Path) -> None:
         """Upsert the team's sounds. A team sound gone from the YAML is withdrawn, never deleted, so the
         projects that placed it still export."""
