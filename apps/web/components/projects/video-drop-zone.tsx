@@ -13,9 +13,12 @@ export function VideoDropZone({
   invalid,
   disabled,
   describedBy,
+  onDuration,
 }: {
   file: File | null
   onFile: (file: File) => void
+  /** The clip's length once the browser has read it (null: it cannot read this format). */
+  onDuration?: (file: File, seconds: number | null) => void
   invalid?: boolean
   disabled?: boolean
   describedBy?: string
@@ -59,7 +62,12 @@ export function VideoDropZone({
           src={preview}
           muted
           preload="metadata"
-          onLoadedMetadata={(e) => file && setMeta({ file, length: e.currentTarget.duration })}
+          onLoadedMetadata={(e) => {
+            const seconds = e.currentTarget.duration
+            setMeta({ file, length: seconds })
+            onDuration?.(file, Number.isFinite(seconds) && seconds > 0 ? seconds : null)
+          }}
+          onError={() => onDuration?.(file, null)}
           className="aspect-video w-36 shrink-0 rounded-md bg-stage object-cover"
         />
         <div className="min-w-0 flex-1">

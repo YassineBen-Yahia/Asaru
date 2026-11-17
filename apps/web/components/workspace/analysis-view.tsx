@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { CircleCheckIcon, CircleDashedIcon, CircleXIcon, RotateCwIcon } from "lucide-react"
@@ -13,8 +14,8 @@ import { Progress } from "@/components/ui/progress"
 import { Spinner } from "@/components/ui/spinner"
 import type { Job, Project, ProjectStats } from "@/lib/api"
 import { duration } from "@/lib/format"
-import { STEP_LABELS } from "@/lib/labels"
-import { useRetryAnalysis } from "@/lib/queries"
+import { formatCredits, STEP_LABELS } from "@/lib/labels"
+import { useAnalysisQuote, useRetryAnalysis } from "@/lib/queries"
 import { cn } from "@/lib/utils"
 
 /** Live view of the pipeline (fed by the SSE stream through the project query). */
@@ -23,6 +24,10 @@ export function AnalysisView({ project, stats }: { project: Project; stats: Proj
   const [deleting, setDeleting] = useState(false)
   const retry = useRetryAnalysis(project.id)
   const failed = project.status === "echec"
+  // A relaunch is charged again: the cost is shown on the button, and checked by the API on click.
+  const relaunch = useAnalysisQuote(failed ? project.duration_s : null, project.modules_selected)
+  const cost = relaunch.data?.quote.total ?? null
+  const affordable = relaunch.data?.suffisant ?? true
   const failedJob = project.jobs.find((j) => j.status === "echec")
   const title = project.title || project.source_video
 
@@ -70,10 +75,27 @@ export function AnalysisView({ project, stats }: { project: Project; stats: Proj
                 </AlertTitle>
                 <AlertDescription className="break-words">{failedJob?.error ?? "Erreur inconnue."}</AlertDescription>
               </Alert>
+              <p className="text-sm text-muted-foreground">
+                Les crédits de cette analyse sont remboursés automatiquement. Relancer l&apos;analyse les débite de
+                nouveau{cost !== null && <> ({formatCredits(cost)})</>}.
+                {!affordable && (
+                  <>
+                    {" "}
+                    Votre solde ne suffit pas :{" "}
+                    <Link href="/credits" className="font-medium text-foreground underline underline-offset-4">
+                      obtenir des crédits
+                    </Link>
+                    .
+                  </>
+                )}
+              </p>
               <div className="flex gap-2">
-                <Button disabled={retry.isPending} onClick={() => retry.mutate()}>
+                <Button
+                  disabled={retry.isPending || cost === null || !affordable}
+                  onClick={() => cost !== null && retry.mutate(cost)}
+                >
                   {retry.isPending ? <Spinner data-icon="inline-start" /> : <RotateCwIcon data-icon="inline-start" />}
-                  Relancer l&apos;analyse
+                  Relancer l&apos;analyse{cost !== null && ` (${formatCredits(cost)})`}
                 </Button>
                 <Button variant="outline" onClick={() => setDeleting(true)}>
                   Supprimer ce projet

@@ -1,9 +1,10 @@
 "use client"
 
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useRef, useState } from "react"
 import { useQueryClient } from "@tanstack/react-query"
-import { CloudIcon, FlaskConicalIcon, HardDriveIcon } from "lucide-react"
+import { CloudIcon, CoinsIcon, FlaskConicalIcon, HardDriveIcon } from "lucide-react"
 
 import { PageHeader } from "@/components/app-shell/page-header"
 import { VideoDropZone } from "@/components/projects/video-drop-zone"
@@ -23,9 +24,9 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Progress } from "@/components/ui/progress"
-import { createProject, type ModuleId, type SystemInfo } from "@/lib/api"
-import { MODULE_LABELS } from "@/lib/labels"
-import { keys, useSystem } from "@/lib/queries"
+import { ApiError, createProject, type AnalysisQuote, type ModuleId, type SystemInfo } from "@/lib/api"
+import { formatCredits, MODULE_LABELS } from "@/lib/labels"
+import { keys, useAnalysisQuote, useSystem } from "@/lib/queries"
 
 // Fallback when the server can't be reached yet: the same dependency the API reports.
 const DEFAULT_MODULES: SystemInfo["modules"] = [
@@ -50,6 +51,19 @@ export function NewProjectView() {
   const [progress, setProgress] = useState<number | null>(null)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const abort = useRef<AbortController | null>(null)
+  // The browser reads the clip's length; the API prices the analysis from it before anything is sent.
+  const [clip, setClip] = useState<{ file: File; seconds: number | null } | null>(null)
+  const seconds = clip && clip.file === file ? clip.seconds : null
+  const lengthRead = clip !== null && clip.file === file
+  const quote = useAnalysisQuote(seconds, [...selected])
+  // A cost the API gave back with a 409 (clip length unreadable, or a price moved): shown, then confirmed.
+  const [confirm, setConfirm] = useState<{ total: number; solde: number } | null>(null)
+  const cost = quote.data
+    ? { total: quote.data.quote.total, solde: quote.data.solde }
+    : seconds === null && confirm
+      ? confirm
+      : null
+  const short = cost !== null && cost.solde < cost.total
 
   const uploading = progress !== null
   // A module is locked on while another selected module needs it (Sens reads the subtitles).
@@ -65,6 +79,7 @@ export function NewProjectView() {
       next.delete(id)
     }
     setSelected(next)
+    setConfirm(null)
     setErrors((e) => ({ ...e, modules: undefined }))
   }
 
@@ -87,7 +102,8 @@ export function NewProjectView() {
           title: title || file.name.replace(/\.[^.]+$/, ""),
           modules: [...selected],
           rightsDeclared: rights,
-          coutAccepte: 0, // replaced by the cost shown on the form (next change): the API answers 409 with the real one
+          // 0 when the length is unreadable: the API answers 409 with the real cost, shown before a second try.
+          coutAccepte: cost?.total ?? 0,
         },
         setProgress,
         abort.current.signal
@@ -98,6 +114,13 @@ export function NewProjectView() {
     } catch (err) {
       setProgress(null)
       if (err instanceof DOMException && err.name === "AbortError") return
+      if (err instanceof ApiError && err.status === 409 && isQuoteBody(err.devis)) {
+        // Nothing was created or debited: show the real cost and let the user decide.
+        setConfirm({ total: err.devis.total, solde: err.devis.solde })
+        qc.invalidateQueries({ queryKey: ["analysis-quote"] })
+        setSubmitError(null)
+        return
+      }
       setSubmitError(err instanceof Error ? err.message : "L'import a échoué.")
     }
   }
@@ -123,8 +146,10 @@ export function NewProjectView() {
                 disabled={uploading}
                 invalid={!!errors.video}
                 describedBy={errors.video ? "video-error" : undefined}
+                onDuration={(f, s) => setClip({ file: f, seconds: s })}
                 onFile={(f) => {
                   setFile(f)
+                  setConfirm(null)
                   setErrors((e) => ({ ...e, video: undefined }))
                   if (!title) setTitle(f.name.replace(/\.[^.]+$/, ""))
                 }}
@@ -197,6 +222,16 @@ export function NewProjectView() {
             </Field>
           </FieldGroup>
 
+          {file && (
+            <CostSummary
+              quote={quote.data?.quote ?? null}
+              pending={quote.isFetching && !quote.data}
+              unreadable={lengthRead && seconds === null}
+              confirm={confirm}
+              solde={cost?.solde ?? null}
+            />
+          )}
+
           {submitError && (
             <Alert variant="destructive">
               <AlertTitle>L&apos;import a échoué</AlertTitle>
@@ -223,8 +258,8 @@ export function NewProjectView() {
             ) : (
               <div className="flex items-center justify-between gap-4">
                 <ProcessingNote system={system.data} />
-                <Button type="submit" className="shrink-0">
-                  Importer et analyser
+                <Button type="submit" className="shrink-0" disabled={short}>
+                  {cost ? `Importer et analyser (${formatCredits(cost.total)})` : "Importer et analyser"}
                 </Button>
               </div>
             )}
@@ -232,6 +267,82 @@ export function NewProjectView() {
         </form>
       </div>
     </>
+  )
+}
+
+function isQuoteBody(devis: unknown): devis is { total: number; solde: number } {
+  const d = devis as { total?: unknown; solde?: unknown } | null
+  return typeof d?.total === "number" && typeof d?.solde === "number"
+}
+
+/** What the analysis will cost, before anything is sent (credits are only debited when it is launched). */
+function CostSummary({
+  quote,
+  pending,
+  unreadable,
+  confirm,
+  solde,
+}: {
+  quote: AnalysisQuote | null
+  pending: boolean
+  unreadable: boolean
+  confirm: { total: number; solde: number } | null
+  solde: number | null
+}) {
+  const total = quote?.total ?? confirm?.total ?? null
+  const short = total !== null && solde !== null && solde < total
+
+  return (
+    <section aria-label="Coût de l'analyse" className="flex flex-col gap-2 rounded-lg border bg-card p-4 text-sm">
+      <h2 className="flex items-center gap-2 font-medium">
+        <CoinsIcon className="size-4 text-muted-foreground" aria-hidden />
+        Coût de l&apos;analyse
+      </h2>
+      {quote ? (
+        <>
+          <ul className="flex flex-col gap-0.5 text-muted-foreground">
+            {Object.entries(quote.detail).map(([id, amount]) => (
+              <li key={id} className="flex justify-between gap-4">
+                <span>{MODULE_LABELS[id as ModuleId]?.title ?? id}</span>
+                <span className="tabular">{formatCredits(amount)}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="flex justify-between gap-4 border-t pt-2 font-medium">
+            <span>Total ({quote.minutes} min entamée{quote.minutes > 1 ? "s" : ""})</span>
+            <span className="tabular">{formatCredits(quote.total)}</span>
+          </p>
+        </>
+      ) : confirm ? (
+        <p>
+          L&apos;analyse coûte <strong className="tabular">{formatCredits(confirm.total)}</strong>.{" "}
+          {short ? "" : "Cliquez de nouveau sur le bouton pour la lancer à ce prix."}
+        </p>
+      ) : unreadable ? (
+        <p className="text-muted-foreground">
+          Votre navigateur ne lit pas la durée de ce clip : le coût sera calculé après l&apos;envoi, et vous le
+          confirmerez avant que quoi que ce soit soit débité.
+        </p>
+      ) : pending ? (
+        <p className="text-muted-foreground">Calcul du coût…</p>
+      ) : (
+        <p className="text-muted-foreground">Choisissez au moins une analyse pour voir son coût.</p>
+      )}
+      {solde !== null && (
+        <p className="text-xs text-muted-foreground">
+          Votre solde : <span className="tabular">{formatCredits(solde)}</span>. Le coût est débité au lancement et
+          remboursé si l&apos;analyse échoue. Montants provisoires.
+        </p>
+      )}
+      {short && (
+        <p className="text-sm text-destructive">
+          Il vous manque {formatCredits((total ?? 0) - (solde ?? 0))}.{" "}
+          <Link href="/credits" className="font-medium underline underline-offset-4">
+            Obtenir des crédits
+          </Link>
+        </p>
+      )}
+    </section>
   )
 }
 

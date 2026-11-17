@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import {
   CaptionsIcon,
   DownloadIcon,
@@ -16,6 +16,7 @@ import {
 } from "lucide-react"
 
 import { PageHeader } from "@/components/app-shell/page-header"
+import { ExportSummaryDialog } from "@/components/kit/export-summary-dialog"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -26,7 +27,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { ApiError, urls, type ExportOut, type Passport, type ProjectOut } from "@/lib/api"
 import { bytes, duration } from "@/lib/format"
 import { POINT_STATUS_LABELS, POINT_TYPE_LABELS, isAnalysing } from "@/lib/labels"
-import { useExport, usePassport, useProject, useRunExport } from "@/lib/queries"
+import { useExport, usePassport, useProject } from "@/lib/queries"
 
 const FILES: { test: RegExp; label: string; icon: typeof FilmIcon }[] = [
   { test: /_asaru\.mp4$/, label: "Le film avec ses pistes de sous-titres activables", icon: FilmIcon },
@@ -47,7 +48,7 @@ export function KitView({ id }: { id: string }) {
   const kit = useExport(id, project.data?.stats.exported === true)
   const exported = kit.isSuccess
   const passport = usePassport(id, exported)
-  const run = useRunExport(id)
+  const [summary, setSummary] = useState(false)
 
   const p = project.data?.project
   const title = p ? p.title || p.source_video : "…"
@@ -78,12 +79,13 @@ export function KitView({ id }: { id: string }) {
               </p>
             </div>
             {project.data && !isAnalysing(project.data.project.status) && project.data.project.status !== "echec" && (
-              <Button onClick={() => run.mutate()} disabled={run.isPending} className="shrink-0">
-                {run.isPending ? <Spinner data-icon="inline-start" /> : <PackageIcon data-icon="inline-start" />}
+              <Button onClick={() => setSummary(true)} className="shrink-0">
+                <PackageIcon data-icon="inline-start" />
                 {exported ? "Réexporter" : "Exporter le kit"}
               </Button>
             )}
           </div>
+          <ExportSummaryDialog projectId={id} open={summary} onOpenChange={setSummary} />
 
           {project.data && <BeforeExport data={project.data} kit={kit.data} />}
 
@@ -222,7 +224,14 @@ function PassportSummary({ passport }: { passport: Passport }) {
     [
       "Sons ajoutés",
       passport.sons.length
-        ? passport.sons.map((s) => `${s.titre} (${s.licence ?? "licence à compléter"})`).join(", ")
+        ? passport.sons
+            .map(
+              (s) =>
+                `${s.titre} (${
+                  s.licence ? `licence ${s.licence.id}${s.licence.gratuite ? ", gratuite" : ""}` : "licence non émise"
+                })`
+            )
+            .join(", ")
         : "Aucun : bande-son d'origine",
     ],
     [

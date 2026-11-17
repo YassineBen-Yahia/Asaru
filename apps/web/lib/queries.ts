@@ -11,6 +11,7 @@ import {
   type Decision,
   type LibrarySound,
   type Me,
+  type ModuleId,
   type NoteRequest,
   type Point,
   type ProjectOut,
@@ -30,6 +31,7 @@ export const keys = {
   points: (id: string) => ["projects", id, "points"] as const,
   subtitles: (id: string) => ["projects", id, "subtitles"] as const,
   export: (id: string) => ["projects", id, "export"] as const,
+  exportQuote: (id: string) => ["projects", id, "export-quote"] as const,
   passport: (id: string) => ["projects", id, "passport"] as const,
 }
 
@@ -69,6 +71,15 @@ export function useLogout() {
     },
   })
 }
+
+/** What an analysis would cost: asked as soon as the clip's length and the chosen modules are known. */
+export const useAnalysisQuote = (durationS: number | null, modules: ModuleId[]) =>
+  useQuery({
+    queryKey: ["analysis-quote", durationS, [...modules].sort()] as const,
+    queryFn: () => api.analysisQuote(durationS as number, modules),
+    enabled: durationS !== null && modules.length > 0,
+    staleTime: 0,
+  })
 
 export const usePacks = () => useQuery({ queryKey: keys.packs, queryFn: api.packs, staleTime: 60_000 })
 
@@ -224,37 +235,50 @@ export function useApproveAll(projectId: string) {
   })
 }
 
+/** What exporting would cost now (fees, sounds still to license), asked when the summary opens. */
+export const useExportQuote = (projectId: string, enabled: boolean) =>
+  useQuery({
+    queryKey: keys.exportQuote(projectId),
+    queryFn: () => api.exportQuote(projectId),
+    enabled,
+    staleTime: 0,
+    gcTime: 0,
+  })
+
 export function useRunExport(projectId: string) {
   const qc = useQueryClient()
   return useMutation({
-    // The total sent is the one the API will recompute: it answers 409 if a price changed meanwhile.
-    mutationFn: async () => api.runExport(projectId, (await api.exportQuote(projectId)).total),
+    // `total` is the one the user confirmed: the API answers 409 (with the new quote) if a price moved.
+    mutationFn: (total: number) => api.runExport(projectId, total),
     onSuccess: (out) => {
       qc.setQueryData(keys.export(projectId), out)
       qc.invalidateQueries({ queryKey: keys.me })
+      qc.invalidateQueries({ queryKey: keys.ledger })
       qc.invalidateQueries({ queryKey: keys.project(projectId) })
       qc.invalidateQueries({ queryKey: keys.passport(projectId) })
       qc.invalidateQueries({ queryKey: keys.projects })
       toast.success("Kit de voyage exporté.")
     },
-    onError: (e) => toast.error(e.message),
+    // Errors are shown in the summary dialog itself (402, 409), next to the numbers they are about.
+    onError: () => qc.invalidateQueries({ queryKey: keys.exportQuote(projectId) }),
   })
 }
 
 export function useRetryAnalysis(projectId: string) {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async () => {
-      const { project } = await api.project(projectId)
-      const { quote } = await api.analysisQuote(project.duration_s ?? 0, project.modules_selected)
-      return api.retryAnalysis(projectId, quote.total)
-    },
+    // `cost` is the one shown on the button: the API answers 409 if it changed.
+    mutationFn: (cost: number) => api.retryAnalysis(projectId, cost),
     // The new status ("cree") switches the page back to live progress and reopens the SSE stream.
     onSuccess: (out) => {
       qc.setQueryData(keys.project(projectId), out)
       qc.invalidateQueries({ queryKey: keys.me })
+      qc.invalidateQueries({ queryKey: keys.ledger })
     },
-    onError: (e) => toast.error(e.message),
+    onError: (e) => {
+      qc.invalidateQueries({ queryKey: ["analysis-quote"] })
+      toast.error(e.message)
+    },
   })
 }
 
