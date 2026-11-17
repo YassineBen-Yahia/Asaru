@@ -8,7 +8,7 @@ from asaru import __version__
 from asaru.accounts.store import account_store
 from asaru.api.account_routes import me_out
 from asaru.api.deps import SESSION_COOKIE, SettingsDep
-from asaru.api.models import LoginIn, MeOut, ModuleInfo, RegisterIn, SystemInfo
+from asaru.api.models import BillingInfo, LoginIn, MeOut, ModuleInfo, RegisterIn, SystemInfo
 from asaru.core.config import Settings
 from asaru.core.pipeline import SELECTABLE, build_registry, resolve
 
@@ -28,6 +28,12 @@ def system_info(settings: SettingsDep) -> SystemInfo:
         cloud_allowed=settings.privacy.cloud_allowed,
         providers={"asr": settings.providers.asr, "llm": settings.providers.llm},
         modules=modules,
+        billing=BillingInfo(
+            commission=settings.billing.commission,
+            commission_consentement=settings.billing.commission_consentement,
+            prix_max_son=settings.billing.prix_max_son,
+            devise=settings.billing.devise,
+        ),
     )
 
 

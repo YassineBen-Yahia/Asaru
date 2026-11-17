@@ -20,6 +20,20 @@ def client(app):
         yield c
 
 
+def test_system_exposes_commission_rates_without_a_session(settings):
+    # The publish form previews the price a buyer will see: it needs the rates, before any sign-in.
+    with TestClient(create_app(settings)) as anonymous:
+        billing = anonymous.get("/api/system").json()["billing"]
+    cfg = settings.billing
+    assert billing == {
+        "commission": cfg.commission,
+        "commission_consentement": cfg.commission_consentement,
+        "prix_max_son": cfg.prix_max_son,
+        "devise": cfg.devise,
+    }
+    assert billing["commission_consentement"] < billing["commission"]
+
+
 def test_register_sets_session_cookie_and_returns_balance(client):
     r = client.post("/api/auth/inscription",
                     json={"email": "Amel@Test.tn", "pseudonyme": "Amel", "password": "motdepasse"})

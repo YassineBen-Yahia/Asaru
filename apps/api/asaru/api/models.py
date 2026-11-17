@@ -93,12 +93,22 @@ class ModuleInfo(BaseModel):
     requires: list[str]  # other selectable modules that get enabled with this one
 
 
+class BillingInfo(BaseModel):
+    """What the publish form needs to preview a sound's price (provisional values, config/settings.yaml)."""
+
+    commission: float
+    commission_consentement: float  # reduced rate while the creator consents to training
+    prix_max_son: int
+    devise: str
+
+
 class SystemInfo(BaseModel):
     version: str
     fake_mode: bool
     cloud_allowed: bool
     providers: dict[str, str]
     modules: list[ModuleInfo]
+    billing: BillingInfo
 
 
 class ProjectStats(BaseModel):
