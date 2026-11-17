@@ -45,6 +45,7 @@ import {
 } from "@/components/ui/table"
 import type { LibrarySound } from "@/lib/api"
 import { consentLabel } from "@/lib/labels"
+import { priceLabel } from "@/lib/pricing"
 import { useLibrary } from "@/lib/queries"
 
 /** Lower-case, accents removed: « fête » matches « fete ». */
@@ -75,15 +76,16 @@ export function LibraryView() {
   const library = useLibrary()
   const [query, setQuery] = useState("")
   const [showWithdrawn, setShowWithdrawn] = useState(false)
+  const [mineOnly, setMineOnly] = useState(false)
 
   const all = library.data ?? []
   const withdrawn = all.filter((s) => s.statut === "retire").length
   const shown = useMemo(
     () =>
       (library.data ?? []).filter(
-        (s) => (showWithdrawn || s.statut === "publie") && matches(s, query)
+        (s) => (showWithdrawn || s.statut === "publie") && (!mineOnly || s.est_a_moi) && matches(s, query)
       ),
-    [library.data, showWithdrawn, query]
+    [library.data, showWithdrawn, mineOnly, query]
   )
 
   return (
@@ -106,8 +108,9 @@ export function LibraryView() {
             <p className="max-w-3xl text-sm text-muted-foreground">
               Des enregistrements tunisiens réels, chacun avec son sous-titre
               SME. Asaru les propose quand un son manque dans un film. Vous
-              écoutez ici le fichier d&apos;origine : la marque sonore des
-              aperçus n&apos;est pas encore en place.
+              écoutez ici un aperçu avec une marque sonore, gratuitement et
+              autant de fois que vous voulez : le fichier propre est livré à
+              l&apos;export, une fois la licence payée.
             </p>
           </div>
 
@@ -124,6 +127,12 @@ export function LibraryView() {
                 onChange={(e) => setQuery(e.target.value)}
               />
             </InputGroup>
+            <div className="flex items-center gap-2">
+              <Switch id="mine-only" checked={mineOnly} onCheckedChange={setMineOnly} />
+              <Label htmlFor="mine-only" className="font-normal">
+                Mes sons
+              </Label>
+            </div>
             {withdrawn > 0 && (
               <div className="flex items-center gap-2">
                 <Switch
@@ -177,6 +186,7 @@ function SoundsTable({ sounds }: { sounds: LibrarySound[] }) {
           <TableHead className="w-[32%]">Son</TableHead>
           <TableHead>Créateur·rice</TableHead>
           <TableHead>Sous-titre SME</TableHead>
+          <TableHead>Prix</TableHead>
           <TableHead>Entraînement</TableHead>
           <TableHead className="w-64">Écouter</TableHead>
         </TableRow>
@@ -208,6 +218,7 @@ function SoundsTable({ sounds }: { sounds: LibrarySound[] }) {
                 {s.auteur ?? "À compléter"}
               </TableCell>
               <TableCell className="font-mono text-xs">{s.sme_fr}</TableCell>
+              <TableCell className="tabular whitespace-nowrap">{priceLabel(s.prix_detail)}</TableCell>
               <TableCell className="text-muted-foreground">
                 {consentLabel(s)}
               </TableCell>

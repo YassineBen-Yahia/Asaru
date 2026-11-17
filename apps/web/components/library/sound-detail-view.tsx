@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { RotateCwIcon } from "lucide-react"
+import { DownloadIcon, RotateCwIcon } from "lucide-react"
 
 import { PageHeader } from "@/components/app-shell/page-header"
 import {
@@ -26,8 +26,19 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { Button, buttonVariants } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
+import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
-import type { LibrarySound } from "@/lib/api"
+import { Spinner } from "@/components/ui/spinner"
+import { urls, type LibrarySound } from "@/lib/api"
 import { date } from "@/lib/format"
 import {
   GUARANTEE_LABELS,
@@ -35,7 +46,8 @@ import {
   SOUND_STATUS_LABELS,
   consentLabel,
 } from "@/lib/labels"
-import { useSound, useWithdrawConsent, useWithdrawSound } from "@/lib/queries"
+import { previewPrice, priceLabel } from "@/lib/pricing"
+import { useSetSoundPrice, useSound, useSystem, useWithdrawConsent, useWithdrawSound } from "@/lib/queries"
 
 export function SoundDetailView({ id }: { id: string }) {
   const sound = useSound(id)
@@ -77,6 +89,7 @@ export function SoundDetailView({ id }: { id: string }) {
 
 function SoundDetail({ sound }: { sound: LibrarySound }) {
   const mine = sound.origine === "createur"
+  const owner = sound.est_a_moi
   return (
     <>
       <div className="flex flex-col gap-3">
@@ -86,12 +99,6 @@ function SoundDetail({ sound }: { sound: LibrarySound }) {
           <p className="text-sm leading-relaxed">{sound.description}</p>
         )}
         <SoundPlayer sound={sound} className="max-w-md" />
-        {sound.file_available && (
-          <p className="text-xs text-muted-foreground">
-            Fichier d&apos;origine : la marque sonore des aperçus n&apos;est pas
-            encore en place.
-          </p>
-        )}
       </div>
 
       <dl className="grid gap-x-6 gap-y-4 text-sm sm:grid-cols-[12rem_1fr]">
@@ -115,14 +122,28 @@ function SoundDetail({ sound }: { sound: LibrarySound }) {
           )}
         </Row>
         <Row label="Consentement à l'entraînement">{consentLabel(sound)}</Row>
+        <Row label="Prix">
+          {priceLabel(sound.prix_detail)}
+          {sound.prix_detail.commission > 0 && (
+            <span className="block text-xs text-muted-foreground">
+              Dont {sound.prix_detail.commission} de commission Asaru ; le créateur touche{" "}
+              {sound.prix_detail.createur}. Montants provisoires.
+            </span>
+          )}
+        </Row>
         <Row label="Licence">
           {mine ? (
-            <span className="text-muted-foreground">
-              Aucune licence émise : les pièces et les licences ne sont pas
-              encore en place.
+            <span>
+              Licence par projet, perpétuelle et non exclusive, émise à l&apos;export d&apos;un film qui
+              utilise le son.
             </span>
           ) : (
-            (sound.licence ?? "À compléter")
+            <span>
+              {sound.licence ?? "À compléter"}
+              <span className="block text-xs text-muted-foreground">
+                Une licence par projet est aussi émise à l&apos;export, sans frais.
+              </span>
+            </span>
           )}
         </Row>
         <Row label="Statut">
@@ -175,13 +196,18 @@ function SoundDetail({ sound }: { sound: LibrarySound }) {
         </Row>
       </dl>
 
-      {mine ? (
-        <Withdrawals sound={sound} />
+      {owner ? (
+        <>
+          <OwnerTools sound={sound} />
+          <Withdrawals sound={sound} />
+        </>
       ) : (
-        <p className="border-t pt-6 text-sm text-muted-foreground">
-          Son de l&apos;équipe : il se gère dans le dépôt
-          (data/library/records.yaml), pas depuis cette page.
-        </p>
+        !mine && (
+          <p className="border-t pt-6 text-sm text-muted-foreground">
+            Son de l&apos;équipe : il se gère dans le dépôt
+            (data/library/records.yaml), pas depuis cette page.
+          </p>
+        )
       )}
     </>
   )
@@ -199,6 +225,112 @@ function Row({
       <dt className="text-muted-foreground">{label}</dt>
       <dd>{children}</dd>
     </>
+  )
+}
+
+/** What only the creator can do besides withdrawing: change the price, take the clean recording. */
+function OwnerTools({ sound }: { sound: LibrarySound }) {
+  const [editing, setEditing] = useState(false)
+  return (
+    <section className="flex flex-col gap-3 border-t pt-6">
+      <h2 className="text-sm font-medium">Votre son</h2>
+      <div className="flex flex-wrap gap-2">
+        {sound.statut === "publie" && (
+          <Button variant="outline" onClick={() => setEditing(true)}>
+            Modifier le prix
+          </Button>
+        )}
+        {sound.file_available && (
+          <Button asChild variant="outline">
+            <a href={urls.soundFile(sound.id)} download>
+              <DownloadIcon data-icon="inline-start" />
+              Télécharger le fichier propre
+            </a>
+          </Button>
+        )}
+      </div>
+      <p className="text-xs text-muted-foreground">
+        Les autres comptes n&apos;écoutent qu&apos;un aperçu avec marque sonore ; le fichier propre n&apos;est livré à un
+        film qu&apos;à l&apos;export, une fois la licence payée.
+      </p>
+      <PriceDialog sound={sound} open={editing} onOpenChange={setEditing} />
+    </section>
+  )
+}
+
+function PriceDialog({
+  sound,
+  open,
+  onOpenChange,
+}: {
+  sound: LibrarySound
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}) {
+  const billing = useSystem().data?.billing
+  const setPrice = useSetSoundPrice()
+  const [text, setText] = useState(String(sound.prix))
+  const [error, setError] = useState<string | null>(null)
+
+  const prix = text.trim() === "" ? null : Number(text)
+  const max = billing?.prix_max_son ?? 1000
+  const valid = prix !== null && Number.isInteger(prix) && prix >= 0 && prix <= max
+  const consent = sound.consentement_entrainement === true
+  const rate = billing ? (consent ? billing.commission_consentement : billing.commission) : null
+  const shown = valid && rate !== null ? previewPrice(prix, rate) : null
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault()
+    if (!valid) return setError(`Indiquez un nombre entier de crédits, de 0 (gratuit) à ${max}.`)
+    setError(null)
+    setPrice.mutate({ id: sound.id, prix }, { onSuccess: () => onOpenChange(false) })
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-sm">
+        <form onSubmit={submit} noValidate className="flex flex-col gap-4">
+          <DialogHeader>
+            <DialogTitle>Modifier le prix</DialogTitle>
+            <DialogDescription>
+              Le nouveau prix s&apos;applique aux prochaines licences, y compris pour les films qui ont déjà placé ce
+              son mais ne l&apos;ont pas encore exporté. Les licences déjà vendues ne changent pas.
+            </DialogDescription>
+          </DialogHeader>
+          <Field data-invalid={!!error || undefined}>
+            <FieldLabel htmlFor="nouveau-prix">Votre prix, en crédits (0 = gratuit)</FieldLabel>
+            <Input
+              id="nouveau-prix"
+              inputMode="numeric"
+              value={text}
+              aria-invalid={!!error || undefined}
+              disabled={setPrice.isPending}
+              onChange={(e) => {
+                setText(e.target.value)
+                setError(null)
+              }}
+            />
+            {shown && (
+              <FieldDescription aria-live="polite">
+                {shown.total === 0
+                  ? "Gratuit pour le cinéaste."
+                  : `Le cinéaste verra ${priceLabel(shown)}, dont ${shown.commission} de commission Asaru.`}
+              </FieldDescription>
+            )}
+            {error && <FieldError>{error}</FieldError>}
+          </Field>
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+              Annuler
+            </Button>
+            <Button type="submit" disabled={setPrice.isPending}>
+              {setPrice.isPending && <Spinner data-icon="inline-start" />}
+              Enregistrer
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
   )
 }
 

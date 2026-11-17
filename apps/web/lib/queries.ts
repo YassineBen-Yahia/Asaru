@@ -135,6 +135,20 @@ function useLibraryAction(action: (id: string) => Promise<LibrarySound>, done: s
   })
 }
 
+/** The creator changes the price of their sound; licences already sold keep theirs. */
+export function useSetSoundPrice() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (v: { id: string; prix: number }) => api.setSoundPrice(v.id, v.prix),
+    onSuccess: (sound) => {
+      qc.setQueryData(keys.sound(sound.id), sound)
+      qc.invalidateQueries({ queryKey: keys.library, exact: true })
+      toast.success("Prix modifié. Les licences déjà vendues ne changent pas.")
+    },
+    onError: (e) => toast.error(e.message),
+  })
+}
+
 export const useWithdrawSound = () => useLibraryAction(api.withdrawSound, "Son retiré de la bibliothèque.")
 
 export const useWithdrawConsent = () => useLibraryAction(api.withdrawConsent, "Consentement à l'entraînement retiré.")

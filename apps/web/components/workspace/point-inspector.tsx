@@ -24,6 +24,7 @@ import type { Decision, LibrarySound, Point, SensPoint, SonPoint } from "@/lib/a
 import { scriptProps, timecode } from "@/lib/format"
 import { NOTE_AUTHOR_LABELS, POINT_TYPE_LABELS } from "@/lib/labels"
 import { pointTitle } from "@/lib/points"
+import { priceLabel } from "@/lib/pricing"
 import { cn } from "@/lib/utils"
 
 const NOTE_SHORT_MAX = 80
@@ -291,6 +292,11 @@ function SoundChoice({ id, sound }: { id: string; sound?: LibrarySound }) {
                 <span>
                   {sound.auteur ? `Par ${sound.auteur}` : "Créateur à compléter"}
                   {sound.lieu ? `, ${sound.lieu}` : ""}
+                </span>
+                <span className="tabular">
+                  {sound.prix_detail.total === 0
+                    ? "Gratuit"
+                    : `${priceLabel(sound.prix_detail)}, débités à l'export du kit`}
                 </span>
                 {sound.statut === "retire" && (
                   <span className="flex items-start gap-1.5 text-destructive">

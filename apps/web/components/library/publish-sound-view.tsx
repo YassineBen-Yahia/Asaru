@@ -26,6 +26,7 @@ import { Progress } from "@/components/ui/progress"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Textarea } from "@/components/ui/textarea"
 import { publishSound, type GuaranteeKey, type SoundNote } from "@/lib/api"
+import { previewPrice, priceLabel } from "@/lib/pricing"
 import { bytes } from "@/lib/format"
 import {
   GUARANTEE_LABELS,
@@ -33,7 +34,7 @@ import {
   requiredGuarantees,
   smeError,
 } from "@/lib/labels"
-import { keys } from "@/lib/queries"
+import { keys, useMe, useSystem } from "@/lib/queries"
 import { cn } from "@/lib/utils"
 
 const ACCEPT = ".wav,.mp3,.flac,.ogg,.m4a,audio/*"
@@ -48,6 +49,7 @@ type FieldName =
   | "note"
   | "voix"
   | "consent"
+  | "prix"
   | "garanties"
 type Errors = Partial<Record<FieldName, string>>
 
@@ -66,6 +68,8 @@ const yesNo = (v: string | null) => (v === null ? null : v === "oui")
 export function PublishSoundView() {
   const router = useRouter()
   const qc = useQueryClient()
+  const me = useMe().data
+  const billing = useSystem().data?.billing
 
   const [file, setFile] = useState<File | null>(null)
   const [titre, setTitre] = useState("")
@@ -78,6 +82,7 @@ export function PublishSoundView() {
   const [noteUndecided, setNoteUndecided] = useState(false)
   const [voix, setVoix] = useState<string | null>(null)
   const [consent, setConsent] = useState<string | null>(null)
+  const [prixText, setPrixText] = useState("")
   const [garanties, setGaranties] = useState<Set<GuaranteeKey>>(new Set())
   const [errors, setErrors] = useState<Errors>({})
   const [progress, setProgress] = useState<number | null>(null)
@@ -94,6 +99,10 @@ export function PublishSoundView() {
     () => ({ titre, description, tags: splitTags(tagsText), lieu, contexte }),
     [titre, description, tagsText, lieu, contexte]
   )
+  const prix = prixText.trim() === "" ? null : Number(prixText)
+  const prixValid = prix !== null && Number.isInteger(prix) && prix >= 0 && prix <= (billing?.prix_max_son ?? Infinity)
+  const rate = billing ? (yesNo(consent) === true ? billing.commission_consentement : billing.commission) : null
+  const shown = prixValid && rate !== null ? previewPrice(prix, rate) : null
   const onUndecidedChange = useCallback((u: boolean) => setNoteUndecided(u), [])
   const clear = (name: FieldName) =>
     setErrors((e) => ({ ...e, [name]: undefined }))
@@ -115,6 +124,8 @@ export function PublishSoundView() {
       found.voix = "Indiquez si des voix reconnaissables sont audibles."
     if (consent === null)
       found.consent = "Répondez à la question du consentement."
+    if (!prixValid)
+      found.prix = `Indiquez le prix en crédits : 0 pour un son gratuit, ${billing?.prix_max_son ?? 1000} au plus.`
     if (required.some((g) => !garanties.has(g)))
       found.garanties = "Cochez toutes les garanties avant de publier."
     return found
@@ -140,6 +151,7 @@ export function PublishSoundView() {
           tags,
           lieu,
           contexte,
+          prix: prix ?? 0,
           sme_fr: sme,
           voix_identifiables: voix === "oui",
           consentement_entrainement: consent === "oui",
@@ -286,6 +298,12 @@ export function PublishSoundView() {
                   onChange={setContexte}
                 />
               </div>
+              {me && (
+                <p className="text-sm text-muted-foreground">
+                  Publié sous votre pseudonyme <strong className="font-medium text-foreground">{me.account.pseudonyme}</strong>
+                  , affiché sur la fiche et dans le passeport des films qui utilisent le son.
+                </p>
+              )}
             </FieldGroup>
           </FieldSet>
 
@@ -420,6 +438,42 @@ export function PublishSoundView() {
               }}
             />
             {errors.consent && <FieldError>{errors.consent}</FieldError>}
+          </FieldSet>
+
+          {/* 5b. Price */}
+          <FieldSet data-invalid={!!errors.prix || undefined}>
+            <FieldLegend>Prix</FieldLegend>
+            <FieldDescription>
+              Chaque licence vendue vous rapporte ce prix en gains. Asaru ajoute sa commission : le cinéaste voit le
+              prix commission comprise. Vous pourrez modifier votre prix à tout moment ; les licences déjà vendues ne
+              changent pas. Montants provisoires.
+            </FieldDescription>
+            <Field data-invalid={!!errors.prix || undefined}>
+              <FieldLabel htmlFor="prix">Votre prix, en crédits (0 = gratuit)</FieldLabel>
+              <Input
+                id="prix"
+                inputMode="numeric"
+                value={prixText}
+                className="max-w-40"
+                aria-invalid={!!errors.prix || undefined}
+                disabled={uploading}
+                onChange={(e) => {
+                  setPrixText(e.target.value)
+                  clear("prix")
+                }}
+              />
+              {shown && billing && (
+                <FieldDescription aria-live="polite">
+                  {shown.total === 0
+                    ? "Gratuit pour le cinéaste. Le son reste licencié par projet, sans commission."
+                    : `Le cinéaste verra ${priceLabel(shown)}, dont ${shown.commission} de commission Asaru.`}
+                  {shown.total > 0 &&
+                    yesNo(consent) === true &&
+                    " Commission réduite : vous avez consenti à l'entraînement."}
+                </FieldDescription>
+              )}
+              {errors.prix && <FieldError>{errors.prix}</FieldError>}
+            </Field>
           </FieldSet>
 
           {/* 6. Guarantees */}

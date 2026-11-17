@@ -22,6 +22,7 @@ export function SoundBadges({
         <Badge variant="destructive">Son de test, à ne pas diffuser</Badge>
       )}
       <Badge variant="outline">{SOUND_ORIGIN_LABELS[sound.origine]}</Badge>
+      {sound.est_a_moi && <Badge variant="secondary">Votre son</Badge>}
       {(sound.note || sound.glossary_ref) && (
         <Badge variant="outline">Note culturelle jointe</Badge>
       )}
@@ -39,7 +40,7 @@ export function VoicesNotChecked({ sound }: { sound: LibrarySound }) {
   )
 }
 
-/** The clean recording. There is no audible preview tag yet: the UI never says otherwise. */
+/** The tagged preview (an audible beep over the sound): the clean file only reaches a film at export. */
 export function SoundPlayer({
   sound,
   className,
@@ -55,12 +56,15 @@ export function SoundPlayer({
     )
   }
   return (
-    <audio
-      controls
-      preload="none"
-      src={urls.soundAudio(sound.id)}
-      aria-label={`Écouter « ${sound.titre} »`}
-      className={cn("h-8 w-full min-w-48", className)}
-    />
+    <span className="flex flex-col gap-0.5">
+      <audio
+        controls
+        preload="none"
+        src={urls.soundAudio(sound.id)}
+        aria-label={`Écouter l'aperçu de « ${sound.titre} »`}
+        className={cn("h-8 w-full min-w-48", className)}
+      />
+      <span className="text-[11px] text-muted-foreground">Aperçu avec marque sonore</span>
+    </span>
   )
 }

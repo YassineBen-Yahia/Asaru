@@ -16,6 +16,8 @@ export interface SystemInfo {
   cloud_allowed: boolean
   providers: { asr: string; llm: string }
   modules: { id: ModuleId; requires: ModuleId[] }[]
+  /** Provisional rates, to preview a price before publishing. */
+  billing: { commission: number; commission_consentement: number; prix_max_son: number; devise: string }
 }
 
 export interface Job {
@@ -504,6 +506,8 @@ export interface PublishSoundInput {
   tags: string[]
   lieu: string
   contexte: string
+  /** The creator's price in credits; 0 = free. */
+  prix: number
   sme_fr: string
   voix_identifiables: boolean
   consentement_entrainement: boolean
@@ -522,6 +526,7 @@ export function publishSound(
   for (const key of ["titre", "description", "lieu", "contexte", "sme_fr"] as const) {
     form.append(key, input[key].trim())
   }
+  form.append("prix", String(input.prix))
   for (const t of input.tags) form.append("tags", t)
   for (const g of input.garanties) form.append("garanties", g)
   form.append("voix_identifiables", String(input.voix_identifiables))
