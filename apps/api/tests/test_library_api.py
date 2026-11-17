@@ -220,12 +220,18 @@ def test_publish_uses_account_pseudonym_and_price(client, other, wav):
     assert r.status_code == 201, r.text
     sound = r.json()
     assert sound["auteur"] == "Amel" and sound["prix"] == 20
+    assert "owner_id" not in sound
     assert sound["prix_detail"] == {"createur": 20, "commission": 1, "total": 21}
     assert sound["est_a_moi"] is True
     seen = other.get(f"/api/library/{sound['id']}").json()
-    assert seen["est_a_moi"] is False and seen["auteur"] == "Amel"
+    assert seen["est_a_moi"] is False and seen["auteur"] == "Amel" and "owner_id" not in seen
     listed = {s["id"]: s for s in other.get("/api/library").json()}
     assert listed[sound["id"]]["est_a_moi"] is False
+    assert all("owner_id" not in s for s in listed.values())
+    for r in (client.put(f"/api/library/{sound['id']}/prix", json={"prix": 5}),
+              client.post(f"/api/library/{sound['id']}/retirer-consentement"),
+              client.post(f"/api/library/{sound['id']}/retirer")):
+        assert r.status_code == 200 and "owner_id" not in r.json()
     assert listed["youyous"]["est_a_moi"] is False and listed["youyous"]["prix_detail"]["total"] == 0
 
 

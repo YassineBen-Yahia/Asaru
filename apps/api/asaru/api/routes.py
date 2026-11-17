@@ -97,7 +97,7 @@ def mark_edited(project: Project, repo: ProjectRepository) -> None:
 
 def sound_out(rec: LibrarySound, settings: Settings, account: Account) -> LibrarySoundOut:
     return LibrarySoundOut(
-        **rec.model_dump(), file_available=sound_path(rec, settings).exists(),
+        **rec.model_dump(exclude={"owner_id"}), file_available=sound_path(rec, settings).exists(),
         prix_detail=sound_price(rec, settings.billing),
         est_a_moi=rec.owner_id is not None and rec.owner_id == account.id,
     )

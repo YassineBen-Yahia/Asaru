@@ -90,6 +90,7 @@ class SubtitlesOut(BaseModel):
 
 
 class LibrarySoundOut(LibrarySound):
+    owner_id: str | None = Field(None, exclude=True)  # internal account id: never in a response (see est_a_moi)
     file_available: bool
     prix_detail: SoundPrice  # `prix` stays the creator's whole number; this is what the buyer sees
     est_a_moi: bool  # the signed-in account published it: the UI shows the creator's actions
