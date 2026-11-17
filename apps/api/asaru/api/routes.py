@@ -15,6 +15,7 @@ from fastapi.responses import FileResponse
 from fastapi.sse import EventSourceResponse, ServerSentEvent
 
 from asaru.accounts.store import Account
+from asaru.api.account_routes import accept_analysis_cost
 from asaru.api.deps import AccountDep, RepoDep, RunnerDep, SettingsDep, current_account
 from asaru.api.models import (
     TERMINAL_STATUSES,
@@ -26,13 +27,17 @@ from asaru.api.models import (
     LibrarySoundOut,
     PriceIn,
     ProjectOut,
+    RelaunchIn,
     SmeIn,
     SubtitlesOut,
     project_out,
 )
+from asaru.billing.errors import InsufficientCredits
+from asaru.billing.ledger import debit_analysis
 from asaru.billing.pricing import sound_price
 from asaru.core import media
 from asaru.core.config import Settings
+from asaru.core.db import database_for
 from asaru.core.pipeline import build_registry, create_project, resolve
 from asaru.core.schemas import Job, LibrarySound, Point, Project, SoundNote
 from asaru.core.storage import ProjectRepository, read_json
@@ -233,13 +238,16 @@ def create(
     video: Annotated[UploadFile, File(description="Clip vidéo à analyser")],
     modules: Annotated[list[str], Form(description="Analyses choisies : subtitles, culture, foley")],
     rights_declared: Annotated[bool, Form(description="L'utilisateur déclare avoir les droits sur le clip")],
+    cout_accepte: Annotated[int, Form(description="Coût de l'analyse affiché à l'utilisateur, en crédits")],
     title: Annotated[str | None, Form(max_length=200)] = None,
 ) -> ProjectOut:
+    """Spec 7.5: probe, check the accepted cost (409) and the balance (402), import, then debit. A refused
+    debit leaves nothing behind; a file that is not a video fails at the probe, before any debit."""
     if not rights_declared:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
                             "Déclarez vos droits sur le clip avant de l'importer.")
     selected = [m.strip() for item in modules for m in item.split(",") if m.strip()]
-    resolve(selected, build_registry())  # fail fast on an invalid choice, before saving the upload
+    order, _ = resolve(selected, build_registry())  # fail fast on an invalid choice, before saving the upload
 
     name = Path(video.filename or "clip.mp4").name
     upload_dir = repo.root / ".uploads" / uuid.uuid4().hex
@@ -256,11 +264,22 @@ def create(
         if not any(s.get("codec_type") == "video" for s in info.get("streams", [])):
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
                                 "Ce fichier ne contient pas de piste vidéo.")
+        try:
+            duration_s = float(info["format"]["duration"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
+                                "La durée de ce clip est illisible.") from exc
+        cost = accept_analysis_cost(cout_accepte, account, duration_s, order, settings)
         project = create_project(tmp, selected, settings, repo,
                                  title=(title or "").strip() or None, rights_declared=True, owner_id=account.id)
     finally:
         shutil.rmtree(upload_dir, ignore_errors=True)
 
+    try:
+        _debit_analysis(project, account, cost, settings)
+    except InsufficientCredits:
+        repo.delete(project.id)  # the balance was spent meanwhile (another request): nothing is created
+        raise
     runner.start(project.id)
     return project_out(repo.load_project(project.id), repo.load_points(project.id))
 
@@ -281,13 +300,26 @@ def delete_project(project_id: str, repo: RepoDep, runner: RunnerDep, account: A
         repo.delete(project_id)
 
 
+def _debit_analysis(project: Project, account: Account, cost: int, settings: Settings) -> None:
+    """Debits the analysis in one BEGIN IMMEDIATE transaction; raises InsufficientCredits (402)."""
+    if cost <= 0:
+        return
+    with database_for(settings).connect(immediate=True) as con:
+        debit_analysis(con, account.id, project.id, cost, project.title)
+
+
 @router.post("/projects/{project_id}/analyse", response_model=ProjectOut)
-def retry_analysis(project_id: str, repo: RepoDep, runner: RunnerDep, account: AccountDep) -> ProjectOut:
-    """Relaunch a failed analysis on the clip already imported (e.g. after fixing an API key)."""
+def retry_analysis(project_id: str, body: RelaunchIn, settings: SettingsDep, repo: RepoDep, runner: RunnerDep,
+                   account: AccountDep) -> ProjectOut:
+    """Relaunch a failed analysis on the clip already imported (e.g. after fixing an API key).
+    It costs the analysis again (the failed one was refunded), checked like an upload (409, 402)."""
     with runner.lock(project_id):
         project = load_project(project_id, repo, account)
         if project.status != "echec" or runner.is_running(project_id):
             raise HTTPException(status.HTTP_409_CONFLICT, "Seule une analyse en échec peut être relancée.")
+        cost = accept_analysis_cost(body.cout_accepte, account, project.duration_s or 0, project.modules_resolved,
+                                    settings)
+        _debit_analysis(project, account, cost, settings)
         project.jobs = [Job(module=j.module) for j in project.jobs]
         project.status = "cree"
         repo.save_project(project)

@@ -11,11 +11,25 @@ import threading
 from collections import defaultdict
 from concurrent.futures import Executor, Future, ThreadPoolExecutor
 
+from asaru.billing.ledger import refund_analysis
 from asaru.core.config import Settings
+from asaru.core.db import database_for
 from asaru.core.pipeline import analyse_project
 from asaru.core.storage import ProjectRepository
 
 log = logging.getLogger("asaru.api.runner")
+
+
+def refund_failed_analysis(settings: Settings, project_id: str) -> None:
+    """Refunds the debit of a failed analysis (never twice: see `refund_analysis`). A refund that fails is
+    logged, not raised: the analysis has failed anyway, and a later call can still refund it."""
+    try:
+        amount = refund_analysis(database_for(settings), project_id)
+    except Exception:
+        log.exception("Remboursement de l'analyse du projet %s impossible", project_id)
+        return
+    if amount:
+        log.info("Analyse du projet %s remboursée : %s crédits", project_id, amount)
 
 
 class AnalysisRunner:
@@ -47,6 +61,7 @@ class AnalysisRunner:
         except Exception:
             # The failure (module, error) is already recorded in the project by the pipeline.
             log.exception("Analyse du projet %s en échec", project_id)
+            refund_failed_analysis(self.settings, project_id)
         finally:
             self._running.discard(project_id)
 

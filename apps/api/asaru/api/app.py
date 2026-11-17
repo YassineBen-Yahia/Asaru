@@ -15,7 +15,7 @@ from pydantic import ValidationError
 from asaru import __version__
 from asaru.accounts.store import AccountError, AuthError
 from asaru.api import account_routes, public_routes, routes
-from asaru.api.runner import AnalysisRunner
+from asaru.api.runner import AnalysisRunner, refund_failed_analysis
 from asaru.billing.errors import BillingConflict, BillingError, InsufficientCredits, QuoteChanged
 from asaru.core.config import Settings, load_settings
 from asaru.core.http import CloudNotAllowedError, ProviderError
@@ -42,6 +42,7 @@ def create_app(settings: Settings | None = None, executor: Executor | None = Non
     async def lifespan(app: FastAPI):
         for pid in recover_interrupted(repo):
             log.warning("Analyse interrompue marquée en échec : %s", pid)
+            refund_failed_analysis(settings, pid)
         yield
         app.state.runner.shutdown()
 

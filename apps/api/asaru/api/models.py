@@ -8,7 +8,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from asaru.accounts.store import Account
-from asaru.billing.pricing import SoundPrice
+from asaru.billing.pricing import AnalysisQuote, SoundPrice
 from asaru.core.schemas import LibrarySound, Point, Project, Status, SubtitleLine
 from asaru.export.passport import processing_mode
 
@@ -33,6 +33,16 @@ class MeOut(BaseModel):
     credits: int
     gains_disponibles: int
     gains_en_attente: int
+
+
+class AnalysisQuoteOut(BaseModel):
+    quote: AnalysisQuote
+    solde: int
+    suffisant: bool
+
+
+class RelaunchIn(BaseModel):
+    cout_accepte: int  # the cost shown to the user; 409 with the new quote if it changed
 
 
 class ModuleInfo(BaseModel):

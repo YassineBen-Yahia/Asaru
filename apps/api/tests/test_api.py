@@ -8,6 +8,8 @@ from fastapi.testclient import TestClient
 
 from asaru.accounts.store import account_store
 from asaru.api.app import create_app
+from asaru.billing.ledger import debit, debit_analysis, history, refund_analysis
+from asaru.core.db import database_for
 from asaru.core.schemas import Job, Project
 
 from .conftest import needs_ffmpeg, register
@@ -32,10 +34,24 @@ def client(settings):
         yield c
 
 
-def upload(client, video, modules=MODULES, rights=True, title="Scène du souk"):
+def upload(client, video, modules=MODULES, rights=True, title="Scène du souk", cost=None):
+    """Envoie un clip. Sans `cost`, accepte le coût annoncé par le devis pour un clip de 5 s (0 si refusé)."""
+    if cost is None:
+        quote = client.get("/api/billing/devis-analyse", params={"duree_s": 5, "modules": modules})
+        cost = quote.json()["quote"]["total"] if quote.is_success else 0
     with open(video, "rb") as fh:
         return client.post("/api/projects", files={"video": ("scene.mp4", fh, "video/mp4")},
-                           data={"modules": modules, "rights_declared": str(rights).lower(), "title": title})
+                           data={"modules": modules, "rights_declared": str(rights).lower(), "title": title,
+                                 "cout_accepte": str(cost)})
+
+
+def credits(client) -> int:
+    return client.get("/api/auth/moi").json()["credits"]
+
+
+def kinds(settings, client) -> list[str]:
+    account_id = client.get("/api/auth/moi").json()["account"]["id"]
+    return [e.kind for e in history(database_for(settings), account_id)]
 
 
 def test_system_reports_fake_mode_and_module_dependencies(client):
@@ -70,6 +86,50 @@ def test_upload_rejects_non_video(client, tmp_path):
     r = upload(client, bad)
     assert r.status_code == 422 and "vidéo" in r.json()["detail"]
     assert client.get("/api/projects").json() == []
+    assert credits(client) == 50  # refused before any debit
+
+
+def test_analysis_quote_route(client):
+    r = client.get("/api/billing/devis-analyse", params={"duree_s": 5, "modules": ["culture", "foley"]})
+    assert r.status_code == 200, r.text
+    out = r.json()
+    # culture brings subtitles in, which is billed too
+    assert out["quote"] == {"minutes": 1, "detail": {"subtitles": 3, "culture": 2, "foley": 2}, "total": 7}
+    assert out["solde"] == 50 and out["suffisant"] is True
+    assert client.get("/api/billing/devis-analyse", params={"duree_s": 5, "modules": ["sme"]}).status_code == 422
+
+
+@needs_ffmpeg
+def test_upload_debits_the_accepted_cost(client, settings, test_video):
+    r = upload(client, test_video, cost=7)
+    assert r.status_code == 201, r.text
+    assert credits(client) == 43
+    account_id = client.get("/api/auth/moi").json()["account"]["id"]
+    entry = history(database_for(settings), account_id)[0]
+    assert (entry.kind, entry.amount, entry.project_id) == ("analyse", -7, r.json()["project"]["id"])
+    assert entry.label == "Analyse du projet Scène du souk"
+
+
+@needs_ffmpeg
+def test_upload_refuses_a_different_cost(client, test_video):
+    r = upload(client, test_video, cost=3)
+    assert r.status_code == 409
+    assert r.json()["devis"]["total"] == 7 and r.json()["devis"]["solde"] == 50
+    assert client.get("/api/projects").json() == []
+    assert credits(client) == 50
+
+
+@needs_ffmpeg
+def test_upload_refuses_when_balance_is_short(client, settings, repo, test_video):
+    account_id = client.get("/api/auth/moi").json()["account"]["id"]
+    with database_for(settings).connect(immediate=True) as con:
+        debit(con, account_id, 45, "export", "Test : solde réduit")
+    r = upload(client, test_video, cost=7)
+    assert r.status_code == 402
+    assert r.json()["detail"] == "Crédits insuffisants : il manque 2 crédits."
+    assert client.get("/api/projects").json() == []
+    assert [p.name for p in repo.root.iterdir() if p.name != ".uploads"] == []
+    assert credits(client) == 5
 
 
 @needs_ffmpeg
@@ -195,32 +255,53 @@ def test_delete_project(client, test_video):
 
 
 @needs_ffmpeg
-def test_failed_analysis_can_be_relaunched(client, test_video, settings):
+def test_failed_analysis_is_refunded_once_and_relaunch_is_charged(client, test_video, settings):
     settings.providers.llm = "inexistant"  # subtitles will fail when the LLM client is created
-    project = upload(client, test_video, modules=["subtitles"]).json()["project"]
+    project = upload(client, test_video, modules=["subtitles"], cost=3).json()["project"]
     assert project["status"] == "echec"
     assert next(j for j in project["jobs"] if j["status"] == "echec")["module"] == "subtitles"
+    assert credits(client) == 50  # the failed analysis is refunded
+    assert kinds(settings, client)[:2] == ["remboursement_analyse", "analyse"]
+    assert refund_analysis(database_for(settings), project["id"]) is None  # never twice
+    assert credits(client) == 50
 
     settings.providers.llm = "fake"  # cause fixed
-    r = client.post(f"/api/projects/{project['id']}/analyse")
+    relaunch = f"/api/projects/{project['id']}/analyse"
+    r = client.post(relaunch, json={"cout_accepte": 7})
+    assert r.status_code == 409 and r.json()["devis"]["total"] == 3
+    assert credits(client) == 50
+    r = client.post(relaunch, json={"cout_accepte": 3})
     assert r.status_code == 200 and r.json()["project"]["status"] == "analyse"
+    assert credits(client) == 47  # relaunching costs the analysis again
     # only a failed analysis can be relaunched
-    assert client.post(f"/api/projects/{project['id']}/analyse").status_code == 409
+    assert client.post(relaunch, json={"cout_accepte": 3}).status_code == 409
+    assert credits(client) == 47
 
 
-def test_interrupted_analysis_is_marked_failed_at_startup(settings, repo):
+def test_interrupted_analysis_is_refunded_at_startup(settings, repo):
     # The project exists before the app starts (recovery runs at start-up), so its owner is created directly.
     owner = account_store(settings).register("amel@test.tn", "motdepasse", "Amel", settings)
     project = Project(id="coupe", source_video="x.mp4", status="en_analyse", owner_id=owner.id,
                       jobs=[Job(module="prepare", status="termine"), Job(module="transcription", status="en_cours"),
                             Job(module="subtitles")])
     repo.create(project)
+    db = database_for(settings)
+    with db.connect(immediate=True) as con:
+        debit_analysis(con, owner.id, "coupe", 3, "Coupe")
+    login = {"email": "amel@test.tn", "password": "motdepasse"}
     with TestClient(create_app(settings, executor=InlineExecutor())) as c:
-        assert c.post("/api/auth/connexion", json={"email": "amel@test.tn", "password": "motdepasse"}).is_success
+        assert c.post("/api/auth/connexion", json=login).is_success
         data = c.get("/api/projects/coupe").json()["project"]
+        assert credits(c) == 50
     assert data["status"] == "echec"
     assert [j["status"] for j in data["jobs"]] == ["termine", "echec", "en_attente"]
     assert "interrompue" in json.dumps(data["jobs"][1], ensure_ascii=False)
+
+    with TestClient(create_app(settings, executor=InlineExecutor())) as c:  # a second start refunds nothing
+        assert c.post("/api/auth/connexion", json=login).is_success
+        assert credits(c) == 50
+    assert [e.kind for e in history(db, owner.id)].count("remboursement_analyse") == 1
+    assert refund_analysis(db, "coupe") is None
 
 
 @needs_ffmpeg

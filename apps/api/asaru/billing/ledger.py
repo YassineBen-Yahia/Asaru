@@ -115,6 +115,28 @@ def debit(con: sqlite3.Connection, account_id: str, amount: int, kind: str, labe
     return add_entry(con, account_id=account_id, wallet="credits", amount=-amount, kind=kind, label=label, **refs)
 
 
+def debit_analysis(con: sqlite3.Connection, account_id: str, project_id: str, amount: int, title: str) -> int:
+    """Débit `analyse` d'un projet (dans `db.connect(immediate=True)`) ; lève `InsufficientCredits`."""
+    return debit(con, account_id, amount, "analyse", f"Analyse du projet {title}", project_id=project_id)
+
+
+def refund_analysis(db: Database, project_id: str) -> int | None:
+    """Rembourse chaque débit `analyse` du projet pas encore remboursé, au compte débité.
+
+    À appeler quand une analyse finit en échec. `refunds` est unique : un débit n'est remboursé qu'une fois,
+    même si deux appels se croisent. Renvoie le montant remboursé, ou None s'il n'y avait rien à rembourser."""
+    with db.connect(immediate=True) as con:
+        rows = con.execute(
+            "SELECT d.id, d.account_id, d.amount FROM ledger d WHERE d.project_id = ? AND d.kind = 'analyse' "
+            "AND NOT EXISTS (SELECT 1 FROM ledger r WHERE r.refunds = d.id) ORDER BY d.id",
+            (project_id,),
+        ).fetchall()
+        for entry_id, account_id, amount in rows:
+            add_entry(con, account_id=account_id, wallet="credits", amount=-amount, kind="remboursement_analyse",
+                      label="Remboursement : analyse en échec", project_id=project_id, refunds=entry_id)
+    return -sum(amount for _, _, amount in rows) if rows else None
+
+
 def purchase_pack(db: Database, account_id: str, pack_id: str, cfg: BillingCfg) -> dict:
     """Achat simulé d'un pack : écriture `achat_pack` + ligne `purchases` (aucun paiement réel)."""
     pack = cfg.pack(pack_id)

@@ -130,7 +130,7 @@ def test_other_accounts_project_is_404(app, client, test_video):
         ("POST", f"{base}/points/{points[0]['id']}/decision", {"decision": "approuve"}),
         ("POST", f"{base}/export", None),
         ("GET", f"{base}/passport", None),
-        ("POST", f"{base}/analyse", None),
+        ("POST", f"{base}/analyse", {"cout_accepte": 7}),
         ("DELETE", base, None),
     ]:
         r = other.request(method, url, json=body)
