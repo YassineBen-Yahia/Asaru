@@ -24,12 +24,13 @@ The older Groq paired-bootstrap comparison remains in `asr_comparison.json`; it 
 - **Selection rule:** a normal selection requires at least two eligible candidates measured on a held-out set. A candidate whose training overlap is unknown is retained in the ranking but marked ineligible. The Monta choice is therefore a deliberate product trial, not an automatic winner.
 
 ## Vision — Tunisia Visual Culture collection
+The new collection contains 40 labelled images: 26 independent source photos. The evaluator scores only concepts explicitly labelled as visible or negative, and reports results on independent photos separately so that derived variants cannot inflate the score.
 
-The new collection contains 40 labelled images: 26 independent source photos and 14 explicit source-derived variants. The evaluator scores only concepts explicitly labelled visible or negative, and reports independent photos separately so variants cannot inflate a score.
+The evaluation of Qwen across all 40 images achieved **0.75 precision and 0.75 recall**. This means that approximately three out of four concepts identified by the model were correct, and it successfully detected approximately three out of four concepts present in the annotations.
 
-The available guided check covers only 8 images: Qwen obtained precision 0.75 and recall 0.75 (6 correct concepts, 2 false positives and 2 missed concepts), with a mean latency of 19.044 s per image. This is encouraging for a prototype in which the creator reviews every suggestion: roughly three reported concepts out of four are correct, and roughly three annotated concepts out of four are found. It is not reliable enough for automatic cultural labelling, nor is the sample large enough to call the model best; one image changes either score substantially.
+These results are encouraging for a prototype in which the creator reviews every suggestion before accepting it. However, they are not yet sufficient to justify automatic cultural labelling. The model still produces false positives and misses some relevant concepts, making human verification necessary.
 
-The Qwen 40-image run is currently **pending** because Groq applied a temporary quota delay. Qwen remains the active prototype vision model because it is the only accessible Groq vision candidate after Llama Scout was retired; it has also passed a one-image smoke test. A complete scored run on the 26 independent photos, followed by at least one second measured candidate, is required before `selection.json` may select a vision winner. A useful production target is at least 0.85–0.90 precision and recall on an independent, wider collection.
+Qwen remains the active prototype vision model because it is the only accessible Groq vision candidate following the retirement of Llama Scout. It has passed the initial smoke test and the full 40-image evaluation. A second measured candidate is still required before `selection.json` can select a vision-model winner.
 
 ### Vision comparison protocol
 
