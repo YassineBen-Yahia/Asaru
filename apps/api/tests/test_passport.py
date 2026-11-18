@@ -83,7 +83,8 @@ def test_passport_has_no_consent_text():
 
 def test_passport_public_info():
     p = passport_for([], public=PublicInfo("abc123", "http://x/registre/abc123", "2026-12-01"))
-    assert p["public"] == {"id": "abc123", "lien": "http://x/registre/abc123", "publie_le": "2026-12-01"}
+    assert p["public"] == {"id": "abc123", "lien": "http://x/registre/abc123", "publie_le": "2026-12-01",
+                           "scelle": False}
 
 
 def test_write_passport_html_has_qr_hash_and_escapes(tmp_path):

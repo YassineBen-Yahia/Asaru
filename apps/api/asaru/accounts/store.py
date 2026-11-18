@@ -190,5 +190,16 @@ class AccountStore:
                 con.execute("DELETE FROM sessions WHERE account_id = ?", (account_id,))
 
 
+def is_admin(con: sqlite3.Connection, account_id: str) -> bool:
+    row = con.execute("SELECT is_admin FROM accounts WHERE id = ?", (account_id,)).fetchone()
+    return bool(row and row[0])
+
+
+def embargo_suspended(con: sqlite3.Connection, account_id: str) -> bool:
+    """True after a confirmed false declaration: the account's next exports are public at once."""
+    row = con.execute("SELECT embargo_suspendu_le FROM accounts WHERE id = ?", (account_id,)).fetchone()
+    return bool(row and row[0])
+
+
 def account_store(settings: Settings) -> AccountStore:
     return AccountStore(database_for(settings))

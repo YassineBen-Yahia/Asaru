@@ -9,6 +9,7 @@ import {
   api,
   urls,
   type Decision,
+  type EmbargoIn,
   type LibrarySound,
   type ManualNoteIn,
   type ManualSoundIn,
@@ -42,6 +43,8 @@ export const keys = {
   passport: (id: string) => ["projects", id, "passport"] as const,
   registry: (q: string, page: number) => ["registry", q, page] as const,
   registryEntry: (id: string) => ["registry", id] as const,
+  myRegistry: ["my-registry"] as const,
+  adminReports: ["admin-reports"] as const,
 }
 
 export const useSystem = () =>
@@ -448,9 +451,9 @@ export function useRunExport(projectId: string) {
   const qc = useQueryClient()
   return useMutation({
     // `total` is the one the user confirmed: the API answers 409 (with the new quote) if a price moved.
-    // `publicationDifferee` (YYYY-MM-DD) is only sent at the first export.
-    mutationFn: ({ total, publicationDifferee }: { total: number; publicationDifferee?: string }) =>
-      api.runExport(projectId, total, publicationDifferee),
+    // `embargo` (motif, intended date, conditions) is only sent at the first export, to seal the identity.
+    mutationFn: ({ total, embargo }: { total: number; embargo?: EmbargoIn }) =>
+      api.runExport(projectId, total, embargo),
     onSuccess: (out) => {
       qc.setQueryData(keys.export(projectId), out)
       qc.invalidateQueries({ queryKey: keys.me })
@@ -460,6 +463,7 @@ export function useRunExport(projectId: string) {
       qc.invalidateQueries({ queryKey: keys.licences(projectId) })
       qc.invalidateQueries({ queryKey: keys.passport(projectId) })
       qc.invalidateQueries({ queryKey: keys.projects })
+      qc.invalidateQueries({ queryKey: keys.myRegistry })
       toast.success("Kit de voyage exporté.")
     },
     // Errors are shown in the summary dialog itself (402, 409), next to the numbers they are about.
@@ -509,3 +513,68 @@ export const useRegistry = (q: string, page: number) =>
 
 export const useRegistryEntry = (id: string) =>
   useQuery({ queryKey: keys.registryEntry(id), queryFn: () => api.registryEntry(id) })
+
+/** Anyone can report that a sealed film was made public (no session). It changes nothing until an admin decides. */
+export const useReportEntry = () =>
+  useMutation({
+    mutationFn: api.reportEntry,
+    onSuccess: () => toast.success("Signalement envoyé. Un·e administrateur·rice va le vérifier."),
+  })
+
+/** The signed-in account's registry entries: what is sealed, until when, and what can be done now. */
+export const useMyRegistryEntries = () =>
+  useQuery({ queryKey: keys.myRegistry, queryFn: api.myRegistryEntries, staleTime: 30_000 })
+
+/** Reveal now, renew, declare « not made public », or move the intended date of one of the account's entries. */
+export function useRegistryAction() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (v: { id: string; action: "lever" | "renouveler" | "declarer" | "date-prevue"; datePrevue?: string }) =>
+      api.registryAction(v.id, v.action, v.datePrevue),
+    onSuccess: (_, v) => {
+      qc.invalidateQueries({ queryKey: keys.myRegistry })
+      qc.invalidateQueries({ queryKey: ["registry"] })
+      qc.invalidateQueries({ queryKey: ["projects"] })
+      toast.success(
+        {
+          lever: "L'identité du film est maintenant publique.",
+          renouveler: "Embargo renouvelé.",
+          declarer: "Déclaration enregistrée : l'entrée reste scellée pour une période.",
+          "date-prevue": "Date de sortie prévue modifiée.",
+        }[v.action]
+      )
+    },
+    onError: (e) => toast.error(e.message),
+  })
+}
+
+/** Registry reports waiting for an admin (403 for anyone else). */
+export const useAdminReports = (enabled: boolean) =>
+  useQuery({ queryKey: keys.adminReports, queryFn: api.adminReports, enabled, retry: false })
+
+export function useReportDecision() {
+  const qc = useQueryClient()
+  const done = () => {
+    qc.invalidateQueries({ queryKey: keys.adminReports })
+    qc.invalidateQueries({ queryKey: ["registry"] })
+  }
+  return {
+    confirm: useMutation({
+      mutationFn: (v: { id: number; publicId: string; publicDepuis: string }) =>
+        api.confirmReport(v.id, v.publicId, v.publicDepuis),
+      onSuccess: () => {
+        done()
+        toast.success("Signalement confirmé : l'entrée est révélée et révoquée.")
+      },
+      onError: (e) => toast.error(e.message),
+    }),
+    dismiss: useMutation({
+      mutationFn: (id: number) => api.dismissReport(id),
+      onSuccess: () => {
+        done()
+        toast.success("Signalement classé.")
+      },
+      onError: (e) => toast.error(e.message),
+    }),
+  }
+}

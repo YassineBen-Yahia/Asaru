@@ -15,15 +15,18 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
+import { Textarea } from "@/components/ui/textarea"
 import type { QuoteSound } from "@/lib/api"
-import { publicationDay } from "@/lib/format"
 import { formatCredits } from "@/lib/labels"
 import { useExportQuote, useRunExport } from "@/lib/queries"
+
+const MOTIF_MAX = 200
 
 function soundPrice(s: QuoteSound): React.ReactNode {
   if (s.deja_licencie) return "Déjà licencié dans ce projet"
@@ -44,17 +47,24 @@ export function ExportSummaryDialog({
   const quote = useExportQuote(projectId, open)
   const run = useRunExport(projectId)
   const q = quote.data
-  // Publication in the public registry: immediate, or on a chosen day (first export only, UTC like the API).
-  const [mode, setMode] = useState<"now" | "date">("now")
+  // The registry entry exists from the export either way; only the film's identity can be sealed (first export
+  // only). Dates are UTC, like the API.
+  const [mode, setMode] = useState<"now" | "seal">("now")
+  const [motif, setMotif] = useState("")
   const [day, setDay] = useState("")
+  const [accepted, setAccepted] = useState(false)
   const today = new Date().toISOString().slice(0, 10)
-  const embargo = q?.embargo_possible === true && mode === "date"
-  const dayValid = !embargo || (day !== "" && day >= today && day <= (q?.embargo_max ?? ""))
+  const seal = q?.embargo_possible === true && mode === "seal"
+  const sealValid =
+    !seal || (motif.trim() !== "" && motif.trim().length <= MOTIF_MAX && day !== "" && day >= today && accepted)
 
   function confirm() {
     if (!q) return
     run.mutate(
-      { total: q.total, publicationDifferee: embargo ? day : undefined },
+      {
+        total: q.total,
+        embargo: seal ? { motif: motif.trim(), date_prevue: day, conditions_acceptees: accepted } : undefined,
+      },
       { onSuccess: () => onOpenChange(false) }
     )
   }
@@ -66,7 +76,9 @@ export function ExportSummaryDialog({
         if (!next) {
           run.reset()
           setMode("now")
+          setMotif("")
           setDay("")
+          setAccepted(false)
         }
         onOpenChange(next)
       }}
@@ -138,37 +150,91 @@ export function ExportSummaryDialog({
               </p>
             )}
 
+            {q.embargo_suspendu && (
+              <p className="border-t pt-3 text-xs text-muted-foreground">
+                Votre option d&apos;embargo est suspendue : l&apos;identité du film sera publique dès l&apos;export.
+              </p>
+            )}
             {q.embargo_possible && (
               <fieldset className="flex flex-col gap-2 border-t pt-3">
-                <legend className="mb-1 font-medium">Publication au registre public</legend>
-                <RadioGroup value={mode} onValueChange={(v) => setMode(v as "now" | "date")}>
+                <legend className="mb-1 font-medium">Identité du film dans le registre public</legend>
+                <p className="text-xs text-muted-foreground">
+                  L&apos;entrée du registre est créée dès l&apos;export, sans exception : elle dit quels types d&apos;IA
+                  ont servi (sous-titres, notes, sons), l&apos;énergie et l&apos;empreinte du kit. Seuls le titre, le
+                  cinéaste et les sons peuvent être scellés, pour une durée limitée.
+                </p>
+                <RadioGroup value={mode} onValueChange={(v) => setMode(v as "now" | "seal")}>
                   <div className="flex items-center gap-2">
                     <RadioGroupItem value="now" id="publish-now" />
                     <Label htmlFor="publish-now" className="font-normal">
-                      Dès l&apos;export
+                      Rendre l&apos;identité publique dès l&apos;export
                     </Label>
                   </div>
                   <div className="flex items-center gap-2">
-                    <RadioGroupItem value="date" id="publish-date" />
-                    <Label htmlFor="publish-date" className="font-normal">
-                      À une date
+                    <RadioGroupItem value="seal" id="publish-seal" />
+                    <Label htmlFor="publish-seal" className="font-normal">
+                      Sceller l&apos;identité du film
                     </Label>
                   </div>
                 </RadioGroup>
-                {mode === "date" && (
-                  <Input
-                    type="date"
-                    aria-label="Date de publication"
-                    value={day}
-                    min={today}
-                    max={q.embargo_max}
-                    onChange={(e) => setDay(e.target.value)}
-                    className="w-fit"
-                  />
+                {mode === "seal" && (
+                  <div className="flex flex-col gap-3 rounded-md border p-3">
+                    <div className="flex flex-col gap-1.5">
+                      <Label htmlFor="seal-motif">Motif</Label>
+                      <Textarea
+                        id="seal-motif"
+                        rows={2}
+                        value={motif}
+                        maxLength={MOTIF_MAX}
+                        placeholder="Par exemple : première en festival"
+                        onChange={(e) => setMotif(e.target.value)}
+                      />
+                      <p className="text-xs text-muted-foreground">
+                        Vu seulement par l&apos;équipe d&apos;Asaru si un signalement doit être vérifié.
+                      </p>
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      <Label htmlFor="seal-date">Date de sortie prévue</Label>
+                      <Input
+                        id="seal-date"
+                        type="date"
+                        value={day}
+                        min={today}
+                        onChange={(e) => setDay(e.target.value)}
+                        className="w-fit"
+                      />
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      L&apos;identité est révélée à la première de ces dates : la date de sortie prévue, la levée
+                      anticipée par vous, ou la fin de la période ({q.embargo_initial_mois} mois, renouvelable par pas
+                      de 6 mois jusqu&apos;à {q.embargo_plafond_mois} mois). Au plafond, si le film n&apos;est pas sorti,
+                      vous révélez ou vous déclarez qu&apos;il n&apos;a pas été rendu public ; la déclaration est datée
+                      et publique, et se répète à chaque période.{" "}
+                      <strong className="font-medium text-foreground">
+                        Sans action de votre part, l&apos;identité est révélée à l&apos;échéance.
+                      </strong>{" "}
+                      Aucun e-mail n&apos;est envoyé : un bandeau vous le rappelle dans l&apos;application.
+                    </p>
+                    <ul className="flex list-disc flex-col gap-1 pl-4 text-xs">
+                      {q.conditions.map((c) => (
+                        <li key={c}>{c}</li>
+                      ))}
+                    </ul>
+                    <div className="flex items-start gap-2">
+                      <Checkbox
+                        id="seal-conditions"
+                        checked={accepted}
+                        onCheckedChange={(v) => setAccepted(v === true)}
+                      />
+                      <Label htmlFor="seal-conditions" className="font-normal">
+                        J&apos;accepte ces conditions.
+                      </Label>
+                    </div>
+                  </div>
                 )}
                 <p className="text-xs text-muted-foreground">
-                  La publication au registre est automatique. La date se fixe maintenant et ne pourra plus changer ;
-                  elle ne peut pas dépasser le {publicationDay(q.embargo_max)}.
+                  Le choix se fait maintenant : il ne pourra plus changer aux prochains exports. Le registre atteste
+                  uniquement de ce qu&apos;Asaru a fait.
                 </p>
               </fieldset>
             )}
@@ -208,7 +274,7 @@ export function ExportSummaryDialog({
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Annuler
           </Button>
-          <Button onClick={confirm} disabled={!q || !q.suffisant || run.isPending || !dayValid}>
+          <Button onClick={confirm} disabled={!q || !q.suffisant || run.isPending || !sealValid}>
             {run.isPending ? <Spinner data-icon="inline-start" /> : <PackageIcon data-icon="inline-start" />}
             {q && q.total > 0 ? `Confirmer et payer ${formatCredits(q.total)}` : "Exporter"}
           </Button>

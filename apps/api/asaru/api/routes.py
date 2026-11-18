@@ -20,7 +20,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.sse import EventSourceResponse, ServerSentEvent
 from starlette.background import BackgroundTask
 
-from asaru.accounts.store import Account
+from asaru.accounts.store import Account, embargo_suspended
 from asaru.api.account_routes import accept_analysis_cost
 from asaru.api.deps import AccountDep, RepoDep, RunnerDep, SettingsDep, current_account
 from asaru.api.models import (
@@ -846,7 +846,7 @@ def _registry_status(project_id: str, settings: Settings) -> RegistreStatut | No
     if entry is None:
         return None
     return RegistreStatut(id=entry.public_id, lien=registry.public_link(settings.registre, entry.public_id),
-                          publie_le=entry.publie_le, publie=registry.is_visible(entry, registry.today_utc()))
+                          publie_le=entry.publie_le, etat=registry.state_of(entry, registry.today_utc()))
 
 
 def _export_out(project: Project, repo: ProjectRepository, settings: Settings) -> ExportOut:
@@ -870,14 +870,16 @@ def _export_quote(con: sqlite3.Connection, project: Project, account: Account, s
 @router.get("/projects/{project_id}/export/devis", response_model=ExportQuoteOut)
 def export_quote(project_id: str, settings: SettingsDep, repo: RepoDep, account: AccountDep) -> ExportQuoteOut:
     """What the next export costs: fees (first export only), each sound placed, total and balance after, and
-    whether the publication date can still be chosen (first export only) and its latest value."""
+    whether the identity can still be sealed (first export only, embargo not suspended)."""
     project = load_project(project_id, repo, account)
-    today = registry.today_utc()
     with database_for(settings).connect() as con:
         quote = _export_quote(con, project, account, settings, repo)
         first_export = registry.get_entry(con, project_id) is None
-    return ExportQuoteOut(**quote.model_dump(), embargo_possible=first_export,
-                          embargo_max=registry.max_publication_date(today, settings.registre))
+        suspended = embargo_suspended(con, account.id)
+    cfg = settings.registre
+    return ExportQuoteOut(**quote.model_dump(), embargo_possible=first_export and not suspended,
+                          embargo_suspendu=suspended, embargo_initial_mois=cfg.embargo_initial_mois,
+                          embargo_plafond_mois=cfg.embargo_plafond_mois, conditions=registry.CONDITIONS)
 
 
 @router.post("/projects/{project_id}/export", response_model=ExportOut)
@@ -891,13 +893,17 @@ def export(project_id: str, body: ExportIn, settings: SettingsDep, repo: RepoDep
         ensure_editable(project)
         db = database_for(settings)
         with db.connect() as con:
-            # The publication date is checked first: a refused date costs nothing and builds nothing (422).
-            public_id, publie_le = registry.resolve_publication(
-                con, project_id, body.publication_differee, registry.today_utc(), settings.registre)
+            # The embargo is checked first: a refused request costs nothing and builds nothing (422).
+            seal_request = (registry.SealRequest(body.embargo.motif, body.embargo.date_prevue,
+                                                 body.embargo.conditions_acceptees) if body.embargo else None)
+            publication = registry.resolve_publication(
+                con, project_id, seal_request, registry.today_utc(), settings.registre,
+                embargo_suspended(con, account.id))
             quote = _export_quote(con, project, account, settings, repo)
             licences = plan_licences(quote, licences_for_project(con, project_id))
         _accept_export_quote(quote, body.total_accepte)
-        public = PublicInfo(public_id, registry.public_link(settings.registre, public_id), publie_le)
+        public = PublicInfo(publication.public_id, registry.public_link(settings.registre, publication.public_id),
+                            publication.publie_le, publication.scelle)
 
         built = repo.paths(project_id).root / STAGING
         old = None
@@ -915,7 +921,8 @@ def export(project_id: str, body: ExportIn, settings: SettingsDep, repo: RepoDep
                 now = utcnow()
                 charge_export(con, project, account.id, again, licences, settings.billing, now)
                 # Same transaction as the charge: no entry without a paid export, no paid export without its entry.
-                registry.upsert_entry(con, project_id, public_id, publie_le, passport, now)
+                registry.upsert_entry(con, project_id, account.id, publication, passport, now,
+                                      conditions_acceptees=bool(body.embargo and body.embargo.conditions_acceptees))
         except BaseException as exc:
             _abandon_export(repo, project_id, built, old)
             if isinstance(exc, OSError):

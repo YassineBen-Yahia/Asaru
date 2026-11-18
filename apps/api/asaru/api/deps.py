@@ -6,9 +6,10 @@ from typing import Annotated
 
 from fastapi import Depends, HTTPException, Request, status
 
-from asaru.accounts.store import Account, account_store
+from asaru.accounts.store import Account, account_store, is_admin
 from asaru.api.runner import AnalysisRunner
 from asaru.core.config import Settings
+from asaru.core.db import database_for
 from asaru.core.storage import ProjectRepository
 
 SESSION_COOKIE = "asaru_session"
@@ -34,7 +35,17 @@ def current_account(request: Request) -> Account:
     return account
 
 
+def current_admin(request: Request) -> Account:
+    """The signed-in account, when it is an administrator; 403 otherwise."""
+    account = current_account(request)
+    with database_for(request.app.state.settings).connect() as con:
+        if not is_admin(con, account.id):
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "Cette page est réservée aux administrateurs.")
+    return account
+
+
 SettingsDep = Annotated[Settings, Depends(get_settings)]
 RepoDep = Annotated[ProjectRepository, Depends(get_repo)]
 RunnerDep = Annotated[AnalysisRunner, Depends(get_runner)]
 AccountDep = Annotated[Account, Depends(current_account)]
+AdminDep = Annotated[Account, Depends(current_admin)]

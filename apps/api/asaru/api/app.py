@@ -14,7 +14,14 @@ from pydantic import ValidationError
 
 from asaru import __version__
 from asaru.accounts.store import AccountError, AuthError
-from asaru.api import account_routes, public_routes, registre_routes, routes
+from asaru.api import (
+    account_routes,
+    admin_routes,
+    public_routes,
+    registre_compte_routes,
+    registre_routes,
+    routes,
+)
 from asaru.api.runner import AnalysisRunner, refund_failed_analysis
 from asaru.billing.errors import BillingConflict, BillingError, InsufficientCredits, PaidSoundLocked, QuoteChanged
 from asaru.core.config import Settings, load_settings
@@ -145,5 +152,7 @@ def create_app(settings: Settings | None = None, executor: Executor | None = Non
     app.include_router(public_routes.router)
     app.include_router(registre_routes.router)  # open without a session, like public_routes
     app.include_router(account_routes.router)
+    app.include_router(registre_compte_routes.router)
+    app.include_router(admin_routes.router)
     app.include_router(routes.router)
     return app

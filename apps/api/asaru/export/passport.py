@@ -30,11 +30,13 @@ class IssuedLicence(NamedTuple):
 
 
 class PublicInfo(NamedTuple):
-    """Where the passport is published: the public id, the link (QR code target) and the first day it is visible."""
+    """Where the passport is published: the public id, the link (QR code target), the day the identity is public and
+    whether it was sealed."""
 
     id: str
     lien: str
-    publie_le: str
+    publie_le: str  # the day the identity is public (the export day when it was not sealed)
+    scelle: bool = False  # the film's identity was sealed at the time of this export
 
 
 STATUS_FR = {"a_valider": "à valider", "approuve": "approuvé", "reecrit": "réécrit",

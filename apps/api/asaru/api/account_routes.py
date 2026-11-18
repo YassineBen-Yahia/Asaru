@@ -6,7 +6,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request, status
 
-from asaru.accounts.store import Account, account_store
+from asaru.accounts.store import Account, account_store, is_admin
 from asaru.api.deps import SESSION_COOKIE, AccountDep, SettingsDep, current_account
 from asaru.api.models import (
     AnalysisQuoteOut,
@@ -49,8 +49,9 @@ def me_out(account: Account, settings: Settings) -> MeOut:
         pour_sons = sound_budget(con, account.id)
         disponibles = gains_available(con, account.id, now)
         en_attente, _ = gains_pending(con, account.id, now)
+        admin = is_admin(con, account.id)
     return MeOut(account=account, credits=credits, credits_sons=pour_sons, gains_disponibles=disponibles,
-                 gains_en_attente=en_attente)
+                 gains_en_attente=en_attente, est_admin=admin)
 
 
 def analysis_quote(account: Account, duration_s: float, modules_resolved: list[str],

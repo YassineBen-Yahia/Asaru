@@ -220,6 +220,8 @@ export interface Me {
   credits_sons: number
   gains_disponibles: number
   gains_en_attente: number
+  /** May confirm registry reports. */
+  est_admin: boolean
 }
 
 export interface AnalysisQuote {
@@ -256,10 +258,21 @@ export interface ExportQuote {
   /** Credits that may pay paying sounds, and how many purchased credits this export's paying sounds lack. */
   solde_sons: number
   manque_credits_achetes: number
-  /** No registry entry yet: the publication date can still be chosen (first export only). */
+  /** No registry entry yet and the account's embargo is not suspended: the identity can be sealed. */
   embargo_possible: boolean
-  /** Latest publication date (YYYY-MM-DD). */
-  embargo_max: string
+  embargo_suspendu: boolean
+  embargo_initial_mois: number
+  embargo_plafond_mois: number
+  /** The clause the user accepts to seal the identity. */
+  conditions: string[]
+}
+
+/** Sealing the film's identity at the first export (the entry exists either way). */
+export interface EmbargoIn {
+  motif: string
+  /** Intended release date, YYYY-MM-DD. */
+  date_prevue: string
+  conditions_acceptees: boolean
 }
 
 export interface Pack {
@@ -353,14 +366,15 @@ export interface ExportOut {
   registre: RegistryStatus | null
 }
 
+export type RegistryState = "scellee" | "revelee" | "revoquee"
+
 /** The project's entry in the public registry, as its owner sees it. */
 export interface RegistryStatus {
   id: string
   lien: string
-  /** YYYY-MM-DD, UTC. */
+  /** YYYY-MM-DD, UTC: the day the identity is (or becomes) public. */
   publie_le: string
-  /** False while the embargo lasts. */
-  publie: boolean
+  etat: RegistryState
 }
 
 export interface RegistryFact {
@@ -377,7 +391,24 @@ export interface RegistrySound {
   licence_id: string | null
 }
 
-export interface RegistryCard {
+/** Which kinds of AI contribution the film involved (all a sealed entry says about its content). */
+export interface AiContributions {
+  sous_titres: boolean
+  notes: boolean
+  sons: boolean
+}
+
+export interface RegistryCardSealed {
+  etat: "scellee"
+  id: string
+  /** YYYY-MM. */
+  exporte_mois: string
+  contributions_ia: AiContributions
+  revelation_prevue: string
+}
+
+export interface RegistryCardRevealed {
+  etat: "revelee" | "revoquee"
   id: string
   titre: string
   cineaste: string | null
@@ -386,6 +417,8 @@ export interface RegistryCard {
   usage_ia: boolean
 }
 
+export type RegistryCard = RegistryCardSealed | RegistryCardRevealed
+
 export interface RegistryList {
   items: RegistryCard[]
   page: number
@@ -393,8 +426,27 @@ export interface RegistryList {
   total: number
 }
 
-/** What the public registry shows of a passport; nothing else leaves the server. */
-export interface RegistryEntry {
+/** A sealed entry: no title, no filmmaker, no sound, no creator. */
+export interface RegistryEntrySealed {
+  etat: "scellee"
+  id: string
+  exporte_mois: string
+  statut: string
+  contributions_ia: AiContributions
+  energie: { estimation: number | null; mention: string }
+  empreinte: string
+  empreintes_precedentes: string[]
+  /** Salted commitment to the public passport; the salt is published at the reveal. */
+  engagement: string | null
+  revelation_prevue: string
+  /** Dates of the « not made public » declarations. */
+  declarations: string[]
+  limite: string
+}
+
+/** What the public registry shows of a revealed passport; nothing else leaves the server. */
+export interface RegistryEntryRevealed {
+  etat: "revelee" | "revoquee"
   id: string
   titre: string
   cineaste: string | null
@@ -405,8 +457,68 @@ export interface RegistryEntry {
   qui_a_fait_quoi: RegistryFact[]
   energie: { estimation: number | null; mention: string }
   empreinte: string
+  empreintes_precedentes: string[]
   statut: string
+  engagement: string | null
+  sel: string | null
+  declarations: string[]
+  revoque: { motif: string; public_depuis: string } | null
   limite: string
+}
+
+export type RegistryEntry = RegistryEntrySealed | RegistryEntryRevealed
+
+/** An entry of the signed-in account, with what the owner can do about it. */
+export interface MyRegistryEntry {
+  id: string
+  lien: string
+  titre: string
+  etat: RegistryState
+  exporte_le: string
+  publie_le: string
+  echeance: string | null
+  plafond_le: string | null
+  date_prevue: string | null
+  motif: string | null
+  derniere_declaration_le: string | null
+  jours_restants: number | null
+  /** Possible now: only in the last days before the period ends. */
+  action: "renouveler" | "declarer" | null
+  peut_lever: boolean
+  revoque_motif: string | null
+}
+
+export interface ReportIn {
+  lien: string
+  date_publique: string
+  son_id?: string
+  public_id?: string
+  precisions?: string
+}
+
+export interface ReportCandidate {
+  id: string
+  titre: string
+  cineaste: string | null
+  etat: RegistryState
+  exporte_mois: string
+  publie_le: string
+  date_prevue: string | null
+  motif: string | null
+  derniere_declaration_le: string | null
+}
+
+export interface AdminReport {
+  id: number
+  created_at: string
+  lien: string
+  date_publique: string
+  son_id: string | null
+  public_id: string | null
+  precisions: string
+  statut: "ouvert" | "confirme" | "classe"
+  traite_le: string | null
+  candidats: ReportCandidate[]
 }
 
 export interface DecisionOut {
@@ -474,7 +586,7 @@ export interface Passport {
   /** SHA-256 of every file of the kit but the passport itself. */
   empreinte: { algorithme: string; valeur: string; fichiers: Record<string, string> } | null
   qui_a_fait_quoi: RegistryFact[]
-  public: { id: string; lien: string; publie_le: string } | null
+  public: { id: string; lien: string; publie_le: string; scelle: boolean } | null
 }
 
 export class ApiError extends Error {
@@ -611,10 +723,10 @@ export const api = {
   licences: (id: string) => request<{ sons: string[] }>(`/api/projects/${id}/licences`),
   buyLicence: (id: string, soundId: string) =>
     request<LicenceOut>(`/api/projects/${id}/sons/${encodeURIComponent(soundId)}/licence`, { method: "POST" }),
-  runExport: (id: string, total: number, publicationDifferee?: string) =>
+  runExport: (id: string, total: number, embargo?: EmbargoIn) =>
     request<ExportOut>(`/api/projects/${id}/export`, {
       method: "POST",
-      body: json({ total_accepte: total, ...(publicationDifferee ? { publication_differee: publicationDifferee } : {}) }),
+      body: json({ total_accepte: total, ...(embargo ? { embargo } : {}) }),
     }),
   passport: (id: string) => request<Passport>(`/api/projects/${id}/passport`),
   /** Public: no session needed. */
@@ -624,6 +736,24 @@ export const api = {
     return request<RegistryList>(`/api/registre?${params}`)
   },
   registryEntry: (id: string) => request<RegistryEntry>(`/api/registre/${encodeURIComponent(id)}`),
+  /** Public: anyone can report that a sealed film was made public. */
+  reportEntry: (body: ReportIn) =>
+    request<{ id: number }>("/api/registre/signalements", { method: "POST", body: json(body) }),
+  myRegistryEntries: () => request<MyRegistryEntry[]>("/api/compte/registre"),
+  /** `action`: reveal now, renew, declare « not made public », or move the intended date. */
+  registryAction: (id: string, action: "lever" | "renouveler" | "declarer" | "date-prevue", datePrevue?: string) =>
+    request<MyRegistryEntry>(`/api/compte/registre/${encodeURIComponent(id)}/${action}`, {
+      method: "POST",
+      body: json(datePrevue ? { date_prevue: datePrevue } : {}),
+    }),
+  adminReports: () => request<AdminReport[]>("/api/admin/signalements"),
+  confirmReport: (id: number, publicId: string, publicDepuis: string) =>
+    request<AdminReport>(`/api/admin/signalements/${id}/confirmer`, {
+      method: "POST",
+      body: json({ public_id: publicId, public_depuis: publicDepuis }),
+    }),
+  dismissReport: (id: number) =>
+    request<AdminReport>(`/api/admin/signalements/${id}/classer`, { method: "POST" }),
 }
 
 export const urls = {

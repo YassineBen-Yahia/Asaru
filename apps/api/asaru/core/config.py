@@ -147,7 +147,12 @@ class AuthCfg(BaseModel):
 
 
 class RegistreCfg(BaseModel):
-    embargo_max_annees: int = Field(3, ge=1)  # plafond de la publication différée, après le premier export
+    # Scellement de l'identité (propositions, faciles à changer) : durées en mois à partir du premier export.
+    embargo_initial_mois: int = Field(12, ge=1)
+    embargo_renouvellement_mois: int = Field(6, ge=1)
+    embargo_plafond_mois: int = Field(24, ge=1)
+    declaration_periode_mois: int = Field(12, ge=1)  # durée de chaque période après une déclaration de non-sortie
+    fenetre_action_jours: int = Field(60, ge=1)  # renouveler / déclarer : seulement dans ces jours avant l'échéance
     public_base_url: str = "http://localhost:3000"  # base du lien et du QR code du passeport
 
 

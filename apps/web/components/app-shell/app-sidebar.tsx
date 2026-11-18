@@ -6,6 +6,7 @@ import {
   AudioLinesIcon,
   CoinsIcon,
   FilmIcon,
+  FlagIcon,
   LibraryBigIcon,
   PlusIcon,
   TrendingUpIcon,
@@ -105,6 +106,20 @@ export function AppSidebar() {
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
+              {me?.est_admin && (
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={pathname === "/admin/signalements"}
+                    tooltip="Signalements du registre"
+                  >
+                    <Link href="/admin/signalements">
+                      <FlagIcon />
+                      <span>Signalements</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              )}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

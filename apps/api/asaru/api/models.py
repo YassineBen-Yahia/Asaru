@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections import Counter
 from datetime import date
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -46,6 +46,7 @@ class MeOut(BaseModel):
     credits_sons: int  # the part of `credits` that can pay paying sounds (not the free sign-up credits)
     gains_disponibles: int
     gains_en_attente: int
+    est_admin: bool = False  # may confirm registry reports (the admin page is shown only to these accounts)
 
 
 class AnalysisQuoteOut(BaseModel):
@@ -272,10 +273,17 @@ class PriceIn(BaseModel):
     prix: int
 
 
+class EmbargoIn(BaseModel):
+    """Seals the film's identity in the registry (first export only). The entry exists from the export either way."""
+
+    motif: str = Field(max_length=500)  # the length rule (≤ 200) is checked by the registry, in French
+    date_prevue: date  # the intended release date: the identity is revealed at the latest on that day
+    conditions_acceptees: bool = False
+
+
 class ExportIn(BaseModel):
     total_accepte: int  # the quote's total shown to the user; 409 with the new quote if it changed
-    # Deferred publication in the public registry (embargo): first export only, at most `registre.embargo_max_annees`.
-    publication_differee: date | None = None
+    embargo: EmbargoIn | None = None
 
 
 class ExportFile(BaseModel):
@@ -288,8 +296,8 @@ class RegistreStatut(BaseModel):
 
     id: str
     lien: str
-    publie_le: str
-    publie: bool  # false while the embargo lasts
+    publie_le: str  # the day the identity is (or becomes) public
+    etat: Literal["scellee", "revelee", "revoquee"]
 
 
 class ExportOut(BaseModel):
@@ -302,7 +310,8 @@ class ExportOut(BaseModel):
 # --- public registry (no session): only what the reference doc says is public ----------------------------
 
 REGISTRY_LIMIT = ("Le registre atteste uniquement de ce qu'Asaru a fait. "
-                  "Il ne prouve pas qu'un film n'utilise pas d'IA ailleurs.")
+                  "Il ne peut pas prouver qu'un film n'utilise pas d'IA ailleurs, et Asaru ne peut pas détecter à lui "
+                  "seul une sortie en dehors de la plateforme.")
 
 
 class _Public(BaseModel):
@@ -323,7 +332,24 @@ class RegistreFait(_Public):
     ia: bool
 
 
-class RegistreCard(_Public):
+class ContributionsIA(_Public):
+    """Which kinds of AI contribution the film involved (yes/no): all a sealed entry says about its content."""
+
+    sous_titres: bool
+    notes: bool
+    sons: bool
+
+
+class RegistreCardScellee(_Public):
+    etat: Literal["scellee"] = "scellee"
+    id: str
+    exporte_mois: str  # AAAA-MM
+    contributions_ia: ContributionsIA
+    revelation_prevue: str  # the identity is public on that day at the latest
+
+
+class RegistreCardRevelee(_Public):
+    etat: Literal["revelee", "revoquee"]
     id: str
     titre: str
     cineaste: str | None
@@ -333,13 +359,36 @@ class RegistreCard(_Public):
 
 
 class RegistreListOut(_Public):
-    items: list[RegistreCard]
+    items: list[Annotated[RegistreCardScellee | RegistreCardRevelee, Field(discriminator="etat")]]
     page: int
     pages: int
     total: int
 
 
+class RegistreScelleeOut(_Public):
+    """A sealed entry: no title, no filmmaker, no sound, no creator."""
+
+    etat: Literal["scellee"] = "scellee"
+    id: str
+    exporte_mois: str
+    statut: str = "scellée"
+    contributions_ia: ContributionsIA
+    energie: dict
+    empreinte: str  # fingerprint of the kit
+    empreintes_precedentes: list[str]  # earlier fingerprints (a re-export never rewrites one silently)
+    engagement: str | None  # salted commitment to the public passport; the salt comes with the reveal
+    revelation_prevue: str
+    declarations: list[str]  # dates of the « non rendu public » declarations
+    limite: str = REGISTRY_LIMIT
+
+
+class RegistreRevoque(_Public):
+    motif: str
+    public_depuis: str  # the date the film really became public
+
+
 class RegistreEntryOut(_Public):
+    etat: Literal["revelee", "revoquee"]
     id: str
     titre: str
     cineaste: str | None
@@ -350,15 +399,89 @@ class RegistreEntryOut(_Public):
     qui_a_fait_quoi: list[RegistreFait]
     energie: dict
     empreinte: str
+    empreintes_precedentes: list[str]
     statut: str
+    engagement: str | None  # SHA-256 of `sel` + the canonical JSON of the fields it commits to (see the entry page)
+    sel: str | None
+    declarations: list[str]
+    revoque: RegistreRevoque | None = None
     limite: str = REGISTRY_LIMIT
 
 
-class ExportQuoteOut(ExportQuote):
-    """The quote plus what the export dialog needs for the embargo field (only the quote route sends it)."""
+class SignalementIn(BaseModel):
+    lien: str = Field(min_length=1, max_length=500)  # where the film was made public
+    date_publique: date
+    son_id: str | None = Field(None, max_length=100)  # a sound creator names their sound
+    public_id: str | None = Field(None, max_length=60)  # the entry, when the reporter knows it
+    precisions: str = Field("", max_length=1000)
 
-    embargo_possible: bool  # no registry entry yet: the date can still be chosen
-    embargo_max: date
+
+class SignalementCree(_Public):
+    id: int
+
+
+class MonEntree(BaseModel):
+    """An entry of the signed-in account, with what the owner can do about it (never public)."""
+
+    id: str
+    lien: str
+    titre: str
+    etat: Literal["scellee", "revelee", "revoquee"]
+    exporte_le: str
+    publie_le: str
+    echeance: str | None
+    plafond_le: str | None
+    date_prevue: str | None
+    motif: str | None
+    derniere_declaration_le: str | None
+    jours_restants: int | None  # until the identity is public, while sealed
+    action: Literal["renouveler", "declarer"] | None  # possible now (last days before the period ends)
+    peut_lever: bool
+    revoque_motif: str | None
+
+
+class ActionEntreeIn(BaseModel):
+    date_prevue: date | None = None  # a new intended release date (renew / declare / move it)
+
+
+class SignalementCandidat(BaseModel):
+    id: str
+    titre: str
+    cineaste: str | None
+    etat: Literal["scellee", "revelee", "revoquee"]
+    exporte_mois: str
+    publie_le: str
+    date_prevue: str | None
+    motif: str | None
+    derniere_declaration_le: str | None
+
+
+class SignalementAdmin(BaseModel):
+    id: int
+    created_at: str
+    lien: str
+    date_publique: str
+    son_id: str | None
+    public_id: str | None
+    precisions: str
+    statut: str
+    traite_le: str | None
+    candidats: list[SignalementCandidat]
+
+
+class ConfirmerIn(BaseModel):
+    public_id: str
+    public_depuis: date  # the day the film really became public
+
+
+class ExportQuoteOut(ExportQuote):
+    """The quote plus what the export dialog needs for the embargo choice (only the quote route sends it)."""
+
+    embargo_possible: bool  # no registry entry yet and the account's embargo is not suspended
+    embargo_suspendu: bool
+    embargo_initial_mois: int
+    embargo_plafond_mois: int
+    conditions: list[str]
 
 
 def project_stats(project: Project, points: list[Point]) -> ProjectStats:

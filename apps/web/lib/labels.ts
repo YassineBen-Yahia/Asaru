@@ -140,3 +140,13 @@ export const LEDGER_KIND_LABELS: Record<LedgerKind, string> = {
 export function formatCredits(n: number) {
   return `${n.toLocaleString("fr-FR")} crédit${Math.abs(n) > 1 ? "s" : ""}`
 }
+
+/** Which kinds of AI contribution a sealed registry entry declares (yes/no each), as one line. */
+export const AI_CONTRIBUTION_LABELS = { sous_titres: "Sous-titres", notes: "Notes culturelles", sons: "Sons" } as const
+
+export function aiContributionsLine(c: { sous_titres: boolean; notes: boolean; sons: boolean }): string {
+  const used = (Object.keys(AI_CONTRIBUTION_LABELS) as (keyof typeof AI_CONTRIBUTION_LABELS)[])
+    .filter((k) => c[k])
+    .map((k) => AI_CONTRIBUTION_LABELS[k].toLowerCase())
+  return used.length > 0 ? `IA déclarée : ${used.join(", ")}` : "Aucune contribution IA enregistrée par Asaru"
+}

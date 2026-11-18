@@ -36,6 +36,13 @@ export function publicationDay(iso: string): string {
   return dayFormat.format(new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso))
 }
 
+const monthFormat = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" })
+
+/** "2026-11" -> "novembre 2026". */
+export function monthLabel(yyyyMm: string): string {
+  return monthFormat.format(new Date(`${yyyyMm}-01T00:00:00Z`))
+}
+
 export function bytes(n: number): string {
   if (n < 1024) return `${n} o`
   if (n < 1024 ** 2) return `${(n / 1024).toFixed(0)} Ko`

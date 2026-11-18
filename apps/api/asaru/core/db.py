@@ -137,6 +137,49 @@ MIGRATIONS: list[str] = [
         data TEXT NOT NULL
     );
     """,
+    # 5. Scellement de l'identité : l'entrée existe dès l'export, `publie_le` devient « date à partir de laquelle
+    #    l'identité est publique ». Propriétaire privé (l'entrée survit au projet), engagement salé du passeport,
+    #    journal à ajout seul, signalements, administrateurs et suspension de l'embargo par compte.
+    """
+    ALTER TABLE registre ADD COLUMN owner_id TEXT;
+    ALTER TABLE registre ADD COLUMN scelle INTEGER NOT NULL DEFAULT 0;
+    ALTER TABLE registre ADD COLUMN echeance TEXT;
+    ALTER TABLE registre ADD COLUMN plafond_le TEXT;
+    ALTER TABLE registre ADD COLUMN date_prevue TEXT;
+    ALTER TABLE registre ADD COLUMN motif TEXT;
+    ALTER TABLE registre ADD COLUMN derniere_declaration_le TEXT;
+    ALTER TABLE registre ADD COLUMN engagement TEXT;
+    ALTER TABLE registre ADD COLUMN sel TEXT;
+    ALTER TABLE registre ADD COLUMN conditions_version INTEGER;
+    ALTER TABLE registre ADD COLUMN conditions_acceptees_le TEXT;
+    ALTER TABLE registre ADD COLUMN revoque_motif TEXT;
+    UPDATE registre SET owner_id = (SELECT owner_id FROM projects WHERE projects.id = registre.project_id);
+    UPDATE registre SET scelle = 1, echeance = publie_le, date_prevue = publie_le,
+        motif = 'repris de l''ancien embargo', plafond_le = date(substr(premier_export_le, 1, 10), '+24 months')
+        WHERE publie_le > date('now');
+    CREATE TABLE registre_evenements (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        public_id TEXT NOT NULL,
+        type TEXT NOT NULL,
+        detail TEXT NOT NULL,
+        created_at TEXT NOT NULL
+    );
+    CREATE INDEX registre_evenements_entry ON registre_evenements(public_id);
+    CREATE TABLE registre_signalements (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        created_at TEXT NOT NULL,
+        lien TEXT NOT NULL,
+        date_publique TEXT NOT NULL,
+        son_id TEXT,
+        public_id TEXT,
+        precisions TEXT NOT NULL,
+        statut TEXT NOT NULL DEFAULT 'ouvert',
+        traite_le TEXT,
+        entree_confirmee TEXT
+    );
+    ALTER TABLE accounts ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0;
+    ALTER TABLE accounts ADD COLUMN embargo_suspendu_le TEXT;
+    """,
 ]
 
 

@@ -86,7 +86,12 @@ billing:
 
 # Registre public des passeports
 registre:
-  embargo_max_annees: 3        # la publication différée ne peut pas dépasser ce délai après l'export
+  # Scellement de l'identité du film (propositions) : l'entrée existe dès l'export, seule l'identité est cachée.
+  embargo_initial_mois: 12         # durée de la première période
+  embargo_renouvellement_mois: 6   # pas de renouvellement
+  embargo_plafond_mois: 24         # au-delà : révéler, ou déclarer que le film n'a pas été rendu public
+  declaration_periode_mois: 12     # durée de chaque période après une déclaration (à répéter)
+  fenetre_action_jours: 60         # renouveler / déclarer : seulement dans les N jours avant l'échéance
   public_base_url: http://localhost:3000   # base du lien public et du QR code du passeport
 
 # Sessions des comptes

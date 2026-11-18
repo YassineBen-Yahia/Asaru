@@ -9,6 +9,7 @@ import { LogoMark } from "@/components/brand/logo"
 import { PageHeader } from "@/components/app-shell/page-header"
 import { DeleteProjectDialog } from "@/components/projects/delete-project-dialog"
 import { ProjectStatusBadge } from "@/components/projects/project-status"
+import { EmbargoBanner } from "@/components/registry/my-entries"
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import {
@@ -44,6 +45,7 @@ export function ProjectsView() {
       </PageHeader>
 
       <div className="flex-1 overflow-y-auto">
+        <EmbargoBanner />
         {projects.isPending && <ProjectsSkeleton />}
         {projects.isError && (
           <div className="mx-auto max-w-xl p-6">

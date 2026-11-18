@@ -139,11 +139,12 @@
 {% if p.public %}
 <div class="qr">{{ qr|safe }}</div>
 <p><a href="{{ p.public.lien }}">{{ p.public.lien }}</a><br>
-  <span class="muted">Visible dans le registre à partir du {{ p.public.publie_le }}.</span></p>
+  <span class="muted">{% if p.public.scelle %}L'entrée est publique dès l'export ; l'identité du film (titre, cinéaste, sons) est scellée jusqu'au {{ p.public.publie_le }} au plus tard.{% else %}Visible dans le registre à partir du {{ p.public.publie_le }}.{% endif %}
+  Ce fichier ne peut plus changer : le statut à jour du passeport est celui du registre.</span></p>
 {% else %}
 <p class="muted">Ce kit n'a pas été publié dans le registre.</p>
 {% endif %}
-<p class="muted">Le registre atteste uniquement de ce qu'Asaru a fait. Il ne prouve pas qu'un film n'utilise pas d'IA ailleurs.</p>
+<p class="muted">Le registre atteste uniquement de ce qu'Asaru a fait. Il ne peut pas prouver qu'un film n'utilise pas d'IA ailleurs, et Asaru ne peut pas détecter à lui seul une sortie en dehors de la plateforme.</p>
 
 <p class="muted">Les propositions de l'IA (« IA ») ne valent pas validation : seul le statut posé par un humain fait foi.</p>
 </body>
