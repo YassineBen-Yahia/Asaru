@@ -22,3 +22,41 @@ def test_choose_models_refuses_to_select_without_measurements():
     report = choose_models({"asr": [], "vision": []})
     assert report["asr"]["selected"] is None
     assert report["vision"]["selected"] is None
+
+
+def test_choose_models_refuses_to_call_one_measured_model_best():
+    report = choose_models({"asr": [{"model": "only", "wer": 0.2, "cer": 0.1}], "vision": []})
+    assert report["asr"]["selected"] is None
+
+
+def test_choose_models_refuses_an_inconclusive_asr_comparison():
+    report = choose_models({
+        "asr": [
+            {"model": "a", "wer": 0.2, "cer": 0.1, "selection_eligible": False},
+            {"model": "b", "wer": 0.21, "cer": 0.1, "selection_eligible": False},
+        ],
+        "vision": [],
+    })
+    assert report["asr"]["selected"] is None
+
+
+def test_choose_models_records_an_explicit_product_override():
+    report = choose_models({
+        "asr": [
+            {"model": "large", "wer": 0.2, "cer": 0.1, "selection_eligible": False},
+            {"model": "turbo", "wer": 0.21, "cer": 0.1, "selection_eligible": False},
+        ],
+        "vision": [],
+        "decisions": {"asr": {"selected": "turbo", "reason": "Latency is preferred."}},
+    })
+    assert report["asr"]["selected"] == "turbo"
+    assert report["asr"]["selected_by"] == "product_override"
+
+
+def test_choose_models_keeps_an_unscored_vision_smoke_test_without_selecting_it():
+    report = choose_models({
+        "asr": [],
+        "vision": [{"model": "qwen", "latency_s": 10.0, "status": "smoke_test_only"}],
+    })
+    assert report["vision"]["selected"] is None
+    assert report["vision"]["candidates"][0]["model"] == "qwen"

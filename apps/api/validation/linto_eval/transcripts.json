@@ -1,0 +1,166 @@
+{
+  "source": "https://huggingface.co/datasets/linagora/linto-dataset-audio-ar-tn",
+  "license": "CC-BY-4.0",
+  "items": [
+    {
+      "benchmark_id": "linto_001",
+      "source_id": "amenyKH_0000001_0000020_1_20",
+      "transcript_source": "أسبقية قبل أنا ما وصلت خممت فيه كيما باش نحكيو من بعد إلا ما أنا كإنطريبرنور كباعث مشروع صارولي برشا مشاكل فالجستين و صارولي مشاكل مع لعباد لي كانت موفرتلي اللوجسيل ولا اللوجسيل أوف لنيه ولا لوجسيل بيراتي",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_002",
+      "source_id": "amenyKH_0000001_chunk_0000005_001_chunk_5",
+      "transcript_source": "إنك أنت الوهاب",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_003",
+      "source_id": "amenyKH_0000001_chunk_0000015_001_chunk_15",
+      "transcript_source": "ثمة غزوة كبيرة ياسر",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_004",
+      "source_id": "amenyKH_0000001_chunk_0000036_001_chunk_36",
+      "transcript_source": "النبي صلى الله عليه وسلم",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_005",
+      "source_id": "amenyKH_0000001_chunk_0000058_001_chunk_58",
+      "transcript_source": "ما عادش يبقيو فيكم حتى حد",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_006",
+      "source_id": "amenyKH_0000001_chunk_0000073_001_chunk_73",
+      "transcript_source": "ومنهم بني سليم",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_007",
+      "source_id": "amenyKH_0000001_chunk_0000090_001_chunk_90",
+      "transcript_source": "وهوما في عهد مع سيد النبي صلى الله وسلم",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_008",
+      "source_id": "amenyKH_0000001_chunk_0000104_001_chunk_104",
+      "transcript_source": "و تعرفوا العرب في الجاهلية عندهم الأنفة هاكة الخشم",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_009",
+      "source_id": "amenyKH_0000001_chunk_0000114_001_chunk_114",
+      "transcript_source": "هذاكة آش بيه فارسي سلمان من فارس موش من العرب",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_010",
+      "source_id": "amenyKH_0000001_chunk_0000138_001_chunk_138",
+      "transcript_source": "حفرة يدوروها على المدينة والمداخل متاع المدينة الكل",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_011",
+      "source_id": "amenyKH_0000001_chunk_0000154_001_chunk_154",
+      "transcript_source": "وقفت شوية علاش خاطر الظلام جى",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_012",
+      "source_id": "amenyKH_0000001_chunk_0000169_001_chunk_169",
+      "transcript_source": "البرم إلي تغلي لكلها تقلبت",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_013",
+      "source_id": "amenyKH_0000001_chunk_0000193_001_chunk_193",
+      "transcript_source": "وطاعوا أمر سيد النبي صلى الله عليه وسلم",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_014",
+      "source_id": "amenyKH_0000001_chunk_0000205_001_chunk_205",
+      "transcript_source": "قال لو الرسول الأكرم صلى الله عليه وسلم",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_015",
+      "source_id": "amenyKH_0000001_chunk_0000220_001_chunk_220",
+      "transcript_source": "ضد بني النضير إلي معاهم",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_016",
+      "source_id": "amenyKH_0000001_chunk_0000234_001_chunk_234",
+      "transcript_source": "هذاكة خيرناك يا ربي",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_017",
+      "source_id": "amenyKH_0000001_chunk_0000244_001_chunk_244",
+      "transcript_source": "حتى كان صلى وسلم الاستخارة حتى في الصباط",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_018",
+      "source_id": "amenyKH_0000001_chunk_0000262_001_chunk_262",
+      "transcript_source": "دعاء الاستخارة آش فيه دعاء الاستخارة",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_019",
+      "source_id": "amenyKH_0000001_chunk_0000274_001_chunk_274",
+      "transcript_source": "وكانوا هو فهمتني ولا لا هكة وهكة",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "benchmark_id": "linto_020",
+      "source_id": "amenyKH_0000001_chunk_0000289_001_chunk_289",
+      "transcript_source": "ولا يخيبنا أجمعين في الدنيا و الآخرة",
+      "review_status": "pending_tunisian_human_review",
+      "dataset": "linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

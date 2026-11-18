@@ -1,0 +1,16 @@
+{
+  "benchmark": "linto_eval_v1",
+  "items": 20,
+  "comparison": {
+    "models": ["whisper-large-v3", "whisper-large-v3-turbo"],
+    "metric": "per_clip_wer",
+    "delta": "turbo_minus_v3",
+    "mean_delta": 0.0047,
+    "bootstrap_samples": 20000,
+    "bootstrap_seed": 20261118,
+    "confidence_interval_95": [-0.0633, 0.0717],
+    "probability_v3_has_lower_wer": 0.5507,
+    "conclusion": "inconclusive"
+  },
+  "decision": "Do not select an ASR default from this 20-clip comparison. Collect and approve a larger, diverse matched test set, then re-run both models."
+}

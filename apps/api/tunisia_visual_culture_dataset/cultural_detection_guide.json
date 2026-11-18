@@ -1,0 +1,561 @@
+{
+  "schema_version": "2.0",
+  "title": "Tunisia visual-culture detection and annotation guide",
+  "primary_rule": "Report pixels, not stereotypes. A cultural or geographic label requires direct visual evidence; otherwise return it as an uncertainty or metadata-only field.",
+  "annotation_workflow": [
+    "Describe the scene literally before assigning a concept.",
+    "List two or more independent positive cues for a high-confidence label, unless a readable sign or unmistakable landmark is present.",
+    "Check the concept's common confusions before finalizing.",
+    "Separate visible facts, source metadata, and audio hypotheses.",
+    "Use abstain_when_unclear instead of forcing a cultural label."
+  ],
+  "confidence_policy": {
+    "high": "A distinctive landmark, readable sign, or at least two strong visual cues with no material contradiction.",
+    "medium": "One strong cue or multiple weak cues; another plausible interpretation remains.",
+    "low": "The scene is compatible with the concept but does not establish it.",
+    "not_detected": "No adequate visual evidence is visible.",
+    "metadata_only": "The location or identity comes from a source caption, filename, EXIF or accompanying text, not from the pixels."
+  },
+  "concepts": {
+    "souk": {
+      "positive_cues": [
+        "several vendor stalls",
+        "goods displayed for sale",
+        "dense narrow commercial passage",
+        "price labels or shopfronts",
+        "hanging lamps, textiles, metalware or spices"
+      ],
+      "minimum_evidence": "At least two cues, or a readable sign explicitly identifying a souk.",
+      "possible_sounds": [
+        "market crowd",
+        "vendors",
+        "footsteps",
+        "metal shutters"
+      ],
+      "common_confusions": [
+        "a single souvenir shop",
+        "a museum display",
+        "a modern indoor mall",
+        "a residential alley with decorative goods"
+      ],
+      "do_not_infer": [
+        "specific city",
+        "specific language",
+        "music",
+        "that bargaining is happening",
+        "that the market is open from an empty passage"
+      ]
+    },
+    "souk_sign": {
+      "positive_cues": [
+        "readable word 'souk' in Arabic, Latin or another script",
+        "sign attached to a market entrance"
+      ],
+      "minimum_evidence": "One readable sign is sufficient.",
+      "possible_sounds": [
+        "unknown from signage alone"
+      ],
+      "common_confusions": [
+        "a restaurant, hotel or street named after a souk"
+      ],
+      "do_not_infer": [
+        "visible stalls",
+        "current market activity",
+        "specific merchandise"
+      ]
+    },
+    "mosque": {
+      "positive_cues": [
+        "minaret",
+        "prayer hall",
+        "mihrab",
+        "ablution area",
+        "Islamic religious inscriptions",
+        "mosque name on a sign"
+      ],
+      "minimum_evidence": "A minaret, readable mosque sign, or two architectural/religious cues.",
+      "possible_sounds": [
+        "quiet courtyard ambience",
+        "footsteps",
+        "distant adhan"
+      ],
+      "common_confusions": [
+        "a mausoleum or zawiya",
+        "a historic palace",
+        "a generic dome",
+        "a church tower at long distance"
+      ],
+      "do_not_infer": [
+        "adhan is currently audible",
+        "religious event",
+        "a person's religion",
+        "access rules",
+        "sect or school of practice"
+      ]
+    },
+    "zawiya_or_mausoleum": {
+      "positive_cues": [
+        "small domed shrine",
+        "tomb enclosure",
+        "religious façade without a clear prayer hall",
+        "saint-related sign or inscription"
+      ],
+      "minimum_evidence": "Two cues, or a readable sign.",
+      "possible_sounds": [
+        "quiet courtyard ambience",
+        "footsteps"
+      ],
+      "common_confusions": [
+        "mosque",
+        "private house",
+        "tourist monument"
+      ],
+      "do_not_infer": [
+        "the named saint",
+        "pilgrimage",
+        "religious ceremony"
+      ]
+    },
+    "medina_architecture": {
+      "positive_cues": [
+        "dense historic urban fabric",
+        "narrow pedestrian lanes",
+        "arched doorways",
+        "ornamental façades",
+        "traditional shopfronts",
+        "covered passage"
+      ],
+      "minimum_evidence": "Two cues; a single old doorway is insufficient.",
+      "possible_sounds": [
+        "footsteps",
+        "nearby commerce",
+        "street conversation"
+      ],
+      "common_confusions": [
+        "a restored tourist quarter",
+        "a village lane",
+        "a themed hotel complex"
+      ],
+      "do_not_infer": [
+        "specific medina",
+        "construction era",
+        "current religious or commercial use"
+      ]
+    },
+    "blue_and_white_architecture": {
+      "positive_cues": [
+        "whitewashed façade",
+        "bright blue doors, shutters or railings",
+        "Mediterranean decorative ironwork",
+        "blue-painted window frames"
+      ],
+      "minimum_evidence": "White-and-blue color treatment plus one structural/decorative cue.",
+      "possible_sounds": [
+        "pedestrian footsteps",
+        "wind",
+        "distant street ambience"
+      ],
+      "common_confusions": [
+        "other Mediterranean, Greek or North African towns",
+        "painted tourist façades"
+      ],
+      "do_not_infer": [
+        "Sidi Bou Said specifically",
+        "coastal proximity",
+        "tourist activity",
+        "building age"
+      ]
+    },
+    "traditional_tunisian_door": {
+      "positive_cues": [
+        "large wooden double door",
+        "decorative nail patterns",
+        "horseshoe or pointed arch surround",
+        "blue paint",
+        "brass knockers"
+      ],
+      "minimum_evidence": "Two cues; blue paint alone is insufficient.",
+      "possible_sounds": [
+        "door movement",
+        "street ambience"
+      ],
+      "common_confusions": [
+        "doors from Morocco, Algeria, Libya or southern Europe",
+        "new decorative reproductions"
+      ],
+      "do_not_infer": [
+        "specific household",
+        "religious affiliation",
+        "city"
+      ]
+    },
+    "Tunis_clock_tower": {
+      "positive_cues": [
+        "tall rectangular clock tower",
+        "gold-toned pointed cap",
+        "broad tree- or palm-lined boulevard",
+        "central Tunis urban streetscape"
+      ],
+      "minimum_evidence": "Clock tower form plus boulevard context, or an unmistakable full landmark view.",
+      "possible_sounds": [
+        "cars",
+        "buses",
+        "pedestrians",
+        "city ambience"
+      ],
+      "common_confusions": [
+        "other clock towers",
+        "generic civic towers",
+        "a religious minaret"
+      ],
+      "do_not_infer": [
+        "a demonstration",
+        "political event",
+        "exact date",
+        "that this is Avenue Habib Bourguiba without adequate landmark context"
+      ]
+    },
+    "Roman_amphitheatre": {
+      "positive_cues": [
+        "large oval or semicircular stone arena",
+        "repeated Roman arches",
+        "tiered ancient masonry",
+        "radial seating structure"
+      ],
+      "minimum_evidence": "Two structural cues, or a clear panoramic view of an arena.",
+      "possible_sounds": [
+        "wind",
+        "visitor footsteps",
+        "open-air ambience"
+      ],
+      "common_confusions": [
+        "fortress walls",
+        "aqueducts",
+        "modern stadium ruins"
+      ],
+      "do_not_infer": [
+        "El Jem specifically",
+        "UNESCO status",
+        "gladiatorial reenactment",
+        "Roman date"
+      ]
+    },
+    "salt_flat": {
+      "positive_cues": [
+        "flat reflective or cracked mineral surface",
+        "salt crust or polygonal patterns",
+        "very low horizon",
+        "sparse vegetation",
+        "shallow water over pale ground"
+      ],
+      "minimum_evidence": "Two landscape cues; a shoreline alone is insufficient.",
+      "possible_sounds": [
+        "wind",
+        "vehicle in the distance",
+        "near silence"
+      ],
+      "common_confusions": [
+        "beach",
+        "tidal mudflat",
+        "dry lakebed",
+        "flooded field"
+      ],
+      "do_not_infer": [
+        "it is the sea",
+        "desert temperature",
+        "specific salt lake",
+        "time of year"
+      ]
+    },
+    "ceramic_craft": {
+      "positive_cues": [
+        "artisan actively painting, shaping or glazing pottery",
+        "brush or glaze tools",
+        "workbench",
+        "decorated plates, bowls, tiles or tagines"
+      ],
+      "minimum_evidence": "Active craft process, or several pottery objects plus workshop context.",
+      "possible_sounds": [
+        "brush strokes",
+        "workshop activity",
+        "kiln equipment"
+      ],
+      "common_confusions": [
+        "factory-made souvenir stock",
+        "restaurant tableware",
+        "museum objects"
+      ],
+      "do_not_infer": [
+        "Nabeul specifically",
+        "the artisan's identity",
+        "handmade status for every object",
+        "traditional technique from decoration alone"
+      ]
+    },
+    "traditional_cafe": {
+      "positive_cues": [
+        "small tables facing a street",
+        "tea or coffee glasses",
+        "shisha equipment",
+        "people seated for socialising",
+        "ornate tiled or medina setting"
+      ],
+      "minimum_evidence": "Two social/serving cues plus a café setting.",
+      "possible_sounds": [
+        "conversation",
+        "cups and spoons",
+        "street ambience",
+        "coffee machine"
+      ],
+      "common_confusions": [
+        "restaurant terrace",
+        "private courtyard gathering",
+        "tourist venue"
+      ],
+      "do_not_infer": [
+        "specific drink",
+        "smoking",
+        "gender norms",
+        "local versus tourist clientele"
+      ]
+    },
+    "Tunisian_flag": {
+      "positive_cues": [
+        "red field",
+        "white circle",
+        "red crescent and five-pointed star"
+      ],
+      "minimum_evidence": "The circle, crescent and star should be visible; red-and-white alone is insufficient.",
+      "possible_sounds": [
+        "unknown from flag alone"
+      ],
+      "common_confusions": [
+        "Turkey flag",
+        "red decorative banners",
+        "partial or stylised symbols"
+      ],
+      "do_not_infer": [
+        "national event",
+        "political affiliation",
+        "nationality of a person nearby"
+      ]
+    },
+    "olive_grove": {
+      "positive_cues": [
+        "rows or clusters of low grey-green olive trees",
+        "dry Mediterranean soil",
+        "widely spaced orchard planting"
+      ],
+      "minimum_evidence": "Tree form plus orchard pattern, ideally with visible olives or source support.",
+      "possible_sounds": [
+        "wind through leaves",
+        "farm activity",
+        "insects"
+      ],
+      "common_confusions": [
+        "other Mediterranean orchards",
+        "wild scrubland"
+      ],
+      "do_not_infer": [
+        "olive harvest",
+        "specific region",
+        "ownership",
+        "organic farming"
+      ]
+    },
+    "airport_runway": {
+      "positive_cues": [
+        "wide marked paved strip",
+        "runway edge markings",
+        "airfield fencing",
+        "open approach area"
+      ],
+      "minimum_evidence": "Two airfield cues; a road alone is insufficient.",
+      "possible_sounds": [
+        "aircraft in the distance",
+        "wind",
+        "ground vehicles"
+      ],
+      "common_confusions": [
+        "highway",
+        "industrial yard",
+        "large parking area"
+      ],
+      "do_not_infer": [
+        "airport name",
+        "active flight",
+        "destination"
+      ]
+    },
+    "airport_control_tower": {
+      "positive_cues": [
+        "elevated glazed tower cabin",
+        "airfield apron or runway",
+        "terminal context",
+        "aircraft nearby"
+      ],
+      "minimum_evidence": "Tower cabin plus at least one airfield cue.",
+      "possible_sounds": [
+        "aircraft",
+        "ground vehicles",
+        "wind"
+      ],
+      "common_confusions": [
+        "observation tower",
+        "harbour control tower",
+        "office tower"
+      ],
+      "do_not_infer": [
+        "airport name",
+        "flight status",
+        "security conditions"
+      ]
+    },
+    "food_stall": {
+      "positive_cues": [
+        "food items arranged for sale",
+        "price labels or containers",
+        "market or shop context",
+        "sacks, trays or baskets of ingredients"
+      ],
+      "minimum_evidence": "Food display plus a sales or market cue.",
+      "possible_sounds": [
+        "vendors",
+        "market ambience",
+        "containers moving"
+      ],
+      "common_confusions": [
+        "private kitchen storage",
+        "restaurant pantry",
+        "museum display"
+      ],
+      "do_not_infer": [
+        "specific recipe",
+        "freshness",
+        "hygiene conditions",
+        "city"
+      ]
+    },
+    "oasis": {
+      "positive_cues": [
+        "dense palm grove",
+        "arid surrounding terrain",
+        "water-management or cultivated-grove context",
+        "oasis sign"
+      ],
+      "minimum_evidence": "Palm grove plus arid or water-context cue; palms alone are insufficient.",
+      "possible_sounds": [
+        "wind in palms",
+        "birds",
+        "irrigation water"
+      ],
+      "common_confusions": [
+        "urban palm garden",
+        "coastal resort planting",
+        "date plantation outside an oasis"
+      ],
+      "do_not_infer": [
+        "specific oasis",
+        "water availability",
+        "harvest season"
+      ]
+    }
+  },
+  "co_occurrence_rules": [
+    {
+      "if": "souk",
+      "may_also_consider": [
+        "medina_architecture",
+        "handcrafted_goods"
+      ],
+      "only_when_visible": true
+    },
+    {
+      "if": "mosque",
+      "may_also_consider": [
+        "medina_architecture"
+      ],
+      "only_when_visible": true
+    },
+    {
+      "if": "Tunis_clock_tower",
+      "may_also_consider": [
+        "urban_boulevard",
+        "traffic",
+        "palm_trees"
+      ],
+      "only_when_visible": true
+    },
+    {
+      "if": "ceramic_craft",
+      "may_also_consider": [
+        "hand_painted_pottery",
+        "workshop"
+      ],
+      "only_when_visible": true
+    },
+    {
+      "if": "salt_flat",
+      "may_also_consider": [
+        "arid_landscape",
+        "open_horizon"
+      ],
+      "only_when_visible": true
+    }
+  ],
+  "safety_and_fairness": {
+    "never_classify": [
+      "religion of a person",
+      "ethnicity",
+      "nationality of a person",
+      "political belief",
+      "income",
+      "citizenship status"
+    ],
+    "avoid": [
+      "treating North African architectural style as proof of Tunisia",
+      "using clothing to infer identity",
+      "inventing sounds or events from a still image"
+    ],
+    "abstain_when_unclear": true
+  },
+  "output_contract": {
+    "required_fields": [
+      "detected_concepts",
+      "visual_evidence",
+      "confidence",
+      "uncertainties",
+      "metadata_only"
+    ],
+    "field_rules": {
+      "detected_concepts": "Use only the controlled concept names above.",
+      "visual_evidence": "Quote concrete pixels: objects, structures, colors, readable text and spatial relations.",
+      "uncertainties": "State plausible alternatives or limits, including absent audio.",
+      "metadata_only": "Keep source-caption facts here unless they can be established visually."
+    },
+    "example": {
+      "detected_concepts": [
+        {
+          "name": "souk_sign",
+          "confidence": "high"
+        },
+        {
+          "name": "medina_architecture",
+          "confidence": "medium"
+        }
+      ],
+      "visual_evidence": [
+        "a sign visibly reads 'Souk Esserairia'",
+        "whitewashed historic façade and a narrow entry are visible"
+      ],
+      "uncertainties": [
+        "market stalls are not visible",
+        "audio cannot be inferred",
+        "the city cannot be verified from pixels alone"
+      ],
+      "metadata_only": {
+        "source_caption_location": "Medina of Tunis"
+      }
+    }
+  }
+}
