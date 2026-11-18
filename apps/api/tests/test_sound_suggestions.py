@@ -4,7 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from asaru.api.app import create_app
-from asaru.library.suggest import suggest_sounds
+from asaru.library.suggest import SoundSuggestion, SoundSuggestionsResult, suggest_sounds
 from asaru.modules.foley.library import load_library
 
 from .conftest import needs_ffmpeg, register
@@ -45,10 +45,17 @@ def test_real_mode_is_not_available_yet(app, settings, client, test_video):
     assert r.json()["detail"] == "Les suggestions de l'IA pour un moment du film ne sont pas encore disponibles."
 
 
-def test_suggest_sounds_raises_in_real_mode(settings):
+def test_suggest_sounds_in_real_mode_filters_unknown_ids(settings):
+    class LLM:
+        def complete_json(self, *args):
+            return SoundSuggestionsResult(suggestions=[
+                SoundSuggestion(sound_id="souk_ambiance", raison="Correspond à l'ambiance."),
+                SoundSuggestion(sound_id="invente", raison="À ignorer."),
+            ])
+
     settings.providers.asr = settings.providers.llm = "groq"
-    with pytest.raises(NotImplementedError):
-        suggest_sounds(settings, load_library(settings), 0, 2, [], "souk")
+    suggestions = suggest_sounds(settings, load_library(settings), 0, 2, [], "souk", llm=LLM())
+    assert [suggestion.sound_id for suggestion in suggestions] == ["souk_ambiance"]
 
 
 @needs_ffmpeg
