@@ -14,6 +14,7 @@ class Cue:
     start_ms: int
     end_ms: int
     text: str
+    vtt_settings: str = ""  # WebVTT cue settings (position); SRT ignores them
 
 
 def to_ms(t: float) -> int:
@@ -34,7 +35,8 @@ def render_srt(cues: list[Cue]) -> str:
 
 
 def render_vtt(cues: list[Cue]) -> str:
-    blocks = [f"{fmt_ts(c.start_ms, '.')} --> {fmt_ts(c.end_ms, '.')}\n{c.text}\n" for c in cues]
+    blocks = [f"{fmt_ts(c.start_ms, '.')} --> {fmt_ts(c.end_ms, '.')}"
+              f"{' ' + c.vtt_settings if c.vtt_settings else ''}\n{c.text}\n" for c in cues]
     return "WEBVTT\n\n" + "\n".join(blocks)
 
 
@@ -68,47 +70,42 @@ def _anchor_line(p: Point, lines: list[SubtitleLine]) -> SubtitleLine | None:
     return best
 
 
-def context_cues(
-    lines: list[SubtitleLine],
-    sens: list[Point],
-    video_duration: float,
-    cue_duration_s: float = 3.5,
-    min_gap_s: float = 1.0,
-) -> tuple[list[Cue], list[dict]]:
-    """French lines + after each line with an approved `sens` point an italic « ℹ note » cue.
+# Where a cultural note sits in WebVTT: small, top left, like in the editor. SRT has no portable way to place a cue.
+NOTE_VTT_SETTINGS = "line:0 position:2% align:start size:60%"
 
-    The cue starts when the line ends, lasts `cue_duration_s`, and is cut at the next line's
-    start (never overlaps). If less than `min_gap_s` is available, it is skipped and reported.
-    A `sens` point outside any line (e.g. linked to a sound) gets a cue at its own start.
-    """
+
+def note_cues(lines: list[SubtitleLine], sens: list[Point]) -> tuple[list[Cue], list[dict]]:
+    """One cue per spoken line that has accepted `sens` points: « ℹ note », **at the same time as the line** (its
+    start and end), as in the editor. A point outside any line (e.g. linked to a sound) keeps its own interval.
+    At most two notes on a line: the others are reported, not shown."""
     lines = sorted(lines, key=lambda x: x.start)
-    starts = [to_ms(ln.start) for ln in lines]
-    video_ms = to_ms(video_duration) if video_duration else None
-    anchors: dict[int, list[Point]] = {}
+    anchors: dict[tuple[int, int], list[Point]] = {}
     for p in sorted(sens, key=lambda x: x.start):
         ln = _anchor_line(p, lines)
-        anchor_ms = to_ms(ln.end) if ln else to_ms(p.start)
-        anchors.setdefault(anchor_ms, []).append(p)
-
-    cues = line_cues(lines)
+        span = (to_ms(ln.start), to_ms(ln.end)) if ln else (to_ms(p.start), to_ms(p.end))
+        anchors.setdefault(span, []).append(p)
+    cues: list[Cue] = []
     skipped: list[dict] = []
-    last_note_end = 0
-    for anchor_ms, pts in sorted(anchors.items()):
-        # a free-standing anchor may fall inside a line: then it waits for that line's end
-        inside = [c for c in cues if c.start_ms < anchor_ms < c.end_ms and "ℹ" not in c.text]
-        start = max([anchor_ms, last_note_end] + [c.end_ms for c in inside])
-        later = [s for s in starts if s >= start]
-        limits = [start + to_ms(cue_duration_s)] + later[:1] + ([video_ms] if video_ms else [])
-        end = min(limits)
-        notes = pts[:2]
+    for (start, end), pts in sorted(anchors.items()):
         for p in pts[2:]:
             skipped.append({"point_id": p.id, "raison": "plus de deux notes sur la même réplique"})
-        if end - start < to_ms(min_gap_s):
-            for p in notes:
-                skipped.append({"point_id": p.id, "raison": "note non affichée, espace insuffisant",
-                                "espace_s": round((end - start) / 1000, 3)})
-            continue
-        text = "\n".join(f"<i>ℹ {p.proposal['note_short']}</i>" for p in notes)
-        cues.append(Cue(start, end, text))
-        last_note_end = end
-    return sorted(cues, key=lambda c: (c.start_ms, c.end_ms)), skipped
+        text = "\n".join(f"<i>ℹ {p.proposal['note_short']}</i>" for p in pts[:2])
+        cues.append(Cue(start, end, text, NOTE_VTT_SETTINGS))
+    return cues, skipped
+
+
+def context_cues(lines: list[SubtitleLine], sens: list[Point]) -> tuple[list[Cue], list[dict]]:
+    """The « Français + contexte » track for SRT and the MP4: each line followed, **in the same cue**, by its note(s)
+    in italics. Overlapping cues are not portable in SRT / mov_text (several players show them one after the other),
+    so the note shares the cue of its line instead; the WebVTT file places it top left (see `note_cues`)."""
+    notes, skipped = note_cues(lines, sens)
+    dialogue = line_cues(lines)
+    by_span = {(c.start_ms, c.end_ms): c for c in dialogue}
+    merged = list(dialogue)
+    for n in notes:
+        line_cue = by_span.get((n.start_ms, n.end_ms))
+        if line_cue is not None:
+            line_cue.text += "\n" + n.text
+        else:
+            merged.append(Cue(n.start_ms, n.end_ms, n.text))
+    return sorted(merged, key=lambda c: (c.start_ms, c.end_ms)), skipped

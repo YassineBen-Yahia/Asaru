@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 import re
 import shutil
 import sqlite3
+import tempfile
 import uuid
+import zipfile
 from collections.abc import AsyncIterator
 from pathlib import Path
 from typing import Annotated
@@ -15,6 +18,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
 from fastapi.responses import FileResponse
 from fastapi.sse import EventSourceResponse, ServerSentEvent
+from starlette.background import BackgroundTask
 
 from asaru.accounts.store import Account
 from asaru.api.account_routes import accept_analysis_cost
@@ -29,6 +33,8 @@ from asaru.api.models import (
     ExportOut,
     ExportQuoteOut,
     LibrarySoundOut,
+    LicenceOut,
+    LicencesOut,
     PriceIn,
     ProjectOut,
     RegistreStatut,
@@ -40,6 +46,7 @@ from asaru.api.models import (
 from asaru.billing.errors import InsufficientCredits, PaidSoundLocked, QuoteChanged
 from asaru.billing.export import (
     ExportQuote,
+    buy_licence,
     charge_export,
     licences_for_project,
     placed_sounds,
@@ -194,12 +201,15 @@ def get_sound(sound_id: str, settings: SettingsDep, account: AccountDep) -> Libr
 
 
 @router.get("/library/{sound_id}/audio")
-def sound_audio(sound_id: str, settings: SettingsDep) -> FileResponse:
+def sound_audio(sound_id: str, settings: SettingsDep, repo: RepoDep, account: AccountDep,
+                projet: str | None = None) -> FileResponse:
     """What anyone can listen to, served with Range. A free sound is the recording itself, nothing to protect; a
-    paying one carries an audible tag (the clean file only goes to its creator and into an exported film)."""
+    paying one carries an audible tag (the clean file only goes to its creator and into an exported film).
+    With `projet` (the editor), a sound the project holds the licence of, or the account's own, plays clean."""
     rec = load_sound(sound_id, settings)
     try:
-        if rec.prix <= 0:
+        clean = rec.prix <= 0 or (projet is not None and _holds_licence(projet, rec, settings, repo, account))
+        if clean:
             path = sound_path(rec, settings)
             if not path.is_file():
                 raise FileNotFoundError(path)
@@ -210,8 +220,50 @@ def sound_audio(sound_id: str, settings: SettingsDep) -> FileResponse:
             status.HTTP_404_NOT_FOUND,
             "Fichier audio introuvable : l'enregistrement de ce son n'a pas encore été ajouté.",
         ) from None
-    # The tagged preview is always AAC in an m4a; a free sound keeps the type of its own file.
-    return FileResponse(path, media_type="audio/mp4" if rec.prix > 0 else None)
+    # The tagged preview is always AAC in an m4a; a clean file keeps the type of its own file.
+    return FileResponse(path, media_type=None if clean else "audio/mp4")
+
+
+def _holds_licence(project_id: str, rec: LibrarySound, settings: Settings, repo: ProjectRepository,
+                   account: Account) -> bool:
+    """Whether the account may hear `rec` clean in this project: its own sound, or the project holds the licence.
+    Someone else's project answers 404, like everywhere."""
+    load_project(project_id, repo, account)
+    if rec.owner_id is not None and rec.owner_id == account.id:
+        return True
+    with database_for(settings).connect() as con:
+        return rec.id in licences_for_project(con, project_id)
+
+
+@router.get("/projects/{project_id}/licences", response_model=LicencesOut)
+def project_licences(project_id: str, settings: SettingsDep, repo: RepoDep, account: AccountDep) -> LicencesOut:
+    load_project(project_id, repo, account)
+    with database_for(settings).connect() as con:
+        return LicencesOut(sons=sorted(licences_for_project(con, project_id)))
+
+
+@router.post("/projects/{project_id}/sons/{sound_id}/licence", response_model=LicenceOut)
+def buy_sound_licence(project_id: str, sound_id: str, settings: SettingsDep, repo: RepoDep,
+                      account: AccountDep) -> LicenceOut:
+    """Buys a sound's licence for this project from the editor, so it can be heard without the tag. The export
+    then finds it licensed and never charges it twice. 402 if the credits cannot pay it (the free sign-up
+    credits never buy a paying sound), 409 for a sound withdrawn since."""
+    project = load_project(project_id, repo, account)
+    rec = load_sound(sound_id, settings)
+    with database_for(settings).connect(immediate=True) as con:
+        held = licences_for_project(con, project_id).get(rec.id)
+        if held is None:
+            if rec.statut == "retire":
+                raise HTTPException(status.HTTP_409_CONFLICT,
+                                    "Ce son a été retiré de la bibliothèque : sa licence ne peut plus être achetée.")
+            if not sound_path(rec, settings).exists():
+                raise HTTPException(status.HTTP_404_NOT_FOUND,
+                                    "Fichier audio introuvable : l'enregistrement de ce son n'a pas encore été ajouté.")
+            before = sound_cost(con, project_id, account.id, rec, settings.billing).total
+            licence = buy_licence(con, project, account.id, rec, settings.billing, utcnow())
+            return LicenceOut(sound_id=rec.id, licence_id=licence.id, gratuite=licence.gratuite,
+                              deja_licencie=False, total=before)
+    return LicenceOut(sound_id=rec.id, licence_id=held.id, gratuite=held.gratuite, deja_licencie=True, total=0)
 
 
 @router.get("/library/{sound_id}/fichier")
@@ -655,6 +707,33 @@ def export_file(project_id: str, name: str, repo: RepoDep, account: AccountDep) 
     if name not in (_kit_files(repo, project_id) or []) or not (out_dir / name).is_file():
         raise HTTPException(status.HTTP_404_NOT_FOUND, f"Fichier introuvable : {name}")
     return FileResponse(out_dir / name, filename=name)
+
+
+@router.get("/projects/{project_id}/export/zip")
+def export_zip(project_id: str, repo: RepoDep, runner: RunnerDep, account: AccountDep) -> FileResponse:
+    """Every file of the current kit (the list of « Fichiers du kit ») in one zip. Built under the project lock, so a
+    re-export cannot swap the folder halfway; the temporary file is deleted once sent. The MP4s are stored as they
+    are (already compressed), the text files deflated."""
+    with runner.lock(project_id):
+        load_project(project_id, repo, account)
+        names = _kit_files(repo, project_id)
+        if names is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Ce projet n'a pas encore été exporté.")
+        out_dir = repo.paths(project_id).export
+        fd, tmp = tempfile.mkstemp(suffix=".zip", prefix="asaru-kit-")
+        os.close(fd)
+        try:
+            with zipfile.ZipFile(tmp, "w") as archive:
+                for name in names:
+                    path = out_dir / name
+                    if path.is_file():
+                        archive.write(path, arcname=name, compress_type=(
+                            zipfile.ZIP_STORED if name.endswith(".mp4") else zipfile.ZIP_DEFLATED))
+        except BaseException:
+            os.unlink(tmp)
+            raise
+    return FileResponse(tmp, media_type="application/zip", filename=f"{project_id}_kit.zip",
+                        background=BackgroundTask(os.unlink, tmp))
 
 
 @router.get("/projects/{project_id}/passport")

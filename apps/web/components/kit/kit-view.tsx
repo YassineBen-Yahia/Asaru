@@ -6,11 +6,13 @@ import {
   CaptionsIcon,
   DownloadIcon,
   EarIcon,
+  FileArchiveIcon,
   FileJsonIcon,
   FileTextIcon,
   FilmIcon,
   IdCardIcon,
   InfoIcon,
+  LayersIcon,
   LibraryBigIcon,
   PackageIcon,
   TriangleAlertIcon,
@@ -31,10 +33,28 @@ import { POINT_STATUS_LABELS, POINT_TYPE_LABELS, isAnalysing } from "@/lib/label
 import { useExport, usePassport, useProject } from "@/lib/queries"
 
 const FILES: { test: RegExp; label: string; icon: typeof FilmIcon }[] = [
-  { test: /_asaru\.mp4$/, label: "Le film avec ses pistes de sous-titres activables", icon: FilmIcon },
-  { test: /^fr\.(srt|vtt)$/, label: "Sous-titres français", icon: CaptionsIcon },
-  { test: /^sme\.(srt|vtt)$/, label: "Sous-titres SME, pour les spectateurs sourds et malentendants", icon: EarIcon },
-  { test: /^fr_contexte\.(srt|vtt)$/, label: "Sous-titres français avec les notes culturelles", icon: InfoIcon },
+  { test: /_asaru\.mp4$/, label: "Le film, image non modifiée, avec ses pistes de sous-titres activables", icon: FilmIcon },
+  {
+    test: /_asaru_incruste\.mp4$/,
+    label: "Copie de visionnage : sous-titres, SME et notes dessinés dans l'image (image ré-encodée), lisible partout",
+    icon: FilmIcon,
+  },
+  { test: /^fr\.(srt|vtt|ttml)$/, label: "Sous-titres français", icon: CaptionsIcon },
+  {
+    test: /^sme\.(srt|vtt|ttml)$/,
+    label: "Sous-titres + SME, pour les spectateurs sourds et malentendants",
+    icon: EarIcon,
+  },
+  {
+    test: /^fr_contexte\.(srt|vtt|ttml)$/,
+    label: "Sous-titres + notes culturelles (notes petites en haut à gauche en VTT et TTML)",
+    icon: InfoIcon,
+  },
+  {
+    test: /^sme_contexte\.(srt|vtt|ttml)$/,
+    label: "Sous-titres + SME + notes culturelles",
+    icon: LayersIcon,
+  },
   { test: /^notes\.json$/, label: "Notes culturelles signées", icon: FileJsonIcon },
   { test: /^passport\.json$/, label: "Passeport : qui a fait quoi, l'IA ou l'humain", icon: IdCardIcon },
   { test: /^passport\.html$/, label: "Passeport, version lisible", icon: FileTextIcon },
@@ -183,7 +203,15 @@ function KitFiles({ id, kit }: { id: string; kit: ExportOut }) {
         <h2 id="files-heading" className="text-sm font-semibold">
           Fichiers du kit
         </h2>
-        <span className="tabular text-xs text-muted-foreground">Exporté en {duration(kit.info.duree_s)}</span>
+        <div className="flex items-center gap-3">
+          <span className="tabular text-xs text-muted-foreground">Exporté en {duration(kit.info.duree_s)}</span>
+          <Button asChild variant="outline" size="sm">
+            <a href={urls.exportZip(id)} download aria-label="Télécharger tous les fichiers du kit en un seul zip">
+              <FileArchiveIcon data-icon="inline-start" />
+              Tout télécharger (.zip)
+            </a>
+          </Button>
+        </div>
       </div>
       <ItemGroup className="gap-0 rounded-lg border">
         {kit.files.map((f, i) => {

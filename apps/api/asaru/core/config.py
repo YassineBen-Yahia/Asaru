@@ -70,8 +70,6 @@ class LibraryCfg(BaseModel):
 
 
 class ExportCfg(BaseModel):
-    context_cue_duration_s: float = 3.5
-    context_cue_min_gap_s: float = 1.0
     foley_default_gain_db: float = -6.0
 
 

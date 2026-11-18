@@ -1,6 +1,8 @@
 """HTTP API, end to end, with fake providers and the analysis run inline (no thread)."""
 
+import io
 import json
+import zipfile
 from concurrent.futures import Executor, Future
 
 import pytest
@@ -244,6 +246,34 @@ def test_reexport_removes_files_of_the_previous_kit(client, test_video):
     second = {f["name"] for f in export(client, pid).json()["files"]}
     assert "sme.srt" not in second
     assert client.get(f"/api/projects/{pid}/export/files/sme.srt").status_code == 404
+
+
+@needs_ffmpeg
+def test_kit_zip_holds_every_file_of_the_kit(client, test_video):
+    pid = upload(client, test_video, modules=["foley"]).json()["project"]["id"]
+    assert client.get(f"/api/projects/{pid}/export/zip").status_code == 404  # never exported
+    for p in client.get(f"/api/projects/{pid}/points").json():
+        client.post(f"/api/projects/{pid}/points/{p['id']}/decision", json={"decision": "approuve"})
+    names = {f["name"] for f in export(client, pid).json()["files"]}
+    r = client.get(f"/api/projects/{pid}/export/zip")
+    assert r.status_code == 200 and r.headers["content-type"] == "application/zip"
+    assert f"{pid}_kit.zip" in r.headers["content-disposition"]
+    with zipfile.ZipFile(io.BytesIO(r.content)) as archive:
+        assert archive.testzip() is None
+        assert set(archive.namelist()) == names  # the very list of « Fichiers du kit »
+        assert "passport.json" in names and any(n.endswith("_asaru.mp4") for n in names)
+        sent = client.get(f"/api/projects/{pid}/export/files/notes.json").content
+        assert archive.read("notes.json") == sent
+
+
+@needs_ffmpeg
+def test_kit_zip_is_private(client, test_video):
+    pid = upload(client, test_video, modules=["foley"]).json()["project"]["id"]
+    export(client, pid)
+    stranger = TestClient(client.app)
+    assert stranger.get(f"/api/projects/{pid}/export/zip").status_code == 401
+    register(stranger, email="bilel@test.tn", pseudonyme="Bilel")
+    assert stranger.get(f"/api/projects/{pid}/export/zip").status_code == 404
 
 
 @needs_ffmpeg

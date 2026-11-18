@@ -19,6 +19,12 @@ def stream_md5(path: Path, selector: str) -> str:
     return out.stdout.strip()
 
 
+def frame_md5(path: Path, at: float) -> str:
+    out = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(at), "-i", str(path), "-frames:v", "1",
+                          "-f", "md5", "-"], capture_output=True, text=True, check=True)
+    return out.stdout.strip()
+
+
 def approve(settings, repo, pid):
     points = repo.load_points(pid)
     glossary = {g.id: g for g in load_glossary(settings.resolve(settings.paths.glossary))}
@@ -55,18 +61,32 @@ def test_full_pipeline_all_modules(settings, repo, test_video):
     info = export_project("e2e", settings, repo)
     out = paths.export
     mp4 = out / info["video"]
-    for f in ("fr.srt", "fr.vtt", "sme.srt", "fr_contexte.srt", "notes.json",
+    for f in ("fr.srt", "fr.vtt", "sme.srt", "sme.ttml", "fr_contexte.srt", "fr_contexte.ttml", "notes.json",
               "passport.json", "passport.html"):
         assert (out / f).exists(), f
 
     subs = subtitle_streams(mp4)
-    assert [s["title"] for s in subs] == ["Français", "SME", "Français + contexte"]
+    assert [s["title"] for s in subs] == ["Français", "SME", "Français + contexte", "Français + SME + contexte"]
+    # every track comes in the three formats, and the full one carries dialogue, SME and notes
+    for stem in ("fr", "sme", "fr_contexte", "sme_contexte"):
+        for ext in ("srt", "vtt", "ttml"):
+            assert (out / f"{stem}.{ext}").is_file(), f"{stem}.{ext}"
+    full = (out / "sme_contexte.srt").read_text(encoding="utf-8")
+    assert "ℹ" in full and "[" in full  # a cultural note and the SME of a sound
     assert all(s["codec"] == "mov_text" and s["language"] == "fre" for s in subs)
     # the video stream is copied bit for bit, never re-encoded
     assert stream_md5(mp4, "0:v") == stream_md5(paths.video, "0:v")
     # foley sounds were mixed -> audio differs from the original
     assert stream_md5(mp4, "0:a") != stream_md5(paths.video, "0:a")
     assert "mixé" in info["audio"]
+
+    # the viewing copy draws the subtitles into the picture (re-encoded: the stream-copied MP4 above stays the work)
+    burned = out / info["video_incrustee"]
+    assert burned.name.endswith("_asaru_incruste.mp4") and burned.name in info["fichiers"]
+    assert not subtitle_streams(burned)
+    assert stream_md5(burned, "0:a") == stream_md5(mp4, "0:a")  # the same mixed audio
+    assert frame_md5(burned, 1.0) != frame_md5(paths.video, 1.0)  # text on the picture where a line is spoken
+    assert not (out / "sme_incruste.srt").exists()
 
     passport = json.loads((out / "passport.json").read_text(encoding="utf-8"))
     assert passport["traitement"]["mode"].startswith("simulé")

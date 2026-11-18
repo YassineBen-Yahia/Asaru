@@ -136,21 +136,54 @@ def charge_export(con: sqlite3.Connection, project: Project, account_id: str, qu
         debit(con, account_id, quote.frais_export, "export", f"Frais d'export du projet {project.title}",
               project_id=project.id)
     for s in quote.sons:
-        if s.deja_licencie:
-            continue
-        licence_id = licences[s.sound_id].id
-        row = con.execute("SELECT owner_id FROM sounds WHERE id = ?", (s.sound_id,)).fetchone()
-        creator_id = row[0] if row else None
-        con.execute(
-            "INSERT INTO licences (id, project_id, sound_id, buyer_id, creator_id, prix_createur, commission, total, "
-            "created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            (licence_id, project.id, s.sound_id, account_id, creator_id, s.createur, s.commission, s.total, now),
-        )
-        if s.total > 0:
-            debit(con, account_id, s.total, "licence", f"Licence du son {s.titre} (projet {project.title})",
-                  project_id=project.id, sound_id=s.sound_id, licence_id=licence_id)
-        if s.createur > 0 and creator_id is not None and creator_id != account_id:
-            # The sale never names the buyer's project: no project_id, a neutral label.
-            add_entry(con, account_id=creator_id, wallet="gains", amount=s.createur, kind="vente",
-                      label=f"Vente du son {s.titre}", sound_id=s.sound_id, licence_id=licence_id,
-                      available_at=available_at)
+        if not s.deja_licencie:
+            _issue_licence(con, project, account_id, s, licences[s.sound_id].id, now, available_at)
+
+
+def _issue_licence(con: sqlite3.Connection, project: Project, account_id: str, s: QuoteSound, licence_id: str,
+                   now: str, available_at: str) -> None:
+    """One sound's licence in the project, in the caller's transaction: the `licences` row (free ones too), the
+    `licence` debit and the creator's `vente` gain. Shared by the export and by the purchase in the editor."""
+    row = con.execute("SELECT owner_id FROM sounds WHERE id = ?", (s.sound_id,)).fetchone()
+    creator_id = row[0] if row else None
+    con.execute(
+        "INSERT INTO licences (id, project_id, sound_id, buyer_id, creator_id, prix_createur, commission, total, "
+        "created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (licence_id, project.id, s.sound_id, account_id, creator_id, s.createur, s.commission, s.total, now),
+    )
+    if s.total > 0:
+        debit(con, account_id, s.total, "licence", f"Licence du son {s.titre} (projet {project.title})",
+              project_id=project.id, sound_id=s.sound_id, licence_id=licence_id)
+    if s.createur > 0 and creator_id is not None and creator_id != account_id:
+        # The sale never names the buyer's project: no project_id, a neutral label.
+        add_entry(con, account_id=creator_id, wallet="gains", amount=s.createur, kind="vente",
+                  label=f"Vente du son {s.titre}", sound_id=s.sound_id, licence_id=licence_id,
+                  available_at=available_at)
+
+
+def buy_licence(con: sqlite3.Connection, project: Project, account_id: str, rec: LibrarySound, cfg: BillingCfg,
+                now: str) -> IssuedLicence:
+    """Buys a sound's licence for the project from the editor, to listen to it without the tag. In the caller's
+    BEGIN IMMEDIATE transaction. Idempotent: an already issued licence is returned and nothing is charged. The
+    export then finds the sound licensed and charges it no more. Same rules as the export: the free sign-up
+    credits never pay a paying sound (PaidSoundLocked), a short balance is InsufficientCredits."""
+    if not con.in_transaction:
+        raise RuntimeError("buy_licence doit être appelé dans db.connect(immediate=True)")
+    existing = licences_for_project(con, project.id).get(rec.id)
+    if existing is not None:
+        return existing
+    mine = rec.owner_id is not None and rec.owner_id == account_id
+    price = FREE if mine or rec.owner_id is None else sound_price(rec, cfg)
+    s = QuoteSound(sound_id=rec.id, titre=rec.titre, auteur=rec.auteur, **price.model_dump(),
+                   deja_licencie=False, est_a_moi=mine, retire=rec.statut == "retire")
+    if s.total > 0:
+        solde = balance(con, account_id)
+        if solde < s.total:
+            raise InsufficientCredits(s.total - solde)
+        if s.total > sound_budget(con, account_id):
+            raise PaidSoundLocked
+    licence = IssuedLicence(new_licence_id(), s.total == 0)
+    available_at = (datetime.fromisoformat(now) + timedelta(days=cfg.gains.retention_jours)).isoformat(
+        timespec="seconds")
+    _issue_licence(con, project, account_id, s, licence.id, now, available_at)
+    return licence

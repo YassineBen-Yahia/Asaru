@@ -70,7 +70,7 @@ Les modules sélectionnables sont `subtitles`, `culture` et `foley`. `prepare`, 
 | SME | logique **réelle** (SME obligatoire de chaque son, ajouté à l'export, décochable) ; les sons placés viennent du bruitage simulé |
 | Validation et points liés | **réel** |
 | Export : mixage, SRT/VTT, MP4 avec sous-titres activables, passeport | **réel** |
-| Fichiers audio de la bibliothèque | **à fournir** pour les 3 sons de l'équipe : entrées en attente, voir `apps/api/data/library/sounds/README.md` |
+| Fichiers audio de la bibliothèque | **réels** : 3 enregistrements de l'équipe (marchés, rue, adhan), auteur et licence à compléter, voir `apps/api/data/library/sounds/README.md` |
 | Publication de sons par leurs créateurs (fiche, SME, garanties, consentement, note proposée, retraits, prix, écoute) | **réel** ; sans modération |
 | Comptes (e-mail, mot de passe, session par cookie), propriété des projets et des sons | **réel** ; ni vérification d'e-mail, ni mot de passe oublié |
 | Crédits : solde, grand livre, coût de l'analyse (débit, remboursement si elle échoue), frais d'export, prix des sons avec commission, licences par projet, gains des créateurs | **réel** ; **tous les montants sont provisoires** (`config/settings.yaml`, section `billing`) |
@@ -137,7 +137,8 @@ La documentation interactive est servie sur http://localhost:8000/docs.
 | `GET` | `/api/billing/devis-analyse` | coût d'une analyse avant l'envoi du clip |
 | `GET`, `POST` | `/api/library` | lister les sons (retirés compris, avec présence du fichier audio) ; publier (multipart : `audio`, fiche, `prix`, `tags` et `garanties` répétés, `note` en JSON) |
 | `POST` | `/api/library/note-suggestion` | proposer une note culturelle pour un son en cours de publication (rien n'est enregistré) |
-| `GET` | `/api/library/{id}`, `/api/library/{id}/audio` | fiche d'un son ; aperçu **avec marque sonore** (lecture avec `Range`) |
+| `GET` | `/api/library/{id}`, `/api/library/{id}/audio` | fiche d'un son ; aperçu **avec marque sonore** toutes les 2 s (lecture avec `Range`) ; avec `?projet=<id>`, le son propre si le projet en détient la licence |
+| `GET`, `POST` | `/api/projects/{id}/licences`, `/api/projects/{id}/sons/{sound_id}/licence` | sons dont le projet détient la licence ; acheter la licence d'un son depuis l'éditeur (l'export ne la refacture pas) |
 | `GET`, `PUT` | `/api/library/{id}/fichier`, `/api/library/{id}/prix` | fichier propre, **réservé au créateur** ; modifier le prix (créateur) |
 | `POST` | `/api/library/{id}/retirer`, `/api/library/{id}/retirer-consentement` | retirer le son ; retirer le consentement à l'entraînement (définitifs, créateur) |
 | `GET`, `POST` | `/api/projects` | lister les projets du compte ; créer (multipart : `video`, `modules`, `rights_declared`, `title`, `cout_accepte`) et lancer l'analyse, débitée |
@@ -150,7 +151,7 @@ La documentation interactive est servie sur http://localhost:8000/docs.
 | `POST` | `/api/projects/{id}/approve-all` | tout accepter (preuve technique, signalé dans le passeport) |
 | `GET` | `/api/projects/{id}/export/devis` | récapitulatif avant export : frais, sons à licencier, total, solde |
 | `GET`, `POST` | `/api/projects/{id}/export` | lire ; produire le kit et payer (`total_accepte`, 409 si un prix a changé, 402 si le solde ne suffit pas) |
-| `GET` | `/api/projects/{id}/export/files/{nom}`, `/passport` | télécharger un fichier du kit ; passeport |
+| `GET` | `/api/projects/{id}/export/files/{nom}`, `/export/zip`, `/passport` | télécharger un fichier du kit ; **tous les fichiers du kit en un zip** ; passeport |
 | `GET` | `/api/registre?q=&page=`, `/api/registre/{id}` | **public (sans session)** : chercher dans le registre des passeports ; lire une entrée (404 si inconnue ou sous embargo) |
 
 L'export accepte aussi `publication_differee` (date, premier export seulement, 3 ans au plus) : la date de publication de l'entrée du registre.
@@ -159,8 +160,9 @@ Toutes les routes, sauf `/api/system`, les trois routes d'authentification et `/
 
 Le kit est écrit dans `apps/api/storage/projects/<id>/export/` :
 
-- `<id>_asaru.mp4` : pistes « Français », « SME » (seulement si un son est placé), « Français + contexte », langue `fre`
-- `fr.srt`, `fr.vtt`, `sme.srt` (dialogue + SME des sons placés), `fr_contexte.srt`
+- `<id>_asaru.mp4` : image non modifiée (flux copié), pistes « Français », « SME » (seulement si un son est placé), « Français + contexte », langue `fre` ; beaucoup de lecteurs (navigateurs, lecteur de Windows) n'affichent pas ces pistes
+- `<id>_asaru_incruste.mp4` : copie de visionnage, sous-titres, SME et notes dessinés dans l'image (image ré-encodée, son copié), lisible dans tous les lecteurs
+- Quatre jeux de sous-titres, **chacun en `.srt`, `.vtt` et `.ttml`** (IMSC1.1, non validé contre un processeur de référence) : `fr` (sous-titres), `sme` (sous-titres + SME des sons placés ; absent sans son placé), `fr_contexte` (sous-titres + notes culturelles ; chaque note dans le sous-titre de sa réplique en SRT, en cue à part petite en haut à gauche en VTT et TTML), `sme_contexte` (sous-titres + SME + notes ; seulement avec un son placé et une note acceptée). Le MP4 porte une piste douce par jeu.
 - `notes.json`, `passport.json`, `passport.html`
 
 ## Exemple de sortie

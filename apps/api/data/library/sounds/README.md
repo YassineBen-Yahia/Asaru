@@ -1,17 +1,20 @@
 # Sons de la bibliothèque
 
-Fichiers attendus (voir `../records.yaml`) :
+Fichiers de l'équipe (voir `../records.yaml`), tous des enregistrements réels :
 
-| Fichier | Contenu | État |
-|---|---|---|
-| `souk_ambiance.wav` | ambiance de souk | **à ajouter** |
-| `pas_pierre.wav` | pas sur la pierre | **à ajouter** |
-| `youyous.wav` | youyous | **à ajouter** |
+| Fichier | Contenu |
+|---|---|
+| `ambiance_marches.mp3` | ambiance des marchés |
+| `street_tone.mp3` | ambiance de rue |
+| `adhan_tunis.mp3` | adhan (appel à la prière) à Tunis |
+
+Auteur, licence et lieu sont à compléter dans `records.yaml` quand on les connaît : rien n'est inventé.
 
 Règles : enregistrements réels uniquement, licence CC0 ou enregistrement de l'équipe
 avec accord écrit. Jamais de son synthétique présenté comme réel.
-Récupération automatique : `python scripts/fetch_freesound.py` (nécessite `FREESOUND_API_KEY`).
+Récupération automatique d'autres sons : `python scripts/fetch_freesound.py` (nécessite `FREESOUND_API_KEY`).
 
-Ces trois sons sont ceux de l'équipe : `records.yaml` est importé dans la base SQLite au démarrage de
-l'API. Les sons publiés par leurs créateurs depuis l'application ne passent pas par ce dossier : ils sont
-rangés dans `apps/api/storage/library/<id>/` (non versionné).
+`records.yaml` est importé dans la base SQLite au démarrage de l'API ; un son de l'équipe qui n'y figure plus
+est retiré (jamais supprimé : les projets qui l'ont placé continuent d'exporter). Les sons publiés par leurs
+créateurs depuis l'application ne passent pas par ce dossier : ils sont rangés dans
+`apps/api/storage/library/<id>/` (non versionné).

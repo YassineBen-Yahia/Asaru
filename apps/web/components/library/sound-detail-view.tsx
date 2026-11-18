@@ -251,7 +251,7 @@ function OwnerTools({ sound }: { sound: LibrarySound }) {
       </div>
       <p className="text-xs text-muted-foreground">
         {sound.prix > 0
-          ? "Les autres comptes n'écoutent qu'un aperçu avec marque sonore ; le fichier propre n'est livré à un film qu'à l'export, une fois la licence payée."
+          ? "Les autres comptes n'écoutent qu'un aperçu avec marque sonore ; le fichier propre n'est livré qu'au projet dont la licence est payée (depuis l'éditeur ou à l'export)."
           : "Ce son est gratuit : les autres comptes l'écoutent tel quel."}
       </p>
       <PriceDialog sound={sound} open={editing} onOpenChange={setEditing} />

@@ -148,6 +148,20 @@ class SmeIn(BaseModel):
     active: bool
 
 
+class LicencesOut(BaseModel):
+    """The sounds whose licence the project holds: they play without the tag in the editor."""
+
+    sons: list[str]
+
+
+class LicenceOut(BaseModel):
+    sound_id: str
+    licence_id: str
+    gratuite: bool
+    deja_licencie: bool  # the project already held it: nothing was charged
+    total: int  # what this purchase cost (0 if free or already held)
+
+
 class DecisionOut(BaseModel):
     point: Point
     created: list[Point]  # cultural notes that came with a sound just placed

@@ -15,11 +15,11 @@ from asaru.core.config import Settings
 from asaru.core.schemas import LibrarySound
 from asaru.modules.foley.library import sound_path
 
-# Only paying sounds are tagged (free ones are served as they are). A soft 800 Hz blip, 0.15 s every 1.2 s: low
+# Only paying sounds are tagged (free ones are served as they are). A soft 800 Hz blip, 0.15 s every 2 s: low
 # enough not to hurt or hide the sound, frequent enough that no stretch of it can be cut out and used clean.
 # Bump VERSION when the tag changes: it is part of the cached file name, so old previews are regenerated.
-VERSION = 2
-_BEEP = r"aevalsrc=0.12*sin(2*PI*800*t)*lt(mod(t\,1.2)\,0.15):s=44100"
+VERSION = 3
+_BEEP = r"aevalsrc=0.12*sin(2*PI*800*t)*lt(mod(t\,2)\,0.15):s=44100"
 _FILTER = f"{_BEEP}[tag];[0:a]aresample=44100[src];[src][tag]amix=inputs=2:duration=first:normalize=0"
 
 

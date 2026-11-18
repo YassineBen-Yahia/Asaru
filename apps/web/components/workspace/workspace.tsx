@@ -224,6 +224,7 @@ export function Workspace({ data }: { data: ProjectOut }) {
 
         <aside className="order-2 flex min-h-[24rem] flex-col border-l lg:order-3 lg:min-h-0" aria-label="Détail du point">
           <PointInspector
+            projectId={project.id}
             point={selected}
             points={points}
             library={library}

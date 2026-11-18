@@ -110,7 +110,7 @@ export function LibraryView() {
               SME. Asaru les propose quand un son manque dans un film. Vous les
               écoutez ici gratuitement, autant de fois que vous voulez. Les
               sons payants ont un aperçu avec une marque sonore : leur fichier
-              propre est livré à l&apos;export, une fois la licence payée.
+              propre n&apos;est livré qu&apos;au projet dont la licence est payée.
             </p>
           </div>
 

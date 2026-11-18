@@ -1,47 +1,45 @@
 # Bibliothèque de sons ASARU : enregistrements RÉELS uniquement (CC0 Freesound ou enregistrements
 # de l'équipe). Aucun son synthétique ne doit être présenté comme réel.
 #
-# ÉTAT : entrées EN ATTENTE DE FICHIER. Les trois fichiers ci-dessous ne sont pas encore présents
-# dans data/library/sounds/. Deux options :
-#   1. FREESOUND_API_KEY dans .env puis : python scripts/fetch_freesound.py
-#   2. déposer vos propres enregistrements (WAV) sous ces noms et compléter auteur / licence / lieu.
-# Tant que le fichier manque, l'export ignore le son et le signale dans le passeport.
+# Trois enregistrements réels fournis par l'équipe. Auteur, licence et lieu restent à compléter : ils ne sont
+# pas connus avec certitude, et ne sont donc pas inventés. Les voix identifiables n'ont pas été vérifiées à
+# l'écoute (null = « non vérifié », affiché comme tel).
 
-- id: souk_ambiance
-  fichier: souk_ambiance.wav
-  titre: "[EN ATTENTE] Ambiance de souk"
-  tags: [souk, ambiance, foule, marche, medina]
+- id: ambiance_marches
+  fichier: ambiance_marches.mp3
+  titre: "Ambiance des marchés"
+  tags: [souk, ambiance, foule, marche, marches, marché, medina]
   lieu: null
   auteur: null
   licence: null
   nature: reel
-  voix_identifiables: null   # à vérifier à l'écoute
-  sme_fr: "[Brouhaha du souk]"
+  voix_identifiables: null
+  sme_fr: "[Brouhaha du marché]"
   glossary_ref: null
   source_url: null
 
-- id: pas_pierre
-  fichier: pas_pierre.wav
-  titre: "[EN ATTENTE] Pas sur les pavés"
-  tags: [pas, pierre, marche, pavés, ruelle]
+- id: street_tone
+  fichier: street_tone.mp3
+  titre: "Ambiance de rue"
+  tags: [rue, ville, ambiance, passants, marche, ruelle]
   lieu: null
   auteur: null
   licence: null
   nature: reel
-  voix_identifiables: false
-  sme_fr: "[Pas sur les pavés]"
+  voix_identifiables: null
+  sme_fr: "[Bruit de la rue]"
   glossary_ref: null
   source_url: null
 
-- id: youyous
-  fichier: youyous.wav
-  titre: "[EN ATTENTE] Youyous"
-  tags: [youyous, zgharit, fete, mariage, femmes]
-  lieu: null
+- id: adhan_tunis
+  fichier: adhan_tunis.mp3
+  titre: "Adhan à Tunis"
+  tags: [adhan, appel, priere, prière, mosquee, mosquée, muezzin, tunis]
+  lieu: Tunis, Tunisie
   auteur: null
   licence: null
   nature: reel
-  voix_identifiables: null   # à vérifier : des voix peuvent être reconnaissables
-  sme_fr: "[Youyous au loin]"
-  glossary_ref: zgharit
+  voix_identifiables: null
+  sme_fr: "[Appel à la prière au loin]"
+  glossary_ref: adhan
   source_url: null

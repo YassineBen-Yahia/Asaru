@@ -372,3 +372,83 @@ def test_export_quote_of_another_account_is_404(client, other, wav, test_video):
     pid, _ = priced_setup(client, other, wav, test_video)
     r = other.get(f"/api/projects/{pid}/export/devis")
     assert r.status_code == 404 and r.json()["detail"].startswith("Projet introuvable")
+
+
+# --- buying a licence from the editor: the sound plays without the tag -------------------------------------
+
+
+def licence_url(pid, sid):
+    return f"/api/projects/{pid}/sons/{sid}/licence"
+
+
+def test_licence_bought_in_the_editor_unlocks_the_clean_audio(client, other, settings, wav, test_video):
+    pid, sid = priced_setup(client, other, wav, test_video)
+    assert client.get(f"/api/projects/{pid}/licences").json() == {"sons": []}
+    tagged = client.get(f"/api/library/{sid}/audio", params={"projet": pid})
+    assert tagged.content != wav.read_bytes()  # not bought yet: still the tagged preview
+
+    r = client.post(licence_url(pid, sid))
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["sound_id"] == sid and body["licence_id"].startswith("LIC-") and body["total"] == 22
+    assert body["deja_licencie"] is False and body["gratuite"] is False
+    assert credits(client) == 48 - 22
+    assert client.get(f"/api/projects/{pid}/licences").json() == {"sons": [sid]}
+
+    clean = client.get(f"/api/library/{sid}/audio", params={"projet": pid})
+    assert clean.status_code == 200 and clean.content == wav.read_bytes()
+    # Outside the project (the library page) the sound is still previewed with the tag.
+    assert client.get(f"/api/library/{sid}/audio").content != wav.read_bytes()
+    # The creator was paid, with the same neutral sale row as an export.
+    assert other.get("/api/compte/gains").json()["en_attente"] == 20
+
+
+def test_buying_twice_charges_once_and_the_export_does_not_charge_it_again(client, other, settings, wav, test_video):
+    pid, sid = priced_setup(client, other, wav, test_video)
+    first = client.post(licence_url(pid, sid)).json()
+    again = client.post(licence_url(pid, sid))
+    assert again.status_code == 200
+    assert again.json()["licence_id"] == first["licence_id"] and again.json()["deja_licencie"] is True
+    assert again.json()["total"] == 0
+    assert credits(client) == 48 - 22
+
+    q = quote(client, pid)
+    assert q["sons"][0]["deja_licencie"] is True and q["total"] == 5  # fees only
+    assert export(client, pid).status_code == 200
+    assert credits(client) == 48 - 22 - 5
+    assert len(rows(settings, "SELECT id FROM licences WHERE project_id = ?", pid)) == 1
+    passport = client.get(f"/api/projects/{pid}/passport").json()
+    assert passport["sons"][0]["licence"]["id"] == first["licence_id"]
+    assert other.get("/api/compte/gains").json()["en_attente"] == 20  # paid once
+
+
+def test_after_an_export_the_editor_plays_the_sound_clean(client, other, wav, test_video):
+    pid, sid = priced_setup(client, other, wav, test_video)
+    assert client.get(f"/api/library/{sid}/audio", params={"projet": pid}).content != wav.read_bytes()
+    assert export(client, pid).status_code == 200
+    assert client.get(f"/api/projects/{pid}/licences").json() == {"sons": [sid]}
+    assert client.get(f"/api/library/{sid}/audio", params={"projet": pid}).content == wav.read_bytes()
+
+
+def test_licence_purchase_refused_without_credits_and_for_free_credits(client, other, settings, wav, test_video):
+    pid, sid = priced_setup(client, other, wav, test_video)
+    with database_for(settings).connect(immediate=True) as con:
+        debit(con, account_id(client), credits(client) - 5, "export", "vidage")
+    r = client.post(licence_url(pid, sid))
+    assert r.status_code == 402
+    assert rows(settings, "SELECT id FROM licences") == []
+    assert client.get(f"/api/library/{sid}/audio", params={"projet": pid}).content != wav.read_bytes()
+
+
+def test_licence_of_someone_elses_project_is_a_404(client, other, wav, test_video):
+    pid, sid = priced_setup(client, other, wav, test_video)
+    assert other.post(licence_url(pid, sid)).status_code == 404
+    assert other.get(f"/api/projects/{pid}/licences").status_code == 404
+    assert other.get(f"/api/library/{sid}/audio", params={"projet": pid}).status_code == 404
+
+
+def test_withdrawn_sound_licence_cannot_be_bought_but_a_held_one_stays(client, other, wav, test_video):
+    pid, sid = priced_setup(client, other, wav, test_video)
+    assert other.post(f"/api/library/{sid}/retirer").status_code == 200
+    assert client.post(licence_url(pid, sid)).status_code == 409
+    assert credits(client) == 48

@@ -1,4 +1,4 @@
-import random
+from xml.etree import ElementTree as ET
 
 from asaru.core.config import SubtitlesCfg, load_settings
 from asaru.core.schemas import Point, PointType, Status, SubtitleLine
@@ -6,11 +6,14 @@ from asaru.export.subtitles import (
     Cue,
     context_cues,
     fmt_ts,
+    line_cues,
+    note_cues,
     render_srt,
     render_vtt,
     sme_cues,
     to_ms,
 )
+from asaru.export.ttml import PROFILE, render_ttml
 from asaru.modules.culture.glossary import find_in_text, load_glossary
 from asaru.modules.translation.module import LLMLine, normalize_lines
 
@@ -42,54 +45,38 @@ def test_srt_and_vtt_format():
     assert "-->" in vtt and "," not in vtt.split("\n")[2]
 
 
-def test_context_cue_follows_line_and_is_cut_before_next_line():
-    lines = [line(1, 0.0, 2.0), line(2, 4.0, 6.0)]
-    cues, skipped = context_cues(lines, [sens("pp_001", 0.0, 2.0)], 20.0, 3.5, 1.0)
-    ctx = [c for c in cues if "ℹ" in c.text]
-    assert len(ctx) == 1 and skipped == []
-    assert ctx[0].start_ms == 2000 and ctx[0].end_ms == 4000  # cut at next line
-    assert ctx[0].text == "<i>ℹ Une note courte.</i>"
+def test_note_is_simultaneous_with_its_line_in_the_srt_cue():
+    lines = [line(1, 0.0, 6.0), line(2, 6.0, 8.0)]
+    cues, skipped = context_cues(lines, [sens("pp_001", 0.0, 6.0)])
+    assert skipped == [] and [(c.start_ms, c.end_ms) for c in cues] == [(0, 6000), (6000, 8000)]
+    assert cues[0].text == "Bonjour\n<i>ℹ Une note courte.</i>"  # same cue: no player shows it later
+    assert cues[1].text == "Bonjour"
 
 
-def test_context_cue_full_length_when_room():
-    cues, _ = context_cues([line(1, 0.0, 2.0)], [sens("pp_001", 0.5, 1.5)], 20.0, 3.5, 1.0)
-    ctx = [c for c in cues if "ℹ" in c.text][0]
-    assert (ctx.start_ms, ctx.end_ms) == (2000, 5500)
+def test_note_takes_the_interval_of_its_line_not_of_the_point():
+    cues, _ = context_cues([line(1, 2.0, 5.0)], [sens("pp_001", 3.0, 3.5)])
+    assert [(c.start_ms, c.end_ms) for c in cues] == [(2000, 5000)]
 
 
-def test_context_cue_skipped_when_gap_too_small():
-    lines = [line(1, 0.0, 2.0), line(2, 2.5, 4.0)]
-    cues, skipped = context_cues(lines, [sens("pp_001", 0.0, 2.0)], 20.0, 3.5, 1.0)
-    assert not [c for c in cues if "ℹ" in c.text]
-    assert skipped[0]["point_id"] == "pp_001"
-    assert "espace insuffisant" in skipped[0]["raison"]
+def test_vtt_note_is_its_own_cue_at_the_top_left_with_the_same_times():
+    notes, _ = note_cues([line(1, 0.0, 6.0)], [sens("pp_001", 0.0, 6.0)])
+    assert [(c.start_ms, c.end_ms) for c in notes] == [(0, 6000)]
+    vtt = render_vtt(line_cues([line(1, 0.0, 6.0)]) + notes)
+    assert "00:00:00.000 --> 00:00:06.000 line:0 position:2% align:start size:60%\n<i>ℹ Une note courte.</i>" in vtt
+    assert "00:00:00.000 --> 00:00:06.000\nBonjour" in vtt  # the dialogue cue carries no settings
 
 
-def test_context_cue_clamped_to_video_end():
-    cues, _ = context_cues([line(1, 0.0, 2.0)], [sens("pp_001", 0, 2)], 4.0, 3.5, 1.0)
-    assert [c for c in cues if "ℹ" in c.text][0].end_ms == 4000
+def test_sound_note_outside_any_line_keeps_its_own_interval():
+    cues, _ = context_cues([line(1, 0.0, 2.0)], [sens("pp_001", 10.0, 12.0)])
+    assert [(c.start_ms, c.end_ms, c.text) for c in cues] == [(0, 2000, "Bonjour"),
+                                                              (10000, 12000, "<i>ℹ Une note courte.</i>")]
 
 
-def test_context_cues_never_overlap_dialogue_random():
-    rng = random.Random(42)
-    for _ in range(200):
-        t, lines = 0.0, []
-        for i in range(rng.randint(1, 8)):
-            t += rng.uniform(0, 3)
-            d = rng.uniform(1, 6)
-            lines.append(line(i + 1, round(t, 3), round(t + d, 3)))
-            t += d
-        pts = [sens(f"pp_{k:03d}", s := rng.uniform(0, t), s + rng.uniform(0.2, 2))
-               for k in range(rng.randint(1, 6))]
-        cues, _ = context_cues(lines, pts, t + 2, 3.5, 1.0)
-        dialog = [c for c in cues if "ℹ" not in c.text]
-        notes = [c for c in cues if "ℹ" in c.text]
-        for n in notes:
-            assert n.end_ms - n.start_ms >= 1000
-            for d in dialog:
-                assert n.end_ms <= d.start_ms or n.start_ms >= d.end_ms, (n, d)
-        for a, b in zip(notes, notes[1:]):
-            assert a.end_ms <= b.start_ms
+def test_at_most_two_notes_per_line_the_rest_is_reported():
+    pts = [sens(f"pp_{k}", 0.0, 2.0, note=f"Note {k}") for k in range(3)]
+    cues, skipped = context_cues([line(1, 0.0, 2.0)], pts)
+    assert cues[0].text.count("ℹ") == 2
+    assert [s["point_id"] for s in skipped] == ["pp_2"]
 
 
 def test_sme_track_merges_dialogue_and_sounds():
@@ -130,3 +117,43 @@ def test_glossary_match_prefers_longest_expression():
     assert ids == ["yaatik_essaha"]  # « صحة » not double-counted as saha
     ids = [m.entry.id for m in find_in_text("Inchallah on mange une brik", entries, 88)]
     assert set(ids) == {"inchallah", "brik"}
+
+
+TT = "{http://www.w3.org/ns/ttml}"
+TTS = "{http://www.w3.org/ns/ttml#styling}"
+TTP = "{http://www.w3.org/ns/ttml#parameter}"
+XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
+
+
+def test_ttml_is_well_formed_imsc_with_a_small_top_left_notes_region():
+    lines = [line(1, 0.0, 6.0, fr="Merci & <bravo>")]
+    notes, _ = note_cues(lines, [sens("pp_001", 0.0, 6.0, note="Une note & une autre.")])
+    root = ET.fromstring(render_ttml({"dialogue": line_cues(lines), "notes": notes}))
+    assert root.tag == TT + "tt" and root.get(TTP + "contentProfiles") == PROFILE
+    regions = {r.get(XML_ID): r for r in root.iter(TT + "region")}
+    assert set(regions) == {"dialogue", "notes"}  # only the regions in use are declared
+    assert regions["notes"].get(TTS + "origin") == "2% 3%" and regions["notes"].get(TTS + "textAlign") == "start"
+    assert regions["dialogue"].get(TTS + "displayAlign") == "after"
+    styles = {st.get(XML_ID): st for st in root.iter(TT + "style")}
+    size = {k: int(v.get(TTS + "fontSize").rstrip("%")) for k, v in styles.items()}
+    assert size["notes"] < size["dialogue"]  # the note is smaller than the dialogue
+    paragraphs = {p.get(XML_ID): p for p in root.iter(TT + "p")}
+    assert {(p.get("begin"), p.get("end"), p.get("region")) for p in paragraphs.values()} == {
+        ("00:00:00.000", "00:00:06.000", "dialogue"), ("00:00:00.000", "00:00:06.000", "notes")}  # simultaneous
+    for p in paragraphs.values():
+        assert p.get("region") in regions and p.get("style") in styles
+    assert "".join(paragraphs["dialogue1"].itertext()) == "Merci & <bravo>"  # escaped, then read back as it was
+    italic = [sp for sp in paragraphs["notes1"].iter(TT + "span") if sp.get(TTS + "fontStyle") == "italic"]
+    assert italic and "Une note & une autre." in "".join(paragraphs["notes1"].itertext())
+
+
+def test_ttml_line_breaks_and_unknown_region():
+    root = ET.fromstring(render_ttml({"dialogue": [Cue(0, 1000, "Ligne un\nLigne deux")]}))
+    (p,) = root.iter(TT + "p")
+    assert len(list(p.iter(TT + "br"))) == 1
+    try:
+        render_ttml({"autre": []})
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("une région inconnue doit être refusée")

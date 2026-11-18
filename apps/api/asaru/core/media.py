@@ -19,16 +19,16 @@ def check_ffmpeg() -> None:
             raise MediaError(f"{tool} introuvable : installez ffmpeg (apt install ffmpeg / brew install ffmpeg).")
 
 
-def run(cmd: list[str]) -> subprocess.CompletedProcess:
+def run(cmd: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess:
     # ffmpeg/ffprobe print UTF-8; without an explicit encoding Windows decodes with cp1252.
-    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=cwd)
     if proc.returncode != 0:
         raise MediaError(f"Échec de la commande {' '.join(cmd[:3])}… :\n{proc.stderr[-2000:]}")
     return proc
 
 
-def ffmpeg(*args: str) -> None:
-    run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *args])
+def ffmpeg(*args: str, cwd: Path | None = None) -> None:
+    run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *args], cwd=cwd)
 
 
 def probe(path: Path) -> dict:

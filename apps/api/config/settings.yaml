@@ -62,8 +62,6 @@ culture:
   note_short_max: 80
 
 export:
-  context_cue_duration_s: 3.5
-  context_cue_min_gap_s: 1.0
   foley_default_gain_db: -6.0
 
 library:

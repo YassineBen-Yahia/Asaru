@@ -311,9 +311,20 @@ export interface Gains {
   retraits: Withdrawal[]
 }
 
+/** Licence of a sound bought for a project from the editor. */
+export interface LicenceOut {
+  sound_id: string
+  licence_id: string
+  gratuite: boolean
+  deja_licencie: boolean
+  total: number
+}
+
 export interface ExportOut {
   info: {
     video: string
+    /** The viewing copy with the subtitles drawn into the picture; null when it could not be made. */
+    video_incrustee: string | null
     audio: string
     pistes: string[]
     fichiers: string[]
@@ -532,6 +543,10 @@ export const api = {
   approveAll: (id: string) => request<ApproveAllOut>(`/api/projects/${id}/approve-all`, { method: "POST" }),
   export: (id: string) => request<ExportOut>(`/api/projects/${id}/export`),
   exportQuote: (id: string) => request<ExportQuote>(`/api/projects/${id}/export/devis`),
+  /** Ids of the sounds whose licence the project holds: they play without the tag. */
+  licences: (id: string) => request<{ sons: string[] }>(`/api/projects/${id}/licences`),
+  buyLicence: (id: string, soundId: string) =>
+    request<LicenceOut>(`/api/projects/${id}/sons/${encodeURIComponent(soundId)}/licence`, { method: "POST" }),
   runExport: (id: string, total: number, publicationDifferee?: string) =>
     request<ExportOut>(`/api/projects/${id}/export`, {
       method: "POST",
@@ -548,12 +563,18 @@ export const api = {
 }
 
 export const urls = {
-  /** What anyone can hear: the recording of a free sound, the tagged preview of a paying one. */
-  soundAudio: (id: string) => `${API_URL}/api/library/${encodeURIComponent(id)}/audio`,
+  /**
+   * What anyone can hear: the recording of a free sound, the tagged preview of a paying one. With a project
+   * (the editor), a sound the project holds the licence of plays clean.
+   */
+  soundAudio: (id: string, projectId?: string) =>
+    `${API_URL}/api/library/${encodeURIComponent(id)}/audio${projectId ? `?projet=${encodeURIComponent(projectId)}` : ""}`,
   /** The clean recording, for the sound's creator only. */
   soundFile: (id: string) => `${API_URL}/api/library/${encodeURIComponent(id)}/fichier`,
   video: (id: string) => `${API_URL}/api/projects/${id}/video`,
   events: (id: string) => `${API_URL}/api/projects/${id}/events`,
+  /** Every file of the kit (« Fichiers du kit ») in one zip. */
+  exportZip: (id: string) => `${API_URL}/api/projects/${id}/export/zip`,
   exportFile: (id: string, name: string) =>
     `${API_URL}/api/projects/${id}/export/files/${encodeURIComponent(name)}`,
 }

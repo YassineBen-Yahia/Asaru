@@ -40,14 +40,22 @@ export function VoicesNotChecked({ sound }: { sound: LibrarySound }) {
   )
 }
 
-/** A free sound plays as it is; a paying one plays with a soft audible tag, its clean file only reaches a film at export. */
+/**
+ * A free sound plays as it is; a paying one plays with a soft audible tag. In the editor (`projectId`), a sound the
+ * project holds the licence of (`licensed`) or the user's own plays clean: the tag only protects what is not paid for.
+ */
 export function SoundPlayer({
   sound,
   className,
+  projectId,
+  licensed = false,
 }: {
   sound: LibrarySound
   className?: string
+  projectId?: string
+  licensed?: boolean
 }) {
+  const clean = !!projectId && (licensed || sound.est_a_moi)
   if (!sound.file_available) {
     return (
       <span className={cn("text-xs text-muted-foreground", className)}>
@@ -60,12 +68,14 @@ export function SoundPlayer({
       <audio
         controls
         preload="none"
-        src={urls.soundAudio(sound.id)}
+        src={urls.soundAudio(sound.id, clean ? projectId : undefined)}
         aria-label={`Écouter l'aperçu de « ${sound.titre} »`}
         className={cn("h-8 w-full min-w-48", className)}
       />
       {sound.prix > 0 && (
-        <span className="text-[11px] text-muted-foreground">Aperçu avec marque sonore</span>
+        <span className="text-[11px] text-muted-foreground">
+          {clean ? "Écoute sans marque sonore" : "Aperçu avec marque sonore"}
+        </span>
       )}
     </span>
   )

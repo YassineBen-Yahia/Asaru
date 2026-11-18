@@ -9,11 +9,22 @@ import {
   LockIcon,
   MousePointerClickIcon,
   PlayIcon,
+  ShoppingCartIcon,
   TriangleAlertIcon,
 } from "lucide-react"
 
 import { SoundBadges, SoundPlayer } from "@/components/library/sound-badges"
 import { PointStatusLabel, PointTypeTag } from "@/components/points/point-badges"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldContent, FieldDescription, FieldError, FieldLabel, FieldTitle } from "@/components/ui/field"
@@ -26,7 +37,7 @@ import type { Decision, LibrarySound, Point, SensPoint, SonPoint } from "@/lib/a
 import { scriptProps, timecode } from "@/lib/format"
 import { NOTE_AUTHOR_LABELS, POINT_TYPE_LABELS } from "@/lib/labels"
 import { pointTitle } from "@/lib/points"
-import { useMe } from "@/lib/queries"
+import { useBuyLicence, useMe, useProjectLicences } from "@/lib/queries"
 import { isSoundLocked, priceLabel } from "@/lib/pricing"
 import { cn } from "@/lib/utils"
 
@@ -41,6 +52,7 @@ export interface InspectorActions {
 }
 
 export function PointInspector({
+  projectId,
   point,
   points,
   library,
@@ -48,6 +60,7 @@ export function PointInspector({
   onEditingChange,
   actions,
 }: {
+  projectId: string
   point: Point | null
   points: Point[]
   library: Record<string, LibrarySound>
@@ -72,6 +85,7 @@ export function PointInspector({
   return (
     <PointPanel
       key={point.id}
+      projectId={projectId}
       point={point}
       points={points}
       library={library}
@@ -83,6 +97,7 @@ export function PointInspector({
 }
 
 function PointPanel({
+  projectId,
   point,
   points,
   library,
@@ -90,6 +105,7 @@ function PointPanel({
   onEditingChange,
   actions,
 }: {
+  projectId: string
   point: Point
   points: Point[]
   library: Record<string, LibrarySound>
@@ -143,6 +159,7 @@ function PointPanel({
 
         {point.type === "son" ? (
           <SonDetail
+            projectId={projectId}
             point={point}
             library={library}
             pick={pick}
@@ -217,6 +234,7 @@ function PointPanel({
 /* ---------------------------------------------------------------------------------------------- */
 
 function SonDetail({
+  projectId,
   point,
   library,
   pick,
@@ -224,6 +242,7 @@ function SonDetail({
   isLocked,
   actions,
 }: {
+  projectId: string
   point: SonPoint
   library: Record<string, LibrarySound>
   pick: string | null
@@ -252,6 +271,7 @@ function SonDetail({
                 id={c.library_id}
                 sound={library[c.library_id]}
                 locked={isLocked(c.library_id)}
+                projectId={projectId}
               />
             ))}
           </RadioGroup>
@@ -294,8 +314,27 @@ function SonDetail({
   )
 }
 
-function SoundChoice({ id, sound, locked }: { id: string; sound?: LibrarySound; locked: boolean }) {
+function SoundChoice({
+  id,
+  sound,
+  locked,
+  projectId,
+}: {
+  id: string
+  sound?: LibrarySound
+  locked: boolean
+  projectId: string
+}) {
   const inputId = `sound-${id}`
+  const licensed = useProjectLicences(projectId).data?.sons.includes(id) ?? false
+  // A paying sound that is neither the user's own nor already licensed in this project can be bought here.
+  const buyable =
+    !!sound &&
+    sound.file_available &&
+    sound.statut !== "retire" &&
+    sound.prix_detail.total > 0 &&
+    !sound.est_a_moi &&
+    !licensed
   return (
     <div className="flex flex-col gap-1.5">
       <FieldLabel htmlFor={inputId}>
@@ -313,7 +352,9 @@ function SoundChoice({ id, sound, locked }: { id: string; sound?: LibrarySound; 
                 <span className="tabular">
                   {sound.prix_detail.total === 0
                     ? "Gratuit"
-                    : `${priceLabel(sound.prix_detail)}, débités à l'export du kit`}
+                    : licensed
+                      ? "Licence achetée pour ce projet"
+                      : `${priceLabel(sound.prix_detail)}, débités à l'export du kit`}
                 </span>
                 {locked && (
                   <span className="flex items-start gap-1.5 text-destructive">
@@ -352,8 +393,52 @@ function SoundChoice({ id, sound, locked }: { id: string; sound?: LibrarySound; 
         </Field>
       </FieldLabel>
       {/* Outside the radio label, so playing a sound never picks it. */}
-      {sound?.file_available && <SoundPlayer sound={sound} />}
+      {sound?.file_available && <SoundPlayer sound={sound} projectId={projectId} licensed={licensed} />}
+      {sound && buyable && <BuyLicence projectId={projectId} sound={sound} locked={locked} />}
     </div>
+  )
+}
+
+/** Buys the licence of a paying sound for this project, to hear it without the tag. Asks first: it spends credits. */
+function BuyLicence({ projectId, sound, locked }: { projectId: string; sound: LibrarySound; locked: boolean }) {
+  const [open, setOpen] = useState(false)
+  const buy = useBuyLicence(projectId)
+  return (
+    <>
+      <div className="flex flex-col items-start gap-1">
+        <Button variant="outline" size="xs" disabled={locked || buy.isPending} onClick={() => setOpen(true)}>
+          {buy.isPending ? <Spinner data-icon="inline-start" /> : <ShoppingCartIcon data-icon="inline-start" />}
+          Acheter la licence, {priceLabel(sound.prix_detail)}
+        </Button>
+        <span className="text-[11px] text-muted-foreground">
+          Pour l&apos;écouter sans marque sonore. L&apos;export ne la facture pas une seconde fois.
+        </span>
+      </div>
+      <AlertDialog open={open} onOpenChange={setOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Acheter la licence de « {sound.titre} » ?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {priceLabel(sound.prix_detail)} seront débités maintenant, pour ce projet uniquement. Le son
+              s&apos;écoute ensuite sans marque sonore, et l&apos;export du kit ne le facture plus. L&apos;achat ne se
+              rembourse pas, même si vous ne placez pas ce son.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Annuler</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={buy.isPending}
+              onClick={(e) => {
+                e.preventDefault()
+                buy.mutate(sound.id, { onSuccess: () => setOpen(false) })
+              }}
+            >
+              Acheter la licence
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   )
 }
 

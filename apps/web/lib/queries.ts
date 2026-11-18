@@ -32,6 +32,7 @@ export const keys = {
   subtitles: (id: string) => ["projects", id, "subtitles"] as const,
   export: (id: string) => ["projects", id, "export"] as const,
   exportQuote: (id: string) => ["projects", id, "export-quote"] as const,
+  licences: (id: string) => ["projects", id, "licences"] as const,
   passport: (id: string) => ["projects", id, "passport"] as const,
   registry: (q: string, page: number) => ["registry", q, page] as const,
   registryEntry: (id: string) => ["registry", id] as const,
@@ -282,6 +283,27 @@ export const useExportQuote = (projectId: string, enabled: boolean) =>
     gcTime: 0,
   })
 
+/** The sounds whose licence the project holds (bought in the editor or at export): they play without the tag. */
+export const useProjectLicences = (projectId: string) =>
+  useQuery({ queryKey: keys.licences(projectId), queryFn: () => api.licences(projectId), staleTime: 30_000 })
+
+/** Buys a sound's licence for the project, to hear it without the tag; the export never charges it again. */
+export function useBuyLicence(projectId: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (soundId: string) => api.buyLicence(projectId, soundId),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: keys.licences(projectId) })
+      qc.invalidateQueries({ queryKey: keys.exportQuote(projectId) })
+      qc.invalidateQueries({ queryKey: keys.me })
+      qc.invalidateQueries({ queryKey: keys.ledger })
+      qc.invalidateQueries({ queryKey: keys.library, exact: true })
+      toast.success("Licence achetée : le son s'écoute maintenant sans marque sonore.")
+    },
+    onError: (e) => toast.error(e.message),
+  })
+}
+
 export function useRunExport(projectId: string) {
   const qc = useQueryClient()
   return useMutation({
@@ -294,6 +316,8 @@ export function useRunExport(projectId: string) {
       qc.invalidateQueries({ queryKey: keys.me })
       qc.invalidateQueries({ queryKey: keys.ledger })
       qc.invalidateQueries({ queryKey: keys.project(projectId) })
+      // The export licensed the sounds it placed: the editor must now play them without the tag.
+      qc.invalidateQueries({ queryKey: keys.licences(projectId) })
       qc.invalidateQueries({ queryKey: keys.passport(projectId) })
       qc.invalidateQueries({ queryKey: keys.projects })
       toast.success("Kit de voyage exporté.")
