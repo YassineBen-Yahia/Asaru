@@ -229,7 +229,9 @@ Un point a **un seul type** et **un seul intervalle**. Ajouter un nouveau type p
  
 - il **écoute** gratuitement, autant de fois qu'il le veut, un aperçu mixé avec la scène et marqué d'une marque sonore audible (section 9) ;
 - il **place** un son. Le placement lui ajoute le sous-titre SME de ce son, qu'il peut décocher ;
-- ou il **rejette** toutes les propositions.
+- ou il **rejette** toutes les propositions ;
+- il peut **chercher dans toute la bibliothèque** (pas seulement les sons proposés par l'IA) : les sons suggérés par l'IA sont signalés, ainsi que les sons gratuits, payants, déjà sous licence ou à lui ;
+- il peut **ajouter un son sans point détecté** : il trace un intervalle sur la ligne Son de la ligne de temps (ou part de la position de lecture), puis choisit un son dans la bibliothèque. Ce son est placé par lui, sans IA, et le passeport l'indique.
 Le son placé **n'est pas mixé dans le film**. Il reste une piste séparée, positionnée sur la ligne de temps.
  
 ### 5.3 Point Sens
