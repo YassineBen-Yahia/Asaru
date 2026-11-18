@@ -1,11 +1,11 @@
 """Run the configured ASR model against an approved LinTO manifest."""
 from __future__ import annotations
 
-import json
-import time
 import argparse
-from pathlib import Path
+import json
 import sys
+import time
+from pathlib import Path
 
 import jiwer
 

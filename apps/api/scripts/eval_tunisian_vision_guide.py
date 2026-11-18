@@ -50,16 +50,16 @@ def main() -> None:
             encoded = base64.b64encode(image.read_bytes()).decode("ascii")
             started = time.perf_counter()
             body = {
-                    "model": model,
-                    "temperature": 0,
-                    "response_format": {"type": "json_object"},
-                    "messages": [{"role": "user", "content": [
-                        {"type": "text", "text": instructions},
-                        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{encoded}"}},
-                    ]}],
-                }
+                "model": model,
+                "temperature": 0,
+                "response_format": {"type": "json_object"},
+                "messages": [{"role": "user", "content": [
+                    {"type": "text", "text": instructions},
+                    {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{encoded}"}},
+                ]}],
+            }
             response = request_with_retry(
-                lambda: client.post(url, headers=headers, json=body),
+                lambda body=body: client.post(url, headers=headers, json=body),
                 max_retries=settings.http.max_retries,
                 backoff_base_s=settings.http.backoff_base_s,
             )
@@ -96,8 +96,8 @@ def main() -> None:
                "derived_variants": summarize([row for row in results if row["source_type"] != "source_photo"]),
                "scoring_note": "Only concepts explicitly labelled visible or negative are scored."}
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps({"model": model, "dataset": labels["dataset_name"], "items": results, "summary": summary},
-                                 ensure_ascii=False, indent=2), encoding="utf-8")
+    payload = {"model": model, "dataset": labels["dataset_name"], "items": results, "summary": summary}
+    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 

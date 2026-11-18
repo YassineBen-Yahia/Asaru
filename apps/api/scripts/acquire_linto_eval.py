@@ -43,9 +43,12 @@ def main() -> None:
         rows.append({"id": row["audio_id"], "audio": filename, "transcript_source": row["transcript"],
                      "review_status": "pending_tunisian_human_review", "dataset": "linagora/linto-dataset-audio-ar-tn",
                      "license": "CC-BY-4.0"})
-    (out / "manifest.json").write_text(json.dumps({"source": "https://huggingface.co/datasets/linagora/linto-dataset-audio-ar-tn",
-                                                     "license": "CC-BY-4.0", "items": rows}, ensure_ascii=False, indent=2),
-                                        encoding="utf-8")
+    manifest = {
+        "source": "https://huggingface.co/datasets/linagora/linto-dataset-audio-ar-tn",
+        "license": "CC-BY-4.0",
+        "items": rows,
+    }
+    (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Saved {len(rows)} clips in {out}")
 
 

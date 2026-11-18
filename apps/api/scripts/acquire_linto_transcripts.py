@@ -21,8 +21,12 @@ def main() -> None:
                       "transcript_source": row["transcript"], "review_status": "pending_tunisian_human_review",
                       "dataset": "linagora/linto-dataset-audio-ar-tn", "license": "CC-BY-4.0"})
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(json.dumps({"source": "https://huggingface.co/datasets/linagora/linto-dataset-audio-ar-tn",
-                                       "license": "CC-BY-4.0", "items": items}, ensure_ascii=False, indent=2), encoding="utf-8")
+    manifest = {
+        "source": "https://huggingface.co/datasets/linagora/linto-dataset-audio-ar-tn",
+        "license": "CC-BY-4.0",
+        "items": items,
+    }
+    destination.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Saved {len(items)} transcript records to {destination}")
 
 
