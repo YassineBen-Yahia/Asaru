@@ -98,7 +98,8 @@ class Job(BaseModel):
     error: str | None = None
 
 
-ProjectStatus = Literal["cree", "en_analyse", "analyse", "valide", "exporte", "echec"]
+# `importe` : clip importé sans aucune analyse (rien n'a tourné, rien n'a été débité), modifiable à la main.
+ProjectStatus = Literal["cree", "importe", "en_analyse", "analyse", "valide", "exporte", "echec"]
 
 
 class Project(BaseModel):
@@ -115,6 +116,11 @@ class Project(BaseModel):
     providers_used: list[dict] = []  # [{role, provider, model, cloud}]
     cloud_allowed: bool = True
     status: ProjectStatus = "cree"
+    # Analyse lancée sur un projet qui avait déjà du travail (import sans analyse, ou autre analyse) : le statut
+    # d'avant, retrouvé à la fin (échec compris : un échec ne doit jamais verrouiller ce qui a été fait à la main).
+    statut_avant_analyse: ProjectStatus | None = None
+    # Débit (écriture du registre) de cette analyse tardive : lui seul est remboursé si elle échoue.
+    debit_analyse: int | None = None
     export_duration_s: float | None = None
     owner_id: str | None = None  # compte propriétaire (nul : données d'avant les comptes)
 

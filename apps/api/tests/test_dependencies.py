@@ -55,7 +55,11 @@ def test_selected_module_is_not_reported_as_added(registry):
 
 
 # « sme » n'est plus un module : l'accès passe par le SME obligatoire de chaque son de la bibliothèque.
-@pytest.mark.parametrize("bad", [["prepare"], ["sound_analysis"], ["sme"], ["inconnu"], []])
+@pytest.mark.parametrize("bad", [["prepare"], ["sound_analysis"], ["sme"], ["inconnu"]])
 def test_internal_or_unknown_modules_are_refused(registry, bad):
     with pytest.raises(DependencyError):
         resolve(bad, registry)
+
+
+def test_no_module_is_allowed_import_without_analysis(registry):
+    assert resolve([], registry) == ([], [])

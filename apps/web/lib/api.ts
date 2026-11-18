@@ -6,7 +6,7 @@ export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:800
 export type ModuleId = "subtitles" | "culture" | "foley"
 export type PointType = "son" | "sens"
 export type PointStatus = "a_valider" | "approuve" | "reecrit" | "rejete"
-export type ProjectStatus = "cree" | "en_analyse" | "analyse" | "valide" | "exporte" | "echec"
+export type ProjectStatus = "cree" | "importe" | "en_analyse" | "analyse" | "valide" | "exporte" | "echec"
 export type JobStatus = "en_attente" | "en_cours" | "termine" | "echec"
 export type Decision = "approuve" | "reecrit" | "rejete"
 
@@ -44,6 +44,9 @@ export interface Project {
   providers_used: { role: string; provider: string; model: string; cloud: boolean }[]
   cloud_allowed: boolean
   status: ProjectStatus
+  /** Set while an analysis added to a project that held work runs: the status it gets back. */
+  statut_avant_analyse: ProjectStatus | null
+  debit_analyse: number | null
   export_duration_s: number | null
   owner_id: string | null
 }
@@ -562,8 +565,9 @@ export const api = {
   projects: () => request<ProjectOut[]>("/api/projects"),
   project: (id: string) => request<ProjectOut>(`/api/projects/${id}`),
   deleteProject: (id: string) => request<void>(`/api/projects/${id}`, { method: "DELETE" }),
-  retryAnalysis: (id: string, cout: number) =>
-    request<ProjectOut>(`/api/projects/${id}/analyse`, { method: "POST", body: json({ cout_accepte: cout }) }),
+  /** Relaunches a failed analysis (no `modules`), or adds analyses to a project that is not failing. */
+  analyse: (id: string, cout: number, modules: ModuleId[] = []) =>
+    request<ProjectOut>(`/api/projects/${id}/analyse`, { method: "POST", body: json({ cout_accepte: cout, modules }) }),
   points: (id: string) => request<Point[]>(`/api/projects/${id}/points`),
   subtitles: (id: string) => request<{ lines: SubtitleLine[] }>(`/api/projects/${id}/subtitles`),
   /** Peaks of the film's audio (one byte per 1/20 s), or null when the film has no audio track. */

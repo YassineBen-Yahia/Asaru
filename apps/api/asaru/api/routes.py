@@ -67,7 +67,7 @@ from asaru.billing.pricing import sound_price
 from asaru.core import media
 from asaru.core.config import Settings
 from asaru.core.db import database_for
-from asaru.core.pipeline import build_registry, create_project, resolve
+from asaru.core.pipeline import SELECTABLE, build_registry, create_project, resolve
 from asaru.core.schemas import Job, LibrarySound, Point, PointType, Project, SoundNote, SubtitleLine, utcnow
 from asaru.core.storage import ProjectRepository, read_json
 from asaru.core.waveform import CACHE_NAME, film_peaks
@@ -333,18 +333,20 @@ def create(
     repo: RepoDep,
     runner: RunnerDep,
     account: AccountDep,
-    video: Annotated[UploadFile, File(description="Clip vidéo à analyser")],
-    modules: Annotated[list[str], Form(description="Analyses choisies : subtitles, culture, foley")],
+    video: Annotated[UploadFile, File(description="Clip vidéo à importer")],
     rights_declared: Annotated[bool, Form(description="L'utilisateur déclare avoir les droits sur le clip")],
-    cout_accepte: Annotated[int, Form(description="Coût de l'analyse affiché à l'utilisateur, en crédits")],
+    cout_accepte: Annotated[int, Form(description="Coût de l'analyse affiché, en crédits (0 sans analyse)")],
+    modules: Annotated[list[str] | None, Form(description="subtitles, culture, foley (aucune : import seul)")] = None,
     title: Annotated[str | None, Form(max_length=200)] = None,
 ) -> ProjectOut:
     """Spec 7.5: probe, check the accepted cost (409) and the balance (402), import, then debit. A refused
-    debit leaves nothing behind; a file that is not a video fails at the probe, before any debit."""
+    debit leaves nothing behind; a file that is not a video fails at the probe, before any debit.
+
+    No module chosen: the clip is only imported (status `importe`), nothing runs and nothing is billed."""
     if not rights_declared:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
                             "Déclarez vos droits sur le clip avant de l'importer.")
-    selected = [m.strip() for item in modules for m in item.split(",") if m.strip()]
+    selected = [m.strip() for item in modules or [] for m in item.split(",") if m.strip()]
     order, _ = resolve(selected, build_registry())  # fail fast on an invalid choice, before saving the upload
 
     name = Path(video.filename or "clip.mp4").name
@@ -379,7 +381,8 @@ def create(
         # Balance spent meanwhile (InsufficientCredits) or any other failure: no debit happened, so nothing is kept.
         repo.delete(project.id)
         raise
-    runner.start(project.id)
+    if order:
+        runner.start(project.id)
     return project_out(repo.load_project(project.id), repo.load_points(project.id))
 
 
@@ -399,32 +402,68 @@ def delete_project(project_id: str, repo: RepoDep, runner: RunnerDep, account: A
         repo.delete(project_id)
 
 
-def _debit_analysis(project: Project, account: Account, cost: int, settings: Settings) -> None:
-    """Debits the analysis in one BEGIN IMMEDIATE transaction; raises InsufficientCredits (402)."""
+def _debit_analysis(project: Project, account: Account, cost: int, settings: Settings) -> int | None:
+    """Debits the analysis in one BEGIN IMMEDIATE transaction; raises InsufficientCredits (402).
+    Returns the ledger entry, or None when it costs nothing."""
     if cost <= 0:
-        return
+        return None
     with database_for(settings).connect(immediate=True) as con:
-        debit_analysis(con, account.id, project.id, cost, project.title)
+        return debit_analysis(con, account.id, project.id, cost, project.title)
 
 
 @router.post("/projects/{project_id}/analyse", response_model=ProjectOut)
 def retry_analysis(project_id: str, body: RelaunchIn, settings: SettingsDep, repo: RepoDep, runner: RunnerDep,
                    account: AccountDep) -> ProjectOut:
-    """Relaunch a failed analysis on the clip already imported (e.g. after fixing an API key).
-    It costs the analysis again (the failed one was refunded), checked like an upload (409, 402)."""
+    """Two uses, both costed and checked like an upload (409 if the price moved, 402 if the balance is short):
+    - relaunch a failed analysis on the clip already imported (e.g. after fixing an API key; the failed one was
+      refunded), which runs again the modules it had;
+    - add analyses (`modules`) to a project that is not failing, e.g. one imported without analysis. What is
+      already there (points, decisions, subtitles written by hand) is kept; the AI's points are added beside it,
+      and a module already run is not run (or paid) again."""
     with runner.lock(project_id):
         project = load_project(project_id, repo, account)
-        if project.status != "echec" or runner.is_running(project_id):
-            raise HTTPException(status.HTTP_409_CONFLICT, "Seule une analyse en échec peut être relancée.")
-        cost = accept_analysis_cost(body.cout_accepte, account, project.duration_s or 0, project.modules_resolved,
-                                    settings)
-        _debit_analysis(project, account, cost, settings)
-        project.jobs = [Job(module=j.module) for j in project.jobs]
-        project.status = "cree"
-        repo.save_project(project)
-        repo.save_points(project_id, [])  # nothing could have been decided on a failed analysis
+        if runner.is_running(project_id) or project.status in ("cree", "en_analyse"):
+            raise HTTPException(status.HTTP_409_CONFLICT, "Une analyse est déjà en cours sur ce projet.")
+        if project.status == "echec":
+            cost = accept_analysis_cost(body.cout_accepte, account, project.duration_s or 0,
+                                        project.modules_resolved, settings)
+            _debit_analysis(project, account, cost, settings)
+            project.jobs = [Job(module=j.module) for j in project.jobs]
+            project.status = "cree"
+            repo.save_project(project)
+            repo.save_points(project_id, [])  # nothing could have been decided on a failed analysis
+        else:
+            _add_analyses(project, body, account, settings, repo)
     runner.start(project_id)
     return project_out(repo.load_project(project_id), repo.load_points(project_id))
+
+
+def _add_analyses(project: Project, body: RelaunchIn, account: Account, settings: Settings,
+                  repo: ProjectRepository) -> None:
+    """Prepares an analysis added to a project that holds work (see `retry_analysis`); runs under the project lock."""
+    asked = [m.strip() for m in body.modules if m.strip()]
+    if not asked:
+        raise HTTPException(status.HTTP_409_CONFLICT,
+                            "Seule une analyse en échec peut être relancée : choisissez les analyses à ajouter.")
+    order, added = resolve(asked, build_registry())  # 422 on an unknown module
+    done = {j.module for j in project.jobs if j.status == "termine"}
+    again = [m for m in asked if m in done]
+    if again:
+        raise HTTPException(status.HTTP_409_CONFLICT,
+                            f"Cette analyse a déjà été faite sur ce projet : {', '.join(again)}.")
+    if "subtitles" in asked and (repo.load_artifact(project.id, "subtitles_fr.json") or {}).get("lines"):
+        raise HTTPException(status.HTTP_409_CONFLICT,
+                            "Ce projet a déjà des sous-titres : l'analyse des sous-titres les remplacerait.")
+    cost = accept_analysis_cost(body.cout_accepte, account, project.duration_s or 0, order, settings)
+    debit = _debit_analysis(project, account, cost, settings)
+
+    project.jobs = [j for j in project.jobs if j.status == "termine"] + [Job(module=m) for m in order if m not in done]
+    project.modules_selected = [m for m in SELECTABLE if m in {*project.modules_selected, *asked}]
+    known = {a.module for a in project.modules_added}
+    project.modules_added += [a for a in added if a.module not in done and a.module not in known]
+    project.statut_avant_analyse, project.status = project.status, "cree"
+    project.debit_analyse = debit or 0  # 0: nothing was debited, so a failure refunds nothing
+    repo.save_project(project)
 
 
 @router.get("/projects/{project_id}/events", response_class=EventSourceResponse)
@@ -484,12 +523,15 @@ def project_subtitles(project_id: str, repo: RepoDep, account: AccountDep) -> Su
 
 
 def _edit_subtitles(project_id: str, repo: ProjectRepository, runner, account: Account,
-                    change: Callable[[list[SubtitleLine], Project], None]) -> SubtitlesOut:
-    """Applies one edit to the subtitle lines under the project lock: 404 unknown line, 422 broken rule."""
+                    change: Callable[[list[SubtitleLine], Project], None], creating: bool = False) -> SubtitlesOut:
+    """Applies one edit to the subtitle lines under the project lock: 404 unknown line, 422 broken rule.
+    `creating`: adding a line to a project with no subtitles yet (imported without analysis) starts the file."""
     with runner.lock(project_id):
         project = load_project(project_id, repo, account)
         ensure_editable(project)
         data = repo.load_artifact(project_id, "subtitles_fr.json")
+        if data is None and creating:
+            data = {"lines": []}
         if data is None:
             raise HTTPException(status.HTTP_409_CONFLICT, "Ce projet n'a pas de sous-titres à modifier.")
         lines = [SubtitleLine.model_validate(d) for d in data["lines"]]
@@ -533,7 +575,7 @@ def add_subtitle(project_id: str, body: SubtitleNewIn, settings: SettingsDep, re
         back = SubtitleLine(start=body.start, end=body.end, fr=body.fr, **body.restaurer.model_dump())
         subtitle_edit.restore_line(lines, back, cfg.max_lines, cfg.max_chars_per_line, project.duration_s)
 
-    return _edit_subtitles(project_id, repo, runner, account, change)
+    return _edit_subtitles(project_id, repo, runner, account, change, creating=True)
 
 
 @router.delete("/projects/{project_id}/subtitles/{index}", response_model=SubtitlesOut)

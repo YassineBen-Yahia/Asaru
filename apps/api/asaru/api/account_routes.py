@@ -175,9 +175,9 @@ def analysis_quote_route(
     duree_s: Annotated[
         float, Query(gt=0, allow_inf_nan=False, description="Durée du clip en secondes, lue par le navigateur")
     ],
-    modules: Annotated[list[str], Query(description="Analyses choisies : subtitles, culture, foley")],
+    modules: Annotated[list[str] | None, Query(description="Analyses choisies : subtitles, culture, foley")] = None,
 ) -> AnalysisQuoteOut:
     """Cost of an analysis before the upload: the form calls it as soon as the browser knows the clip's length."""
-    selected = [m.strip() for item in modules for m in item.split(",") if m.strip()]
+    selected = [m.strip() for item in modules or [] for m in item.split(",") if m.strip()]
     order, _ = resolve(selected, build_registry())
     return analysis_quote(account, duree_s, order, settings)

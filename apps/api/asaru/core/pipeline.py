@@ -14,10 +14,13 @@ from asaru.core.llm import make_llm
 from asaru.core.schemas import Job, ModuleAddition, Point, Project, utcnow
 from asaru.core.storage import ProjectRepository
 from asaru.modules.base import Context, Module
+from asaru.modules.prepare.module import prepare_audio
 
 log = logging.getLogger("asaru.pipeline")
 
 SELECTABLE = ["subtitles", "culture", "foley"]
+# Where a module's output is kept, to hand it to a later module when it ran in an earlier analysis.
+OUTPUT_ARTIFACTS = {"transcription": "transcript.json", "sound_analysis": "sound_events.json"}
 
 
 def build_registry() -> dict[str, Module]:
@@ -46,8 +49,8 @@ def resolve(selected: list[str], registry: dict[str, Module]) -> tuple[list[str]
         raise DependencyError(
             f"Module(s) inconnu(s) : {', '.join(unknown)}. Choix possibles : {', '.join(SELECTABLE)}."
         )
-    if not selected:
-        raise DependencyError("Aucun module sélectionné.")
+    if not selected:  # importing without any analysis is allowed: the user may work by hand
+        return [], []
 
     order: list[str] = []
     added: list[ModuleAddition] = []
@@ -124,6 +127,12 @@ def create_project(
     try:
         media.import_video(video, paths.video)
         project.duration_s = media.duration(paths.video)
+        if not order:
+            # No analysis asked: nothing runs and nothing is billed. Only the film's sound is extracted (ffmpeg, no
+            # model) so the timeline can draw its waveform; a later analysis runs `prepare` in full.
+            prepare_audio(paths.video, paths.audio, settings.prepare.sample_rate, project.duration_s,
+                          logging.getLogger(f"asaru.{pid}"))
+            project.status = "importe"
     except Exception:
         repo.delete(pid)  # never leave a half-imported project behind
         raise
@@ -148,14 +157,21 @@ def run_pipeline(
 
 
 def analyse_project(project_id: str, settings: Settings, repo: ProjectRepository, echo=print) -> Project:
-    """Run every module of an existing project in order, persisting progress after each step."""
+    """Run the pending modules of an existing project in order, persisting progress after each step.
+
+    A project that already holds work (hand-made, or from an earlier analysis: `statut_avant_analyse`) keeps all
+    of it: the points are loaded and the new ones get ids never used before, the finished jobs are not run again,
+    and the status it had comes back at the end, failure included."""
     registry = build_registry()
     project = repo.load_project(project_id)
     pid, paths = project.id, repo.paths(project_id)
+    before = project.statut_avant_analyse
     project.status = "en_analyse"
     repo.save_project(project)
 
     cache = DiskCache(paths.cache)
+    existing = repo.load_points(pid)
+    used = [d.point_id for d in repo.load_decisions(pid)]
     ctx = Context(
         project=project,
         paths=paths,
@@ -163,9 +179,22 @@ def analyse_project(project_id: str, settings: Settings, repo: ProjectRepository
         logger=logging.getLogger(f"asaru.{pid}"),
         llm_factory=lambda: make_llm(settings, cache),
         asr_factory=lambda: make_asr(settings, cache),
+        points=existing,
+        next_id=max((int(i.split("_")[1]) for i in [*(p.id for p in existing), *used]), default=0) + 1,
     )
+    # What a failed late analysis puts back (see the except branch).
+    kept_points = list(existing)
+    kept_subtitles = repo.load_artifact(pid, "subtitles_fr.json")
+    kept_resolved = list(project.modules_resolved)
+    kept_done = {j.module for j in project.jobs if j.status == "termine"}
+    for job in project.jobs:  # outputs of modules that ran in an earlier analysis
+        artifact = OUTPUT_ARTIFACTS.get(job.module)
+        if job.status == "termine" and artifact and (data := repo.load_artifact(pid, artifact)) is not None:
+            ctx.outputs[job.module] = data
 
     for job in project.jobs:
+        if job.status == "termine":
+            continue
         module = registry[job.module]
         job.status, job.started_at = "en_cours", utcnow()
         repo.save_project(project)
@@ -176,12 +205,25 @@ def analyse_project(project_id: str, settings: Settings, repo: ProjectRepository
             job.status, job.error = "echec", f"{type(exc).__name__}: {exc}"
             job.finished_at = utcnow()
             job.duration_s = round(time.perf_counter() - t0, 3)
-            project.status = "echec"
+            if before is not None:
+                # An analysis added to a project that held work must not lock it, and since the whole analysis is
+                # refunded it must leave nothing behind: points, subtitles and modules go back to what they were.
+                repo.save_points(pid, kept_points)
+                if kept_subtitles is None:
+                    paths.subtitles.unlink(missing_ok=True)
+                else:
+                    repo.save_artifact(pid, "subtitles_fr.json", kept_subtitles)
+                project.modules_resolved = kept_resolved
+                project.jobs = [j for j in project.jobs if j is job or j.module in kept_done]
+            project.status = "echec" if before is None else before
+            project.statut_avant_analyse = None
             _record_providers(project, ctx)
             repo.save_project(project)
             raise
         job.duration_s = round(time.perf_counter() - t0, 3)
         job.status, job.finished_at, job.n_points = "termine", utcnow(), len(new_points)
+        if job.module not in project.modules_resolved:  # a module added after the import
+            project.modules_resolved.append(job.module)
         ctx.points = _upsert(ctx.points, new_points)
         for filename, data in ctx.artifacts.items():
             repo.save_artifact(pid, filename, data)
@@ -191,7 +233,11 @@ def analyse_project(project_id: str, settings: Settings, repo: ProjectRepository
         repo.save_project(project)
         echo(f"  ✓ {job.module:<15} {len(new_points):>3} point(s)  [{job.duration_s:.2f} s]")
 
-    project.status = "analyse"
+    # Hand work or a kit already made: exported/validated becomes « valide » (the kit no longer matches the
+    # project), anything else stays as it was; a project that held nothing is now « analyse ».
+    project.status = "analyse" if before in (None, "importe", "analyse") else "valide"
+    project.statut_avant_analyse = None
+    project.debit_analyse = None  # the analysis succeeded: its debit stays
     repo.save_project(project)
     return project
 
@@ -208,7 +254,9 @@ def recover_interrupted(repo: ProjectRepository) -> list[str]:
         if job is not None:
             job.status, job.finished_at = "echec", utcnow()
             job.error = "Analyse interrompue : le serveur s'est arrêté pendant le traitement."
-        project.status = "echec"
+        # An analysis added to a project that held work gives it back its status (see `analyse_project`).
+        project.status = project.statut_avant_analyse or "echec"
+        project.statut_avant_analyse = None
         repo.save_project(project)
         recovered.append(pid)
     return recovered

@@ -92,7 +92,7 @@ export function AnalysisView({ project, stats }: { project: Project; stats: Proj
               <div className="flex gap-2">
                 <Button
                   disabled={retry.isPending || cost === null || !affordable}
-                  onClick={() => cost !== null && retry.mutate(cost)}
+                  onClick={() => cost !== null && retry.mutate({ cost })}
                 >
                   {retry.isPending ? <Spinner data-icon="inline-start" /> : <RotateCwIcon data-icon="inline-start" />}
                   Relancer l&apos;analyse{cost !== null && ` (${formatCredits(cost)})`}

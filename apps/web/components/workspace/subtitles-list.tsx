@@ -1,11 +1,10 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { CaptionsOffIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react"
+import { PencilIcon, PlusIcon, Trash2Icon } from "lucide-react"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Skeleton } from "@/components/ui/skeleton"
 import { LineEditor } from "@/components/workspace/line-editor"
 import type { SubtitleLine } from "@/lib/api"
@@ -23,7 +22,6 @@ type Editing = { kind: "line"; index: number } | { kind: "new"; start: number; e
 export function SubtitlesList({
   lines,
   loading,
-  enabled,
   clock,
   duration,
   selectedIndex,
@@ -34,7 +32,6 @@ export function SubtitlesList({
 }: {
   lines: SubtitleLine[]
   loading: boolean
-  enabled: boolean
   clock: Pick<VideoClock, "getTime" | "subscribe">
   duration: number
   selectedIndex: number | null
@@ -66,20 +63,6 @@ export function SubtitlesList({
   useEffect(() => {
     if (editRequest) list.current?.querySelector(`[data-index="${editRequest.index}"]`)?.scrollIntoView({ block: "nearest" })
   }, [editRequest])
-
-  if (!enabled) {
-    return (
-      <Empty className="flex-1 border-0">
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <CaptionsOffIcon />
-          </EmptyMedia>
-          <EmptyTitle>Pas de sous-titres</EmptyTitle>
-          <EmptyDescription>L&apos;analyse Sous-titres n&apos;a pas été choisie pour ce projet.</EmptyDescription>
-        </EmptyHeader>
-      </Empty>
-    )
-  }
 
   if (loading) {
     return (
@@ -114,7 +97,11 @@ export function SubtitlesList({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex items-center justify-between gap-2 border-b px-3 py-2">
-        <p className="text-xs text-muted-foreground">Générés par l&apos;IA, modifiables. {lines.length} lignes.</p>
+        <p className="text-xs text-muted-foreground">
+          {lines.length === 0
+            ? "Aucun sous-titre : ajoutez-en à la main."
+            : `${lines.length} ligne${lines.length > 1 ? "s" : ""}, modifiables.`}
+        </p>
         <Button
           variant="outline"
           size="xs"

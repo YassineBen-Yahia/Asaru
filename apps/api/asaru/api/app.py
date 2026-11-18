@@ -47,8 +47,10 @@ def create_app(settings: Settings | None = None, executor: Executor | None = Non
         # process stopped after the pipeline saved `echec`) is retried here. A project in `echec` only holds
         # debits of failed runs, and a debit is never refunded twice.
         for pid in repo.list_ids():
-            if repo.load_project(pid).status == "echec":
-                refund_failed_analysis(settings, pid)
+            project = repo.load_project(pid)
+            # An analysis added to a project that held work leaves it editable: its debit is marked on the project.
+            if project.status == "echec" or project.debit_analyse is not None:
+                refund_failed_analysis(settings, repo, pid)
         yield
         app.state.runner.shutdown()
 

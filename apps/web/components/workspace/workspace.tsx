@@ -9,11 +9,13 @@ import {
   EllipsisIcon,
   KeyboardIcon,
   PackageIcon,
+  SparklesIcon,
   Trash2Icon,
 } from "lucide-react"
 
 import { PageHeader } from "@/components/app-shell/page-header"
 import { DeleteProjectDialog } from "@/components/projects/delete-project-dialog"
+import { AddAnalysisDialog, pendingModules } from "@/components/workspace/add-analysis-dialog"
 import {
   LineInspector,
   NewLinePanel,
@@ -119,9 +121,8 @@ export function Workspace({ data }: { data: ProjectOut }) {
   const clock = useVideoClock()
   const history = useEditHistory()
 
-  const hasSubtitles = project.modules_resolved.includes("subtitles")
   const pointsQuery = usePoints(project.id)
-  const subtitlesQuery = useSubtitles(project.id, hasSubtitles)
+  const subtitlesQuery = useSubtitles(project.id)
   const libraryQuery = useLibrary()
   const decide = useDecide(project.id)
   const setSme = useSetSme(project.id)
@@ -161,6 +162,7 @@ export function Workspace({ data }: { data: ProjectOut }) {
   const [chosen, setChosen] = useState<Selection | undefined>(undefined)
   const [tab, setTab] = useState<string | null>(null)
   const [deleting, setDeleting] = useState(false)
+  const [analysing, setAnalysing] = useState(false)
   // The element being added by hand (a subtitle, a sound or a note), not confirmed yet: it has a place on the
   // timeline and a form on the right, and goes away with Échap, a click on empty space, or « Annuler ».
   const [draft, setDraft] = useState<Draft | null>(null)
@@ -193,7 +195,7 @@ export function Workspace({ data }: { data: ProjectOut }) {
   // lines must not be mounted for the instant the list is still empty).
   const activeTab =
     tab ??
-    (!pointsQuery.isPending && points.length === 0 && hasSubtitles
+    (!pointsQuery.isPending && points.length === 0
       ? "subtitles"
       : "points")
 
@@ -578,6 +580,12 @@ export function Workspace({ data }: { data: ProjectOut }) {
           </div>
         )}
         <ShortcutsHint />
+        {pendingModules(project).length > 0 && (
+          <Button size="sm" variant="outline" onClick={() => setAnalysing(true)}>
+            <SparklesIcon data-icon="inline-start" />
+            Analyser
+          </Button>
+        )}
         <Button asChild size="sm">
           <Link href={`/projets/${project.id}/kit`}>
             <PackageIcon data-icon="inline-start" />
@@ -646,8 +654,7 @@ export function Workspace({ data }: { data: ProjectOut }) {
             <TabsContent value="subtitles" className="flex min-h-0 flex-col">
               <SubtitlesList
                 lines={sortedLines}
-                loading={subtitlesQuery.isPending && hasSubtitles}
-                enabled={hasSubtitles}
+                loading={subtitlesQuery.isPending}
                 clock={clock}
                 duration={clock.duration || project.duration_s || 0}
                 selectedIndex={
@@ -699,7 +706,6 @@ export function Workspace({ data }: { data: ProjectOut }) {
                   waves={waves}
                   filmWave={filmWave}
                   types={types}
-                  hasSubtitles={hasSubtitles}
                   selection={selection}
                   onSelect={selectClip}
                   draft={draft}
@@ -839,6 +845,12 @@ export function Workspace({ data }: { data: ProjectOut }) {
         </aside>
       </div>
 
+      <AddAnalysisDialog
+        project={project}
+        hasSubtitleLines={lines.length > 0}
+        open={analysing}
+        onOpenChange={setAnalysing}
+      />
       <DeleteProjectDialog
         projectId={project.id}
         title={title}

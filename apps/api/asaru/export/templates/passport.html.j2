@@ -47,8 +47,8 @@
 <table>
   <tr><th>Mode</th><td>{{ p.traitement.mode }}</td></tr>
   <tr><th>Cloud autorisé</th><td>{{ "oui" if p.traitement.cloud_autorise else "non" }}</td></tr>
-  <tr><th>Modules choisis</th><td>{{ p.modules.selectionnes|join(", ") }}</td></tr>
-  <tr><th>Modules exécutés</th><td>{{ p.modules.executes|join(" → ") }}</td></tr>
+  <tr><th>Modules choisis</th><td>{{ p.modules.selectionnes|join(", ") or "aucun" }}</td></tr>
+  <tr><th>Modules exécutés</th><td>{{ p.modules.executes|join(" → ") or "aucun" }}</td></tr>
   {% for a in p.modules.ajoutes_automatiquement %}
   <tr><th></th><td class="muted">« {{ a.module }} » ajouté : requis par « {{ a.required_by }} »</td></tr>
   {% endfor %}

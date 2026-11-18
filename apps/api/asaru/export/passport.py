@@ -142,6 +142,9 @@ def _who_did_what(project: Project, points: list[Point], sounds_used: list[tuple
             facts.append(_fait("Sous-titres", "horaires ajustés par l'auteur·rice",
                                f"{retimed} ligne(s) sur {len(lines)} déplacée(s) ou raccourcie(s) par l'auteur·rice",
                                False))
+    elif lines:  # no subtitle analysis ran: every line was written by hand
+        facts.append(_fait("Sous-titres", "écrits par l'auteur·rice", f"{len(lines)} ligne(s) écrite(s) à la main",
+                           False))
     for p in points:
         if p.type.value == "sens" and p.status in PLACED:
             ia = p.nature == "ia"

@@ -129,3 +129,15 @@ def test_passport_says_when_the_author_adjusted_the_timing_of_a_sound_or_a_note(
     assert subs["detail"].startswith("1 ligne(s) sur 3")
     # the words stay the AI's: the existing line says so
     assert any(f["element"] == "Sous-titres" and f["mention"] == "générés par IA" for f in facts)
+
+
+def test_passport_subtitles_written_by_hand_are_not_credited_to_the_ai():
+    from asaru.core.schemas import SubtitleLine
+
+    lines = [SubtitleLine(index=1, start=1, end=2, darija="", fr="a", nature="humain"),
+             SubtitleLine(index=2, start=3, end=4, darija="", fr="b", nature="humain")]
+    p = passport_for([], modules=(), lines=lines)
+    subs = [f for f in p["qui_a_fait_quoi"] if f["element"] == "Sous-titres"]
+    assert subs == [{"element": "Sous-titres", "mention": "écrits par l'auteur·rice",
+                     "detail": "2 ligne(s) écrite(s) à la main", "ia": False}]
+    assert p["modules"]["executes"] == []

@@ -215,6 +215,9 @@ export function useProjectEvents(id: string, status: ProjectOut["project"]["stat
       source.close()
       qc.invalidateQueries({ queryKey: keys.project(id) })
       qc.invalidateQueries({ queryKey: keys.projects })
+      // An analysis added later brings points (and subtitles) next to the ones already shown.
+      qc.invalidateQueries({ queryKey: keys.points(id) })
+      qc.invalidateQueries({ queryKey: keys.subtitles(id) })
     })
     source.addEventListener("deleted", () => source.close())
     // EventSource reconnects by itself on network errors; nothing to do in onerror.
@@ -464,11 +467,12 @@ export function useRunExport(projectId: string) {
   })
 }
 
+/** Relaunches a failed analysis, or (with `modules`) adds analyses to a project that holds work. */
 export function useRetryAnalysis(projectId: string) {
   const qc = useQueryClient()
   return useMutation({
     // `cost` is the one shown on the button: the API answers 409 if it changed.
-    mutationFn: (cost: number) => api.retryAnalysis(projectId, cost),
+    mutationFn: (v: { cost: number; modules?: ModuleId[] }) => api.analyse(projectId, v.cost, v.modules),
     // The new status ("cree") switches the page back to live progress and reopens the SSE stream.
     onSuccess: (out) => {
       qc.setQueryData(keys.project(projectId), out)

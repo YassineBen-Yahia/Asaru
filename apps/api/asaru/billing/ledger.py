@@ -141,16 +141,19 @@ def debit_analysis(con: sqlite3.Connection, account_id: str, project_id: str, am
     return debit(con, account_id, amount, "analyse", f"Analyse du projet {title}", project_id=project_id)
 
 
-def refund_analysis(db: Database, project_id: str) -> int | None:
+def refund_analysis(db: Database, project_id: str, entry_id: int | None = None) -> int | None:
     """Rembourse chaque débit `analyse` du projet pas encore remboursé, au compte débité.
 
     À appeler quand une analyse finit en échec. `refunds` est unique : un débit n'est remboursé qu'une fois,
-    même si deux appels se croisent. Renvoie le montant remboursé, ou None s'il n'y avait rien à rembourser."""
+    même si deux appels se croisent. Renvoie le montant remboursé, ou None s'il n'y avait rien à rembourser.
+    `entry_id` limite le remboursement à ce seul débit : une analyse ajoutée après coup à un projet déjà analysé
+    ne doit pas rembourser les analyses précédentes, qui ont réussi."""
     with db.connect(immediate=True) as con:
         rows = con.execute(
             "SELECT d.id, d.account_id, d.amount FROM ledger d WHERE d.project_id = ? AND d.kind = 'analyse' "
+            "AND (? IS NULL OR d.id = ?) "
             "AND NOT EXISTS (SELECT 1 FROM ledger r WHERE r.refunds = d.id) ORDER BY d.id",
-            (project_id,),
+            (project_id, entry_id, entry_id),
         ).fetchall()
         for entry_id, account_id, amount in rows:
             add_entry(con, account_id=account_id, wallet="credits", amount=-amount, kind="remboursement_analyse",

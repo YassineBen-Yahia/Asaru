@@ -15,7 +15,7 @@ from asaru.core.schemas import LibrarySound, Point, Project, Status, SubtitleLin
 from asaru.export.passport import processing_mode
 from asaru.library.suggest import SoundSuggestion
 
-TERMINAL_STATUSES = {"analyse", "valide", "exporte", "echec"}
+TERMINAL_STATUSES = {"importe", "analyse", "valide", "exporte", "echec"}
 
 
 # Passwords are bounded so an unauthenticated request cannot make scrypt hash an arbitrarily long input.
@@ -99,6 +99,9 @@ class WithdrawIn(BaseModel):
 
 class RelaunchIn(BaseModel):
     cout_accepte: int  # the cost shown to the user; 409 with the new quote if it changed
+    # Analyses to add to a project that is not in failure (subtitles, culture, foley); ignored when relaunching a
+    # failed one, which runs again the modules it had.
+    modules: list[str] = []
 
 
 class ModuleInfo(BaseModel):

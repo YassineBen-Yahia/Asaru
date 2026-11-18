@@ -35,7 +35,7 @@ const DEFAULT_MODULES: SystemInfo["modules"] = [
   { id: "foley", requires: [] },
 ]
 
-type Errors = Partial<Record<"video" | "modules" | "rights", string>>
+type Errors = Partial<Record<"video" | "rights", string>>
 
 export function NewProjectView() {
   const router = useRouter()
@@ -45,7 +45,7 @@ export function NewProjectView() {
 
   const [file, setFile] = useState<File | null>(null)
   const [title, setTitle] = useState("")
-  const [selected, setSelected] = useState<Set<ModuleId>>(new Set(["subtitles", "culture", "foley"]))
+  const [selected, setSelected] = useState<Set<ModuleId>>(new Set())
   const [rights, setRights] = useState(false)
   const [errors, setErrors] = useState<Errors>({})
   const [progress, setProgress] = useState<number | null>(null)
@@ -80,14 +80,12 @@ export function NewProjectView() {
     }
     setSelected(next)
     setConfirm(null)
-    setErrors((e) => ({ ...e, modules: undefined }))
   }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
     const found: Errors = {}
-    if (!file) found.video = "Choisissez le clip à analyser."
-    if (selected.size === 0) found.modules = "Choisissez au moins une analyse."
+    if (!file) found.video = "Choisissez le clip à importer."
     if (!rights) found.rights = "Confirmez que vous avez les droits sur ce clip."
     setErrors(found)
     if (Object.keys(found).length || !file) return
@@ -133,8 +131,9 @@ export function NewProjectView() {
           <div className="flex flex-col gap-1">
             <h1 className="text-xl font-semibold tracking-tight">Nouveau projet</h1>
             <p className="text-sm text-muted-foreground">
-              Asaru lit le clip une seule fois et ne le modifie jamais. Tout ce qu&apos;il propose reste une
-              couche séparée que vous acceptez ou refusez.
+              Asaru ne modifie jamais le clip. Vous pouvez l&apos;importer sans analyse et tout faire à la main : une
+              analyse par IA est un choix, à faire maintenant ou plus tard. Ce qu&apos;elle propose reste une couche
+              séparée que vous acceptez ou refusez.
             </p>
           </div>
 
@@ -169,9 +168,12 @@ export function NewProjectView() {
               />
             </Field>
 
-            <FieldSet data-invalid={!!errors.modules || undefined}>
-              <FieldLegend variant="label">Analyses</FieldLegend>
-              <FieldDescription>Vous pourrez accepter, réécrire ou rejeter chaque proposition.</FieldDescription>
+            <FieldSet>
+              <FieldLegend variant="label">Analyses par IA (facultatif)</FieldLegend>
+              <FieldDescription>
+                Aucune case cochée : le clip est importé tel quel, sans coût. Vous pourrez accepter, réécrire ou rejeter
+                chaque proposition.
+              </FieldDescription>
               <FieldGroup className="gap-2">
                 {modules.map(({ id }) => {
                   const lockedBy = requiredBy(id)
@@ -198,7 +200,6 @@ export function NewProjectView() {
                   )
                 })}
               </FieldGroup>
-              {errors.modules && <FieldError>{errors.modules}</FieldError>}
             </FieldSet>
 
             <Field orientation="horizontal" data-invalid={!!errors.rights || undefined}>
@@ -222,7 +223,7 @@ export function NewProjectView() {
             </Field>
           </FieldGroup>
 
-          {file && (
+          {file && selected.size > 0 && (
             <CostSummary
               quote={quote.data?.quote ?? null}
               pending={quote.isFetching && !quote.data}
@@ -257,9 +258,13 @@ export function NewProjectView() {
               </div>
             ) : (
               <div className="flex items-center justify-between gap-4">
-                <ProcessingNote system={system.data} />
+                <ProcessingNote system={system.data} analysing={selected.size > 0} />
                 <Button type="submit" className="shrink-0" disabled={short}>
-                  {cost ? `Importer et analyser (${formatCredits(cost.total)})` : "Importer et analyser"}
+                  {selected.size === 0
+                    ? "Importer"
+                    : cost
+                      ? `Importer et analyser (${formatCredits(cost.total)})`
+                      : "Importer et analyser"}
                 </Button>
               </div>
             )}
@@ -347,8 +352,16 @@ function CostSummary({
 }
 
 /** Says where the clip's audio will go before anything is sent: the user decides knowing it. */
-function ProcessingNote({ system }: { system?: SystemInfo }) {
+function ProcessingNote({ system, analysing }: { system?: SystemInfo; analysing: boolean }) {
   if (!system) return <span />
+  if (!analysing) {
+    return (
+      <p className="flex items-start gap-2 text-xs text-muted-foreground">
+        <HardDriveIcon className="mt-px size-3.5 shrink-0" aria-hidden />
+        Sans analyse, rien n&apos;est envoyé à un fournisseur.
+      </p>
+    )
+  }
   const [Icon, text] = system.fake_mode
     ? [FlaskConicalIcon, "Mode simulé : aucun modèle n'est appelé, les réponses sont figées."]
     : system.cloud_allowed && [system.providers.asr, system.providers.llm].includes("groq")

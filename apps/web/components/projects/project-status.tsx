@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils"
 
 const DOT: Record<ProjectStatus, string> = {
   cree: "bg-primary motion-safe:animate-pulse",
+  importe: "border-[1.5px] border-dashed border-muted-foreground",
   en_analyse: "bg-primary motion-safe:animate-pulse",
   analyse: "border-[1.5px] border-muted-foreground",
   valide: "border-[1.5px] border-primary bg-[linear-gradient(90deg,var(--primary)_50%,transparent_50%)]",

@@ -20,11 +20,19 @@ from asaru.core.storage import ProjectRepository
 log = logging.getLogger("asaru.api.runner")
 
 
-def refund_failed_analysis(settings: Settings, project_id: str) -> None:
+def refund_failed_analysis(settings: Settings, repo: ProjectRepository, project_id: str) -> None:
     """Refunds the debit of a failed analysis (never twice: see `refund_analysis`). A refund that fails is
-    logged, not raised: the analysis has failed anyway, and a later call can still refund it."""
+    logged, not raised: the analysis has failed anyway, and a later call can still refund it.
+
+    An analysis added to a project that already held work (`debit_analyse` set, 0 when it cost nothing) refunds
+    only its own debit: the earlier analyses succeeded and stay paid."""
     try:
-        amount = refund_analysis(database_for(settings), project_id)
+        project = repo.load_project(project_id)
+        late = project.debit_analyse is not None
+        amount = refund_analysis(database_for(settings), project_id, entry_id=project.debit_analyse if late else None)
+        if late:
+            project.debit_analyse = None
+            repo.save_project(project)
     except Exception:
         log.exception("Remboursement de l'analyse du projet %s impossible", project_id)
         return
@@ -61,7 +69,7 @@ class AnalysisRunner:
         except Exception:
             # The failure (module, error) is already recorded in the project by the pipeline.
             log.exception("Analyse du projet %s en échec", project_id)
-            refund_failed_analysis(self.settings, project_id)
+            refund_failed_analysis(self.settings, self.repo, project_id)
         finally:
             self._running.discard(project_id)
 

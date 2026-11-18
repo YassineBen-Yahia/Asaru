@@ -99,7 +99,6 @@ export interface TimelineProps {
   waves: Map<string, SoundWave>
   filmWave: Peaks | null
   types: PointType[]
-  hasSubtitles: boolean
   selection: Selection
   onSelect: (clip: ClipRef) => void
   /** The element being added (not confirmed yet): drawn on its lane, moved and trimmed like a clip. */
@@ -139,7 +138,6 @@ export function Timeline({
   waves,
   filmWave,
   types,
-  hasSubtitles,
   selection,
   onSelect,
   draft,
@@ -485,68 +483,66 @@ export function Timeline({
             </div>
           </div>
 
-          {hasSubtitles && (
-            <Lane
-              label="Sous-titres"
-              height={SUB_LANE_H}
-              width={contentWidth}
-              action={
-                <LaneButton label="Ajouter un sous-titre à la tête de lecture (ou faites glisser sur la ligne)" onClick={() => onAddAtPlayhead("line")}>
-                  <PlusIcon />
-                </LaneButton>
-              }
-              trackProps={{
-                ...lineProps,
-                onDoubleClick: (e) => {
-                  if ((e.target as HTMLElement).closest("[data-clip]")) return
-                  onAddLineAt(clampTime(timeAt(e.clientX)))
-                },
-              }}
-            >
-              {win && pps > 0 && tinyLines.length > 0 && (
-                <ClipDensity items={tinyLines} pps={pps} from={win.from} to={win.to} height={SUB_LANE_H} color="--muted-foreground" />
-              )}
-              {ghostRange && ghost?.type === "line" && <DraftBox range={ghostRange} pps={pps} top={5} height={SUB_LANE_H - 10} tone="muted" />}
-              {!ghost && draftShown?.type === "line" && (
-                <DraftClip
-                  type="line"
-                  range={draftShown}
-                  pps={pps}
-                  top={5}
-                  height={SUB_LANE_H - 10}
-                  selected={false}
-                  dragging={drag?.clip.kind === "draft"}
-                  onGesture={(e, mode) => startClipDrag(e, { kind: "draft" }, mode, [])}
-                  onClick={() => {}}
-                  onKeyDown={(e) => nudgeClip({ kind: "draft" }, e)}
-                />
-              )}
-              {pps > 0 &&
-                sortedLines.map((ln) => {
-                  const clip: ClipRef = { kind: "line", index: ln.index }
-                  const range = shown(clip, { start: ln.start, end: ln.end })
-                  if (!inWindow(range, draggedKey === selectionKey(clip)) || !asButton(range, `l${ln.index}`)) return null
-                  return (
-                    <LineClip
-                      key={ln.index}
-                      line={ln}
-                      range={range}
-                      pps={pps}
-                      top={5}
-                      height={SUB_LANE_H - 10}
-                      selected={selectedKey === selectionKey(clip)}
-                      dragging={draggedKey === selectionKey(clip)}
-                      onGesture={(e, mode) => startClipDrag(e, clip, mode, [])}
-                      onClick={() => {
-                        if (!suppressClick.current) onSelect(clip)
-                      }}
-                      onDoubleClick={() => onEditLine(ln.index)}
-                      onKeyDown={(e) => nudgeClip(clip, e)}
-                    />
-                  )
-                })}
-            </Lane>
-          )}
+          <Lane
+            label="Sous-titres"
+            height={SUB_LANE_H}
+            width={contentWidth}
+            action={
+              <LaneButton label="Ajouter un sous-titre à la tête de lecture (ou faites glisser sur la ligne)" onClick={() => onAddAtPlayhead("line")}>
+                <PlusIcon />
+              </LaneButton>
+            }
+            trackProps={{
+              ...lineProps,
+              onDoubleClick: (e) => {
+                if ((e.target as HTMLElement).closest("[data-clip]")) return
+                onAddLineAt(clampTime(timeAt(e.clientX)))
+              },
+            }}
+          >
+            {win && pps > 0 && tinyLines.length > 0 && (
+              <ClipDensity items={tinyLines} pps={pps} from={win.from} to={win.to} height={SUB_LANE_H} color="--muted-foreground" />
+            )}
+            {ghostRange && ghost?.type === "line" && <DraftBox range={ghostRange} pps={pps} top={5} height={SUB_LANE_H - 10} tone="muted" />}
+            {!ghost && draftShown?.type === "line" && (
+              <DraftClip
+                type="line"
+                range={draftShown}
+                pps={pps}
+                top={5}
+                height={SUB_LANE_H - 10}
+                selected={false}
+                dragging={drag?.clip.kind === "draft"}
+                onGesture={(e, mode) => startClipDrag(e, { kind: "draft" }, mode, [])}
+                onClick={() => {}}
+                onKeyDown={(e) => nudgeClip({ kind: "draft" }, e)}
+              />
+            )}
+            {pps > 0 &&
+              sortedLines.map((ln) => {
+                const clip: ClipRef = { kind: "line", index: ln.index }
+                const range = shown(clip, { start: ln.start, end: ln.end })
+                if (!inWindow(range, draggedKey === selectionKey(clip)) || !asButton(range, `l${ln.index}`)) return null
+                return (
+                  <LineClip
+                    key={ln.index}
+                    line={ln}
+                    range={range}
+                    pps={pps}
+                    top={5}
+                    height={SUB_LANE_H - 10}
+                    selected={selectedKey === selectionKey(clip)}
+                    dragging={draggedKey === selectionKey(clip)}
+                    onGesture={(e, mode) => startClipDrag(e, clip, mode, [])}
+                    onClick={() => {
+                      if (!suppressClick.current) onSelect(clip)
+                    }}
+                    onDoubleClick={() => onEditLine(ln.index)}
+                    onKeyDown={(e) => nudgeClip(clip, e)}
+                  />
+                )
+              })}
+          </Lane>
 
           {lanes.map((lane) => (
             <Lane

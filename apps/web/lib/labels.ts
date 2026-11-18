@@ -56,6 +56,7 @@ export const POINT_STATUS_LABELS: Record<PointStatus, string> = {
 
 export const PROJECT_STATUS_LABELS: Record<ProjectStatus, string> = {
   cree: "En attente",
+  importe: "Importé",
   en_analyse: "Analyse en cours",
   analyse: "À traiter",
   valide: "En cours de décision",
