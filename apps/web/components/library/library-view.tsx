@@ -47,30 +47,7 @@ import type { LibrarySound } from "@/lib/api"
 import { consentLabel } from "@/lib/labels"
 import { priceLabel } from "@/lib/pricing"
 import { useLibrary } from "@/lib/queries"
-
-/** Lower-case, accents removed: « fête » matches « fete ». */
-const fold = (text: string) =>
-  text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
-
-function matches(sound: LibrarySound, query: string) {
-  const haystack = fold(
-    [
-      sound.titre,
-      sound.description,
-      sound.lieu,
-      sound.contexte,
-      sound.auteur,
-      sound.sme_fr,
-      ...sound.tags,
-    ]
-      .filter(Boolean)
-      .join(" ")
-  )
-  return fold(query)
-    .split(/\s+/)
-    .filter(Boolean)
-    .every((word) => haystack.includes(word))
-}
+import { searchSounds } from "@/lib/sound-search"
 
 export function LibraryView() {
   const library = useLibrary()
@@ -82,8 +59,11 @@ export function LibraryView() {
   const withdrawn = all.filter((s) => s.statut === "retire").length
   const shown = useMemo(
     () =>
-      (library.data ?? []).filter(
-        (s) => (showWithdrawn || s.statut === "publie") && (!mineOnly || s.est_a_moi) && matches(s, query)
+      searchSounds(
+        (library.data ?? []).filter(
+          (s) => (showWithdrawn || s.statut === "publie") && (!mineOnly || s.est_a_moi)
+        ),
+        query
       ),
     [library.data, showWithdrawn, mineOnly, query]
   )
