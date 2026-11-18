@@ -209,6 +209,9 @@ class SubtitleLine(BaseModel):
     segment_id: int | None = None
     # "humain" once the user rewrote or added the line; the passport counts them.
     nature: Literal["ia", "humain"] = "ia"
+    # The times the generator gave, kept the first time the user moves or trims the line (None = never retimed).
+    start_ia: float | None = None
+    end_ia: float | None = None
 
 
 class SoundEvent(BaseModel):

@@ -1,18 +1,36 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { CaptionsIcon, CheckIcon, EarIcon, InfoIcon, PauseIcon, PlayIcon } from "lucide-react"
+import {
+  AudioLinesIcon,
+  CaptionsIcon,
+  CheckIcon,
+  EarIcon,
+  InfoIcon,
+  PauseIcon,
+  PlayIcon,
+  Volume2Icon,
+  VolumeXIcon,
+} from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import type { VideoClock } from "@/hooks/use-video-clock"
+import { useClockValue, type VideoClock } from "@/hooks/use-video-clock"
 import type { LibrarySound, Point, SubtitleLine } from "@/lib/api"
 import { timecode } from "@/lib/format"
 import { layersAt } from "@/lib/points"
 
 export type Layer = "subtitles" | "sme" | "notes"
+
+/** Listening levels of the editor only: they never reach the export. */
+export interface Volumes {
+  film: number
+  filmMuted: boolean
+  sounds: number
+  soundsMuted: boolean
+}
 
 const LAYERS: { value: Layer; label: string; hint: string; icon: typeof CaptionsIcon }[] = [
   { value: "subtitles", label: "Sous-titres", hint: "Sous-titres français générés", icon: CaptionsIcon },
@@ -45,6 +63,8 @@ export function VideoStage({
   library,
   layers,
   onLayersChange,
+  volumes,
+  onVolumesChange,
 }: {
   src: string
   clock: VideoClock
@@ -53,10 +73,15 @@ export function VideoStage({
   library: Record<string, LibrarySound>
   layers: Layer[]
   onLayersChange: (layers: Layer[]) => void
+  volumes: Volumes
+  onVolumesChange: (volumes: Volumes) => void
 }) {
   const [ratio, setRatio] = useState(16 / 9)
   const { ref, box } = useContainedBox(ratio)
-  const shown = layersAt(clock.time, lines, points, library)
+  // Re-renders only when what a spectator sees changes (a line appears or goes), not on every frame.
+  const signature = useClockValue(clock, (t) => JSON.stringify(layersAt(t, lines, points, library)))
+  const shown = JSON.parse(signature) as ReturnType<typeof layersAt>
+  const timeText = useClockValue(clock, (t) => timecode(t, true))
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -107,7 +132,7 @@ export function VideoStage({
         </div>
       </div>
 
-      <div className="flex h-11 shrink-0 items-center gap-3 border-t px-3">
+      <div className="@container/bar flex h-11 shrink-0 items-center gap-3 border-t px-3">
         <Tooltip>
           <TooltipTrigger asChild>
             <Button variant="ghost" size="icon-sm" onClick={clock.toggle} aria-label={clock.playing ? "Pause" : "Lecture"}>
@@ -118,10 +143,30 @@ export function VideoStage({
             {clock.playing ? "Pause" : "Lecture"} <Kbd>Espace</Kbd>
           </TooltipContent>
         </Tooltip>
-        <span className="tabular text-sm">
-          {timecode(clock.time, true)}
+        <span className="tabular text-sm whitespace-nowrap">
+          {timeText}
           <span className="text-muted-foreground"> / {timecode(clock.duration)}</span>
         </span>
+        <div className="flex items-center gap-1" role="group" aria-label="Volumes d'écoute dans l'éditeur">
+          <VolumeControl
+            label="Film"
+            hint="Volume de la piste du film. Écoute dans l'éditeur seulement : l'export garde le niveau d'origine."
+            icon={Volume2Icon}
+            value={volumes.film}
+            muted={volumes.filmMuted}
+            onChange={(film) => onVolumesChange({ ...volumes, film, filmMuted: false })}
+            onMute={() => onVolumesChange({ ...volumes, filmMuted: !volumes.filmMuted })}
+          />
+          <VolumeControl
+            label="Sons placés"
+            hint="Volume des sons placés dans le film. Écoute dans l'éditeur seulement."
+            icon={AudioLinesIcon}
+            value={volumes.sounds}
+            muted={volumes.soundsMuted}
+            onChange={(sounds) => onVolumesChange({ ...volumes, sounds, soundsMuted: false })}
+            onMute={() => onVolumesChange({ ...volumes, soundsMuted: !volumes.soundsMuted })}
+          />
+        </div>
         <ToggleGroup
           type="multiple"
           size="sm"
@@ -141,7 +186,7 @@ export function VideoStage({
                   className="gap-1.5 border-dashed text-muted-foreground aria-pressed:border-solid aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground data-[state=on]:border-solid data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary/90 data-[state=on]:hover:text-primary-foreground"
                 >
                   <Icon />
-                  <span className="hidden xl:inline">{label}</span>
+                  <span className="hidden @[40rem]/bar:inline">{label}</span>
                   <CheckIcon className="hidden group-data-[state=on]/toggle:block" aria-hidden />
                 </ToggleGroupItem>
               </TooltipTrigger>
@@ -151,5 +196,56 @@ export function VideoStage({
         </ToggleGroup>
       </div>
     </div>
+  )
+}
+
+function VolumeControl({
+  label,
+  hint,
+  icon: Icon,
+  value,
+  muted,
+  onChange,
+  onMute,
+}: {
+  label: string
+  hint: string
+  icon: typeof Volume2Icon
+  value: number
+  muted: boolean
+  onChange: (v: number) => void
+  onMute: () => void
+}) {
+  const Shown = muted ? VolumeXIcon : Icon
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <div className="flex items-center gap-1">
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label={muted ? `Réactiver : ${label}` : `Couper : ${label}`}
+            aria-pressed={muted}
+            onClick={onMute}
+          >
+            <Shown />
+          </Button>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.05}
+            value={muted ? 0 : value}
+            onChange={(e) => onChange(Number(e.target.value))}
+            aria-label={`Volume : ${label}`}
+            className="hidden h-1 w-16 cursor-pointer accent-primary @[46rem]/bar:block"
+          />
+        </div>
+      </TooltipTrigger>
+      <TooltipContent className="max-w-60">
+        <span className="font-medium">{label}</span>
+        <span className="block text-[11px] opacity-80">{hint}</span>
+      </TooltipContent>
+    </Tooltip>
   )
 }

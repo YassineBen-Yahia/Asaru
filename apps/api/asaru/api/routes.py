@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.sse import EventSourceResponse, ServerSentEvent
 from starlette.background import BackgroundTask
 
@@ -36,6 +36,7 @@ from asaru.api.models import (
     LibrarySoundOut,
     LicenceOut,
     LicencesOut,
+    ManualNoteIn,
     ManualSoundIn,
     PointsChangeOut,
     PriceIn,
@@ -45,9 +46,9 @@ from asaru.api.models import (
     SmeIn,
     SoundSuggestionsIn,
     SoundSuggestionsOut,
+    SubtitleEditIn,
     SubtitleNewIn,
     SubtitlesOut,
-    SubtitleTextIn,
     project_out,
 )
 from asaru.billing.errors import InsufficientCredits, PaidSoundLocked, QuoteChanged
@@ -69,6 +70,7 @@ from asaru.core.db import database_for
 from asaru.core.pipeline import build_registry, create_project, resolve
 from asaru.core.schemas import Job, LibrarySound, Point, PointType, Project, SoundNote, SubtitleLine, utcnow
 from asaru.core.storage import ProjectRepository, read_json
+from asaru.core.waveform import CACHE_NAME, film_peaks
 from asaru.export.kit import STAGING, build_kit, publish_kit, restore_kit, set_aside_kit, staging_dir
 from asaru.export.passport import PublicInfo
 from asaru.library.note import NoteRequest, NoteSuggestion, suggest_note
@@ -92,10 +94,11 @@ from asaru.validation import subtitles as subtitle_edit
 from asaru.validation.links import SoundWithdrawnError, approve_all, decide, set_sme, sync_sound_notes
 from asaru.validation.manual import (
     ManualSoundError,
+    add_manual_note,
     add_manual_sound,
     check_gain,
     check_interval,
-    move_manual_sound,
+    move_point,
     remove_manual_sound,
 )
 
@@ -461,6 +464,18 @@ def project_video(project_id: str, repo: RepoDep, account: AccountDep) -> FileRe
     return FileResponse(path, media_type="video/mp4")
 
 
+@router.get("/projects/{project_id}/waveform")
+def project_waveform(project_id: str, repo: RepoDep, account: AccountDep) -> Response:
+    """Peaks of the film's audio for the timeline: one byte (0-255) per 1/20 second (`waveform.PEAKS_PER_SECOND`)."""
+    load_project(project_id, repo, account)
+    paths = repo.paths(project_id)
+    try:
+        peaks = film_peaks(paths.audio, paths.root / CACHE_NAME)
+    except FileNotFoundError:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Ce film n'a pas de piste audio à dessiner.") from None
+    return Response(peaks, media_type="application/octet-stream")
+
+
 @router.get("/projects/{project_id}/subtitles", response_model=SubtitlesOut)
 def project_subtitles(project_id: str, repo: RepoDep, account: AccountDep) -> SubtitlesOut:
     load_project(project_id, repo, account)
@@ -490,19 +505,35 @@ def _edit_subtitles(project_id: str, repo: ProjectRepository, runner, account: A
 
 
 @router.put("/projects/{project_id}/subtitles/{index}", response_model=SubtitlesOut)
-def edit_subtitle(project_id: str, index: int, body: SubtitleTextIn, settings: SettingsDep, repo: RepoDep,
+def edit_subtitle(project_id: str, index: int, body: SubtitleEditIn, settings: SettingsDep, repo: RepoDep,
                   runner: RunnerDep, account: AccountDep) -> SubtitlesOut:
+    """Rewrites the text of a line, moves or trims it, or both (times: not over a neighbour, 0.2 s at least)."""
     cfg = settings.subtitles
-    return _edit_subtitles(project_id, repo, runner, account, lambda lines, _: subtitle_edit.edit_line(
-        lines, index, body.fr, cfg.max_lines, cfg.max_chars_per_line))
+
+    def change(lines: list[SubtitleLine], project: Project) -> None:
+        if body.start is not None and body.end is not None:
+            subtitle_edit.retime_line(lines, index, body.start, body.end, project.duration_s)
+        if body.fr is not None:
+            subtitle_edit.edit_line(lines, index, body.fr, cfg.max_lines, cfg.max_chars_per_line)
+
+    return _edit_subtitles(project_id, repo, runner, account, change)
 
 
 @router.post("/projects/{project_id}/subtitles", response_model=SubtitlesOut)
 def add_subtitle(project_id: str, body: SubtitleNewIn, settings: SettingsDep, repo: RepoDep, runner: RunnerDep,
                  account: AccountDep) -> SubtitlesOut:
+    """Adds a line; with `restaurer`, puts back a deleted one as it was (undo)."""
     cfg = settings.subtitles
-    return _edit_subtitles(project_id, repo, runner, account, lambda lines, project: subtitle_edit.add_line(
-        lines, body.start, body.end, body.fr, cfg.max_lines, cfg.max_chars_per_line, project.duration_s))
+
+    def change(lines: list[SubtitleLine], project: Project) -> None:
+        if body.restaurer is None:
+            subtitle_edit.add_line(lines, body.start, body.end, body.fr, cfg.max_lines, cfg.max_chars_per_line,
+                                   project.duration_s)
+            return
+        back = SubtitleLine(start=body.start, end=body.end, fr=body.fr, **body.restaurer.model_dump())
+        subtitle_edit.restore_line(lines, back, cfg.max_lines, cfg.max_chars_per_line, project.duration_s)
+
+    return _edit_subtitles(project_id, repo, runner, account, change)
 
 
 @router.delete("/projects/{project_id}/subtitles/{index}", response_model=SubtitlesOut)
@@ -628,16 +659,41 @@ def add_sound(project_id: str, body: ManualSoundIn, settings: SettingsDep, repo:
         return DecisionOut(point=point, created=created, removed=removed, project=project_out(project, points))
 
 
+@router.post("/projects/{project_id}/notes", response_model=DecisionOut, status_code=status.HTTP_201_CREATED)
+def add_note(project_id: str, body: ManualNoteIn, repo: RepoDep, runner: RunnerDep,
+             account: AccountDep) -> DecisionOut:
+    """Adds a cultural note by hand, already placed: the user is its author, the AI proposed nothing."""
+    with runner.lock(project_id):
+        project = load_project(project_id, repo, account)
+        ensure_editable(project)
+        term, short = " ".join(body.term.split()), " ".join(body.note_short.split())
+        if not term:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Indiquez l'expression que la note explique.")
+        if not short:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Écrivez la note que le spectateur lira.")
+        try:
+            check_interval(body.start, body.end, project.duration_s)
+        except ManualSoundError as exc:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+        points = repo.load_points(project_id)
+        point, decision = add_manual_note(points, project_id, term, short, body.note_long.strip(), body.start,
+                                          body.end, _used_ids(repo, project_id))
+        repo.save_points(project_id, points)
+        repo.append_decisions(project_id, [decision])
+        mark_edited(project, repo)
+        return DecisionOut(point=point, created=[], removed=[], project=project_out(project, points))
+
+
 @router.put("/projects/{project_id}/points/{point_id}/intervalle", response_model=PointsChangeOut)
 def move_sound(project_id: str, point_id: str, body: IntervalIn, repo: RepoDep, runner: RunnerDep,
                account: AccountDep) -> PointsChangeOut:
-    """Changes when a sound added by hand plays (the AI's points keep their times)."""
+    """Moves or trims a sound or a cultural note (a note that came with a sound follows its sound)."""
     with runner.lock(project_id):
         project = load_project(project_id, repo, account)
         ensure_editable(project)
         points = repo.load_points(project_id)
         try:
-            moved = move_manual_sound(points, point_id, body.start, body.end, project.duration_s)
+            moved = move_point(points, point_id, body.start, body.end, project.duration_s)
         except KeyError as exc:
             raise HTTPException(status.HTTP_404_NOT_FOUND, f"Point introuvable : {point_id}") from exc
         except ManualSoundError as exc:

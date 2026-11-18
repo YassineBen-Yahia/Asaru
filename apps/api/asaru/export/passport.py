@@ -13,6 +13,8 @@ from asaru.core.schemas import Decision, GlossaryEntry, LibrarySound, Point, Pro
 from asaru.core.storage import write_json
 from asaru.export.qr import qr_svg
 from asaru.validation.links import PLACED
+from asaru.validation.manual import was_moved
+from asaru.validation.subtitles import was_retimed
 
 TEMPLATES = Path(__file__).parent / "templates"
 LICENCE_TYPE = "par projet, perpétuelle, non exclusive"
@@ -135,12 +137,22 @@ def _who_did_what(project: Project, points: list[Point], sounds_used: list[tuple
                                f"{human} ligne(s) sur {len(lines)} réécrite(s) ou ajoutée(s) par l'auteur·rice", True))
         else:
             facts.append(_fait("Sous-titres", "générés par IA", "aucune relecture enregistrée", True))
+        retimed = sum(1 for ln in lines if was_retimed(ln))
+        if retimed:
+            facts.append(_fait("Sous-titres", "horaires ajustés par l'auteur·rice",
+                               f"{retimed} ligne(s) sur {len(lines)} déplacée(s) ou raccourcie(s) par l'auteur·rice",
+                               False))
     for p in points:
         if p.type.value == "sens" and p.status in PLACED:
             ia = p.nature == "ia"
-            facts.append(_fait(NOTE_ELEMENT,
-                               "brouillon IA, approuvé par l'auteur·rice" if ia else "réécrite par l'auteur·rice",
-                               f"{p.id} : « {p.proposal.get('term', '')} »", ia))
+            if p.source_module == "manuel":
+                mention = "ajoutée par l'auteur·rice"
+            else:
+                mention = "brouillon IA, approuvé par l'auteur·rice" if ia else "réécrite par l'auteur·rice"
+            facts.append(_fait(NOTE_ELEMENT, mention, f"{p.id} : « {p.proposal.get('term', '')} »", ia))
+            if was_moved(p):
+                facts.append(_fait(NOTE_ELEMENT, "moment ajusté par l'auteur·rice",
+                                   f"{p.id} : « {p.proposal.get('term', '')} »", False))
     used = {rec.id: rec for rec, _ in sounds_used}
     placed = [(p, used[p.proposal.get("chosen")]) for p in points
               if p.type.value == "son" and p.status in PLACED and p.proposal.get("chosen") in used]
@@ -151,6 +163,8 @@ def _who_did_what(project: Project, points: list[Point], sounds_used: list[tuple
         else:
             mention = "proposé par IA, choisi par l'auteur·rice" if ia else "choisi par l'auteur·rice hors proposition"
         facts.append(_fait("Son", mention, rec.titre, ia))
+        if was_moved(p):
+            facts.append(_fait("Son", "moment ajusté par l'auteur·rice", rec.titre, False))
     for p, rec in placed:
         if p.proposal.get("sme_actif", True):
             if p.proposal.get("sme_texte"):

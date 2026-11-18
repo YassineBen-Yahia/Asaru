@@ -2,88 +2,70 @@
 
 import { useEffect, useRef, useState } from "react"
 import { CaptionsOffIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react"
+import { toast } from "sonner"
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Skeleton } from "@/components/ui/skeleton"
-import { Spinner } from "@/components/ui/spinner"
-import { Textarea } from "@/components/ui/textarea"
+import { LineEditor } from "@/components/workspace/line-editor"
 import type { SubtitleLine } from "@/lib/api"
 import { timecode } from "@/lib/format"
-import { activeAt } from "@/lib/points"
+import { activeSorted } from "@/lib/points"
 import type { useSubtitleEdits } from "@/lib/queries"
 import { cn } from "@/lib/utils"
-
-// Same limits as the generator (settings.yaml → subtitles); the API is the one that enforces them.
-const MAX_LINES = 2
-const MAX_CHARS = 42
-const NEW_LINE_S = 2
-
-const clean = (text: string) =>
-  text
-    .split("\n")
-    .map((r) => r.trim().replace(/\s+/g, " "))
-    .filter(Boolean)
-
-/** What is wrong with a subtitle text, in French, or null. */
-function problem(text: string): string | null {
-  const rows = clean(text)
-  if (rows.length === 0) return "Écrivez le sous-titre, ou supprimez la ligne."
-  if (rows.length > MAX_LINES) return `Un sous-titre tient sur ${MAX_LINES} lignes au plus.`
-  if (rows.some((r) => r.length > MAX_CHARS)) return `Chaque ligne doit faire ${MAX_CHARS} caractères au plus.`
-  return null
-}
-
-/** Where a new line goes: at the playhead (after the line it is on), up to 2 s, without running into the next one. */
-function newSpan(lines: SubtitleLine[], t: number, duration: number) {
-  const here = activeAt(lines, t)[0]
-  const start = here ? here.end : t
-  const next = lines.find((ln) => ln.start > start)
-  let end = Math.min(start + NEW_LINE_S, next ? next.start : Infinity, duration || Infinity)
-  if (end - start < 0.5) end = start + 0.5
-  return { start, end }
-}
+import { useClockValue, type VideoClock } from "@/hooks/use-video-clock"
+import { spanAt } from "@/lib/subtitle-span"
 
 type Editing = { kind: "line"; index: number } | { kind: "new"; start: number; end: number }
 
-/** The whole clip's subtitles, following the video. The text of each line can be rewritten, lines added or deleted
- * (their times are not editable yet). */
+/** The whole clip's subtitles, following the video. The text of each line can be rewritten, lines added or deleted;
+ * their times are set on the timeline. */
 export function SubtitlesList({
   lines,
   loading,
   enabled,
-  time,
+  clock,
   duration,
-  onSeek,
+  selectedIndex,
+  onSelectLine,
+  onDelete,
+  editRequest,
   edits,
 }: {
   lines: SubtitleLine[]
   loading: boolean
   enabled: boolean
-  time: number
+  clock: Pick<VideoClock, "getTime" | "subscribe">
   duration: number
-  onSeek: (t: number) => void
+  selectedIndex: number | null
+  /** The user picked a line: the workspace selects it and moves the playhead there. */
+  onSelectLine: (line: SubtitleLine) => void
+  onDelete: (line: SubtitleLine) => void
+  /** Asks the list to open a line's editor (double-click on its clip in the timeline). */
+  editRequest: { index: number; nonce: number } | null
   edits: ReturnType<typeof useSubtitleEdits>
 }) {
   const list = useRef<HTMLOListElement>(null)
-  const active = activeAt(lines, time)[0]
+  // Only the index of the line on screen is subscribed to: the list re-renders when it changes, not every frame.
+  const activeIndex = useClockValue(clock, (t) => activeSorted(lines, t)?.index ?? -1)
+  const active = lines.find((ln) => ln.index === activeIndex)
   const [editing, setEditing] = useState<Editing | null>(null)
-  const [toDelete, setToDelete] = useState<SubtitleLine | null>(null)
+
+  // A double-click on a clip of the timeline opens that line's editor here.
+  const [seenRequest, setSeenRequest] = useState(editRequest)
+  if (editRequest !== seenRequest) {
+    setSeenRequest(editRequest)
+    if (editRequest) setEditing({ kind: "line", index: editRequest.index })
+  }
 
   useEffect(() => {
     if (!active || editing) return
     list.current?.querySelector(`[data-index="${active.index}"]`)?.scrollIntoView({ block: "nearest" })
   }, [active, editing])
+
+  useEffect(() => {
+    if (editRequest) list.current?.querySelector(`[data-index="${editRequest.index}"]`)?.scrollIntoView({ block: "nearest" })
+  }, [editRequest])
 
   if (!enabled) {
     return (
@@ -110,6 +92,11 @@ export function SubtitlesList({
   }
 
   const busy = edits.edit.isPending || edits.add.isPending || edits.remove.isPending
+  const startNewLine = () => {
+    const span = spanAt(lines, clock.getTime(), duration)
+    if (span) setEditing({ kind: "new", ...span })
+    else toast.error("Pas de place pour une ligne ici : déplacez la tête de lecture.")
+  }
   const draftBefore = editing?.kind === "new" ? lines.find((ln) => ln.start > editing.start)?.index : undefined
 
   const draftRow = editing?.kind === "new" && (
@@ -132,7 +119,7 @@ export function SubtitlesList({
           variant="outline"
           size="xs"
           disabled={!!editing || busy}
-          onClick={() => setEditing({ kind: "new", ...newSpan(lines, time, duration) })}
+          onClick={startNewLine}
         >
           <PlusIcon data-icon="inline-start" />
           Ajouter une ligne
@@ -140,7 +127,12 @@ export function SubtitlesList({
       </div>
       <ol ref={list} className="flex min-h-0 flex-1 flex-col overflow-y-auto p-1.5">
         {lines.map((ln) => (
-          <li key={ln.index} data-index={ln.index} className="group relative">
+          <li
+            key={ln.index}
+            data-index={ln.index}
+            // A long film has thousands of lines: the browser skips the layout of the ones out of view.
+            className="group relative [contain-intrinsic-size:auto_3.5rem] [content-visibility:auto]"
+          >
             {draftBefore === ln.index && <div className="pb-1.5">{draftRow}</div>}
             {editing?.kind === "line" && editing.index === ln.index ? (
               <LineEditor
@@ -158,11 +150,13 @@ export function SubtitlesList({
               <>
                 <button
                   type="button"
-                  onClick={() => onSeek(ln.start)}
+                  onClick={() => onSelectLine(ln)}
                   aria-current={ln === active ? "true" : undefined}
+                  aria-pressed={ln.index === selectedIndex}
                   className={cn(
                     "flex w-full gap-3 rounded-md px-2.5 py-2 pr-16 text-left outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring",
-                    ln === active && "bg-accent"
+                    ln === active && "bg-accent",
+                    ln.index === selectedIndex && "ring-2 ring-ring"
                   )}
                 >
                   <span className="tabular w-10 shrink-0 pt-px text-xs text-muted-foreground">{timecode(ln.start)}</span>
@@ -193,7 +187,7 @@ export function SubtitlesList({
                     size="icon-xs"
                     aria-label={`Supprimer la ligne de ${timecode(ln.start)}`}
                     disabled={!!editing || busy}
-                    onClick={() => setToDelete(ln)}
+                    onClick={() => onDelete(ln)}
                   >
                     <Trash2Icon />
                   </Button>
@@ -204,81 +198,6 @@ export function SubtitlesList({
         ))}
         {editing?.kind === "new" && draftBefore === undefined && <li>{draftRow}</li>}
       </ol>
-
-      <AlertDialog open={!!toDelete} onOpenChange={(open) => !open && setToDelete(null)}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Supprimer cette ligne ?</AlertDialogTitle>
-            <AlertDialogDescription className="whitespace-pre-line">« {toDelete?.fr} »</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Annuler</AlertDialogCancel>
-            <AlertDialogAction onClick={() => toDelete && edits.remove.mutate(toDelete.index)}>
-              Supprimer
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
     </div>
-  )
-}
-
-function LineEditor({
-  initial,
-  label,
-  pending,
-  onSave,
-  onCancel,
-}: {
-  initial: string
-  label: string
-  pending: boolean
-  onSave: (text: string) => void
-  onCancel: () => void
-}) {
-  const [text, setText] = useState(initial)
-  const error = problem(text)
-  // An empty box is the starting point of a new line: not worth an error before the user typed anything.
-  const shownError = text.trim() === "" && initial === "" ? null : error
-
-  function submit() {
-    if (error || pending) return
-    onSave(clean(text).join("\n"))
-  }
-
-  return (
-    <form
-      className="flex flex-col gap-2 rounded-md border bg-card p-2.5"
-      onSubmit={(e) => {
-        e.preventDefault()
-        submit()
-      }}
-    >
-      <Textarea
-        autoFocus
-        rows={2}
-        value={text}
-        aria-label={label}
-        aria-invalid={!!shownError || undefined}
-        placeholder="Texte du sous-titre"
-        onChange={(e) => setText(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === "Escape") onCancel()
-          if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) submit()
-        }}
-      />
-      <p className={cn("text-xs", shownError ? "text-destructive" : "text-muted-foreground")}>
-        {shownError ?? `${label}. ${MAX_LINES} lignes de ${MAX_CHARS} caractères au plus. Les horaires ne changent pas.`}
-      </p>
-      <div className="flex justify-end gap-2">
-        <Button type="button" variant="ghost" size="sm" onClick={onCancel}>
-          Annuler
-        </Button>
-        <Button type="submit" size="sm" disabled={!!error || pending}>
-          {pending && <Spinner data-icon="inline-start" />}
-          Enregistrer
-        </Button>
-      </div>
-    </form>
   )
 }

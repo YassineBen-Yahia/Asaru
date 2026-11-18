@@ -124,6 +124,8 @@ function PointPanel({
   const title = pointTitle(point)
   const origin = pointOrigin(point)
   const manual = origin === "manuel"
+  // A note that came with a sound has no time of its own: it follows its sound.
+  const followsItsSound = point.type === "sens" && point.source_module === "regle_de_lien"
   const linked = point.linked_to.map((id) => points.find((p) => p.id === id)).filter((p): p is Point => !!p)
   // Sound to place: the AI's choice until the user picks another candidate.
   const chosen = point.type === "son" ? point.proposal.chosen : null
@@ -196,10 +198,16 @@ function PointPanel({
           />
         )}
 
-        {manual && duration > 0 && (
+        {duration > 0 && !followsItsSound && (
           <>
             <Separator />
-            <ManualSoundActions point={point} duration={duration} actions={actions} />
+            <MomentSection
+              key={`${point.id}-${point.start}-${point.end}`}
+              point={point}
+              duration={duration}
+              actions={actions}
+              canDelete={manual}
+            />
           </>
         )}
 
@@ -232,7 +240,22 @@ function PointPanel({
           onReject={manual ? undefined : () => actions.decide("rejete")}
         />
       )}
-      {point.type === "sens" && !editing && (
+      {point.type === "sens" && !editing && manual && (
+        <div className="flex shrink-0 gap-2 border-t bg-background p-3">
+          <Button
+            variant="outline"
+            data-decision="edit"
+            aria-keyshortcuts="E"
+            title="Réécrire (E)"
+            className="flex-1"
+            onClick={() => onEditingChange(true)}
+            disabled={actions.pending}
+          >
+            Réécrire la note
+          </Button>
+        </div>
+      )}
+      {point.type === "sens" && !editing && !manual && (
         <DecisionBar
           status={point.status}
           pending={actions.pending}
@@ -260,48 +283,83 @@ function PointPanel({
 
 /* ---------------------------------------------------------------------------------------------- */
 
-/** A sound added by hand can be moved in time or deleted (the AI's points keep their times). */
-function ManualSoundActions({ point, duration, actions }: { point: Point; duration: number; actions: InspectorActions }) {
+/** When the point plays. Any sound or note can be moved or trimmed (here with exact times, or by dragging its clip
+ * on the timeline); only a sound added by hand can be deleted (the AI's are rejected instead). */
+function MomentSection({
+  point,
+  duration,
+  actions,
+  canDelete,
+}: {
+  point: Point
+  duration: number
+  actions: InspectorActions
+  canDelete: boolean
+}) {
   const [range, setRange] = useState({ start: point.start, end: point.end })
   const [confirming, setConfirming] = useState(false)
   const changed = range.start !== point.start || range.end !== point.end
+  const original = point.proposal.intervalle_ia
+  const moved = !!original && (Math.abs(original[0] - point.start) > 0.0005 || Math.abs(original[1] - point.end) > 0.0005)
+  const noun = point.type === "son" ? "du son" : "de la note"
   return (
     <section className="flex flex-col gap-3" aria-labelledby="moment-heading">
       <h3 id="moment-heading" className="text-xs font-medium text-muted-foreground">
-        Moment du son
+        Moment {noun}
       </h3>
       <RangeFields start={range.start} end={range.end} duration={duration} onChange={setRange} disabled={actions.pending} />
+      {moved && original && (
+        <p className="text-xs text-muted-foreground">
+          Vous avez ajusté le moment proposé par l&apos;IA ({timecode(original[0], true)} – {timecode(original[1], true)}).
+        </p>
+      )}
       <div className="flex flex-wrap gap-2">
         <Button size="sm" variant="outline" disabled={!changed || actions.pending} onClick={() => actions.move(range)}>
           Modifier le moment
         </Button>
-        <Button size="sm" variant="ghost" disabled={actions.pending} onClick={() => setConfirming(true)}>
-          <Trash2Icon data-icon="inline-start" />
-          Supprimer
-        </Button>
+        {moved && original && (
+          <Button
+            size="sm"
+            variant="ghost"
+            disabled={actions.pending}
+            onClick={() => actions.move({ start: original[0], end: original[1] })}
+          >
+            Remettre celui de l&apos;IA
+          </Button>
+        )}
+        {canDelete && (
+          <Button size="sm" variant="ghost" disabled={actions.pending} onClick={() => setConfirming(true)}>
+            <Trash2Icon data-icon="inline-start" />
+            Supprimer
+          </Button>
+        )}
       </div>
-      <AlertDialog open={confirming} onOpenChange={setConfirming}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Supprimer ce son ?</AlertDialogTitle>
-            <AlertDialogDescription>
-              Le son quitte le film, avec la note culturelle qui l&apos;accompagne. Vous pourrez le rajouter plus tard,
-              mais il faudra le replacer.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Annuler</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={() => {
-                setConfirming(false)
-                actions.remove()
-              }}
-            >
-              Supprimer
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      {canDelete && (
+        <AlertDialog open={confirming} onOpenChange={setConfirming}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>{point.type === "son" ? "Supprimer ce son ?" : "Supprimer cette note ?"}</AlertDialogTitle>
+              <AlertDialogDescription>
+                {point.type === "son"
+                  ? "Le son quitte le film, avec la note culturelle qui l'accompagne. "
+                  : "La note quitte le film. "}
+                Vous pouvez annuler juste après avec Ctrl+Z, ou la rajouter plus tard.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Annuler</AlertDialogCancel>
+              <AlertDialogAction
+                onClick={() => {
+                  setConfirming(false)
+                  actions.remove()
+                }}
+              >
+                Supprimer
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      )}
     </section>
   )
 }
@@ -507,7 +565,7 @@ function SensDetail({
         {p.glossary_statut !== "valide" && ", entrée encore en brouillon (non relue par un locuteur tunisien)"}.
       </span>
     </p>
-  ) : (
+  ) : point.source_module === "manuel" ? null : (
     <p className="flex items-start gap-2 rounded-md bg-sens-soft px-2.5 py-2 text-xs text-sens">
       <TriangleAlertIcon className="mt-px size-3.5 shrink-0" aria-hidden />
       <span>

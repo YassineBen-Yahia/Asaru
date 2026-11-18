@@ -2,7 +2,7 @@
  
 > **Nom définitif.** « Asaru » est le nom retenu par l'équipe pour la solution. Il remplace le nom de travail « SAFAR » (« voyage » en arabe), utilisé dans la version 1.0 de ce document.
 >
-> **Statut :** version 1.4, idée, problème et solution **figés**. Ce document est mis à jour au fil du projet (voir le journal des versions à la fin).
+> **Statut :** version 1.5, idée, problème et solution **figés**. Ce document est mis à jour au fil du projet (voir le journal des versions à la fin).
 >
 > **À quoi sert ce document.** Il décrit le problème que nous traitons et la solution que nous construisons, de façon pratique et détaillée. Il sert à trois choses :
 > 1. que les quatre membres de l'équipe aient **la même compréhension** de l'idée ;
@@ -182,7 +182,7 @@ L'écran de travail a deux zones :
  
 - la **liste des points de passage**. Chaque point affiche son type, son minutage, ce qui se perdrait et la proposition de l'IA. On peut la filtrer par type (Son, Sens) et par statut (à traiter, traité, rejeté) ;
 - l'**éditeur de sous-titres**, qui couvre tout le clip.
-À côté se trouvent l'extrait vidéo, une ligne de temps qui situe les points, et une barre de progression qui compte les points traités.
+À côté se trouvent l'extrait vidéo, une barre de progression qui compte les points traités et la **frise** : une ligne de temps comme dans un logiciel de montage, avec une ligne pour les sous-titres, une pour les sons, une pour les notes culturelles et la piste audio du film. On peut **zoomer** et **faire défiler** la frise (un film de plusieurs heures reste fluide), **déplacer** chaque élément en le faisant glisser, **allonger ou raccourcir** un son, une note ou un sous-titre en tirant sur son bord, **ajouter** un sous-titre ou un son, **supprimer**, et **annuler ou rétablir** ses gestes. Les sons placés sont **entendus avec le film** dans l'éditeur.
  
 ### 4.4 Résolution d'un point
  
@@ -232,6 +232,7 @@ Un point a **un seul type** et **un seul intervalle**. Ajouter un nouveau type p
 - ou il **rejette** toutes les propositions ;
 - il peut **chercher dans toute la bibliothèque** (pas seulement les sons proposés par l'IA) : les sons suggérés par l'IA sont signalés, ainsi que les sons gratuits, payants, déjà sous licence ou à lui ;
 - il peut **ajouter un son sans point détecté** : il trace un intervalle sur la ligne Son de la ligne de temps (ou part de la position de lecture), puis choisit un son dans la bibliothèque. Ce son est placé par lui, sans IA, et le passeport l'indique.
+- il peut **déplacer, allonger ou raccourcir** n'importe quel son, celui de l'IA comme le sien : le passeport indique alors « moment ajusté par l'auteur·rice ». Dans l'éditeur, les sons placés sont joués avec le film ; un son payant sans licence est joué avec sa marque sonore.
 Le son placé **n'est pas mixé dans le film**. Il reste une piste séparée, positionnée sur la ligne de temps.
  
 ### 5.3 Point Sens
@@ -242,7 +243,7 @@ Le son placé **n'est pas mixé dans le film**. Il reste une piste séparée, po
  
 - Si la référence figure dans le dictionnaire, le brouillon s'appuie sur l'entrée correspondante.
 - Sinon, le brouillon est marqué **« non vérifié »**, pour que l'utilisateur sache qu'il doit le contrôler lui-même.
-**Ce que fait l'utilisateur :** il **réécrit**, **approuve** ou **rejette** la note. Une note n'atteint jamais un spectateur sans sa décision. Côté spectateur, elle s'affiche comme une **note de l'auteur·rice**, signée.
+**Ce que fait l'utilisateur :** il **réécrit**, **approuve** ou **rejette** la note. Il peut aussi **ajouter une note de sa main** (une expression du dialogue, la note que le spectateur lira, le moment où elle s'affiche) : elle est placée par lui, sans IA, et le passeport l'indique (« ajoutée par l'auteur·rice »). Pour ajouter un sous-titre, un son ou une note, il trace son intervalle sur la ligne correspondante de la frise ; tant qu'il n'a pas confirmé, il peut le déplacer ou régler sa durée sur la frise, ou l'abandonner (Échap, ou un clic dans un espace vide). Une note n'atteint jamais un spectateur sans sa décision. Côté spectateur, elle s'affiche comme une **note de l'auteur·rice**, signée.
  
 **Exemple :**
  
@@ -264,7 +265,7 @@ Le dictionnaire culturel est une base d'expressions et de références tunisienn
 - Asaru **génère les sous-titres français de tout le clip**, à partir de la parole en darija, y compris les passages où l'on mélange darija et français.
 - La chaîne de traitement est la suivante : transcription de la darija, puis traduction en français. Le **script**, s'il est fourni, aide la transcription. Le **dictionnaire culturel** guide la traduction.
 - Les sous-titres sont créés **en français uniquement**. Il n'y a ni sortie en anglais, ni sortie en arabe standard.
-- L'utilisateur **relit et corrige librement** chaque ligne dans l'éditeur.
+- L'utilisateur **relit et corrige librement** chaque ligne dans l'éditeur, et peut **ajuster ses horaires** sur la frise (déplacer ou raccourcir une ligne, sans chevauchement). Le passeport compte les lignes dont les horaires ont été ajustés.
 - Asaru **ne signale pas** les lignes de traduction douteuses : il n'y a pas de point « Langue ». La relecture est la responsabilité de l'utilisateur, et le passeport le dit honnêtement (section 11).
 - L'utilisateur peut cliquer sur **« marquer comme relus »**. Le passeport affiche alors « relus par l'utilisateur » et le nombre de lignes modifiées.
 - L'**import d'un fichier de sous-titres** existant est **hors périmètre**.
@@ -663,3 +664,4 @@ Ces sujets ne sont pas encore tranchés. Chacun est rattaché au travail qui le 
 | 1.2 | 17/11/2026 | Suppression de la modération : un son est publié dès que son créateur a rempli la fiche et donné ses garanties (statuts « publié » et « retiré »). La qualité des SME est encadrée par les consignes de rédaction à l'import. La procédure de retrait est conservée. |
 | 1.3 | 17/11/2026 | La monnaie interne s'appelle **crédits** (et non plus « pièces ») dans tout le document. Comptes (un seul type de compte, session par cookie) ; deux soldes distincts, crédits et gains ; pack Hobbyist offert une seule fois à l'inscription ; achat de crédits et retrait des gains **simulés** dans le prototype. Cas limites tranchés et reportés dans leurs sections : solde insuffisant à l'export (refusé, rien n'est débité), analyse en échec (remboursée automatiquement), prix modifiable par le créateur (prix au moment de l'export, récapitulatif confirmé avant tout débit), créateur qui utilise son propre son (licence à 0 crédit), son retiré mais déjà placé (vendu à l'export de ce projet). Les chiffres restent à définir. |
 | 1.4 | 18/11/2026 | Le **consentement à l'entraînement** sort du passeport et du registre public : il concerne la relation entre le créateur et Asaru, pas l'usage de l'IA dans le film ; il reste sur la fiche du son dans la bibliothèque. Registre public : une entrée par projet (mise à jour au ré-export, conservée si le projet est supprimé) ; embargo plafonné à 3 ans, fixé au premier export. Passeport : empreinte SHA-256 des fichiers du kit (hors passeport), statut « valide », « qui a fait quoi » par élément, lien et QR code vers la page publique ; énergie « non mesurée » tant qu'aucune mesure n'existe. |
+| 1.5 | 18/11/2026 | **L'éditeur devient un vrai outil de montage.** La frise se zoome et se fait défiler (films longs inclus) ; chaque élément (sous-titre, son, note) se déplace, s'allonge ou se raccourcit en le faisant glisser, y compris les sons et les sous-titres proposés par l'IA ; ajout et suppression depuis la frise ; annuler / rétablir ; les sons placés sont joués avec le film dans l'éditeur, avec leur forme d'onde et celle de la piste du film. Le passeport indique « moment ajusté par l'auteur·rice » et « horaires ajustés par l'auteur·rice ». Les horaires d'un sous-titre deviennent modifiables (au moins 0,2 s, sans chevauchement). L'utilisateur peut aussi ajouter une note culturelle de sa main, et ajouter sous-titres, sons et notes en traçant leur intervalle sur la frise. |

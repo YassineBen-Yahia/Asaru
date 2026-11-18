@@ -5,7 +5,16 @@ import pytest
 
 from asaru.core.schemas import Point, PointType, SubtitleLine
 from asaru.validation.links import decide, set_sme, sme_text
-from asaru.validation.subtitles import SubtitleError, add_line, check_text, delete_line, edit_line
+from asaru.validation.subtitles import (
+    SubtitleError,
+    add_line,
+    check_text,
+    delete_line,
+    edit_line,
+    restore_line,
+    retime_line,
+    was_retimed,
+)
 
 from .conftest import needs_ffmpeg
 from .test_api import client, export, upload  # noqa: F401  (the `client` fixture)
@@ -50,6 +59,57 @@ def test_add_and_delete():
     assert [ln.index for ln in ls] == [3, 2]
     with pytest.raises(KeyError):
         delete_line(ls, 1)
+
+
+def test_retime_moves_a_line_and_keeps_the_generator_times_once():
+    ls = lines()
+    retime_line(ls, 2, 3.5, 4.5, 10)
+    assert (ls[1].start, ls[1].end) == (3.5, 4.5)
+    assert (ls[1].start_ia, ls[1].end_ia) == (3, 5)
+    assert ls[1].nature == "ia"  # the words are still the AI's
+    retime_line(ls, 2, 4, 4.8, 10)
+    assert (ls[1].start_ia, ls[1].end_ia) == (3, 5)  # never overwritten
+    assert was_retimed(ls[1]) and not was_retimed(ls[0])
+    retime_line(ls, 2, 3, 5, 10)  # back to the original: no longer "retimed"
+    assert not was_retimed(ls[1])
+
+
+def test_retime_rules():
+    ls = lines()
+    with pytest.raises(SubtitleError, match="au moins"):
+        retime_line(ls, 1, 1, 1.1, 10)
+    with pytest.raises(SubtitleError, match="avant le début"):
+        retime_line(ls, 1, -1, 1, 10)
+    with pytest.raises(SubtitleError, match="fin du film"):
+        retime_line(ls, 2, 3, 11, 10)
+    with pytest.raises(SubtitleError, match="chevaucherait"):
+        retime_line(ls, 1, 0, 3.5, 10)  # runs into the line at 3 s
+    with pytest.raises(SubtitleError):
+        retime_line(ls, 1, float("nan"), 2, 10)
+    with pytest.raises(KeyError):
+        retime_line(ls, 9, 0, 1, 10)
+    retime_line(ls, 1, 0, 3, 10)  # touching the neighbour is fine
+    assert ls[0].end == 3
+
+
+def test_an_overlap_the_generator_left_is_not_blamed_on_a_retime_that_does_not_worsen_it():
+    ls = [SubtitleLine(index=1, start=0, end=3, darija="", fr="a"),
+          SubtitleLine(index=2, start=2.5, end=5, darija="", fr="b")]
+    retime_line(ls, 2, 2.5, 4, 10)  # shorter: the overlap does not grow
+    retime_line(ls, 2, 2.6, 4, 10)  # smaller overlap
+    with pytest.raises(SubtitleError):
+        retime_line(ls, 2, 2.0, 4, 10)  # larger overlap
+
+
+def test_restore_puts_a_deleted_line_back_as_it_was():
+    ls = lines()
+    gone = ls[1].model_copy()
+    delete_line(ls, 2)
+    restore_line(ls, gone.model_copy(), *MAX, duration=10)
+    assert [ln.index for ln in ls] == [1, 2]
+    assert ls[1].nature == "ia"  # a restored generated line is not "written by the author"
+    with pytest.raises(SubtitleError, match="remplacée"):
+        restore_line(ls, gone.model_copy(), *MAX, duration=10)
 
 
 def test_sme_text_override_and_reset():
@@ -109,6 +169,40 @@ def test_subtitle_routes(client, test_video):  # noqa: F811
     r = client.delete(f"{url}/{added['index']}")
     assert r.status_code == 200 and all(ln["fr"] != "Ajoutée" for ln in r.json()["lines"])
     assert client.delete(f"{url}/{added['index']}").status_code == 404
+
+
+def test_subtitle_retime_and_restore_routes(client, test_video):  # noqa: F811
+    pid = upload(client, test_video).json()["project"]["id"]
+    url = f"/api/projects/{pid}/subtitles"
+    first = client.get(url).json()["lines"][0]
+    new = (first["start"] + 0.05, first["end"] - 0.05)
+    r = client.put(f"{url}/{first['index']}", json={"start": new[0], "end": new[1]})
+    assert r.status_code == 200, r.text
+    line = next(ln for ln in r.json()["lines"] if ln["index"] == first["index"])
+    assert (line["start"], line["end"]) == pytest.approx(new)
+    assert (line["start_ia"], line["end_ia"]) == pytest.approx((first["start"], first["end"]))
+    assert line["nature"] == "ia" and line["fr"] == first["fr"]
+
+    assert client.put(f"{url}/{first['index']}", json={"start": 2, "end": 1}).status_code == 422
+    assert client.put(f"{url}/{first['index']}", json={"start": 1}).status_code == 422  # both or none
+    assert client.put(f"{url}/{first['index']}", json={}).status_code == 422
+    assert client.put(f"{url}/999", json={"start": 0, "end": 1}).status_code == 404
+
+    # text and times together
+    r = client.put(f"{url}/{first['index']}", json={"fr": "Les deux", "start": new[0], "end": new[1] - 0.01})
+    assert r.status_code == 200
+    assert next(ln for ln in r.json()["lines"] if ln["index"] == first["index"])["fr"] == "Les deux"
+
+    # delete then restore: the same index and nature come back
+    current = next(ln for ln in client.get(url).json()["lines"] if ln["index"] == first["index"])
+    client.delete(f"{url}/{first['index']}")
+    restore = {k: current[k] for k in ("nature", "darija", "segment_id", "start_ia", "end_ia", "index")}
+    r = client.post(url, json={"fr": current["fr"], "start": current["start"], "end": current["end"],
+                               "restaurer": restore})
+    assert r.status_code == 200, r.text
+    assert next(ln for ln in r.json()["lines"] if ln["index"] == current["index"]) == current
+    again = client.post(url, json={"fr": "x", "start": 0.1, "end": 0.5, "restaurer": {"index": current["index"]}})
+    assert again.status_code == 422
 
 
 def test_subtitle_routes_need_a_session_and_ownership(client, test_video):  # noqa: F811

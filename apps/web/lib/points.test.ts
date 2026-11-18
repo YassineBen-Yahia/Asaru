@@ -3,10 +3,12 @@ import { test } from "node:test"
 
 import type { LibrarySound, Point, SonPoint } from "./api.ts"
 import {
+  activeSorted,
   defaultDraft,
   draftRange,
   initialPick,
   keepTypedOnBlur,
+  layersAt,
   laneTypes,
   pointOrigin,
   pointTitle,
@@ -142,11 +144,14 @@ test("typed range fields are kept on blur while the pair is invalid", () => {
   assert.equal(keepTypedOnBlur("", "8", 10), true)
 })
 
-test("a cultural note brought by a manual sound gets its lane even when no culture module ran", () => {
-  const note = { ...son(), type: "sens" } as unknown as Point
-  assert.deepEqual(laneTypes(["subtitles"], []), ["son"])
-  assert.deepEqual(laneTypes(["subtitles"], [note]), ["son", "sens"])
-  assert.deepEqual(laneTypes(["culture"], []), ["son", "sens"])
+test("both lanes are always there: a sound or a note can be added by hand in any project", () => {
+  assert.deepEqual(laneTypes(), ["son", "sens"])
+})
+
+test("a note written by hand reads as added by the user, like a sound", () => {
+  const note = { ...son({ source_module: "manuel" }), type: "sens" } as unknown as Point
+  assert.equal(pointOrigin(note), "manuel")
+  assert.equal(pointOrigin({ ...note, source_module: "culture" } as Point), "ia")
 })
 
 const lib = (statut: "publie" | "retire") => ({ a: { id: "a", statut } as LibrarySound })
@@ -158,4 +163,23 @@ test("an undecided point whose AI sound was withdrawn starts with nothing select
 
 test("a placed point keeps its withdrawn sound selected", () => {
   assert.equal(initialPick(son({ status: "approuve" }), lib("retire")), "a")
+})
+
+test("activeSorted finds the line on screen in a sorted list, and none in a gap", () => {
+  const lines = [
+    { start: 0, end: 2 },
+    { start: 3, end: 5 },
+    { start: 5, end: 8 },
+  ]
+  assert.equal(activeSorted(lines, 1), lines[0])
+  assert.equal(activeSorted(lines, 2.5), undefined)
+  assert.equal(activeSorted(lines, 5), lines[2]) // the end is exclusive: 5 belongs to the next one
+  assert.equal(activeSorted(lines, 9), undefined)
+  assert.equal(activeSorted([], 1), undefined)
+})
+
+test("two overlapping sounds with the same SME show it once", () => {
+  const library = { a: { id: "a", sme_fr: "[Marché]" } } as unknown as Record<string, LibrarySound>
+  const kept = [son({ id: "pp_1", status: "approuve" }), son({ id: "pp_2", status: "approuve" })]
+  assert.deepEqual(layersAt(1.5, [], kept, library).sme, ["[Marché]"])
 })

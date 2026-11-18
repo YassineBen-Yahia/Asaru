@@ -6,7 +6,7 @@ from collections import Counter
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from asaru.accounts.store import Account
 from asaru.billing.export import ExportQuote
@@ -145,6 +145,16 @@ class DecisionIn(BaseModel):
     proposal: dict | None = None  # required when decision == "reecrit"
 
 
+class ManualNoteIn(BaseModel):
+    """A cultural note the user writes by hand, with no AI point: when it shows, what it explains, the note."""
+
+    start: float
+    end: float
+    term: str = Field(max_length=80)
+    note_short: str = Field(max_length=80)  # what the viewer reads (the editor's NOTE_SHORT_MAX)
+    note_long: str = Field("", max_length=1000)  # optional detail; the short note stands in when empty
+
+
 class ManualSoundIn(BaseModel):
     """A sound the user adds by hand, with no AI point: when it plays and which library sound."""
 
@@ -214,13 +224,38 @@ class SubtitlesOut(BaseModel):
     lines: list[SubtitleLine]
 
 
-class SubtitleTextIn(BaseModel):
+class SubtitleEditIn(BaseModel):
+    """What changes on a line: its text, its times (both together), or both."""
+
+    fr: str | None = Field(None, max_length=500)
+    start: float | None = None
+    end: float | None = None
+
+    @model_validator(mode="after")
+    def _something_changes(self) -> SubtitleEditIn:
+        if (self.start is None) != (self.end is None):
+            raise ValueError("Indiquez le début et la fin ensemble.")
+        if self.fr is None and self.start is None:
+            raise ValueError("Rien à modifier : donnez le texte ou les horaires.")
+        return self
+
+
+class SubtitleRestoreIn(BaseModel):
+    """A deleted line, put back as it was (the undo of a deletion)."""
+
+    index: int
+    nature: Literal["ia", "humain"] = "ia"
+    darija: str = ""
+    segment_id: int | None = None
+    start_ia: float | None = None
+    end_ia: float | None = None
+
+
+class SubtitleNewIn(BaseModel):
     fr: str = Field(max_length=500)
-
-
-class SubtitleNewIn(SubtitleTextIn):
     start: float
     end: float
+    restaurer: SubtitleRestoreIn | None = None
 
 
 class LibrarySoundOut(LibrarySound):

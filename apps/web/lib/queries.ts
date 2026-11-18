@@ -10,6 +10,7 @@ import {
   urls,
   type Decision,
   type LibrarySound,
+  type ManualNoteIn,
   type ManualSoundIn,
   type Me,
   type ModuleId,
@@ -18,6 +19,7 @@ import {
   type PointsChangeOut,
   type ProjectOut,
   type SubtitleLine,
+  type SubtitleRestore,
 } from "@/lib/api"
 import { isAnalysing } from "@/lib/labels"
 
@@ -33,6 +35,7 @@ export const keys = {
   project: (id: string) => ["projects", id] as const,
   points: (id: string) => ["projects", id, "points"] as const,
   subtitles: (id: string) => ["projects", id, "subtitles"] as const,
+  waveform: (id: string) => ["projects", id, "waveform"] as const,
   export: (id: string) => ["projects", id, "export"] as const,
   exportQuote: (id: string) => ["projects", id, "export-quote"] as const,
   licences: (id: string) => ["projects", id, "licences"] as const,
@@ -279,24 +282,55 @@ export function useAddSound(projectId: string) {
   })
 }
 
+/** Adds a cultural note by hand, already placed (the click is the decision). */
+export function useAddNote(projectId: string) {
+  const qc = useQueryClient()
+  const refresh = useSoundEdit(projectId)
+  return useMutation({
+    mutationFn: (body: ManualNoteIn) => api.addNote(projectId, body),
+    onSuccess: (out) => {
+      qc.setQueryData<Point[]>(keys.points(projectId), (old) => (old ? [...old, out.point] : old))
+      refresh(out.project)
+    },
+    onError: (e) => toast.error(e.message),
+  })
+}
+
 function applyChange(old: Point[] | undefined, out: PointsChangeOut) {
   if (!old) return old
   const next = old.filter((p) => !out.removed.includes(p.id))
   return next.map((p) => out.points.find((c) => c.id === p.id) ?? p)
 }
 
-/** Changes when a manual sound plays (its linked notes follow). */
+/**
+ * Moves or trims a sound or a cultural note (the AI's as well as the user's). The new range shows at once, with
+ * the notes that follow the sound, and goes back if the API refuses.
+ */
 export function useMoveSound(projectId: string) {
   const qc = useQueryClient()
   const refresh = useSoundEdit(projectId)
   return useMutation({
     mutationFn: (v: { pointId: string; start: number; end: number }) =>
       api.moveSound(projectId, v.pointId, { start: v.start, end: v.end }),
+    onMutate: async (v) => {
+      await qc.cancelQueries({ queryKey: keys.points(projectId) })
+      const previous = qc.getQueryData<Point[]>(keys.points(projectId))
+      qc.setQueryData<Point[]>(keys.points(projectId), (old) => {
+        const target = old?.find((p) => p.id === v.pointId)
+        if (!old || !target) return old
+        const follow = new Set([v.pointId, ...target.linked_to])
+        return old.map((p) => (follow.has(p.id) ? { ...p, start: v.start, end: v.end } : p))
+      })
+      return { previous }
+    },
     onSuccess: (out) => {
       qc.setQueryData<Point[]>(keys.points(projectId), (old) => applyChange(old, out))
       refresh(out.project)
     },
-    onError: (e) => toast.error(e.message),
+    onError: (e, _v, context) => {
+      if (context?.previous) qc.setQueryData(keys.points(projectId), context.previous)
+      toast.error(e.message)
+    },
   })
 }
 
@@ -328,6 +362,9 @@ export function useSetSme(projectId: string) {
   })
 }
 
+type SubtitleList = { lines: SubtitleLine[] }
+type SubtitleChange = { index: number; fr?: string; start?: number; end?: number }
+
 /** Edits of the subtitle lines (text, add, delete): every answer is the whole new list, which replaces the cache. */
 export function useSubtitleEdits(projectId: string) {
   const qc = useQueryClient()
@@ -340,12 +377,29 @@ export function useSubtitleEdits(projectId: string) {
     onError: (e: Error) => toast.error(e.message),
   }
   return {
-    edit: useMutation({
-      mutationFn: (v: { index: number; fr: string }) => api.editSubtitle(projectId, v.index, v.fr),
-      ...shared,
+    edit: useMutation<{ lines: SubtitleLine[] }, Error, SubtitleChange, { previous?: SubtitleList }>({
+      mutationFn: ({ index, ...change }) => api.editSubtitle(projectId, index, change),
+      // A move or a trim shows at once and goes back if the API refuses it (a text edit waits for the answer).
+      onMutate: async (v) => {
+        if (v.start === undefined || v.end === undefined) return {}
+        await qc.cancelQueries({ queryKey: keys.subtitles(projectId) })
+        const previous = qc.getQueryData<SubtitleList>(keys.subtitles(projectId))
+        qc.setQueryData<SubtitleList>(keys.subtitles(projectId), (old) =>
+          old
+            ? { ...old, lines: old.lines.map((ln) => (ln.index === v.index ? { ...ln, start: v.start!, end: v.end! } : ln)) }
+            : old
+        )
+        return { previous }
+      },
+      onSuccess: shared.onSuccess,
+      onError: (e, _v, context) => {
+        if (context?.previous) qc.setQueryData(keys.subtitles(projectId), context.previous)
+        shared.onError(e)
+      },
     }),
     add: useMutation({
-      mutationFn: (v: { fr: string; start: number; end: number }) => api.addSubtitle(projectId, v),
+      mutationFn: (v: { fr: string; start: number; end: number; restaurer?: SubtitleRestore }) =>
+        api.addSubtitle(projectId, v),
       ...shared,
     }),
     remove: useMutation({ mutationFn: (index: number) => api.deleteSubtitle(projectId, index), ...shared }),
@@ -361,6 +415,10 @@ export const useExportQuote = (projectId: string, enabled: boolean) =>
     staleTime: 0,
     gcTime: 0,
   })
+
+/** The film's audio peaks for the timeline (null: no audio track). The audio of a project never changes. */
+export const useFilmWaveform = (projectId: string) =>
+  useQuery({ queryKey: keys.waveform(projectId), queryFn: () => api.waveform(projectId), staleTime: Infinity, retry: 1 })
 
 /** The sounds whose licence the project holds (bought in the editor or at export): they play without the tag. */
 export const useProjectLicences = (projectId: string) =>

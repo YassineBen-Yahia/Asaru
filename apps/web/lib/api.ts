@@ -78,6 +78,8 @@ export interface SonProposal {
   sme_actif?: boolean
   /** SME rewritten for this project only; absent = the creator's text. */
   sme_texte?: string
+  /** The range the AI proposed, kept the first time the user moves the sound (absent on a sound added by hand). */
+  intervalle_ia?: [number, number]
   proposition_ia?: Omit<SonProposal, "proposition_ia">
 }
 
@@ -91,6 +93,8 @@ export interface SensProposal {
   /** Set on a note that came with a placed sound: who wrote it when the sound was published. */
   redigee_par?: SoundNote["redigee_par"]
   sound_id?: string
+  /** The range the AI proposed, kept the first time the user moves the note. */
+  intervalle_ia?: [number, number]
   glossary_statut?: "brouillon" | "valide"
   match_score?: number
   proposition_ia?: Omit<SensProposal, "proposition_ia">
@@ -121,7 +125,13 @@ export interface SubtitleLine {
   segment_id: number | null
   /** "humain" once the user rewrote or added the line. */
   nature: "ia" | "humain"
+  /** The times the generator gave, kept the first time the user moves or trims the line. */
+  start_ia: number | null
+  end_ia: number | null
 }
+
+/** A deleted line, put back as it was (the undo of a deletion). */
+export type SubtitleRestore = Pick<SubtitleLine, "index" | "nature" | "darija" | "segment_id" | "start_ia" | "end_ia">
 
 export type SoundOrigin = "equipe" | "createur"
 export type SoundStatus = "publie" | "retire"
@@ -413,6 +423,15 @@ export interface ManualSoundIn {
   gain_db?: number
 }
 
+/** A cultural note written by hand (no AI point): when it shows, what it explains, the note the viewer reads. */
+export interface ManualNoteIn {
+  start: number
+  end: number
+  term: string
+  note_short: string
+  note_long?: string
+}
+
 /** What moving or deleting a manual sound changed: the points to replace and the ids to drop. */
 export interface PointsChangeOut {
   points: Point[]
@@ -547,9 +566,22 @@ export const api = {
     request<ProjectOut>(`/api/projects/${id}/analyse`, { method: "POST", body: json({ cout_accepte: cout }) }),
   points: (id: string) => request<Point[]>(`/api/projects/${id}/points`),
   subtitles: (id: string) => request<{ lines: SubtitleLine[] }>(`/api/projects/${id}/subtitles`),
-  editSubtitle: (id: string, index: number, fr: string) =>
-    request<{ lines: SubtitleLine[] }>(`/api/projects/${id}/subtitles/${index}`, { method: "PUT", body: json({ fr }) }),
-  addSubtitle: (id: string, line: { fr: string; start: number; end: number }) =>
+  /** Peaks of the film's audio (one byte per 1/20 s), or null when the film has no audio track. */
+  waveform: async (id: string): Promise<Uint8Array | null> => {
+    let res: Response
+    try {
+      res = await fetch(`${API_URL}/api/projects/${id}/waveform`, { credentials: "include" })
+    } catch {
+      throw new ApiError(OFFLINE_MESSAGE, 0)
+    }
+    if (res.status === 404) return null
+    if (!res.ok) throw await errorFrom(res)
+    return new Uint8Array(await res.arrayBuffer())
+  },
+  /** The text of a line, its times (both together), or both. */
+  editSubtitle: (id: string, index: number, change: { fr?: string; start?: number; end?: number }) =>
+    request<{ lines: SubtitleLine[] }>(`/api/projects/${id}/subtitles/${index}`, { method: "PUT", body: json(change) }),
+  addSubtitle: (id: string, line: { fr: string; start: number; end: number; restaurer?: SubtitleRestore }) =>
     request<{ lines: SubtitleLine[] }>(`/api/projects/${id}/subtitles`, { method: "POST", body: json(line) }),
   deleteSubtitle: (id: string, index: number) =>
     request<{ lines: SubtitleLine[] }>(`/api/projects/${id}/subtitles/${index}`, { method: "DELETE" }),
@@ -558,6 +590,8 @@ export const api = {
       method: "POST",
       body: json({ decision, proposal }),
     }),
+  addNote: (id: string, body: ManualNoteIn) =>
+    request<DecisionOut>(`/api/projects/${id}/notes`, { method: "POST", body: json(body) }),
   addSound: (id: string, body: ManualSoundIn) =>
     request<DecisionOut>(`/api/projects/${id}/points`, { method: "POST", body: json({ type: "son", ...body }) }),
   moveSound: (id: string, pointId: string, range: { start: number; end: number }) =>

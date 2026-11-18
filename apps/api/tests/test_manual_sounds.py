@@ -147,15 +147,53 @@ def test_move_updates_the_point_and_its_note(client, test_video):
 
 
 @needs_ffmpeg
-def test_move_refuses_bad_range_and_ai_points(client, test_video):
+def test_move_refuses_bad_range_and_unknown_points(client, test_video):
     pid = subtitles_project(client, test_video)
     sound = add(client, pid).json()["point"]
     assert move(client, pid, sound["id"], 4, 2).status_code == 422
-    ai_pid = upload(client, test_video, modules=["foley"]).json()["project"]["id"]
-    ai_point = next(p for p in points(client, ai_pid) if p["type"] == "son")
-    r = move(client, ai_pid, ai_point["id"], 1, 2)
-    assert r.status_code == 422 and "Seuls les sons ajoutés par vous" in r.json()["detail"]
     assert move(client, pid, "pp_999", 1, 2).status_code == 404
+
+
+@needs_ffmpeg
+def test_an_ai_sound_can_be_moved_and_keeps_its_original_range_once(client, test_video):
+    pid = upload(client, test_video, modules=["foley"]).json()["project"]["id"]
+    ai_point = next(p for p in points(client, pid) if p["type"] == "son")
+    first = (ai_point["start"], ai_point["end"])
+    r = move(client, pid, ai_point["id"], 0.5, 1.5)
+    assert r.status_code == 200, r.text
+    moved = r.json()["points"][0]
+    assert (moved["start"], moved["end"]) == (0.5, 1.5)
+    assert moved["proposal"]["intervalle_ia"] == list(first)
+    assert moved["status"] == ai_point["status"] and moved["nature"] == ai_point["nature"]  # not a decision
+    again = move(client, pid, ai_point["id"], 0.2, 1.0).json()["points"][0]
+    assert again["proposal"]["intervalle_ia"] == list(first)  # never overwritten
+
+
+@needs_ffmpeg
+def test_a_manual_sound_has_no_original_range(client, test_video):
+    pid = subtitles_project(client, test_video)
+    sound = add(client, pid).json()["point"]
+    moved = move(client, pid, sound["id"], 2, 4).json()["points"][0]
+    assert "intervalle_ia" not in moved["proposal"]
+
+
+@needs_ffmpeg
+def test_a_note_that_came_with_a_sound_only_follows_it(client, test_video):
+    pid = subtitles_project(client, test_video)
+    note = add(client, pid, chosen="youyous").json()["created"][0]
+    r = move(client, pid, note["id"], 5, 6)
+    assert r.status_code == 422 and "Cette note accompagne un son" in r.json()["detail"]
+
+
+@needs_ffmpeg
+def test_a_cultural_note_of_the_ai_can_be_moved(client, test_video):
+    pid = upload(client, test_video, modules=["culture"]).json()["project"]["id"]
+    note = next((p for p in points(client, pid) if p["type"] == "sens"), None)
+    if note is None:
+        pytest.skip("no cultural note in the canned data")
+    r = move(client, pid, note["id"], 0.2, 0.9)
+    assert r.status_code == 200, r.text
+    assert r.json()["points"][0]["proposal"]["intervalle_ia"] == [note["start"], note["end"]]
 
 
 @needs_ffmpeg
@@ -222,6 +260,30 @@ def test_passport_says_manual_sound_was_added_by_the_author(client, test_video):
 
 
 @needs_ffmpeg
+def test_passport_and_export_follow_an_ai_sound_the_author_moved_and_a_subtitle_retimed(client, test_video):
+    pid = upload(client, test_video, modules=["subtitles", "foley"]).json()["project"]["id"]
+    ai_sound = next(p for p in points(client, pid) if p["type"] == "son" and p["proposal"].get("chosen"))
+    assert client.post(f"/api/projects/{pid}/points/{ai_sound['id']}/decision",
+                       json={"decision": "approuve"}).status_code == 200
+    assert move(client, pid, ai_sound["id"], 1.0, 2.5).status_code == 200
+    first = client.get(f"/api/projects/{pid}/subtitles").json()["lines"][0]
+    new_end = round(first["end"] - 0.1, 3)
+    assert client.put(f"/api/projects/{pid}/subtitles/{first['index']}",
+                      json={"start": first["start"], "end": new_end}).status_code == 200
+
+    assert export(client, pid).status_code == 200
+    facts = client.get(f"/api/projects/{pid}/passport").json()["qui_a_fait_quoi"]
+    mentions = {(f["element"], f["mention"]) for f in facts}
+    assert ("Son", "moment ajusté par l'auteur·rice") in mentions
+    assert ("Sous-titres", "horaires ajustés par l'auteur·rice") in mentions
+    assert ("Sous-titres", "générés par IA") in mentions  # the words are still the AI's
+    srt = client.get(f"/api/projects/{pid}/export/files/fr.srt")
+    assert srt.status_code == 200
+    h, m, s = new_end // 3600, (new_end % 3600) // 60, new_end % 60
+    assert f"{int(h):02d}:{int(m):02d}:{int(s):02d},{round((s % 1) * 1000):03d}" in srt.text  # the exported times moved
+
+
+@needs_ffmpeg
 def test_without_any_sound_the_original_audio_is_kept(client, test_video):
     pid = subtitles_project(client, test_video)
     r = export(client, pid)
@@ -253,3 +315,68 @@ def test_the_risk_text_does_not_claim_the_ai_looked(client, test_video):
     pid = subtitles_project(client, test_video)
     risk = add(client, pid).json()["point"]["risk"]
     assert risk == "Son ajouté par vous, sans proposition de l'IA."
+
+
+# ---- cultural notes written by hand -------------------------------------------------------------------------------
+
+
+def add_note(client, pid, **body):
+    payload = {"start": 1, "end": 3, "term": "khouya", "note_short": "Mon frère : adresse familière.", **body}
+    return client.post(f"/api/projects/{pid}/notes", json=payload)
+
+
+@needs_ffmpeg
+def test_a_note_written_by_hand_is_created_placed_and_human(client, test_video):
+    pid = subtitles_project(client, test_video)
+    r = add_note(client, pid)
+    assert r.status_code == 201, r.text
+    note = r.json()["point"]
+    kind = (note["type"], note["status"], note["nature"], note["source_module"])
+    assert kind == ("sens", "approuve", "humain", "manuel")
+    assert note["proposal"]["term"] == "khouya" and note["proposal"]["in_glossary"] is False
+    assert note["proposal"]["note_long"] == note["proposal"]["note_short"]  # the short note stands in
+    assert r.json()["created"] == [] and r.json()["removed"] == []
+    assert any(p["id"] == note["id"] for p in points(client, pid))
+
+
+@needs_ffmpeg
+def test_a_note_needs_its_words_and_a_valid_range(client, test_video):
+    pid = subtitles_project(client, test_video)
+    assert add_note(client, pid, term="   ").status_code == 422
+    assert add_note(client, pid, note_short=" \n ").status_code == 422
+    assert add_note(client, pid, note_short="x" * 81).status_code == 422
+    assert add_note(client, pid, start=4, end=2).status_code == 422
+    assert add_note(client, pid, start=1, end=9999).status_code == 422
+    assert points(client, pid) == []
+
+
+@needs_ffmpeg
+def test_a_manual_note_can_be_moved_and_deleted_and_its_id_is_never_reused(client, test_video):
+    pid = subtitles_project(client, test_video)
+    note = add_note(client, pid).json()["point"]
+    moved = move(client, pid, note["id"], 2, 4)
+    assert moved.status_code == 200 and (moved.json()["points"][0]["start"], moved.json()["points"][0]["end"]) == (2, 4)
+    assert "intervalle_ia" not in moved.json()["points"][0]["proposal"]
+    assert remove(client, pid, note["id"]).status_code == 200
+    assert points(client, pid) == []
+    assert add_note(client, pid).json()["point"]["id"] != note["id"]
+
+
+@needs_ffmpeg
+def test_notes_need_a_session_and_ownership(app, client, other, test_video):
+    pid = subtitles_project(client, test_video)
+    assert add_note(TestClient(app), pid).status_code == 401
+    assert add_note(other, pid).status_code == 404
+
+
+@needs_ffmpeg
+def test_passport_and_notes_file_carry_a_note_the_author_wrote(client, test_video):
+    pid = subtitles_project(client, test_video)
+    note = add_note(client, pid).json()["point"]
+    assert export(client, pid).status_code == 200
+    facts = client.get(f"/api/projects/{pid}/passport").json()["qui_a_fait_quoi"]
+    (fact,) = [f for f in facts if f["element"] == "Note culturelle"]
+    assert fact["mention"] == "ajoutée par l'auteur·rice" and fact["ia"] is False and note["id"] in fact["detail"]
+    exported = client.get(f"/api/projects/{pid}/export/files/notes.json").json()["notes"]
+    assert [(n["point_id"], n["terme"], n["statut"], n["nature"]) for n in exported] == [
+        (note["id"], "khouya", "approuve", "humain")]

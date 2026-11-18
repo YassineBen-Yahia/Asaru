@@ -106,3 +106,26 @@ def test_write_passport_html_without_public_has_no_qr(tmp_path):
 def test_qr_svg_starts_with_svg():
     svg = qr_svg("http://localhost:3000/registre/abc123")
     assert svg.startswith("<svg") and "<script" not in svg
+
+
+def test_passport_says_when_the_author_adjusted_the_timing_of_a_sound_or_a_note():
+    from asaru.core.schemas import SubtitleLine
+
+    son = son_point()
+    son.proposal["intervalle_ia"] = [0.5, 1.5]  # the AI proposed another range
+    note = sens_point(nature="ia", status=Status.approuve)
+    note.proposal["intervalle_ia"] = [3.0, 4.0]  # moved, then put back: nothing to say
+    lines = [SubtitleLine(index=1, start=1, end=2, darija="", fr="a", start_ia=0.8, end_ia=2.2),
+             SubtitleLine(index=2, start=3, end=4, darija="", fr="b", start_ia=3, end_ia=4),
+             SubtitleLine(index=3, start=5, end=6, darija="", fr="c")]
+    facts = passport_for([son, note], lines=lines)["qui_a_fait_quoi"]
+    timing = [f for f in facts if "ajusté" in f["mention"]]
+    assert {(f["element"], f["mention"]) for f in timing} == {
+        ("Sous-titres", "horaires ajustés par l'auteur·rice"),
+        ("Son", "moment ajusté par l'auteur·rice"),
+    }
+    assert all(f["ia"] is False for f in timing)
+    subs = next(f for f in timing if f["element"] == "Sous-titres")
+    assert subs["detail"].startswith("1 ligne(s) sur 3")
+    # the words stay the AI's: the existing line says so
+    assert any(f["element"] == "Sous-titres" and f["mention"] == "générés par IA" for f in facts)
