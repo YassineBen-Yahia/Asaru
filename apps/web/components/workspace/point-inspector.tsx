@@ -1,35 +1,20 @@
 "use client"
 
-import Link from "next/link"
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import {
   BookCheckIcon,
-  CircleAlertIcon,
   LinkIcon,
-  LockIcon,
   MousePointerClickIcon,
   PlayIcon,
-  ShoppingCartIcon,
   TriangleAlertIcon,
 } from "lucide-react"
 
-import { SoundBadges, SoundPlayer } from "@/components/library/sound-badges"
-import { PointStatusLabel, PointTypeTag } from "@/components/points/point-badges"
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
+import { PointOriginTag, PointStatusLabel, PointTypeTag } from "@/components/points/point-badges"
+import { SoundPicker } from "@/components/workspace/sound-picker"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
-import { Field, FieldContent, FieldDescription, FieldError, FieldLabel, FieldTitle } from "@/components/ui/field"
+import { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Separator } from "@/components/ui/separator"
 import { Spinner } from "@/components/ui/spinner"
 import { Switch } from "@/components/ui/switch"
@@ -37,9 +22,9 @@ import { Textarea } from "@/components/ui/textarea"
 import type { Decision, LibrarySound, Point, SensPoint, SonPoint } from "@/lib/api"
 import { scriptProps, timecode } from "@/lib/format"
 import { NOTE_AUTHOR_LABELS, POINT_TYPE_LABELS } from "@/lib/labels"
-import { pointTitle, smeText } from "@/lib/points"
-import { useBuyLicence, useMe, useProjectLicences } from "@/lib/queries"
-import { isSoundLocked, priceLabel } from "@/lib/pricing"
+import { pointOrigin, pointTitle, smeText } from "@/lib/points"
+import { useMe } from "@/lib/queries"
+import { isSoundLocked } from "@/lib/pricing"
 import { cn } from "@/lib/utils"
 
 const NOTE_SHORT_MAX = 80
@@ -117,6 +102,7 @@ function PointPanel({
   actions: InspectorActions
 }) {
   const title = pointTitle(point)
+  const origin = pointOrigin(point)
   const linked = point.linked_to.map((id) => points.find((p) => p.id === id)).filter((p): p is Point => !!p)
   // Sound to place: the AI's choice until the user picks another candidate.
   const chosen = point.type === "son" ? point.proposal.chosen : null
@@ -135,6 +121,7 @@ function PointPanel({
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
             <PointTypeTag type={point.type} />
+            <PointOriginTag origin={origin} />
             <Button variant="ghost" size="xs" className="tabular -ml-1 text-muted-foreground" onClick={actions.playPassage}>
               <PlayIcon data-icon="inline-start" />
               {timecode(point.start, true)} – {timecode(point.end, true)}
@@ -146,8 +133,17 @@ function PointPanel({
           <h2 className="text-left text-lg leading-snug font-semibold" {...scriptProps(title)}>
             {title}
           </h2>
-          {point.nature === "humain" && (
-            <p className="text-xs text-muted-foreground">Proposition réécrite par vous.</p>
+          {origin === "choix_humain" && point.type === "son" ? (
+            <p className="text-xs text-muted-foreground">
+              Vous avez choisi ce son
+              {point.proposal.proposition_ia?.chosen
+                ? ` (l'IA proposait : ${library[point.proposal.proposition_ia.chosen]?.titre ?? point.proposal.proposition_ia.chosen})`
+                : ""}
+              .
+            </p>
+          ) : (
+            point.nature === "humain" &&
+            origin === "ia" && <p className="text-xs text-muted-foreground">Proposition réécrite par vous.</p>
           )}
         </div>
 
@@ -255,30 +251,26 @@ function SonDetail({
 }) {
   const { candidates } = point.proposal
   const pickedSound = pick ? library[pick] : undefined
+  const sounds = useMemo(() => Object.values(library), [library])
 
   return (
     <>
       <section className="flex flex-col gap-2">
-        <h3 className="text-xs font-medium text-muted-foreground">
-          Sons proposés{candidates.length > 1 ? `, du plus au moins pertinent` : ""}
-        </h3>
-        {candidates.length === 0 ? (
+        {candidates.length === 0 && (
           <p className="text-sm text-muted-foreground">
-            Aucun son de la bibliothèque ne correspond à ce moment. Vous pouvez ne rien placer.
+            L&apos;IA n&apos;a trouvé aucun son de la bibliothèque pour ce moment. Cherchez-en un vous-même, ou ne
+            placez rien.
           </p>
-        ) : (
-          <RadioGroup value={pick ?? ""} onValueChange={onPick} aria-label="Son à placer">
-            {candidates.map((c) => (
-              <SoundChoice
-                key={c.library_id}
-                id={c.library_id}
-                sound={library[c.library_id]}
-                locked={isLocked(c.library_id)}
-                projectId={projectId}
-              />
-            ))}
-          </RadioGroup>
         )}
+        <SoundPicker
+          projectId={projectId}
+          sounds={sounds}
+          candidateIds={candidates.map((c) => c.library_id)}
+          value={pick}
+          onChange={onPick}
+          keepId={point.status === "approuve" || point.status === "reecrit" ? (point.proposal.chosen ?? null) : null}
+          isLocked={isLocked}
+        />
       </section>
 
       {pickedSound && (
@@ -407,134 +399,6 @@ function SmeText({
         )}
       </div>
     </div>
-  )
-}
-
-function SoundChoice({
-  id,
-  sound,
-  locked,
-  projectId,
-}: {
-  id: string
-  sound?: LibrarySound
-  locked: boolean
-  projectId: string
-}) {
-  const inputId = `sound-${id}`
-  const licensed = useProjectLicences(projectId).data?.sons.includes(id) ?? false
-  // A paying sound that is neither the user's own nor already licensed in this project can be bought here.
-  const buyable =
-    !!sound &&
-    sound.file_available &&
-    sound.statut !== "retire" &&
-    sound.prix_detail.total > 0 &&
-    !sound.est_a_moi &&
-    !licensed
-  return (
-    <div className="flex flex-col gap-1.5">
-      <FieldLabel htmlFor={inputId}>
-        <Field orientation="horizontal">
-          <RadioGroupItem value={id} id={inputId} />
-          <FieldContent>
-            <FieldTitle>{sound?.titre ?? id}</FieldTitle>
-            {sound ? (
-              <FieldDescription className="flex flex-col gap-1.5">
-                <SoundBadges sound={sound} />
-                <span>
-                  {sound.auteur ? `Par ${sound.auteur}` : "Créateur à compléter"}
-                  {sound.lieu ? `, ${sound.lieu}` : ""}
-                </span>
-                <span className="tabular">
-                  {sound.prix_detail.total === 0
-                    ? "Gratuit"
-                    : licensed
-                      ? "Licence achetée pour ce projet"
-                      : `${priceLabel(sound.prix_detail)}, débités à l'export du kit`}
-                </span>
-                {locked && (
-                  <span className="flex items-start gap-1.5 text-destructive">
-                    <LockIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-                    Son payant : il se paie avec des crédits achetés, pas avec les crédits offerts à
-                    l&apos;inscription.{" "}
-                    <Link href="/credits" className="font-medium underline underline-offset-4">
-                      Acheter des crédits
-                    </Link>
-                  </span>
-                )}
-                {sound.statut === "retire" && (
-                  <span className="flex items-start gap-1.5 text-destructive">
-                    <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-                    Retiré de la bibliothèque par son créateur : il ne peut plus être placé, sauf s&apos;il
-                    l&apos;était déjà ici.
-                  </span>
-                )}
-                {!sound.file_available && (
-                  <span className="flex items-start gap-1.5 text-destructive">
-                    <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-                    Fichier audio absent de la bibliothèque : ce son ne pourra pas être placé à l&apos;export.
-                  </span>
-                )}
-                {sound.voix_identifiables == null && (
-                  <span className="flex items-start gap-1.5">
-                    <CircleAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-                    Voix identifiables : non vérifié.
-                  </span>
-                )}
-              </FieldDescription>
-            ) : (
-              <FieldDescription>Ce son n&apos;est plus dans la bibliothèque.</FieldDescription>
-            )}
-          </FieldContent>
-        </Field>
-      </FieldLabel>
-      {/* Outside the radio label, so playing a sound never picks it. */}
-      {sound?.file_available && <SoundPlayer sound={sound} projectId={projectId} licensed={licensed} />}
-      {sound && buyable && <BuyLicence projectId={projectId} sound={sound} locked={locked} />}
-    </div>
-  )
-}
-
-/** Buys the licence of a paying sound for this project, to hear it without the tag. Asks first: it spends credits. */
-function BuyLicence({ projectId, sound, locked }: { projectId: string; sound: LibrarySound; locked: boolean }) {
-  const [open, setOpen] = useState(false)
-  const buy = useBuyLicence(projectId)
-  return (
-    <>
-      <div className="flex flex-col items-start gap-1">
-        <Button variant="outline" size="xs" disabled={locked || buy.isPending} onClick={() => setOpen(true)}>
-          {buy.isPending ? <Spinner data-icon="inline-start" /> : <ShoppingCartIcon data-icon="inline-start" />}
-          Acheter la licence, {priceLabel(sound.prix_detail)}
-        </Button>
-        <span className="text-[11px] text-muted-foreground">
-          Pour l&apos;écouter sans marque sonore. L&apos;export ne la facture pas une seconde fois.
-        </span>
-      </div>
-      <AlertDialog open={open} onOpenChange={setOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Acheter la licence de « {sound.titre} » ?</AlertDialogTitle>
-            <AlertDialogDescription>
-              {priceLabel(sound.prix_detail)} seront débités maintenant, pour ce projet uniquement. Le son
-              s&apos;écoute ensuite sans marque sonore, et l&apos;export du kit ne le facture plus. L&apos;achat ne se
-              rembourse pas, même si vous ne placez pas ce son.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Annuler</AlertDialogCancel>
-            <AlertDialogAction
-              disabled={buy.isPending}
-              onClick={(e) => {
-                e.preventDefault()
-                buy.mutate(sound.id, { onSuccess: () => setOpen(false) })
-              }}
-            >
-              Acheter la licence
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </>
   )
 }
 
