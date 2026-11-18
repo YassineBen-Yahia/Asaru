@@ -13,6 +13,7 @@ from asaru.core.config import Settings
 from asaru.core.llm import make_llm
 from asaru.core.schemas import Job, ModuleAddition, Point, Project, utcnow
 from asaru.core.storage import ProjectRepository
+from asaru.core.vision import make_vision
 from asaru.modules.base import Context, Module
 
 log = logging.getLogger("asaru.pipeline")
@@ -163,6 +164,7 @@ def analyse_project(project_id: str, settings: Settings, repo: ProjectRepository
         logger=logging.getLogger(f"asaru.{pid}"),
         llm_factory=lambda: make_llm(settings, cache),
         asr_factory=lambda: make_asr(settings, cache),
+        vision_factory=lambda: make_vision(settings, cache),
     )
 
     for job in project.jobs:
@@ -216,7 +218,7 @@ def recover_interrupted(repo: ProjectRepository) -> list[str]:
 
 def _record_providers(project: Project, ctx: Context) -> None:
     used = []
-    for client in (ctx._asr, ctx._llm):
+    for client in (ctx._asr, ctx._llm, ctx._vision):
         if client is not None and client.used:
             used.append(client.info())
     known = {(u["role"], u["provider"], u["model"]) for u in project.providers_used}

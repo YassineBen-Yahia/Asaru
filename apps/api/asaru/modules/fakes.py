@@ -14,6 +14,7 @@ from asaru.core.asr import ASRClient
 from asaru.core.cache import DiskCache
 from asaru.core.config import Settings
 from asaru.core.llm import LLMClient
+from asaru.core.vision import VisionClient
 from asaru.core.schemas import LibrarySound, SoundEvent
 
 # (fraction de début, fraction de fin, darija, log-probabilité moyenne, français)
@@ -42,6 +43,17 @@ class FakeASR(ASRClient):
              "avg_logprob": lp, "no_speech_prob": 0.05}
             for a, b, text, lp, _ in FAKE_SEGMENTS
         ]
+
+
+class FakeVision(VisionClient):
+    provider = "fake"
+
+    def __init__(self, settings: Settings, cache: DiskCache | None = None):
+        self.settings, self.cache, self.model, self.used = settings, cache or DiskCache(None), "simule", False
+
+    def describe(self, images: list[Path]) -> list[str]:
+        self.used = True
+        return ["Scène tunisienne simulée à analyser." for _ in images]
 
 
 
