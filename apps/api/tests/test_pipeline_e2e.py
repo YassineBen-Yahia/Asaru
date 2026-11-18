@@ -134,3 +134,21 @@ def test_subtitles_culture_keeps_original_audio(settings, repo, test_video):
     assert stream_md5(mp4, "0:a") == stream_md5(repo.paths("sc").video, "0:a")
     assert [s["title"] for s in subtitle_streams(mp4)] == ["Français", "Français + contexte"]
     assert not (repo.paths("sc").export / "sme.srt").exists()
+
+
+@needs_ffmpeg
+def test_culture_alone_runs_without_subtitles(settings, repo, test_video):
+    """Sens reads the transcript: no subtitle step, no subtitle file, notes anchored on the transcript segments."""
+    project = run_pipeline(test_video, ["culture"], settings, repo, project_id="so", echo=lambda *_: None)
+    assert project.modules_resolved == ["prepare", "transcription", "culture"]
+    assert not repo.paths("so").subtitles.exists()
+    points = approve(settings, repo, "so")
+    sens = [p for p in points if p.type == PointType.sens]
+    assert sens
+    segments = repo.load_artifact("so", "transcript.json")["segments"]
+    spans = {(s["start"], s["end"]) for s in segments}
+    assert all((p.start, p.end) in spans for p in sens)
+    info = export_project("so", settings, repo)
+    mp4 = repo.paths("so").export / info["video"]
+    assert [s["title"] for s in subtitle_streams(mp4)] == ["Contexte"]
+    assert not (repo.paths("so").export / "fr.srt").exists()

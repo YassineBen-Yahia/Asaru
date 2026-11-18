@@ -83,9 +83,9 @@ def _fake_sound_note(payload: dict) -> dict:
 
 def _fake_detect(payload: dict) -> dict:
     refs = []
-    for ln in payload["lignes"]:
+    for ln in payload["repliques"]:
         if "خويا" in ln["darija"]:
-            refs.append({"line_index": ln["index"], "term": "khouya",
+            refs.append({"segment_id": ln["id"], "term": "khouya",
                          "note_short": "« Mon frère » : adresse familière, pas forcément un lien de sang.",
                          "note_long": "Khouya (« mon frère ») s'emploie couramment entre amis ou "
                                       "collègues en Tunisie. (Note simulée pour les tests.)"})

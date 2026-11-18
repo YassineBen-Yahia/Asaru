@@ -66,7 +66,7 @@ def test_system_reports_fake_mode_and_module_dependencies(client):
     info = client.get("/api/system").json()
     assert info["fake_mode"] is True
     modules = {m["id"]: m["requires"] for m in info["modules"]}
-    assert modules == {"subtitles": [], "culture": ["subtitles"], "foley": []}
+    assert modules == {"subtitles": [], "culture": [], "foley": []}
 
 
 def test_library_lists_sounds_with_file_availability(client):
@@ -101,8 +101,8 @@ def test_analysis_quote_route(client):
     r = client.get("/api/billing/devis-analyse", params={"duree_s": 5, "modules": ["culture", "foley"]})
     assert r.status_code == 200, r.text
     out = r.json()
-    # culture brings subtitles in, which is billed too
-    assert out["quote"] == {"minutes": 1, "detail": {"subtitles": 3, "culture": 2, "foley": 2}, "total": 7}
+    # culture no longer brings subtitles in: only what was chosen is billed
+    assert out["quote"] == {"minutes": 1, "detail": {"culture": 2, "foley": 2}, "total": 4}
     assert out["solde"] == 50 and out["suffisant"] is True
     assert client.get("/api/billing/devis-analyse", params={"duree_s": 5, "modules": ["sme"]}).status_code == 422
 

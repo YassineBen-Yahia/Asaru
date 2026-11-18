@@ -10,13 +10,23 @@ def registry():
     return build_registry()
 
 
-def test_culture_pulls_subtitles_chain(registry):
+def test_culture_needs_the_transcript_not_the_subtitles(registry):
     order, added = resolve(["culture"], registry)
-    assert order == ["prepare", "transcription", "subtitles", "culture"]
-    assert {a.module: a.required_by for a in added} == {
-        "subtitles": "culture", "transcription": "subtitles", "prepare": "transcription"}
+    assert order == ["prepare", "transcription", "culture"]
+    assert "subtitles" not in order
+    assert {a.module: a.required_by for a in added} == {"transcription": "culture", "prepare": "transcription"}
     msgs = describe_additions(added)
-    assert any("« subtitles » ajouté automatiquement : requis par « culture »" in m for m in msgs)
+    assert any("« transcription » ajouté automatiquement : requis par « culture »" in m for m in msgs)
+
+
+def test_subtitles_and_culture_are_siblings_sharing_one_transcription(registry):
+    assert registry["subtitles"].requires == ["transcription"]
+    assert registry["culture"].requires == ["transcription"]
+    order, added = resolve(["subtitles", "culture"], registry)
+    assert order.count("transcription") == 1
+    assert order.index("transcription") < order.index("subtitles")
+    assert order.index("transcription") < order.index("culture")
+    assert {a.module for a in added} == {"transcription", "prepare"}
 
 
 def test_subtitles_culture_never_runs_sound_modules(registry):

@@ -28,10 +28,10 @@ import { ApiError, createProject, type AnalysisQuote, type ModuleId, type System
 import { formatCredits, MODULE_LABELS } from "@/lib/labels"
 import { keys, useAnalysisQuote, useSystem } from "@/lib/queries"
 
-// Fallback when the server can't be reached yet: the same dependency the API reports.
+// Fallback when the server can't be reached yet: the same (lack of) dependencies the API reports.
 const DEFAULT_MODULES: SystemInfo["modules"] = [
   { id: "subtitles", requires: [] },
-  { id: "culture", requires: ["subtitles"] },
+  { id: "culture", requires: [] },
   { id: "foley", requires: [] },
 ]
 
@@ -66,7 +66,7 @@ export function NewProjectView() {
   const short = cost !== null && cost.solde < cost.total
 
   const uploading = progress !== null
-  // A module is locked on while another selected module needs it (Sens reads the subtitles).
+  // A module is locked on while another selected module needs it (none today: Sens and Sous-titres are siblings).
   const requiredBy = (id: ModuleId) =>
     modules.filter((m) => selected.has(m.id) && m.requires.includes(id)).map((m) => m.id)
 

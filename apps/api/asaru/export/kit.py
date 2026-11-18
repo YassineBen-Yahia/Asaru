@@ -165,11 +165,12 @@ def build_kit(project_id: str, settings: Settings, repo: ProjectRepository, out_
         wanted.append(("sme", "SME", sme_cues(lines, sme_layer), sme_cues(lines, sme_layer),
                        {"dialogue": dialogue, "sme": sme_sounds}))
     if sens:
-        wanted.append(("fr_contexte", "Français + contexte", merged, by_time(dialogue + notes),
-                       {"dialogue": dialogue, "notes": notes}))
+        # Sens does not need the subtitles: without them the track holds the notes alone.
+        wanted.append(("fr_contexte", "Français + contexte" if lines else "Contexte", merged,
+                       by_time(dialogue + notes), {"dialogue": dialogue, "notes": notes}))
     if sme_layer and sens:
-        wanted.append(("sme_contexte", "Français + SME + contexte", by_time(merged + sme_sounds),
-                       by_time(dialogue + sme_sounds + notes),
+        wanted.append(("sme_contexte", "Français + SME + contexte" if lines else "SME + contexte",
+                       by_time(merged + sme_sounds), by_time(dialogue + sme_sounds + notes),
                        {"dialogue": dialogue, "sme": sme_sounds, "notes": notes}))
     for stem, title, srt_cues, vtt_cues, regions in wanted:
         tracks.append((write_srt(srt_cues, out / f"{stem}.srt"), title))

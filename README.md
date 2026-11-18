@@ -36,7 +36,7 @@ flowchart LR
     V[vidéo] --> P[prepare<br/>WAV mono 16 kHz + images clés]
     P --> T[transcription<br/>Whisper large-v3]
     T --> S[subtitles<br/>correction + découpage + français]
-    S --> C[culture<br/>glossaire + LLM]
+    T --> C[culture<br/>glossaire + LLM]
     P --> SA["sound_analysis<br/>(simulé)"]
     SA --> F["foley<br/>(recherche simulée)"]
     C --> SE((sens))
@@ -49,12 +49,12 @@ flowchart LR
     SO -. SME de la fiche du son .-> E
 ```
 
-Les modules sélectionnables sont `subtitles`, `culture` et `foley`. `prepare`, `transcription` et `sound_analysis` sont ajoutés quand un module en a besoin.
+Les modules sélectionnables sont `subtitles`, `culture` et `foley`. `prepare`, `transcription` et `sound_analysis` sont ajoutés quand un module en a besoin. `subtitles` et `culture` sont indépendants : ils partagent seulement la transcription, et `culture` lit la transcription (darija), pas les sous-titres.
 
 | Module | Requiert |
 |---|---|
 | `subtitles` | `transcription` → `prepare` |
-| `culture` | `subtitles` |
+| `culture` | `transcription` → `prepare` |
 | `foley` | `sound_analysis` → `prepare` |
 
 ## Réel ou simulé dans ce livrable

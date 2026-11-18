@@ -27,7 +27,8 @@ class SoundPrice(BaseModel):
 def analysis_cost(duration_s: float, modules_resolved: list[str], cfg: BillingCfg) -> AnalysisQuote:
     """`ceil(durée / 60)` minutes (au moins 1) × tarif de chaque module sélectionnable présent dans la liste résolue.
 
-    Un module ajouté par dépendance (`subtitles` pour `culture`) compte ; les modules internes sont gratuits."""
+    Un module ajouté par dépendance compterait ; les modules internes sont gratuits (la transcription partagée par
+    `subtitles` et `culture` n'est facturée à aucun des deux : formule à venir)."""
     minutes = max(1, math.ceil(duration_s / 60))
     detail = {m: minutes * cfg.analyse_par_minute[m] for m in SELECTABLE if m in modules_resolved}
     return AnalysisQuote(minutes=minutes, detail=detail, total=sum(detail.values()))

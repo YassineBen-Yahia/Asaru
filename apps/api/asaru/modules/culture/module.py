@@ -1,10 +1,12 @@
-"""culture: glossary fuzzy match + LLM notes, then LLM detection of other likely references."""
+"""culture: glossary fuzzy match + LLM notes, then LLM detection of other likely references.
+
+Reads the transcript (darija), never the subtitles: the two modules are siblings that share only the transcription."""
 
 from __future__ import annotations
 
 from pydantic import BaseModel
 
-from asaru.core.schemas import Point, PointType, SubtitleLine
+from asaru.core.schemas import Point, PointType, TranscriptSegment
 from asaru.modules.base import Context
 from asaru.modules.culture.glossary import find_in_text, load_glossary, normalize
 from asaru.modules.culture.prompts import DETECT_SYSTEM, NOTES_SYSTEM
@@ -23,7 +25,7 @@ class NotesResult(BaseModel):
 
 
 class Reference(BaseModel):
-    line_index: int
+    segment_id: int
     term: str
     note_short: str
     note_long: str
@@ -43,29 +45,29 @@ def shorten(text: str, max_len: int) -> str:
 
 class CultureModule:
     name = "culture"
-    requires = ["subtitles"]
+    requires = ["transcription"]
 
     def run(self, ctx: Context) -> list[Point]:
         cfg = ctx.settings.culture
         glossary = load_glossary(ctx.settings.resolve(ctx.settings.paths.glossary))
         if not glossary:
             ctx.logger.warning("Glossaire vide ou introuvable : seule la détection LLM sera utilisée.")
-        lines = [SubtitleLine.model_validate(d) for d in ctx.outputs["subtitles"]["lines"]]
+        segments = [TranscriptSegment.model_validate(d) for d in ctx.outputs["transcription"]["segments"]]
 
         # 1. Glossary matches (deterministic)
         items = []
-        for ln in lines:
-            for m in find_in_text(f"{ln.darija} {ln.fr}", glossary, cfg.fuzzy_threshold):
-                items.append({"item_id": f"{m.entry.id}@{ln.index}", "line": ln, "entry": m.entry,
+        for seg in segments:
+            for m in find_in_text(seg.text, glossary, cfg.fuzzy_threshold):
+                items.append({"item_id": f"{m.entry.id}@{seg.id}", "segment": seg, "entry": m.entry,
                               "term": m.form, "score": m.score})
-        # one point per (entry, line)
+        # one point per (entry, segment)
         items = list({it["item_id"]: it for it in items}.values())
 
         notes: dict[str, Note] = {}
         if items:
             payload = {"items": [{
                 "item_id": it["item_id"], "terme": it["term"],
-                "ligne_darija": it["line"].darija, "ligne_fr": it["line"].fr,
+                "replique_darija": it["segment"].text,
                 "glossaire": {"type": it["entry"].type, "note_courte": it["entry"].note_courte,
                               "note_longue": it["entry"].note_longue},
             } for it in items]}
@@ -76,10 +78,10 @@ class CultureModule:
 
         points: list[Point] = []
         for it in items:
-            entry, ln = it["entry"], it["line"]
+            entry, seg = it["entry"], it["segment"]
             note = notes.get(it["item_id"])
             points.append(ctx.make_point(
-                PointType.sens, ln.start, ln.end,
+                PointType.sens, seg.start, seg.end,
                 f"Référence culturelle « {it['term']} » : sans contexte, le public étranger "
                 f"risque de perdre le sens de la réplique.",
                 {
@@ -97,25 +99,25 @@ class CultureModule:
             ))
 
         # 2. Other likely references proposed by the LLM (never presented as validated)
-        if lines:
+        if segments:
             payload = {
-                "lignes": [{"index": ln.index, "darija": ln.darija, "fr": ln.fr} for ln in lines],
+                "repliques": [{"id": seg.id, "darija": seg.text} for seg in segments],
                 "deja_trouves": sorted({it["term"] for it in items}),
             }
             res = ctx.llm.complete_json("culture_detect",
                                         DETECT_SYSTEM.format(max_short=cfg.note_short_max),
                                         payload, DetectResult)
-            by_index = {ln.index: ln for ln in lines}
+            by_id = {seg.id: seg for seg in segments}
             known = {normalize(f) for e in glossary for f in e.formes}
             seen: set[tuple[int, str]] = set()
             for ref in res.references:
-                ln = by_index.get(ref.line_index)
-                key = (ref.line_index, normalize(ref.term))
-                if ln is None or key in seen or normalize(ref.term) in known:
+                seg = by_id.get(ref.segment_id)
+                key = (ref.segment_id, normalize(ref.term))
+                if seg is None or key in seen or normalize(ref.term) in known:
                     continue
                 seen.add(key)
                 points.append(ctx.make_point(
-                    PointType.sens, ln.start, ln.end, RISK_OUT_OF_GLOSSARY,
+                    PointType.sens, seg.start, seg.end, RISK_OUT_OF_GLOSSARY,
                     {"glossary_id": None, "term": ref.term,
                      "note_short": shorten(ref.note_short, cfg.note_short_max),
                      "note_long": ref.note_long, "in_glossary": False, "note_source": "llm"},

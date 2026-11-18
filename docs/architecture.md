@@ -60,7 +60,7 @@ Les clients ASR et LLM sont créés **à la demande** : un projet `--modules fol
 - l'ordre d'exécution ;
 - la liste des modules ajoutés, avec le module qui les a demandés.
 
-`GET /api/system` expose, pour chaque analyse, celles qu'elle entraîne : l'interface coche Sous-titres dès que Sens est choisi. Un module interne (`prepare`, `transcription`, `sound_analysis`) ne peut pas être demandé directement.
+`GET /api/system` expose, pour chaque analyse, celles qu'elle entraîne : aujourd'hui aucune (Sous-titres et Sens ne dépendent que de la transcription, qu'ils partagent). Un module interne (`prepare`, `transcription`, `sound_analysis`) ne peut pas être demandé directement.
 
 ## Stockage
 
