@@ -1,0 +1,34 @@
+{
+  "asr": [
+    {
+      "id": "linto_tunisian_audio",
+      "status": "approved_for_acquisition",
+      "source_url": "https://huggingface.co/datasets/linagora/linto-dataset-audio-ar-tn",
+      "license": "CC-BY-4.0",
+      "selection": "Create a held-out, stratified 50-clip evaluation set; retain source split, speaker metadata, duration, transcript and attribution."
+    },
+    {
+      "id": "tunifra",
+      "status": "excluded_for_product",
+      "source_url": "https://huggingface.co/datasets/fbougares/TUNIFRA",
+      "license": "CC-BY-NC-4.0",
+      "reason": "Non-commercial licence is incompatible with a product benchmark unless scope changes."
+    },
+    {
+      "id": "tunswitch",
+      "status": "pending_rights_confirmation",
+      "source_url": "https://doi.org/10.5281/zenodo.8370566",
+      "license": null,
+      "reason": "The public record does not state a licence."
+    }
+  ],
+  "vision_sound": [
+    {
+      "id": "tunis_medinacc0_images",
+      "status": "approved_for_annotation",
+      "source_url": "https://commons.wikimedia.org/wiki/File:MedinaTunis.jpg",
+      "license": "CC0-1.0",
+      "selection": "Annotate expected audible events and explicit no-suggestion cases; still images do not replace video validation."
+    }
+  ]
+}
