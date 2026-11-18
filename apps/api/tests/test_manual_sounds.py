@@ -125,3 +125,67 @@ def test_needs_session_and_ownership(app, client, other, test_video):
     pid = subtitles_project(client, test_video)
     assert add(TestClient(app), pid).status_code == 401
     assert add(other, pid).status_code == 404
+
+
+def move(client, pid, point_id, start, end):
+    return client.put(f"/api/projects/{pid}/points/{point_id}/intervalle", json={"start": start, "end": end})
+
+
+def remove(client, pid, point_id):
+    return client.delete(f"/api/projects/{pid}/points/{point_id}")
+
+
+@needs_ffmpeg
+def test_move_updates_the_point_and_its_note(client, test_video):
+    pid = subtitles_project(client, test_video)
+    sound = add(client, pid, chosen="youyous").json()["point"]
+    r = move(client, pid, sound["id"], 2, 4)
+    assert r.status_code == 200, r.text
+    assert len(r.json()["points"]) == 2
+    assert {(p["start"], p["end"]) for p in r.json()["points"]} == {(2, 4)}
+    assert {(p["start"], p["end"]) for p in points(client, pid)} == {(2, 4)}
+
+
+@needs_ffmpeg
+def test_move_refuses_bad_range_and_ai_points(client, test_video):
+    pid = subtitles_project(client, test_video)
+    sound = add(client, pid).json()["point"]
+    assert move(client, pid, sound["id"], 4, 2).status_code == 422
+    ai_pid = upload(client, test_video, modules=["foley"]).json()["project"]["id"]
+    ai_point = next(p for p in points(client, ai_pid) if p["type"] == "son")
+    r = move(client, ai_pid, ai_point["id"], 1, 2)
+    assert r.status_code == 422 and "Seuls les sons ajoutés par vous" in r.json()["detail"]
+    assert move(client, pid, "pp_999", 1, 2).status_code == 404
+
+
+@needs_ffmpeg
+def test_delete_removes_the_point_and_its_note_and_never_reuses_ids(client, test_video):
+    pid = subtitles_project(client, test_video)
+    out = add(client, pid, chosen="youyous").json()
+    sound_id, note_id = out["point"]["id"], out["created"][0]["id"]
+    # An id named in the decision log must never come back (the log would point to another point): decide the note.
+    decided = client.post(f"/api/projects/{pid}/points/{note_id}/decision", json={"decision": "approuve"})
+    assert decided.status_code == 200
+    r = remove(client, pid, sound_id)
+    assert r.status_code == 200, r.text
+    assert sorted(r.json()["removed"]) == sorted([sound_id, note_id])
+    assert all(p["id"] not in (sound_id, note_id) for p in points(client, pid))
+    again = add(client, pid, chosen="youyous").json()
+    assert again["point"]["id"] not in (sound_id, note_id) and again["created"][0]["id"] not in (sound_id, note_id)
+
+
+@needs_ffmpeg
+def test_delete_refuses_ai_points(client, test_video):
+    pid = upload(client, test_video, modules=["foley"]).json()["project"]["id"]
+    ai_point = next(p for p in points(client, pid) if p["type"] == "son")
+    assert remove(client, pid, ai_point["id"]).status_code == 422
+
+
+@needs_ffmpeg
+def test_move_and_delete_need_session_and_ownership(app, client, other, test_video):
+    pid = subtitles_project(client, test_video)
+    sound = add(client, pid).json()["point"]["id"]
+    assert move(TestClient(app), pid, sound, 1, 2).status_code == 401
+    assert remove(TestClient(app), pid, sound).status_code == 401
+    assert move(other, pid, sound, 1, 2).status_code == 404
+    assert remove(other, pid, sound).status_code == 404

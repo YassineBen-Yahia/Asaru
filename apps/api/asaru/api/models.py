@@ -154,6 +154,11 @@ class ManualSoundIn(BaseModel):
     gain_db: float | None = None  # None: the default foley gain
 
 
+class IntervalIn(BaseModel):
+    start: float
+    end: float
+
+
 class SmeIn(BaseModel):
     active: bool | None = None  # on or off
     texte: str | None = None  # the SME rewritten for this project; "" goes back to the creator's text
@@ -177,6 +182,14 @@ class DecisionOut(BaseModel):
     point: Point
     created: list[Point]  # cultural notes that came with a sound just placed
     removed: list[str]  # IDs of notes withdrawn because their sound was rejected or replaced
+    project: ProjectOut
+
+
+class PointsChangeOut(BaseModel):
+    """What a move or a deletion of a manual sound changed: the points to replace and the ids to drop."""
+
+    points: list[Point]
+    removed: list[str]
     project: ProjectOut
 
 

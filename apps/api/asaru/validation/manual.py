@@ -44,3 +44,34 @@ def add_manual_sound(points: list[Point], project_id: str, sound_id: str, start:
     )
     points.append(point)
     return point, Decision(point_id=point.id, decision="approuve", mode="manuel")
+
+
+def _manual_point(points: list[Point], point_id: str) -> Point:
+    pt = next((p for p in points if p.id == point_id), None)
+    if pt is None:
+        raise KeyError(f"Point introuvable : {point_id}")
+    if pt.source_module != MANUAL_MODULE:
+        raise ManualSoundError("Seuls les sons ajoutés par vous peuvent être déplacés ou supprimés.")
+    return pt
+
+
+def move_manual_sound(points: list[Point], point_id: str, start: float, end: float,
+                      duration: float | None) -> list[Point]:
+    """Changes when a manual sound plays. Its linked notes are simultaneous with it, so they follow.
+    Returns the sound and the notes that moved."""
+    pt = _manual_point(points, point_id)
+    check_interval(start, end, duration)
+    moved = [pt, *(p for p in points if p.id in pt.linked_to)]
+    for p in moved:
+        p.start, p.end = round(start, 3), round(end, 3)
+    return moved
+
+
+def remove_manual_sound(points: list[Point], point_id: str) -> list[str]:
+    """Deletes a manual sound and the notes that came with it, in place. Returns every removed id.
+    The ids stay reserved: the decision that created the sound remains in the log."""
+    pt = _manual_point(points, point_id)
+    gone = {pt.id, *pt.linked_to}
+    removed = [p.id for p in points if p.id in gone]
+    points[:] = [p for p in points if p.id not in gone]
+    return removed

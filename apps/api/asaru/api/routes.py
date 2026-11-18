@@ -32,10 +32,12 @@ from asaru.api.models import (
     ExportIn,
     ExportOut,
     ExportQuoteOut,
+    IntervalIn,
     LibrarySoundOut,
     LicenceOut,
     LicencesOut,
     ManualSoundIn,
+    PointsChangeOut,
     PriceIn,
     ProjectOut,
     RegistreStatut,
@@ -85,7 +87,13 @@ from asaru.modules.foley.library import load_library, sound_path
 from asaru.registry import store as registry
 from asaru.validation import subtitles as subtitle_edit
 from asaru.validation.links import SoundWithdrawnError, approve_all, decide, set_sme, sync_sound_notes
-from asaru.validation.manual import ManualSoundError, add_manual_sound, check_interval
+from asaru.validation.manual import (
+    ManualSoundError,
+    add_manual_sound,
+    check_interval,
+    move_manual_sound,
+    remove_manual_sound,
+)
 
 # Every route here needs a session (401 otherwise); the public ones live in public_routes.py.
 router = APIRouter(prefix="/api", dependencies=[Depends(current_account)])
@@ -612,6 +620,44 @@ def add_sound(project_id: str, body: ManualSoundIn, settings: SettingsDep, repo:
         repo.append_decisions(project_id, [decision])
         mark_edited(project, repo)
         return DecisionOut(point=point, created=created, removed=removed, project=project_out(project, points))
+
+
+@router.put("/projects/{project_id}/points/{point_id}/intervalle", response_model=PointsChangeOut)
+def move_sound(project_id: str, point_id: str, body: IntervalIn, repo: RepoDep, runner: RunnerDep,
+               account: AccountDep) -> PointsChangeOut:
+    """Changes when a sound added by hand plays (the AI's points keep their times)."""
+    with runner.lock(project_id):
+        project = load_project(project_id, repo, account)
+        ensure_editable(project)
+        points = repo.load_points(project_id)
+        try:
+            moved = move_manual_sound(points, point_id, body.start, body.end, project.duration_s)
+        except KeyError as exc:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, f"Point introuvable : {point_id}") from exc
+        except ManualSoundError as exc:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+        repo.save_points(project_id, points)
+        mark_edited(project, repo)
+        return PointsChangeOut(points=moved, removed=[], project=project_out(project, points))
+
+
+@router.delete("/projects/{project_id}/points/{point_id}", response_model=PointsChangeOut)
+def delete_sound(project_id: str, point_id: str, repo: RepoDep, runner: RunnerDep,
+                 account: AccountDep) -> PointsChangeOut:
+    """Deletes a sound added by hand, with the cultural note it brought."""
+    with runner.lock(project_id):
+        project = load_project(project_id, repo, account)
+        ensure_editable(project)
+        points = repo.load_points(project_id)
+        try:
+            removed = remove_manual_sound(points, point_id)
+        except KeyError as exc:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, f"Point introuvable : {point_id}") from exc
+        except ManualSoundError as exc:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+        repo.save_points(project_id, points)
+        mark_edited(project, repo)
+        return PointsChangeOut(points=[], removed=removed, project=project_out(project, points))
 
 
 def _used_ids(repo: ProjectRepository, project_id: str) -> list[str]:
