@@ -25,10 +25,12 @@ class NotesResult(BaseModel):
 
 
 class Reference(BaseModel):
-    segment_id: int
+    segment_id: int | None = None
+    context_id: str | None = None
     term: str
     note_short: str
     note_long: str
+    evidence: str = ""
 
 
 class DetectResult(BaseModel):
@@ -45,7 +47,7 @@ def shorten(text: str, max_len: int) -> str:
 
 class CultureModule:
     name = "culture"
-    requires = ["transcription"]
+    requires = ["transcription", "sound_analysis"]
 
     def run(self, ctx: Context) -> list[Point]:
         cfg = ctx.settings.culture
@@ -53,6 +55,7 @@ class CultureModule:
         if not glossary:
             ctx.logger.warning("Glossaire vide ou introuvable : seule la détection LLM sera utilisée.")
         segments = [TranscriptSegment.model_validate(d) for d in ctx.outputs["transcription"]["segments"]]
+        observations = ctx.outputs.get("sound_analysis", {}).get("observations", [])
 
         # 1. Glossary matches (deterministic)
         items = []
@@ -99,28 +102,36 @@ class CultureModule:
             ))
 
         # 2. Other likely references proposed by the LLM (never presented as validated)
-        if segments:
+        if segments or observations:
             payload = {
                 "repliques": [{"id": seg.id, "darija": seg.text} for seg in segments],
+                "observations": observations,
                 "deja_trouves": sorted({it["term"] for it in items}),
             }
             res = ctx.llm.complete_json("culture_detect",
                                         DETECT_SYSTEM.format(max_short=cfg.note_short_max),
                                         payload, DetectResult)
             by_id = {seg.id: seg for seg in segments}
+            by_context = {str(observation["id"]): observation for observation in observations}
             known = {normalize(f) for e in glossary for f in e.formes}
-            seen: set[tuple[int, str]] = set()
+            seen: set[tuple[str, str]] = set()
             for ref in res.references:
                 seg = by_id.get(ref.segment_id)
-                key = (ref.segment_id, normalize(ref.term))
-                if seg is None or key in seen or normalize(ref.term) in known:
+                observation = by_context.get(ref.context_id or "")
+                source_id = str(ref.segment_id) if seg is not None else str(ref.context_id or "")
+                key = (source_id, normalize(ref.term))
+                invalid_reference = (seg is None and observation is None) or not ref.evidence
+                if invalid_reference or key in seen or normalize(ref.term) in known:
                     continue
                 seen.add(key)
+                start = seg.start if seg is not None else float(observation["start"])
+                end = seg.end if seg is not None else float(observation["end"])
                 points.append(ctx.make_point(
-                    PointType.sens, seg.start, seg.end, RISK_OUT_OF_GLOSSARY,
+                    PointType.sens, start, end, RISK_OUT_OF_GLOSSARY,
                     {"glossary_id": None, "term": ref.term,
                      "note_short": shorten(ref.note_short, cfg.note_short_max),
-                     "note_long": ref.note_long, "in_glossary": False, "note_source": "llm"},
+                     "note_long": ref.note_long, "in_glossary": False, "note_source": "llm",
+                     "evidence": ref.evidence},
                     source_module=self.name,
                 ))
         return points

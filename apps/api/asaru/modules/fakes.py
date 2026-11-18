@@ -113,6 +113,8 @@ def _fake_detect(payload: dict) -> dict:
                          "note_short": "« Mon frère » : adresse familière, pas forcément un lien de sang.",
                          "note_long": "Khouya (« mon frère ») s'emploie couramment entre amis ou "
                                       "collègues en Tunisie. (Note simulée pour les tests.)"})
+    for ref in refs:
+        ref["evidence"] = "Réplique transcrite fournie au détecteur."
     return {"references": refs}
 
 

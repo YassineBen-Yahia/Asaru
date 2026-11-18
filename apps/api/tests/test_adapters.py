@@ -14,7 +14,7 @@ from asaru.core.pipeline import _record_providers
 from asaru.core.schemas import Project, SoundEvent
 from asaru.core.vision import image_batches, make_vision
 from asaru.modules.base import Context
-from asaru.modules.culture.module import NotesResult
+from asaru.modules.culture.module import CultureModule, DetectResult, NotesResult, Reference
 from asaru.modules.sound.module import (
     SoundAnalysisModule,
     SoundEventsResult,
@@ -216,6 +216,37 @@ def test_sound_analysis_fuses_audio_evidence_with_each_visual_window(tmp_path):
                   vision_factory=Vision, audio_factory=Audio)
     SoundAnalysisModule().run(ctx)
     assert ctx.outputs["sound_analysis"]["events"][0]["sme_draft"] == "[Porte en bois]"
+
+
+def test_culture_can_offer_a_grounded_note_from_a_visual_or_audio_observation(tmp_path):
+    class LLM:
+        used = True
+
+        def complete_json(self, task, system, payload, schema):
+            assert task == "culture_detect"
+            assert payload["observations"][0]["id"] == "scene_001"
+            return DetectResult(references=[Reference(
+                context_id="scene_001", term="appel Ã  la priÃ¨re",
+                note_short="RepÃ¨re sonore religieux Ã  contextualiser.",
+                note_long="L'appel Ã  la priÃ¨re rythme la vie quotidienne.",
+                evidence="Label audio : adhan.",
+            )])
+
+    ctx = Context(project=Project(id="culture-scene", source_video="v.mp4", duration_s=4),
+                  paths=SimpleNamespace(), settings=load_settings(), logger=logging.getLogger("test"),
+                  llm_factory=LLM, asr_factory=lambda: None)
+    ctx.outputs = {
+        "transcription": {"segments": []},
+        "sound_analysis": {"observations": [{
+            "id": "scene_001", "start": 1.0, "end": 4.0,
+            "scene_description": "Minaret visible.", "audio_evidence": [{"label": "adhan", "score": 0.9}],
+        }]},
+    }
+
+    points = CultureModule().run(ctx)
+
+    assert CultureModule.requires == ["transcription", "sound_analysis"]
+    assert points[0].start == 1.0 and points[0].proposal["evidence"] == "Label audio : adhan."
 
 
 def test_provider_passport_records_the_audio_classifier_when_used(settings):

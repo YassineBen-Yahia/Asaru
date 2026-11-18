@@ -114,6 +114,22 @@ class SoundAnalysisModule:
             if not events:
                 events = market_foley_fallback(descriptions, windows, audio_evidence)
             simulated = False
-        ctx.publish(self.name, {"simule": simulated, "events": [e.model_dump() for e in events]},
+        observations = [
+            {
+                "id": f"scene_{index:03d}",
+                **window,
+                "scene_description": description,
+                "audio_evidence": evidence,
+            }
+            for index, (window, description, evidence) in enumerate(
+                zip(windows, descriptions, audio_evidence, strict=True), start=1
+            )
+        ] if not ctx.settings.fake_mode else []
+        ctx.publish(self.name, {
+            "simule": simulated,
+            "events": [e.model_dump() for e in events],
+            "observations": observations,
+            "result": "suggestions" if events else "none_grounded",
+        },
                     filename="sound_events.json")
         return []

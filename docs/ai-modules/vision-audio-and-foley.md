@@ -20,3 +20,5 @@ La suggestion est recherchée dans la bibliothèque par mots-clés. L'IA produit
 Un point Foley démarre à l'état `a_valider`. Dans l'interface, `passage-timeline.tsx` le montre sur la piste Son et `sound-picker.tsx` permet l'écoute. `point-inspector.tsx` permet de placer le premier choix, choisir un autre son, modifier le SME, ou rejeter la proposition.
 
 `asaru/export/kit.py` ne mixe que les sons dont le point est `approuve` ou `reecrit`. `asaru/export/mixdown.py` effectue le mixage FFmpeg ; une suggestion non validée ne change donc jamais la vidéo exportée.
+
+Quand aucune preuve ne justifie un son ou une note culturelle, l'éditeur affiche explicitement ce résultat. Il ne remplace pas l'absence de preuve par une suggestion générique.

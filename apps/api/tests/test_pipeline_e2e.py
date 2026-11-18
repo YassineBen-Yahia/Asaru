@@ -140,7 +140,7 @@ def test_subtitles_culture_keeps_original_audio(settings, repo, test_video):
 def test_culture_alone_runs_without_subtitles(settings, repo, test_video):
     """Sens reads the transcript: no subtitle step, no subtitle file, notes anchored on the transcript segments."""
     project = run_pipeline(test_video, ["culture"], settings, repo, project_id="so", echo=lambda *_: None)
-    assert project.modules_resolved == ["prepare", "transcription", "culture"]
+    assert project.modules_resolved == ["prepare", "transcription", "sound_analysis", "culture"]
     assert not repo.paths("so").subtitles.exists()
     points = approve(settings, repo, "so")
     sens = [p for p in points if p.type == PointType.sens]

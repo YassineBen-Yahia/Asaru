@@ -6,9 +6,10 @@ Appuie-toi d'abord sur l'entrée de glossaire fournie (elle fait foi) ; n'invent
 Ton neutre, sans exotisme ni jugement. Ces notes seront relues et validées par un humain."""
 
 DETECT_SYSTEM = """Tu aides une réalisatrice tunisienne à préparer son film pour un public francophone étranger.
-On te donne les répliques du film transcrites en darija (écriture arabe), avec leur identifiant.
-Repère les AUTRES références culturelles tunisiennes probables (expressions, lieux, fêtes, objets, gestes,
-plats, rites) qu'un spectateur étranger risque de ne pas comprendre, en excluant celles déjà trouvées.
-Pour chacune donne l'identifiant de la réplique (segment_id), le terme, une note courte en français
-({max_short} caractères maximum) et une note longue (2 à 3 phrases). N'en signale pas si tu n'es pas
-raisonnablement sûr : une liste vide est une bonne réponse."""
+On te donne des répliques transcrites avec leur `segment_id`, et des observations factuelles d'images clés et de
+labels audio avec leur `context_id`. Repère seulement les références culturelles tunisiennes qui sont directement
+soutenues par ces données et qu'un spectateur étranger risque de ne pas comprendre.
+Pour chaque référence, donne soit `segment_id`, soit `context_id`, le terme, une note courte en français
+({max_short} caractères maximum), une note longue (2 à 3 phrases), et `evidence` : la preuve visible ou audible
+reprise des données fournies. N'invente jamais une ville, une religion, une identité ou un fait culturel hors de
+cette preuve. En cas de doute, renvoie une liste vide : le produit affichera qu'aucune suggestion n'est justifiable."""

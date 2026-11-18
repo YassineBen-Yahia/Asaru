@@ -20,7 +20,7 @@ Les résultats intermédiaires sont conservés dans le projet : `prepare.json`, 
 ```text
 foley -> sound_analysis -> prepare
 subtitles -> transcription -> prepare
-culture -> transcription -> prepare
+culture -> transcription + sound_analysis -> prepare
 ```
 
 Les fournisseurs utilisés sont inscrits dans le projet afin que le passeport d'export puisse indiquer ce qui a réellement tourné.
