@@ -217,3 +217,5 @@ class SoundEvent(BaseModel):
     label: str  # short French label
     query: str  # library search query
     present_in_audio: bool  # True: heard in the original soundtrack; False: missing
+    scene_description: str = ""  # factual visual/audio context, shown to the editor
+    sme_draft: str | None = None  # bracketed draft, editable before export

@@ -13,6 +13,11 @@ from asaru.core.http import request_with_retry
 from asaru.core.llm import groq_key, require_cloud
 
 
+def image_batches(images: list[Path], size: int) -> list[list[Path]]:
+    """Split long-video keyframes into provider-safe requests without reordering them."""
+    return [images[index:index + size] for index in range(0, len(images), size)]
+
+
 class VisionClient:
     provider = "base"
     cloud = False
@@ -35,6 +40,10 @@ class VisionClient:
         cached = self.cache.get(key, "vision")
         if cached is not None:
             return cached
+        if self.provider == "groq" and len(images) > 3:
+            descriptions = [description for batch in image_batches(images, 3) for description in self.describe(batch)]
+            self.cache.set(key, "vision", descriptions)
+            return descriptions
         content: list[dict] = [{"type": "text", "text": (
             "Décris factuellement chaque image clé, en français, pour repérer des sons d'ambiance "
             "qui pourraient manquer. Une phrase courte par image, dans le même ordre."

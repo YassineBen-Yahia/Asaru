@@ -20,11 +20,14 @@ class PrepareModule:
             ctx.logger.warning("La vidéo n'a pas de piste audio : création d'un WAV silencieux.")
             media.ffmpeg("-f", "lavfi", "-i", f"anullsrc=r={cfg.sample_rate}:cl=mono",
                          "-t", f"{ctx.duration:.3f}", "-c:a", "pcm_s16le", str(p.audio))
-        keyframes = media.extract_keyframes(p.video, p.keyframes, cfg.keyframe_interval_s)
+        selected = media.extract_analysis_keyframes(
+            p.video, p.keyframes, cfg.keyframe_interval_s, cfg.scene_change_threshold,
+        )
         ctx.publish(self.name, {
             "audio": str(p.audio),
             "has_audio": has_audio,
-            "keyframes": [k.name for k in keyframes],
+            "keyframes": [frame.name for frame, _ in selected],
+            "keyframe_times_s": [timestamp for _, timestamp in selected],
             "duration_s": ctx.duration,
         })
         return []

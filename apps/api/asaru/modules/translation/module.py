@@ -9,6 +9,7 @@ from pydantic import BaseModel
 from asaru.core.config import SubtitlesCfg
 from asaru.core.schemas import Point, SubtitleLine
 from asaru.modules.base import Context
+from asaru.modules.culture.glossary import find_in_text, load_glossary
 from asaru.modules.translation.prompts import SYSTEM
 
 
@@ -22,6 +23,22 @@ class LLMLine(BaseModel):
 
 class SubtitlesResult(BaseModel):
     lines: list[LLMLine]
+
+
+def glossary_hints(segments: list[dict], ctx: Context | object) -> dict[int, list[dict]]:
+    """Pass concise, matched cultural meanings to translation without exposing full editorial notes."""
+    settings = getattr(ctx, "settings", ctx)
+    entries = load_glossary(settings.resolve(settings.paths.glossary))
+    hints: dict[int, list[dict]] = {}
+    for segment in segments:
+        matches = find_in_text(segment["text"], entries, settings.culture.fuzzy_threshold)
+        if matches:
+            hints[int(segment["id"])] = [
+                {"id": match.entry.id, "forme": match.form, "type": match.entry.type,
+                 "sens_fr": match.entry.note_courte}
+                for match in matches
+            ]
+    return hints
 
 
 def wrap_fr(text: str, max_chars: int) -> list[str]:
@@ -69,9 +86,13 @@ class SubtitlesModule:
         system = SYSTEM.format(min_d=cfg.min_duration_s, max_d=cfg.max_duration_s,
                                max_lines=cfg.max_lines, max_chars=cfg.max_chars_per_line)
         raw: list[LLMLine] = []
+        hints = glossary_hints(segments, ctx)
         for i in range(0, len(segments), cfg.batch_size):
             batch = segments[i:i + cfg.batch_size]
-            payload = {"segments": [{k: s[k] for k in ("id", "start", "end", "text")} for s in batch]}
+            payload = {"segments": [
+                {**{k: s[k] for k in ("id", "start", "end", "text")}, "glossaire": hints.get(s["id"], [])}
+                for s in batch
+            ]}
             result = ctx.llm.complete_json("subtitles", system, payload, SubtitlesResult)
             raw += result.lines
 

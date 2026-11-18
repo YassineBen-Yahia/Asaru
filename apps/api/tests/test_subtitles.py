@@ -15,7 +15,7 @@ from asaru.export.subtitles import (
 )
 from asaru.export.ttml import PROFILE, render_ttml
 from asaru.modules.culture.glossary import find_in_text, load_glossary, normalize
-from asaru.modules.translation.module import LLMLine, normalize_lines
+from asaru.modules.translation.module import LLMLine, glossary_hints, normalize_lines
 
 
 def line(i, start, end, fr="Bonjour"):
@@ -99,6 +99,22 @@ def test_normalize_lines_respects_limits():
         assert a.end <= b.start
     assert out[0].end - out[0].start >= 0.6 - 1e-6  # extended but stops at next line (1.0)
     assert len(out) >= 3
+
+
+def test_glossary_hints_give_translator_the_cultural_meaning(settings):
+    hints = glossary_hints(
+        [{"id": 7, "text": "ya3tik essaha, khouya"}],
+        settings,
+    )
+
+    assert hints == {
+        7: [{
+            "id": "yaatik_essaha",
+            "forme": "ya3tik essaha",
+            "type": "expression",
+            "sens_fr": "« Que Dieu te donne la santé » : merci pour l'effort fourni.",
+        }]
+    }
 
 
 def test_glossary_notes_are_short_and_drafts():

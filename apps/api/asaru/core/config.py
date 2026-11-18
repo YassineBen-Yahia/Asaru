@@ -23,6 +23,7 @@ class Providers(BaseModel):
     asr: str = "groq"
     llm: str = "groq"
     vision: str = "groq"
+    audio: str = "ast"
 
 
 class HttpCfg(BaseModel):
@@ -42,7 +43,13 @@ class Paths(BaseModel):
 
 class PrepareCfg(BaseModel):
     sample_rate: int = 16000
-    keyframe_interval_s: float = 2.0
+    keyframe_interval_s: float = 8.0
+    scene_change_threshold: float = Field(0.30, ge=0.0, le=1.0)
+    detail_window_s: float = Field(3.0, gt=0.0, le=15.0)
+
+
+class AudioCfg(BaseModel):
+    top_k: int = Field(5, ge=1, le=20)
 
 
 class AsrCfg(BaseModel):
@@ -159,6 +166,7 @@ class Settings(BaseModel):
     http: HttpCfg = HttpCfg()
     paths: Paths = Paths()
     prepare: PrepareCfg = PrepareCfg()
+    audio: AudioCfg = AudioCfg()
     asr: AsrCfg = AsrCfg()
     subtitles: SubtitlesCfg = SubtitlesCfg()
     culture: CultureCfg = CultureCfg()

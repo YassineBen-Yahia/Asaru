@@ -5,20 +5,28 @@ privacy:
   cloud_allowed: true
 
 providers:
-  asr: groq          # groq | faster_whisper | vosk_linto | fake
+  asr: faster_whisper # Essai local tunisien ; groq reste disponible comme repli/benchmark.
   llm: groq          # groq | ollama | fake
   vision: groq       # groq | ollama (bouchon pour l'instant)
+  audio: ast         # ast (AudioSet local) | fake
 
 models:
   groq:
-    asr: whisper-large-v3
-    llm: llama-3.3-70b-versatile
-    vision: meta-llama/llama-4-scout-17b-16e-instruct
+    asr: whisper-large-v3-turbo
+    llm: qwen/qwen3.8-27b
+    vision: qwen/qwen3.8-27b
   ollama:
     llm: qwen2.5:7b-instruct
     vision: llava:7b
   faster_whisper:
-    asr: large-v3
+    asr: Tunisian asr model
+    # This Windows CTranslate2 installation has no usable CUDA execution path.
+    # int8 CPU is slower than Groq but produces a reliable local evaluation.
+    device: cpu
+    compute_type: int8
+  ast:
+    audio: MIT/ast-finetuned-audioset-10-10-0.4593
+    device: cuda
   vosk_linto:
     asr: linto-darija
 
@@ -41,7 +49,14 @@ paths:
 
 prepare:
   sample_rate: 16000
-  keyframe_interval_s: 2.0
+  # Une image au plus toutes les 8 s, plus les coupures de plan détectées localement.
+  keyframe_interval_s: 8.0
+  scene_change_threshold: 0.30
+  # AudioSet et le LLM ne regardent que cette courte fenêtre autour d'une image retenue.
+  detail_window_s: 3.0
+
+audio:
+  top_k: 5
 
 asr:
   language: ar

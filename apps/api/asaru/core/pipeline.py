@@ -8,6 +8,7 @@ from pathlib import Path
 
 from asaru.core import media
 from asaru.core.asr import make_asr
+from asaru.core.audio import make_audio
 from asaru.core.cache import DiskCache
 from asaru.core.config import Settings
 from asaru.core.llm import make_llm
@@ -165,6 +166,7 @@ def analyse_project(project_id: str, settings: Settings, repo: ProjectRepository
         llm_factory=lambda: make_llm(settings, cache),
         asr_factory=lambda: make_asr(settings, cache),
         vision_factory=lambda: make_vision(settings, cache),
+        audio_factory=lambda: make_audio(settings),
     )
 
     for job in project.jobs:
@@ -218,7 +220,7 @@ def recover_interrupted(repo: ProjectRepository) -> list[str]:
 
 def _record_providers(project: Project, ctx: Context) -> None:
     used = []
-    for client in (ctx._asr, ctx._llm, ctx._vision):
+    for client in (ctx._asr, ctx._llm, ctx._vision, ctx._audio):
         if client is not None and client.used:
             used.append(client.info())
     known = {(u["role"], u["provider"], u["model"]) for u in project.providers_used}
