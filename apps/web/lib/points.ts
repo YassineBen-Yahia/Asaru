@@ -1,4 +1,4 @@
-import type { LibrarySound, Point, PointStatus, PointType, SubtitleLine } from "@/lib/api"
+import type { LibrarySound, Point, PointStatus, PointType, SonPoint, SubtitleLine } from "@/lib/api"
 
 export type TypeFilter = "tous" | PointType
 export type StatusFilter = "tous" | "a_traiter" | "traites" | "rejetes"
@@ -32,6 +32,11 @@ export function activeAt<T extends { start: number; end: number }>(items: T[], t
   return items.filter((i) => i.start <= t && t < i.end)
 }
 
+/** The SME of a placed sound: the text rewritten for this project, else the creator's. */
+export function smeText(p: SonPoint, library: Record<string, LibrarySound>): string | undefined {
+  return p.proposal.sme_texte || (p.proposal.chosen ? library[p.proposal.chosen]?.sme_fr : undefined)
+}
+
 /** What a spectator would see at time t with the layers switched on (accepted decisions only). */
 export function layersAt(
   t: number,
@@ -43,7 +48,7 @@ export function layersAt(
   const subtitle = activeAt(lines, t)[0]?.fr ?? null
   const sme = activeAt(kept, t)
     .filter((p) => p.type === "son" && p.proposal.sme_actif !== false && p.proposal.chosen)
-    .map((p) => (p.type === "son" && p.proposal.chosen ? library[p.proposal.chosen]?.sme_fr : undefined))
+    .map((p) => (p.type === "son" && p.proposal.chosen ? smeText(p, library) : undefined))
     .filter((s): s is string => !!s)
   const notes = activeAt(kept, t).flatMap((p) => (p.type === "sens" ? [p.proposal.note_short] : []))
   return { subtitle, sme, notes }

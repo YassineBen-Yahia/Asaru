@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useMemo, useState } from "react"
-import { CheckCheckIcon, EllipsisIcon, KeyboardIcon, PackageIcon, Trash2Icon } from "lucide-react"
+import { EllipsisIcon, KeyboardIcon, PackageIcon, Trash2Icon } from "lucide-react"
 
 import { PageHeader } from "@/components/app-shell/page-header"
 import { DeleteProjectDialog } from "@/components/projects/delete-project-dialog"
@@ -12,23 +12,12 @@ import { PointInspector } from "@/components/workspace/point-inspector"
 import { PointsList } from "@/components/workspace/points-list"
 import { SubtitlesList } from "@/components/workspace/subtitles-list"
 import { VideoStage, type Layer } from "@/components/workspace/video-stage"
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Kbd } from "@/components/ui/kbd"
@@ -40,7 +29,7 @@ import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useVideoClock } from "@/hooks/use-video-clock"
 import { urls, type LibrarySound, type Point, type PointType, type ProjectOut } from "@/lib/api"
 import { byTime, matchesFilters, type StatusFilter, type TypeFilter } from "@/lib/points"
-import { useApproveAll, useDecide, useLibrary, usePoints, useSetSme, useSubtitles } from "@/lib/queries"
+import { useDecide, useLibrary, usePoints, useSetSme, useSubtitleEdits, useSubtitles } from "@/lib/queries"
 
 const press = (decision: "accept" | "reject" | "edit") =>
   document.querySelector<HTMLButtonElement>(`[data-decision="${decision}"]:not(:disabled)`)?.click()
@@ -63,7 +52,7 @@ export function Workspace({ data }: { data: ProjectOut }) {
   const libraryQuery = useLibrary()
   const decide = useDecide(project.id)
   const setSme = useSetSme(project.id)
-  const approveAll = useApproveAll(project.id)
+  const subtitleEdits = useSubtitleEdits(project.id)
 
   const points = useMemo(() => [...(pointsQuery.data ?? [])].sort(byTime), [pointsQuery.data])
   const lines = subtitlesQuery.data?.lines ?? []
@@ -78,7 +67,6 @@ export function Workspace({ data }: { data: ProjectOut }) {
   const [editing, setEditing] = useState(false)
   const [chosenId, setChosenId] = useState<string | null>(null)
   const [tab, setTab] = useState<string | null>(null)
-  const [confirmAll, setConfirmAll] = useState(false)
   const [deleting, setDeleting] = useState(false)
 
   const visible = points.filter((p) => matchesFilters(p, typeFilter, statusFilter))
@@ -140,16 +128,6 @@ export function Workspace({ data }: { data: ProjectOut }) {
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-64">
             <DropdownMenuGroup>
-              <DropdownMenuItem
-                disabled={(stats.by_status.a_valider ?? 0) === 0}
-                onSelect={() => setConfirmAll(true)}
-              >
-                <CheckCheckIcon />
-                Tout accepter (preuve technique)
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
               <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(true)}>
                 <Trash2Icon />
                 Supprimer le projet
@@ -195,7 +173,9 @@ export function Workspace({ data }: { data: ProjectOut }) {
                 loading={subtitlesQuery.isPending && hasSubtitles}
                 enabled={hasSubtitles}
                 time={clock.time}
+                duration={clock.duration || project.duration_s || 0}
                 onSeek={clock.seek}
+                edits={subtitleEdits}
               />
             </TabsContent>
           </Tabs>
@@ -237,29 +217,14 @@ export function Workspace({ data }: { data: ProjectOut }) {
                 setChosenId(selected.id) // stay on the decided point: the result is visible right away
                 decide.mutate({ pointId: selected.id, decision, proposal })
               },
-              setSme: (active) => selected && setSme.mutate({ pointId: selected.id, active }),              playPassage: () => selected && clock.playRange(selected.start, selected.end),
+              setSme: (change, onSuccess) => selected && setSme.mutate({ pointId: selected.id, change }, { onSuccess }),
+              playPassage: () => selected && clock.playRange(selected.start, selected.end),
               select: (id) => select(points.find((p) => p.id === id)),
             }}
           />
         </aside>
       </div>
 
-      <AlertDialog open={confirmAll} onOpenChange={setConfirmAll}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Tout accepter sans relire ?</AlertDialogTitle>
-            <AlertDialogDescription>
-              Les {stats.by_status.a_valider} points encore à traiter seront acceptés tels que l&apos;IA les a
-              proposés. Cette option sert aux démonstrations techniques : le passeport indiquera que le projet a
-              été validé en bloc.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Annuler</AlertDialogCancel>
-            <AlertDialogAction onClick={() => approveAll.mutate()}>Tout accepter</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
       <DeleteProjectDialog
         projectId={project.id}
         title={title}

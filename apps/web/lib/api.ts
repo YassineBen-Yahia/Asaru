@@ -76,6 +76,8 @@ export interface SonProposal {
   gain_db: number
   label?: string
   sme_actif?: boolean
+  /** SME rewritten for this project only; absent = the creator's text. */
+  sme_texte?: string
   proposition_ia?: Omit<SonProposal, "proposition_ia">
 }
 
@@ -117,6 +119,8 @@ export interface SubtitleLine {
   darija: string
   fr: string
   segment_id: number | null
+  /** "humain" once the user rewrote or added the line. */
+  nature: "ia" | "humain"
 }
 
 export type SoundOrigin = "equipe" | "createur"
@@ -401,11 +405,6 @@ export interface DecisionOut {
   project: ProjectOut
 }
 
-export interface ApproveAllOut {
-  decisions: number
-  project: ProjectOut
-}
-
 // Passport is a free-form document (export/passport.py); only the fields the UI reads are typed.
 export interface Passport {
   genere_le: string
@@ -533,14 +532,20 @@ export const api = {
     request<ProjectOut>(`/api/projects/${id}/analyse`, { method: "POST", body: json({ cout_accepte: cout }) }),
   points: (id: string) => request<Point[]>(`/api/projects/${id}/points`),
   subtitles: (id: string) => request<{ lines: SubtitleLine[] }>(`/api/projects/${id}/subtitles`),
+  editSubtitle: (id: string, index: number, fr: string) =>
+    request<{ lines: SubtitleLine[] }>(`/api/projects/${id}/subtitles/${index}`, { method: "PUT", body: json({ fr }) }),
+  addSubtitle: (id: string, line: { fr: string; start: number; end: number }) =>
+    request<{ lines: SubtitleLine[] }>(`/api/projects/${id}/subtitles`, { method: "POST", body: json(line) }),
+  deleteSubtitle: (id: string, index: number) =>
+    request<{ lines: SubtitleLine[] }>(`/api/projects/${id}/subtitles/${index}`, { method: "DELETE" }),
   decide: (id: string, pointId: string, decision: Decision, proposal?: Record<string, unknown>) =>
     request<DecisionOut>(`/api/projects/${id}/points/${pointId}/decision`, {
       method: "POST",
       body: json({ decision, proposal }),
     }),
-  setSme: (id: string, pointId: string, active: boolean) =>
-    request<Point>(`/api/projects/${id}/points/${pointId}/sme`, { method: "PUT", body: json({ active }) }),
-  approveAll: (id: string) => request<ApproveAllOut>(`/api/projects/${id}/approve-all`, { method: "POST" }),
+  /** `active` switches the SME on or off; `texte` rewrites it for this project ("" = back to the creator's). */
+  setSme: (id: string, pointId: string, change: { active?: boolean; texte?: string }) =>
+    request<Point>(`/api/projects/${id}/points/${pointId}/sme`, { method: "PUT", body: json(change) }),
   export: (id: string) => request<ExportOut>(`/api/projects/${id}/export`),
   exportQuote: (id: string) => request<ExportQuote>(`/api/projects/${id}/export/devis`),
   /** Ids of the sounds whose licence the project holds: they play without the tag. */

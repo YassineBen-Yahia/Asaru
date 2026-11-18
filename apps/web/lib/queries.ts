@@ -15,6 +15,7 @@ import {
   type NoteRequest,
   type Point,
   type ProjectOut,
+  type SubtitleLine,
 } from "@/lib/api"
 import { isAnalysing } from "@/lib/labels"
 
@@ -249,7 +250,8 @@ export function useDecide(projectId: string) {
 export function useSetSme(projectId: string) {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (v: { pointId: string; active: boolean }) => api.setSme(projectId, v.pointId, v.active),
+    mutationFn: (v: { pointId: string; change: { active?: boolean; texte?: string } }) =>
+      api.setSme(projectId, v.pointId, v.change),
     onSuccess: (point) => {
       qc.setQueryData<Point[]>(keys.points(projectId), (old) => replacePoint(old, point))
       qc.invalidateQueries({ queryKey: keys.project(projectId) })
@@ -259,18 +261,28 @@ export function useSetSme(projectId: string) {
   })
 }
 
-export function useApproveAll(projectId: string) {
+/** Edits of the subtitle lines (text, add, delete): every answer is the whole new list, which replaces the cache. */
+export function useSubtitleEdits(projectId: string) {
   const qc = useQueryClient()
-  return useMutation({
-    mutationFn: () => api.approveAll(projectId),
-    onSuccess: (out) => {
-      qc.setQueryData(keys.project(projectId), out.project)
-      qc.invalidateQueries({ queryKey: keys.points(projectId) })
-      qc.invalidateQueries({ queryKey: keys.projects })
-      toast.success(`${out.decisions} points acceptés en bloc. Le passeport le signalera.`)
+  const shared = {
+    onSuccess: (out: { lines: SubtitleLine[] }) => {
+      qc.setQueryData(keys.subtitles(projectId), out)
+      qc.invalidateQueries({ queryKey: keys.project(projectId) })
+      qc.invalidateQueries({ queryKey: keys.export(projectId) })
     },
-    onError: (e) => toast.error(e.message),
-  })
+    onError: (e: Error) => toast.error(e.message),
+  }
+  return {
+    edit: useMutation({
+      mutationFn: (v: { index: number; fr: string }) => api.editSubtitle(projectId, v.index, v.fr),
+      ...shared,
+    }),
+    add: useMutation({
+      mutationFn: (v: { fr: string; start: number; end: number }) => api.addSubtitle(projectId, v),
+      ...shared,
+    }),
+    remove: useMutation({ mutationFn: (index: number) => api.deleteSubtitle(projectId, index), ...shared }),
+  }
 }
 
 /** What exporting would cost now (fees, sounds still to license), asked when the summary opens. */

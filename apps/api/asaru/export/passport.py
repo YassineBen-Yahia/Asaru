@@ -9,7 +9,7 @@ from typing import NamedTuple
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from asaru import __version__
-from asaru.core.schemas import Decision, GlossaryEntry, LibrarySound, Point, Project, utcnow
+from asaru.core.schemas import Decision, GlossaryEntry, LibrarySound, Point, Project, SubtitleLine, utcnow
 from asaru.core.storage import write_json
 from asaru.export.qr import qr_svg
 from asaru.validation.links import PLACED
@@ -59,6 +59,7 @@ def build_passport(
     cineaste: str | None,
     public: PublicInfo | None = None,
     empreinte: dict | None = None,
+    lines: list[SubtitleLine] | None = None,
 ) -> dict:
     """`licences` maps a sound id to its licence in this project (none when exported without billing)."""
     last_decision = {d.point_id: d for d in decisions}
@@ -113,7 +114,7 @@ def build_passport(
         "statut": "valide",
         "energie": {"estimation": None, "mention": "non mesurée"},
         "public": public._asdict() if public else None,
-        "qui_a_fait_quoi": _who_did_what(project, points, sounds_used),
+        "qui_a_fait_quoi": _who_did_what(project, points, sounds_used, lines or []),
     }
 
 
@@ -121,12 +122,19 @@ def _fait(element: str, mention: str, detail: str, ia: bool) -> dict:
     return {"element": element, "mention": mention, "detail": detail, "ia": ia}
 
 
-def _who_did_what(project: Project, points: list[Point], sounds_used: list[tuple[LibrarySound, str]]) -> list[dict]:
+def _who_did_what(project: Project, points: list[Point], sounds_used: list[tuple[LibrarySound, str]],
+                  lines: list[SubtitleLine]) -> list[dict]:
     """What the AI did and what the human decided, per element of the film (spec 7.1). Only what is true:
-    subtitles are never marked as reviewed (line-by-line review is not built)."""
+    subtitles are never marked as reviewed (there is no « relu » mark); only the lines the user rewrote or added
+    are counted (a deleted line leaves no trace)."""
     facts: list[dict] = []
     if "subtitles" in project.modules_resolved:
-        facts.append(_fait("Sous-titres", "générés par IA", "aucune relecture enregistrée", True))
+        human = sum(1 for ln in lines if ln.nature == "humain")
+        if human:
+            facts.append(_fait("Sous-titres", "générés par IA, modifiés par l'auteur·rice",
+                               f"{human} ligne(s) sur {len(lines)} réécrite(s) ou ajoutée(s) par l'auteur·rice", True))
+        else:
+            facts.append(_fait("Sous-titres", "générés par IA", "aucune relecture enregistrée", True))
     for p in points:
         if p.type.value == "sens" and p.status in PLACED:
             ia = p.nature == "ia"
@@ -142,8 +150,11 @@ def _who_did_what(project: Project, points: list[Point], sounds_used: list[tuple
                            else "choisi par l'auteur·rice hors proposition", rec.titre, ia))
     for p, rec in placed:
         if p.proposal.get("sme_actif", True):
-            facts.append(_fait("SME", "écrits par le créateur du son" if rec.origine == "createur"
-                               else "rédigés par l'équipe", rec.titre, False))
+            if p.proposal.get("sme_texte"):
+                facts.append(_fait("SME", "réécrit par l'auteur·rice", rec.titre, False))
+            else:
+                facts.append(_fait("SME", "écrits par le créateur du son" if rec.origine == "createur"
+                                   else "rédigés par l'équipe", rec.titre, False))
     return facts
 
 

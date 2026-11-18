@@ -61,6 +61,8 @@ def decide(points: list[Point], point_id: str, decision: DecisionKind,
         if not new_proposal:
             raise ValueError("Une réécriture demande une nouvelle proposition.")
         merged = {**pt.proposal, **new_proposal, "proposition_ia": pt.proposal}
+        if merged.get("chosen") != pt.proposal.get("chosen"):
+            merged.pop("sme_texte", None)  # the rewritten SME was for the previous sound
         validate_proposal(pt.type, merged)
         pt.proposal, pt.nature, pt.status = merged, "humain", Status.reecrit
     elif decision == "approuve":
@@ -81,15 +83,27 @@ def _ensure_placeable(pt: Point, new_proposal: dict, library: dict[str, LibraryS
                               "il ne peut plus être placé.")
 
 
-def set_sme(points: list[Point], point_id: str, active: bool) -> Point:
-    """Coche ou décoche le SME d'un son placé (couche accessibilité). Ce n'est pas une décision
+def sme_text(point: Point, record: LibrarySound) -> str:
+    """Le SME d'un son placé : le texte réécrit pour ce projet, sinon celui du créateur. Seul endroit qui le dit."""
+    return point.proposal.get("sme_texte") or record.sme_fr
+
+
+def set_sme(points: list[Point], point_id: str, active: bool | None = None, text: str | None = None) -> Point:
+    """Coche ou décoche le SME d'un son placé (couche accessibilité), et/ou le réécrit pour ce projet
+    (`text` vide = retour au texte du créateur). Le texte doit déjà être validé. Ce n'est pas une décision
     sur le point : son statut ne change pas."""
     pt = next((p for p in points if p.id == point_id), None)
     if pt is None:
         raise KeyError(f"Point introuvable : {point_id}")
     if pt.type != PointType.son:
         raise ValueError(f"{point_id} n'est pas un point son : il n'a pas de SME.")
-    pt.proposal["sme_actif"] = active
+    if active is not None:
+        pt.proposal["sme_actif"] = active
+    if text is not None:
+        if text:
+            pt.proposal["sme_texte"] = text
+        else:
+            pt.proposal.pop("sme_texte", None)
     return pt
 
 

@@ -64,6 +64,8 @@ class SonProposal(BaseModel):
     gain_db: float
     # Le SME du son choisi est ajouté à la couche accessibilité ; l'utilisateur peut le décocher.
     sme_actif: bool = True
+    # SME réécrit par l'utilisateur pour ce projet seulement (le texte du créateur reste celui de la bibliothèque).
+    sme_texte: str | None = None
 
 
 PROPOSAL_MODELS: dict[PointType, type[BaseModel]] = {
@@ -205,6 +207,8 @@ class SubtitleLine(BaseModel):
     darija: str
     fr: str  # may contain one "\n" (max 2 lines)
     segment_id: int | None = None
+    # "humain" once the user rewrote or added the line; the passport counts them.
+    nature: Literal["ia", "humain"] = "ia"
 
 
 class SoundEvent(BaseModel):

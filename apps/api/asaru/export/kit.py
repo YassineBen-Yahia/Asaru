@@ -20,7 +20,7 @@ from asaru.export.subtitles import Cue, context_cues, line_cues, note_cues, sme_
 from asaru.export.ttml import write_ttml
 from asaru.modules.culture.glossary import load_glossary
 from asaru.modules.foley.library import load_library, sound_path
-from asaru.validation.links import PLACED
+from asaru.validation.links import PLACED, sme_text
 
 KEPT = PLACED  # the same statuses decide what is mixed (here) and what is charged (billing.export.placed_sounds)
 STAGING = "export.tmp"
@@ -135,7 +135,7 @@ def build_kit(project_id: str, settings: Settings, repo: ProjectRepository, out_
                                              float(p.proposal.get("gain_db", -6.0))))
             sounds_used.append((rec, f"{p.id} à {p.start:.2f} s"))
             if p.proposal.get("sme_actif", True):
-                sme_layer.append((p.start, p.end, rec.sme_fr))
+                sme_layer.append((p.start, p.end, sme_text(p, rec)))
         if placements:
             audio = mix(paths.video, placements, paths.work / "mix.m4a", project.duration_s or 0)
             audio_desc = f"bande d'origine + {len(placements)} son(s) mixé(s) au niveau d'origine"
@@ -223,7 +223,7 @@ def build_kit(project_id: str, settings: Settings, repo: ProjectRepository, out_
     }
     empreinte = kit_fingerprint(out, files)  # every file but the passport, which carries the fingerprint
     passport = build_passport(project, points, decisions, sounds_used, glossary, export_info, licences, cineaste,
-                              public=public, empreinte=empreinte)
+                              public=public, empreinte=empreinte, lines=lines)
     write_passport(passport, out)
     export_info["fichiers"] += ["passport.json", "passport.html"]
     return export_info

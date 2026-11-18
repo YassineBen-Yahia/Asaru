@@ -28,6 +28,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldContent, FieldDescription, FieldError, FieldLabel, FieldTitle } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Separator } from "@/components/ui/separator"
 import { Spinner } from "@/components/ui/spinner"
@@ -36,16 +37,18 @@ import { Textarea } from "@/components/ui/textarea"
 import type { Decision, LibrarySound, Point, SensPoint, SonPoint } from "@/lib/api"
 import { scriptProps, timecode } from "@/lib/format"
 import { NOTE_AUTHOR_LABELS, POINT_TYPE_LABELS } from "@/lib/labels"
-import { pointTitle } from "@/lib/points"
+import { pointTitle, smeText } from "@/lib/points"
 import { useBuyLicence, useMe, useProjectLicences } from "@/lib/queries"
 import { isSoundLocked, priceLabel } from "@/lib/pricing"
 import { cn } from "@/lib/utils"
 
 const NOTE_SHORT_MAX = 80
+const SME_MAX = 42 // one line, like at publication (settings.yaml → subtitles.max_chars_per_line)
 
 export interface InspectorActions {
   decide: (decision: Decision, proposal?: Record<string, unknown>) => void
-  setSme: (active: boolean) => void
+  /** `active` switches the SME on or off; `texte` rewrites it for this project ("" = the creator's text). */
+  setSme: (change: { active?: boolean; texte?: string }, onSuccess?: () => void) => void
   pending: boolean
   playPassage: () => void
   select: (id: string) => void
@@ -284,18 +287,22 @@ function SonDetail({
           <Field orientation="horizontal">
             <FieldContent>
               <FieldLabel htmlFor="sme-switch">Sous-titre SME</FieldLabel>
-              <FieldDescription>
-                « {pickedSound.sme_fr} », écrit par le créateur du son, ajouté à la couche SME quand le son est
-                placé.
-              </FieldDescription>
+              <FieldDescription>Ajouté à la couche SME quand le son est placé.</FieldDescription>
             </FieldContent>
             <Switch
               id="sme-switch"
               checked={point.proposal.sme_actif !== false}
               disabled={actions.pending}
-              onCheckedChange={actions.setSme}
+              onCheckedChange={(active) => actions.setSme({ active })}
             />
           </Field>
+          <SmeText
+            current={smeText(point, library) ?? pickedSound.sme_fr}
+            creator={pickedSound.sme_fr}
+            rewritten={!!point.proposal.sme_texte}
+            pending={actions.pending}
+            onSave={actions.setSme}
+          />
         </section>
       )}
 
@@ -311,6 +318,95 @@ function SonDetail({
         </section>
       )}
     </>
+  )
+}
+
+/** The SME text of the sound for this project: the creator's, or the user's own rewrite (kept in this project only). */
+function SmeText({
+  current,
+  creator,
+  rewritten,
+  pending,
+  onSave,
+}: {
+  current: string
+  creator: string
+  rewritten: boolean
+  pending: boolean
+  onSave: InspectorActions["setSme"]
+}) {
+  const [editing, setEditing] = useState(false)
+  const [text, setText] = useState(current)
+  const trimmed = text.trim().replace(/\s+/g, " ")
+  const error = !trimmed
+    ? "Écrivez le SME, ou rétablissez le texte du créateur."
+    : !(trimmed.startsWith("[") && trimmed.endsWith("]")) || trimmed.length < 3
+      ? "Le SME s'écrit entre crochets, par exemple « [Brouhaha du souk] »."
+      : trimmed.length > SME_MAX
+        ? `Le SME tient sur une ligne : ${SME_MAX} caractères au plus (il en fait ${trimmed.length}).`
+        : null
+
+  if (editing) {
+    return (
+      <form
+        className="flex flex-col gap-2"
+        onSubmit={(e) => {
+          e.preventDefault()
+          if (error || pending) return
+          if (trimmed === current) return setEditing(false)
+          onSave({ texte: trimmed === creator ? "" : trimmed }, () => setEditing(false))
+        }}
+      >
+        <Field data-invalid={!!error || undefined}>
+          <FieldLabel htmlFor="sme-text">Texte du SME</FieldLabel>
+          <Input
+            id="sme-text"
+            autoFocus
+            value={text}
+            aria-invalid={!!error || undefined}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => e.key === "Escape" && setEditing(false)}
+          />
+          <FieldDescription>Pour ce projet seulement : le son de la bibliothèque ne change pas.</FieldDescription>
+          {error && <FieldError>{error}</FieldError>}
+        </Field>
+        <div className="flex justify-end gap-2">
+          <Button type="button" variant="ghost" size="sm" onClick={() => setEditing(false)}>
+            Annuler
+          </Button>
+          <Button type="submit" size="sm" disabled={!!error || pending}>
+            Enregistrer
+          </Button>
+        </div>
+      </form>
+    )
+  }
+
+  return (
+    <div className="flex flex-col gap-1.5">
+      <p className="font-mono text-sm">{current}</p>
+      <p className="text-xs text-muted-foreground">
+        {rewritten ? "Réécrit par vous pour ce projet." : "Écrit par le créateur du son."}
+      </p>
+      <div className="flex flex-wrap gap-1.5">
+        <Button
+          variant="outline"
+          size="xs"
+          disabled={pending}
+          onClick={() => {
+            setText(current)
+            setEditing(true)
+          }}
+        >
+          Modifier le SME
+        </Button>
+        {rewritten && (
+          <Button variant="ghost" size="xs" disabled={pending} onClick={() => onSave({ texte: "" })}>
+            Rétablir le texte du créateur
+          </Button>
+        )}
+      </div>
+    </div>
   )
 }
 

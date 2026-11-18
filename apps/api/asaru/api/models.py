@@ -145,7 +145,8 @@ class DecisionIn(BaseModel):
 
 
 class SmeIn(BaseModel):
-    active: bool
+    active: bool | None = None  # on or off
+    texte: str | None = None  # the SME rewritten for this project; "" goes back to the creator's text
 
 
 class LicencesOut(BaseModel):
@@ -176,6 +177,15 @@ class ApproveAllOut(BaseModel):
 
 class SubtitlesOut(BaseModel):
     lines: list[SubtitleLine]
+
+
+class SubtitleTextIn(BaseModel):
+    fr: str = Field(max_length=500)
+
+
+class SubtitleNewIn(SubtitleTextIn):
+    start: float
+    end: float
 
 
 class LibrarySoundOut(LibrarySound):

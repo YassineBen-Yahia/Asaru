@@ -11,7 +11,7 @@ import sqlite3
 import tempfile
 import uuid
 import zipfile
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from pathlib import Path
 from typing import Annotated
 
@@ -40,7 +40,9 @@ from asaru.api.models import (
     RegistreStatut,
     RelaunchIn,
     SmeIn,
+    SubtitleNewIn,
     SubtitlesOut,
+    SubtitleTextIn,
     project_out,
 )
 from asaru.billing.errors import InsufficientCredits, PaidSoundLocked, QuoteChanged
@@ -60,7 +62,7 @@ from asaru.core import media
 from asaru.core.config import Settings
 from asaru.core.db import database_for
 from asaru.core.pipeline import build_registry, create_project, resolve
-from asaru.core.schemas import Job, LibrarySound, Point, PointType, Project, SoundNote, utcnow
+from asaru.core.schemas import Job, LibrarySound, Point, PointType, Project, SoundNote, SubtitleLine, utcnow
 from asaru.core.storage import ProjectRepository, read_json
 from asaru.export.kit import STAGING, build_kit, publish_kit, restore_kit, set_aside_kit, staging_dir
 from asaru.export.passport import PublicInfo
@@ -70,6 +72,7 @@ from asaru.library.publish import (
     NotOwner,
     PublishError,
     SoundSubmission,
+    check_sme,
     publish_sound,
     set_price,
     withdraw_consent,
@@ -79,6 +82,7 @@ from asaru.library.store import sound_store
 from asaru.modules.culture.glossary import load_glossary
 from asaru.modules.foley.library import load_library, sound_path
 from asaru.registry import store as registry
+from asaru.validation import subtitles as subtitle_edit
 from asaru.validation.links import SoundWithdrawnError, approve_all, decide, set_sme, sync_sound_notes
 
 # Every route here needs a session (401 otherwise); the public ones live in public_routes.py.
@@ -450,6 +454,50 @@ def project_subtitles(project_id: str, repo: RepoDep, account: AccountDep) -> Su
     return SubtitlesOut.model_validate(data)
 
 
+def _edit_subtitles(project_id: str, repo: ProjectRepository, runner, account: Account,
+                    change: Callable[[list[SubtitleLine], Project], None]) -> SubtitlesOut:
+    """Applies one edit to the subtitle lines under the project lock: 404 unknown line, 422 broken rule."""
+    with runner.lock(project_id):
+        project = load_project(project_id, repo, account)
+        ensure_editable(project)
+        data = repo.load_artifact(project_id, "subtitles_fr.json")
+        if data is None:
+            raise HTTPException(status.HTTP_409_CONFLICT, "Ce projet n'a pas de sous-titres à modifier.")
+        lines = [SubtitleLine.model_validate(d) for d in data["lines"]]
+        try:
+            change(lines, project)
+        except KeyError as exc:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, exc.args[0]) from exc
+        except subtitle_edit.SubtitleError as exc:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+        repo.save_artifact(project_id, "subtitles_fr.json", {**data, "lines": [ln.model_dump() for ln in lines]})
+        mark_edited(project, repo)
+        return SubtitlesOut(lines=lines)
+
+
+@router.put("/projects/{project_id}/subtitles/{index}", response_model=SubtitlesOut)
+def edit_subtitle(project_id: str, index: int, body: SubtitleTextIn, settings: SettingsDep, repo: RepoDep,
+                  runner: RunnerDep, account: AccountDep) -> SubtitlesOut:
+    cfg = settings.subtitles
+    return _edit_subtitles(project_id, repo, runner, account, lambda lines, _: subtitle_edit.edit_line(
+        lines, index, body.fr, cfg.max_lines, cfg.max_chars_per_line))
+
+
+@router.post("/projects/{project_id}/subtitles", response_model=SubtitlesOut)
+def add_subtitle(project_id: str, body: SubtitleNewIn, settings: SettingsDep, repo: RepoDep, runner: RunnerDep,
+                 account: AccountDep) -> SubtitlesOut:
+    cfg = settings.subtitles
+    return _edit_subtitles(project_id, repo, runner, account, lambda lines, project: subtitle_edit.add_line(
+        lines, body.start, body.end, body.fr, cfg.max_lines, cfg.max_chars_per_line, project.duration_s))
+
+
+@router.delete("/projects/{project_id}/subtitles/{index}", response_model=SubtitlesOut)
+def delete_subtitle(project_id: str, index: int, settings: SettingsDep, repo: RepoDep, runner: RunnerDep,
+                    account: AccountDep) -> SubtitlesOut:
+    return _edit_subtitles(project_id, repo, runner, account,
+                           lambda lines, _: subtitle_edit.delete_line(lines, index))
+
+
 @router.get("/projects/{project_id}/transcript")
 def project_transcript(project_id: str, repo: RepoDep, account: AccountDep) -> dict:
     load_project(project_id, repo, account)
@@ -533,14 +581,22 @@ def _used_ids(repo: ProjectRepository, project_id: str) -> list[str]:
 
 
 @router.put("/projects/{project_id}/points/{point_id}/sme", response_model=Point)
-def toggle_sme(project_id: str, point_id: str, body: SmeIn, repo: RepoDep, runner: RunnerDep,
-               account: AccountDep) -> Point:
+def toggle_sme(project_id: str, point_id: str, body: SmeIn, settings: SettingsDep, repo: RepoDep,
+               runner: RunnerDep, account: AccountDep) -> Point:
+    """Switches the SME of a sound on or off, and/or rewrites it for this project (`texte`, in brackets, on one
+    line like at publication; an empty text goes back to the creator's)."""
+    if body.active is None and body.texte is None:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Rien à modifier : indiquez `active` ou `texte`.")
+    try:
+        texte = check_sme(body.texte, settings.subtitles.max_chars_per_line) if body.texte else body.texte
+    except PublishError as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
     with runner.lock(project_id):
         project = load_project(project_id, repo, account)
         ensure_editable(project)
         points = repo.load_points(project_id)
         try:
-            point = set_sme(points, point_id, body.active)
+            point = set_sme(points, point_id, body.active, texte)
         except KeyError as exc:
             raise HTTPException(status.HTTP_404_NOT_FOUND, f"Point introuvable : {point_id}") from exc
         except ValueError as exc:  # not a sound point
