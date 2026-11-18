@@ -2,6 +2,8 @@
 
 Date : 17/11/2026 · Référence : document de référence de l'équipe v1.3, sections 11.2 et 12 (modifiées par ce travail, voir § 9).
 
+> **Remplacé en partie (18/11/2026)** par `2026-11-18-registre-scellement-design.md` : l'embargo de ce document (§ 2.4, § 3 dernière puce, § 7.3, la règle « 404 avant la date », le plafond de 3 ans) est remplacé par le scellement borné de l'identité. Le reste (passeport, empreinte, instantané public, routes publiques) reste vrai.
+
 ## 1. Intention
 
 Le document de référence promet un **passeport** qui retrace l'usage de l'IA dans un film, et un **registre public** où l'on consulte ces passeports. Aujourd'hui le passeport ne contient ni l'empreinte (hash) du kit, ni le statut, ni le « qui a fait quoi » par élément, ni le lien public ; et le registre n'existe pas. Sans lui, le passeport n'est consultable que par la personne qui a exporté : il ne rend rien visible.

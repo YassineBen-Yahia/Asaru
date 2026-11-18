@@ -422,8 +422,14 @@ Le **registre public** est une page publique du site, où l'on peut chercher lib
 **Les règles :**
  
 - **Seuls les exports** créent une entrée publique. Les brouillons et les essais restent privés.
-- La publication est **automatique à l'export**. L'utilisateur peut cependant fixer une **date de publication différée** (embargo), par exemple pour respecter l'exigence de première d'un festival. Il n'existe **pas d'option « ne jamais publier »** : la date ne peut pas dépasser **3 ans** après le premier export, se fixe au premier export seulement et ne change plus ensuite. Un projet exporté a **une seule entrée**, mise à jour à chaque ré-export (empreinte et passeport du dernier export), et cette entrée **reste** si le projet est supprimé.
-- **Ce qui est public :**
+- **Chaque export crée immédiatement une entrée publique, sans exception.** Il n'existe **pas d'option « ne jamais publier »** pour l'existence de l'entrée. Un projet exporté a **une seule entrée**, mise à jour à chaque ré-export (empreinte et passeport du dernier export), et cette entrée **reste** si le projet est supprimé.
+- **L'embargo ne cache que l'identité du film.** L'utilisateur peut **sceller** l'identité au premier export (choix qui ne change plus ensuite), par exemple pour respecter l'exigence de première d'un festival. Il donne un **motif** (vu seulement de l'équipe) et une **date de sortie prévue**, et accepte une clause : sa déclaration est sincère, une fausse déclaration entraîne la révélation forcée, et il consent d'avance à la publication de son identité dans ce cas.
+- **Entrée scellée.** Elle montre seulement : un identifiant opaque, le mois d'export, le statut « scellée », les types de contribution de l'IA (sous-titres, notes, sons : oui ou non), l'estimation énergétique, l'empreinte du kit, une **empreinte d'engagement salée** sur le passeport, l'échéance de révélation et les dates des déclarations de non-sortie. Elle ne montre ni le titre, ni le cinéaste, ni les sons, ni leurs créateurs. Les entrées scellées se voient dans la liste mais ne se trouvent pas par la recherche.
+- **L'embargo est borné** (valeurs provisoires) : 12 mois, renouvelable par pas de 6 mois jusqu'à 24 mois au total. Renouveler ou déclarer n'est possible que dans les derniers jours avant l'échéance (60 jours).
+- **La révélation est automatique** à la première de ces dates : la date de sortie prévue, la levée anticipée par l'utilisateur, ou la fin de la période. **Le silence révèle.** À la révélation, l'entrée montre le passeport public complet et publie le sel : chacun peut recalculer l'engagement et vérifier que le passeport n'a pas changé.
+- **Au plafond**, si le film n'est pas sorti, l'utilisateur **révèle** ou fait une **déclaration de non-sortie** (« ce film n'a pas été rendu public »). L'entrée reste scellée pour une nouvelle période (proposition : 12 mois) et la date de la déclaration est publique. La déclaration se répète à chaque période.
+- **Signalement et sanctions.** Toute personne (créateur de son, festival, spectateur) peut signaler qu'un film scellé est devenu public, avec un lien et une date. Un signalement ne change rien tout seul : un·e administrateur·rice vérifie les preuves (par exemple quelles entrées scellées ont licencié le son signalé), puis confirme ou classe. Si la fausse déclaration est confirmée : l'entrée est révélée à la date réelle de sortie, le passeport passe à « révoqué » avec le motif public « fausse déclaration de non-sortie », et l'option d'embargo est suspendue pour les prochains exports de ce compte. **Les licences de sons restent valables** : un créateur n'est jamais puni pour le mensonge d'un cinéaste.
+- **Ce qui est public (identité révélée) :**
   - le titre (un titre de travail est accepté) ;
   - le pseudonyme du cinéaste ;
   - les sons utilisés, avec le pseudonyme de leurs créateurs et les identifiants de licence ;
@@ -432,7 +438,7 @@ Le **registre public** est une page publique du site, où l'on peut chercher lib
   - le statut du passeport.
 - **Ce qui n'est jamais public :** le film, les sous-titres, les notes et les prix.
 - Les pseudonymes sont autorisés.
-- **Limite affichée :** le registre atteste uniquement de ce qu'Asaru a fait. Il **ne prouve pas** qu'un film n'utilise pas d'IA ailleurs.
+- **Limite affichée :** le registre atteste uniquement de ce qu'Asaru a fait. Il **ne peut pas prouver** qu'un film n'utilise pas d'IA ailleurs, et Asaru **ne peut pas détecter à lui seul** une sortie en dehors de la plateforme.
 ---
  
 ## 13. Le modèle économique
@@ -511,7 +517,7 @@ Asaru **assemble des modèles existants** autour d'un objet central, le point de
    └── Sens : brouillon de note
 5. Décision humaine                        → l'utilisateur tranche chaque point et relit les sous-titres
 6. Assemblage                              → kit de voyage + passeport
-7. Publication                             → registre public (immédiate ou différée)
+7. Publication                             → registre public (entrée dès l'export ; identité immédiate ou scellée)
 ```
  
 **L'entraînement :** Asaru n'entraîne rien sur les films. À terme, Asaru pourra améliorer **ses propres modèles** (reconnaissance de la darija, recherche de sons) **uniquement** avec les sons dont les créateurs ont donné leur consentement (section 8.5).
@@ -545,7 +551,7 @@ Asaru **assemble des modèles existants** autour d'un objet central, le point de
 - Notes culturelles rédigées à partir du dictionnaire culturel, décidées par l'utilisateur.
 - Lecteur à couches activables (sous-titres, SME, notes).
 - Kit de voyage et passeport.
-- Registre public, avec publication différée possible.
+- Registre public : entrée dès l'export, identité scellable pour une durée bornée.
 - Modèle économique en crédits, packs, commission et rémunération des créateurs.
 ### Plus tard
  
@@ -594,7 +600,7 @@ Ces limites sont assumées. Il faut les dire au jury si la question est posée.
 - La **liste des points** n'est jamais exhaustive.
 - La **marque sonore** décourage l'usage gratuit des aperçus, mais elle n'empêche pas l'enregistrement de l'écran.
 - Un entraînement déjà réalisé **ne peut pas être défait** si un créateur retire son consentement.
-- Le registre public **ne prouve rien** sur ce qui a été fait hors d'Asaru.
+- Le registre public **ne prouve rien** sur ce qui a été fait hors d'Asaru, et Asaru **ne peut pas détecter seul** la sortie publique d'un film scellé : l'application d'une déclaration de non-sortie repose sur les signalements.
 ---
  
 ## 20. Les décisions ouvertes
@@ -626,7 +632,11 @@ Ces sujets ne sont pas encore tranchés. Chacun est rattaché au travail qui le 
 **Les vérifications juridiques :**
 - la conversion des crédits en argent : réglementation, fiscalité, devises (Tunisie et étranger) ;
 - la rédaction de la licence, y compris son étendue territoriale ;
-- les données personnelles publiées dans le registre public.
+- les données personnelles publiées dans le registre public ;
+- la rédaction de la clause d'acceptation de l'embargo (sincérité de la déclaration, révélation forcée, consentement préalable à la publication de l'identité) : relecture par un juriste ;
+- la procédure de signalement : délai de réponse laissé à l'utilisateur avant décision (proposition : 14 jours) et canal de notification (aucun e-mail aujourd'hui) ;
+- les durées de l'embargo (12 mois, pas de 6 mois, plafond de 24 mois, période de déclaration de 12 mois, fenêtre de 60 jours) ;
+- l'exigence future d'un passeport valide par les festivals.
 ---
  
 ## 21. Le glossaire
@@ -651,7 +661,10 @@ Ces sujets ne sont pas encore tranchés. Chacun est rattaché au travail qui le 
 | **Commission** | La part d'Asaru sur chaque son vendu, incluse dans le prix affiché. Elle est réduite si le créateur consent à l'entraînement. |
 | **Consentement à l'entraînement** | L'accord d'un créateur pour qu'Asaru utilise son son afin d'améliorer ses propres modèles, dans des limites strictes. |
 | **Darija** | L'arabe tunisien parlé, souvent mêlé de français. |
-| **Embargo** | La date de publication différée d'un passeport dans le registre public. |
+| **Embargo** | Le scellement temporaire de l'identité d'un film (titre, cinéaste, sons) dans le registre public. L'entrée existe dès l'export ; seule l'identité est cachée, pour une durée bornée. |
+| **Entrée scellée** | Une entrée du registre dont l'identité est cachée : elle montre seulement l'usage de l'IA, l'énergie, les empreintes et l'échéance de révélation. |
+| **Déclaration de non-sortie** | La déclaration datée, faite au plafond de l'embargo, que le film n'a pas été rendu public. L'entrée reste scellée pour une période. |
+| **Passeport révoqué** | Un passeport dont la fausse déclaration de non-sortie a été confirmée : identité révélée, motif public, option d'embargo suspendue. |
  
 ---
  
@@ -665,3 +678,4 @@ Ces sujets ne sont pas encore tranchés. Chacun est rattaché au travail qui le 
 | 1.3 | 17/11/2026 | La monnaie interne s'appelle **crédits** (et non plus « pièces ») dans tout le document. Comptes (un seul type de compte, session par cookie) ; deux soldes distincts, crédits et gains ; pack Hobbyist offert une seule fois à l'inscription ; achat de crédits et retrait des gains **simulés** dans le prototype. Cas limites tranchés et reportés dans leurs sections : solde insuffisant à l'export (refusé, rien n'est débité), analyse en échec (remboursée automatiquement), prix modifiable par le créateur (prix au moment de l'export, récapitulatif confirmé avant tout débit), créateur qui utilise son propre son (licence à 0 crédit), son retiré mais déjà placé (vendu à l'export de ce projet). Les chiffres restent à définir. |
 | 1.4 | 18/11/2026 | Le **consentement à l'entraînement** sort du passeport et du registre public : il concerne la relation entre le créateur et Asaru, pas l'usage de l'IA dans le film ; il reste sur la fiche du son dans la bibliothèque. Registre public : une entrée par projet (mise à jour au ré-export, conservée si le projet est supprimé) ; embargo plafonné à 3 ans, fixé au premier export. Passeport : empreinte SHA-256 des fichiers du kit (hors passeport), statut « valide », « qui a fait quoi » par élément, lien et QR code vers la page publique ; énergie « non mesurée » tant qu'aucune mesure n'existe. |
 | 1.5 | 18/11/2026 | **L'éditeur devient un vrai outil de montage.** La frise se zoome et se fait défiler (films longs inclus) ; chaque élément (sous-titre, son, note) se déplace, s'allonge ou se raccourcit en le faisant glisser, y compris les sons et les sous-titres proposés par l'IA ; ajout et suppression depuis la frise ; annuler / rétablir ; les sons placés sont joués avec le film dans l'éditeur, avec leur forme d'onde et celle de la piste du film. Le passeport indique « moment ajusté par l'auteur·rice » et « horaires ajustés par l'auteur·rice ». Les horaires d'un sous-titre deviennent modifiables (au moins 0,2 s, sans chevauchement). L'utilisateur peut aussi ajouter une note culturelle de sa main, et ajouter sous-titres, sons et notes en traçant leur intervalle sur la frise. |
+| 1.6 | 18/11/2026 | **Registre : l'entrée existe toujours, seule l'identité se scelle.** Chaque export crée immédiatement une entrée publique ; l'embargo ne cache plus que le titre, le cinéaste et les sons. Entrée scellée (identifiant opaque, mois d'export, contributions de l'IA oui/non, énergie, empreintes, échéance), embargo borné (12 mois, renouvelable par pas de 6 mois, 24 mois au plus, valeurs provisoires), motif et date de sortie prévue, révélation automatique à la première échéance (le silence révèle), levée anticipée, déclaration de non-sortie au plafond (datée, publique, à répéter). Empreinte d'engagement salée sur le passeport, vérifiable à la révélation. Signalement public, vérification par un·e administrateur·rice, révocation du passeport (« fausse déclaration de non-sortie ») et suspension de l'option d'embargo ; les licences de sons restent valables. Le plafond de 3 ans et la règle « une entrée sous embargo répond 404 » disparaissent. Procédure de notification, clause juridique et exigence des festivals restent à trancher (§ 20). |
