@@ -405,6 +405,21 @@ export interface DecisionOut {
   project: ProjectOut
 }
 
+/** A sound added by hand (no AI point): when it plays and which library sound. */
+export interface ManualSoundIn {
+  start: number
+  end: number
+  chosen: string
+  gain_db?: number
+}
+
+/** What moving or deleting a manual sound changed: the points to replace and the ids to drop. */
+export interface PointsChangeOut {
+  points: Point[]
+  removed: string[]
+  project: ProjectOut
+}
+
 // Passport is a free-form document (export/passport.py); only the fields the UI reads are typed.
 export interface Passport {
   genere_le: string
@@ -543,6 +558,12 @@ export const api = {
       method: "POST",
       body: json({ decision, proposal }),
     }),
+  addSound: (id: string, body: ManualSoundIn) =>
+    request<DecisionOut>(`/api/projects/${id}/points`, { method: "POST", body: json({ type: "son", ...body }) }),
+  moveSound: (id: string, pointId: string, range: { start: number; end: number }) =>
+    request<PointsChangeOut>(`/api/projects/${id}/points/${pointId}/intervalle`, { method: "PUT", body: json(range) }),
+  removeSound: (id: string, pointId: string) =>
+    request<PointsChangeOut>(`/api/projects/${id}/points/${pointId}`, { method: "DELETE" }),
   /** `active` switches the SME on or off; `texte` rewrites it for this project ("" = back to the creator's). */
   setSme: (id: string, pointId: string, change: { active?: boolean; texte?: string }) =>
     request<Point>(`/api/projects/${id}/points/${pointId}/sme`, { method: "PUT", body: json(change) }),

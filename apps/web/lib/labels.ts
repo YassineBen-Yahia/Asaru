@@ -1,4 +1,5 @@
 // Every user-facing word for a backend identifier lives here, so the vocabulary stays consistent.
+import type { PointOrigin } from "@/lib/points"
 import type {
   GuaranteeKey,
   JobStatus,
@@ -39,6 +40,12 @@ export const STEP_LABELS: Record<string, string> = {
 }
 
 export const POINT_TYPE_LABELS: Record<PointType, string> = { son: "Son", sens: "Sens" }
+
+export const POINT_ORIGIN_LABELS: Record<PointOrigin, string> = {
+  ia: "Détecté par l'IA",
+  manuel: "Ajouté par vous",
+  choix_humain: "Son choisi par vous",
+}
 
 export const POINT_STATUS_LABELS: Record<PointStatus, string> = {
   a_valider: "À traiter",

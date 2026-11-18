@@ -10,10 +10,12 @@ import {
   urls,
   type Decision,
   type LibrarySound,
+  type ManualSoundIn,
   type Me,
   type ModuleId,
   type NoteRequest,
   type Point,
+  type PointsChangeOut,
   type ProjectOut,
   type SubtitleLine,
 } from "@/lib/api"
@@ -242,6 +244,71 @@ export function useDecide(projectId: string) {
       if (out.created.length) {
         toast("Ce son est accompagné d'une note culturelle : elle a été ajoutée, à vous de la garder ou non.")
       }
+    },
+    onError: (e) => toast.error(e.message),
+  })
+}
+
+/** Keeps the caches in step after a manual sound was added, moved or deleted. */
+function useSoundEdit(projectId: string) {
+  const qc = useQueryClient()
+  return (project: ProjectOut) => {
+    qc.setQueryData(keys.project(projectId), project)
+    qc.invalidateQueries({ queryKey: keys.projects })
+    qc.invalidateQueries({ queryKey: keys.export(projectId) })
+    qc.invalidateQueries({ queryKey: keys.exportQuote(projectId) })
+  }
+}
+
+/** Adds a sound by hand, already placed (the click is the decision); its cultural note, if any, comes with it. */
+export function useAddSound(projectId: string) {
+  const qc = useQueryClient()
+  const refresh = useSoundEdit(projectId)
+  return useMutation({
+    mutationFn: (body: ManualSoundIn) => api.addSound(projectId, body),
+    onSuccess: (out) => {
+      qc.setQueryData<Point[]>(keys.points(projectId), (old) =>
+        old ? replacePoint([...old, out.point], out.point, out.created, out.removed) : old
+      )
+      refresh(out.project)
+      if (out.created.length) {
+        toast("Ce son est accompagné d'une note culturelle : elle a été ajoutée, à vous de la garder ou non.")
+      }
+    },
+    onError: (e) => toast.error(e.message),
+  })
+}
+
+function applyChange(old: Point[] | undefined, out: PointsChangeOut) {
+  if (!old) return old
+  const next = old.filter((p) => !out.removed.includes(p.id))
+  return next.map((p) => out.points.find((c) => c.id === p.id) ?? p)
+}
+
+/** Changes when a manual sound plays (its linked notes follow). */
+export function useMoveSound(projectId: string) {
+  const qc = useQueryClient()
+  const refresh = useSoundEdit(projectId)
+  return useMutation({
+    mutationFn: (v: { pointId: string; start: number; end: number }) =>
+      api.moveSound(projectId, v.pointId, { start: v.start, end: v.end }),
+    onSuccess: (out) => {
+      qc.setQueryData<Point[]>(keys.points(projectId), (old) => applyChange(old, out))
+      refresh(out.project)
+    },
+    onError: (e) => toast.error(e.message),
+  })
+}
+
+/** Deletes a manual sound and the cultural note that came with it. */
+export function useRemoveSound(projectId: string) {
+  const qc = useQueryClient()
+  const refresh = useSoundEdit(projectId)
+  return useMutation({
+    mutationFn: (pointId: string) => api.removeSound(projectId, pointId),
+    onSuccess: (out) => {
+      qc.setQueryData<Point[]>(keys.points(projectId), (old) => applyChange(old, out))
+      refresh(out.project)
     },
     onError: (e) => toast.error(e.message),
   })

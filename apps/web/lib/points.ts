@@ -5,8 +5,21 @@ export type StatusFilter = "tous" | "a_traiter" | "traites" | "rejetes"
 
 export const KEPT: PointStatus[] = ["approuve", "reecrit"]
 
+/** Length of the draft range opened by the « Ajouter un son » button, in seconds (to confirm with the team). */
+export const DEFAULT_DRAFT_S = 5
+
+/** Who is behind a point: the AI found it, the user added it, or the user swapped the AI's sound for another. */
+export type PointOrigin = "ia" | "manuel" | "choix_humain"
+
+export function pointOrigin(p: Point): PointOrigin {
+  if (p.type !== "son") return "ia"
+  if (p.source_module === "manuel") return "manuel"
+  return p.nature === "humain" && p.proposal.proposition_ia ? "choix_humain" : "ia"
+}
+
 export function pointTitle(p: Point): string {
-  return p.type === "son" ? (p.proposal.label ?? p.proposal.query) : p.proposal.term
+  if (p.type === "sens") return p.proposal.term
+  return p.proposal.label || p.proposal.query || "Son ajouté par vous"
 }
 
 export function pointSubtitle(p: Point, library?: Record<string, LibrarySound>): string {

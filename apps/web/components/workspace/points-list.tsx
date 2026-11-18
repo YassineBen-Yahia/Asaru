@@ -3,12 +3,12 @@
 import { useEffect, useRef } from "react"
 import { ListFilterIcon } from "lucide-react"
 
-import { PointStatusIcon, TYPE_ICON } from "@/components/points/point-badges"
+import { PointOriginTag, PointStatusIcon, TYPE_ICON } from "@/components/points/point-badges"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import type { LibrarySound, Point, PointType } from "@/lib/api"
 import { scriptProps, timecode } from "@/lib/format"
-import { pointSubtitle, pointTitle, type StatusFilter, type TypeFilter } from "@/lib/points"
+import { pointOrigin, pointSubtitle, pointTitle, type StatusFilter, type TypeFilter } from "@/lib/points"
 import { cn } from "@/lib/utils"
 
 const TYPE_TEXT: Record<PointType, string> = { son: "text-son", sens: "text-sens" }
@@ -133,6 +133,7 @@ export function PointsList({
                   <p className="line-clamp-2 text-xs text-muted-foreground" {...scriptProps(sub)}>
                     {sub}
                   </p>
+                  {p.type === "son" && <PointOriginTag origin={pointOrigin(p)} />}
                 </div>
                 <PointStatusIcon status={p.status} className="mt-0.5" />
               </div>

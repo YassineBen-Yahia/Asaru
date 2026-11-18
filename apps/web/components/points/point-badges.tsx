@@ -1,7 +1,8 @@
 import { AudioLinesIcon, BookOpenTextIcon, CircleCheckIcon, CircleDashedIcon, CircleXIcon, PenLineIcon } from "lucide-react"
 
 import type { PointStatus, PointType } from "@/lib/api"
-import { POINT_STATUS_LABELS, POINT_TYPE_LABELS } from "@/lib/labels"
+import { POINT_ORIGIN_LABELS, POINT_STATUS_LABELS, POINT_TYPE_LABELS } from "@/lib/labels"
+import type { PointOrigin } from "@/lib/points"
 import { cn } from "@/lib/utils"
 
 export const TYPE_ICON = { son: AudioLinesIcon, sens: BookOpenTextIcon } as const
@@ -23,6 +24,15 @@ export function PointTypeTag({ type, className }: { type: PointType; className?:
     >
       <Icon className="size-3" aria-hidden />
       {POINT_TYPE_LABELS[type]}
+    </span>
+  )
+}
+
+/** Who is behind a point: the AI, or the user. Text only, so nothing relies on colour. */
+export function PointOriginTag({ origin, className }: { origin: PointOrigin; className?: string }) {
+  return (
+    <span className={cn("text-xs", origin === "ia" ? "text-muted-foreground" : "font-medium text-foreground", className)}>
+      {POINT_ORIGIN_LABELS[origin]}
     </span>
   )
 }
