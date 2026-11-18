@@ -13,9 +13,36 @@ export const MIN_DRAG_S = 0.5
 
 /** The range between two times of a drag: sorted, kept inside the film, rounded to the hundredth of a second. */
 export function draftRange(anchor: number, current: number, total: number): { start: number; end: number } {
-  const clamp = (t: number) => Math.round(Math.min(Math.max(t, 0), total) * 100) / 100
+  // Round first, then clamp: rounding up past a fractional film end would give a range the API refuses.
+  const clamp = (t: number) => Math.min(Math.max(Math.round(t * 100) / 100, 0), total)
   const [a, b] = [clamp(anchor), clamp(current)]
   return { start: Math.min(a, b), end: Math.max(a, b) }
+}
+
+/** A number of seconds as typed (a comma is accepted); NaN when blank or not a number. */
+export function parseSeconds(v: string): number {
+  return v.trim() === "" ? NaN : Number(v.replace(",", "."))
+}
+
+/** Whether range fields keep what was typed when focus leaves: yes while the pair is not placeable yet, so the
+ * user can type the new start and the new end in either order. */
+export function keepTypedOnBlur(start: string, end: string, total: number): boolean {
+  return rangeError(parseSeconds(start), parseSeconds(end), total) !== null
+}
+
+/** The timeline lanes: Son is always there (a sound can be added by hand anywhere); Sens when a culture analysis
+ * ran, or as soon as a cultural note exists (a manual sound can bring one). */
+export function laneTypes(modules: string[], points: Point[]): PointType[] {
+  const sens = modules.includes("culture") || modules.includes("foley") || points.some((p) => p.type === "sens")
+  return sens ? ["son", "sens"] : ["son"]
+}
+
+/** The sound selected when a point opens: the AI's pick, unless it was withdrawn and is not placed here (it cannot
+ * be placed, and the picker hides it). */
+export function initialPick(point: SonPoint, library: Record<string, LibrarySound>): string | null {
+  const chosen = point.proposal.chosen
+  if (!chosen) return null
+  return library[chosen]?.statut === "retire" && !KEPT.includes(point.status) ? null : chosen
 }
 
 /** Why a range cannot hold a sound (same rules as the API), or null. `total` 0 = film length unknown. */

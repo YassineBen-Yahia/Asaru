@@ -228,3 +228,28 @@ def test_without_any_sound_the_original_audio_is_kept(client, test_video):
     assert r.status_code == 200, r.text
     assert client.get(f"/api/projects/{pid}/passport").json()["sons"] == []
     assert not any("foley" in w for w in r.json().get("warnings", []))
+
+
+def raw(client, method, url, body: str):
+    return client.request(method, url, content=body, headers={"content-type": "application/json"})
+
+
+@needs_ffmpeg
+@pytest.mark.parametrize("field", ["start", "end", "gain_db"])
+def test_non_finite_numbers_are_refused_and_break_nothing(client, test_video, field):
+    pid = subtitles_project(client, test_video)
+    body = {"start": "1", "end": "3", "gain_db": "-6", field: "NaN"}
+    text = '{"chosen": "souk_ambiance", ' + ", ".join(f'"{k}": {v}' for k, v in body.items()) + "}"
+    assert raw(client, "POST", f"/api/projects/{pid}/points", text).status_code == 422
+    assert points(client, pid) == [] or all(p["source_module"] != "manuel" for p in points(client, pid))  # still loads
+    sound = add(client, pid).json()["point"]["id"]
+    assert raw(client, "PUT", f"/api/projects/{pid}/points/{sound}/intervalle",
+               '{"start": NaN, "end": 3}').status_code == 422
+    assert points(client, pid)  # the project still loads
+
+
+@needs_ffmpeg
+def test_the_risk_text_does_not_claim_the_ai_looked(client, test_video):
+    pid = subtitles_project(client, test_video)
+    risk = add(client, pid).json()["point"]["risk"]
+    assert risk == "Son ajouté par vous, sans proposition de l'IA."

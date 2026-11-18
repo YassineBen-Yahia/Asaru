@@ -1,10 +1,13 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import type { Point, SonPoint } from "./api.ts"
+import type { LibrarySound, Point, SonPoint } from "./api.ts"
 import {
   defaultDraft,
   draftRange,
+  initialPick,
+  keepTypedOnBlur,
+  laneTypes,
   pointOrigin,
   pointTitle,
   rangeError,
@@ -120,4 +123,39 @@ test("the default draft is clamped to the film end", () => {
 
 test("a default draft at the very end moves back to stay audible", () => {
   assert.deepEqual(defaultDraft(10, 10), { start: 5, end: 10 })
+})
+
+test("a drag past a film end with a fractional duration stays inside it", () => {
+  assert.deepEqual(draftRange(9, 30, 12.345), { start: 9, end: 12.345 })
+  assert.equal(rangeError(9, 12.345, 12.345), null)
+})
+
+test("the default draft near a fractional film end is placeable", () => {
+  const draft = defaultDraft(10, 12.345)
+  assert.equal(draft.end, 12.345)
+  assert.equal(rangeError(draft.start, draft.end, 12.345), null)
+})
+
+test("typed range fields are kept on blur while the pair is invalid", () => {
+  assert.equal(keepTypedOnBlur("5", "3", 10), true) // moving later: the start was typed first
+  assert.equal(keepTypedOnBlur("5", "8", 10), false)
+  assert.equal(keepTypedOnBlur("", "8", 10), true)
+})
+
+test("a cultural note brought by a manual sound gets its lane even when no culture module ran", () => {
+  const note = { ...son(), type: "sens" } as unknown as Point
+  assert.deepEqual(laneTypes(["subtitles"], []), ["son"])
+  assert.deepEqual(laneTypes(["subtitles"], [note]), ["son", "sens"])
+  assert.deepEqual(laneTypes(["culture"], []), ["son", "sens"])
+})
+
+const lib = (statut: "publie" | "retire") => ({ a: { id: "a", statut } as LibrarySound })
+
+test("an undecided point whose AI sound was withdrawn starts with nothing selected", () => {
+  assert.equal(initialPick(son(), lib("retire")), null)
+  assert.equal(initialPick(son(), lib("publie")), "a")
+})
+
+test("a placed point keeps its withdrawn sound selected", () => {
+  assert.equal(initialPick(son({ status: "approuve" }), lib("retire")), "a")
 })

@@ -7,6 +7,7 @@ s'occupent des droits, du solde et de la sauvegarde.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Iterable
 
 from asaru.core.schemas import Decision, Point, PointType
@@ -23,6 +24,8 @@ class ManualSoundError(ValueError):
 
 def check_interval(start: float, end: float, duration: float | None) -> None:
     """`0 <= start < end <= duration` and at least `MIN_LENGTH_S` long (no upper bound if the duration is unknown)."""
+    if not (math.isfinite(start) and math.isfinite(end)):
+        raise ManualSoundError("Indiquez le début et la fin du son, en secondes.")
     if start < 0:
         raise ManualSoundError("Le début du son ne peut pas être avant le début du film.")
     if end - start < MIN_LENGTH_S:
@@ -31,13 +34,18 @@ def check_interval(start: float, end: float, duration: float | None) -> None:
         raise ManualSoundError(f"La fin du son dépasse la fin du film ({duration:.1f} s).")
 
 
+def check_gain(gain_db: float) -> None:
+    if not math.isfinite(gain_db) or not -60 <= gain_db <= 20:
+        raise ManualSoundError("Le volume du son doit être compris entre -60 et 20 dB.")
+
+
 def add_manual_sound(points: list[Point], project_id: str, sound_id: str, start: float, end: float,
                      gain_db: float, reserved: Iterable[str] = ()) -> tuple[Point, Decision]:
     """Creates the placed point, appends it to `points` and returns it with its decision."""
     point = Point(
         id=id_factory(points, reserved)(), project_id=project_id, type=PointType.son,
         start=round(start, 3), end=round(end, 3),
-        risk="Son ajouté par vous : l'IA ne l'avait pas détecté.",
+        risk="Son ajouté par vous, sans proposition de l'IA.",
         proposal={"query": "", "candidates": [], "chosen": sound_id, "gain_db": gain_db,
                   "label": MANUAL_LABEL, "sme_actif": True},
         nature="humain", status="approuve", source_module=MANUAL_MODULE,

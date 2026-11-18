@@ -28,8 +28,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useVideoClock } from "@/hooks/use-video-clock"
-import { urls, type LibrarySound, type Point, type PointType, type ProjectOut } from "@/lib/api"
-import { byTime, defaultDraft, matchesFilters, type StatusFilter, type TypeFilter } from "@/lib/points"
+import { urls, type LibrarySound, type Point, type ProjectOut } from "@/lib/api"
+import { byTime, defaultDraft, laneTypes, matchesFilters, type StatusFilter, type TypeFilter } from "@/lib/points"
 import {
   useDecide,
   useLibrary,
@@ -50,13 +50,6 @@ export function Workspace({ data }: { data: ProjectOut }) {
   const clock = useVideoClock()
 
   const hasSubtitles = project.modules_resolved.includes("subtitles")
-  const types = useMemo(() => {
-    // The Son lane is always there: the user can add a sound by hand in any project.
-    const t: PointType[] = ["son"]
-    if (project.modules_resolved.includes("culture") || project.modules_resolved.includes("foley")) t.push("sens")
-    return t
-  }, [project.modules_resolved])
-
   const pointsQuery = usePoints(project.id)
   const subtitlesQuery = useSubtitles(project.id, hasSubtitles)
   const libraryQuery = useLibrary()
@@ -67,6 +60,7 @@ export function Workspace({ data }: { data: ProjectOut }) {
   const subtitleEdits = useSubtitleEdits(project.id)
 
   const points = useMemo(() => [...(pointsQuery.data ?? [])].sort(byTime), [pointsQuery.data])
+  const types = useMemo(() => laneTypes(project.modules_resolved, points), [project.modules_resolved, points])
   const lines = subtitlesQuery.data?.lines ?? []
   const sounds = libraryQuery.data ?? []
   const library = useMemo(
@@ -92,7 +86,8 @@ export function Workspace({ data }: { data: ProjectOut }) {
 
   const done = stats.points_total - (stats.by_status.a_valider ?? 0)
   const title = project.title || project.source_video
-  const duration = clock.duration || project.duration_s || 0
+  // The API checks ranges against the probed duration: prefer it to the browser's own reading.
+  const duration = project.duration_s || clock.duration || 0
 
   function select(p: Point | undefined) {
     if (!p) return

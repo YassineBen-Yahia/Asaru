@@ -93,6 +93,7 @@ from asaru.validation.links import SoundWithdrawnError, approve_all, decide, set
 from asaru.validation.manual import (
     ManualSoundError,
     add_manual_sound,
+    check_gain,
     check_interval,
     move_manual_sound,
     remove_manual_sound,
@@ -601,6 +602,8 @@ def add_sound(project_id: str, body: ManualSoundIn, settings: SettingsDep, repo:
         ensure_editable(project)
         try:
             check_interval(body.start, body.end, project.duration_s)
+            if body.gain_db is not None:
+                check_gain(body.gain_db)
         except ManualSoundError as exc:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
         library, glossary = _references(settings)

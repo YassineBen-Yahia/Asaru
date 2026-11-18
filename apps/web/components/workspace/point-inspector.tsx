@@ -34,7 +34,7 @@ import { Textarea } from "@/components/ui/textarea"
 import type { Decision, LibrarySound, Point, SensPoint, SonPoint } from "@/lib/api"
 import { scriptProps, timecode } from "@/lib/format"
 import { NOTE_AUTHOR_LABELS, POINT_TYPE_LABELS } from "@/lib/labels"
-import { pointOrigin, pointTitle, smeText } from "@/lib/points"
+import { initialPick, pointOrigin, pointTitle, smeText } from "@/lib/points"
 import { useMe } from "@/lib/queries"
 import { isSoundLocked } from "@/lib/pricing"
 import { cn } from "@/lib/utils"
@@ -127,7 +127,7 @@ function PointPanel({
   const linked = point.linked_to.map((id) => points.find((p) => p.id === id)).filter((p): p is Point => !!p)
   // Sound to place: the AI's choice until the user picks another candidate.
   const chosen = point.type === "son" ? point.proposal.chosen : null
-  const [pick, setPick] = useState<string | null>(chosen)
+  const [pick, setPick] = useState<string | null>(point.type === "son" ? initialPick(point, library) : null)
   const changed = pick !== chosen
   const creditsSons = useMe().data?.credits_sons
   // A sound already placed here keeps its place (its licence may already be paid); only a new choice is gated.
@@ -330,7 +330,7 @@ function SonDetail({
   return (
     <>
       <section className="flex flex-col gap-2">
-        {candidates.length === 0 && (
+        {candidates.length === 0 && point.source_module !== "manuel" && (
           <p className="text-sm text-muted-foreground">
             L&apos;IA n&apos;a trouvé aucun son de la bibliothèque pour ce moment. Cherchez-en un vous-même, ou ne
             placez rien.

@@ -149,6 +149,7 @@ class ManualSoundIn(BaseModel):
     """A sound the user adds by hand, with no AI point: when it plays and which library sound."""
 
     type: Literal["son"] = "son"
+    # NaN and Infinity parse as floats: manual.py refuses them (a Pydantic refusal would crash its own 422 body).
     start: float
     end: float
     chosen: str

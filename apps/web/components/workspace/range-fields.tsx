@@ -4,7 +4,7 @@ import { useState } from "react"
 
 import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { rangeError } from "@/lib/points"
+import { keepTypedOnBlur, parseSeconds, rangeError } from "@/lib/points"
 
 /**
  * Start and end of a sound, in seconds. What is typed stays as typed until the field loses focus; every valid
@@ -27,16 +27,14 @@ export function RangeFields({
     null
   )
   const shown = typed ?? { start: String(start), end: String(end) }
-  const parse = (v: string) =>
-    v.trim() === "" ? NaN : Number(v.replace(",", "."))
   const error = typed
-    ? rangeError(parse(typed.start), parse(typed.end), duration)
+    ? rangeError(parseSeconds(typed.start), parseSeconds(typed.end), duration)
     : null
 
   function edit(field: "start" | "end", value: string) {
     const next = { ...shown, [field]: value }
     setTyped(next)
-    const [s, e] = [parse(next.start), parse(next.end)]
+    const [s, e] = [parseSeconds(next.start), parseSeconds(next.end)]
     if (rangeError(s, e, duration) === null) onChange({ start: s, end: e })
   }
 
@@ -58,7 +56,13 @@ export function RangeFields({
               disabled={disabled}
               aria-invalid={!!error || undefined}
               onChange={(e) => edit(field, e.target.value)}
-              onBlur={() => setTyped(null)}
+              // Keep what was typed while the pair is not placeable yet, so the new start and the new end can
+              // be typed in either order.
+              onBlur={() =>
+                typed &&
+                !keepTypedOnBlur(typed.start, typed.end, duration) &&
+                setTyped(null)
+              }
               className="tabular"
             />
           </Field>
