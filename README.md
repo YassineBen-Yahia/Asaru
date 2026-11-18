@@ -37,8 +37,8 @@ flowchart LR
     P --> T[transcription<br/>Whisper large-v3]
     T --> S[subtitles<br/>correction + découpage + français]
     T --> C[culture<br/>glossaire + LLM]
-    P --> SA["sound_analysis<br/>(simulé)"]
-    SA --> F["foley<br/>(recherche simulée)"]
+    P --> SA["sound_analysis<br/>vision + AudioSet"]
+    SA --> F["foley<br/>recherche bibliothèque"]
     C --> SE((sens))
     F --> SO((son))
     SE & SO --> H{décision humaine}
@@ -66,8 +66,8 @@ Les modules sélectionnables sont `subtitles`, `culture` et `foley`. `prepare`, 
 | Transcription (Groq `whisper-large-v3`, horodatage par segment, découpage > 24 Mo) | **réel** |
 | Correction, découpage en sous-titres (2 × 42 caractères, 1–6 s), traduction française (LLM) | **réel** |
 | Culture : correspondance floue avec le glossaire (rapidfuzz) + notes LLM | **réel**, glossaire de 10 entrées **en brouillon** |
-| Analyse sonore, propositions de bruitage | **simulé** : événements fixes, 3 sons de bibliothèque |
-| SME | logique **réelle** (SME obligatoire de chaque son, ajouté à l'export, décochable) ; les sons placés viennent du bruitage simulé |
+| Analyse sonore, propositions de bruitage | **réel hors mode `--fake`** : descriptions de plans par vision, labels AudioSet locaux sur la piste originale, fusion prudente par intervalle, puis propositions de bibliothèque |
+| SME | **réel** : une proposition IA produit un brouillon court, éditable, seulement pour un bruitage absent ; le SME de la fiche du son est ajouté à l'export et reste décochable |
 | Validation et points liés | **réel** |
 | Export : mixage, SRT/VTT, MP4 avec sous-titres activables, passeport | **réel** |
 | Fichiers audio de la bibliothèque | **réels** : 3 enregistrements de l'équipe (marchés, rue, adhan), auteur et licence à compléter, voir `apps/api/data/library/sounds/README.md` |
@@ -235,14 +235,16 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 | ASR | `whisper-large-v3` | Groq (cloud) | MIT (OpenAI Whisper) |
 | LLM | `llama-3.3-70b-versatile` (configurable) | Groq (cloud) | Llama 3.3 Community License |
 | LLM local | `qwen2.5:7b-instruct` (configurable) | Ollama | Apache 2.0 |
-| Vision (bouchon) | `meta-llama/llama-4-scout-17b-16e-instruct` | Groq | Llama 4 Community License |
+| Vision | `qwen/qwen3.8-27b` | Groq | voir les conditions du fournisseur |
+| Reconnaissance audio | `MIT/ast-finetuned-audioset-10-10-0.4593` | local (Transformers) | modèle AudioSet, à vérifier avant diffusion commerciale |
 | Glossaire | `apps/api/data/glossary/tn_culture.yaml` | équipe | rédigé par l'équipe, à valider |
 | Sons de l'équipe | `apps/api/data/library/records.yaml` | Freesound (CC0) ou équipe | CC0 uniquement |
 | Sons publiés | base SQLite + `apps/api/storage/library/` | leurs créateurs | licence par projet, perpétuelle et non exclusive, émise à l'export (identifiant dans le passeport) ; garanties du créateur |
 
 ## Limites connues
 
-- L'analyse sonore et la recherche de bruitage sont **simulées** (événements fixes, classement par mots-clés).
+- La détection vision + audio est une aide prudente, pas une vérité : AudioSet reconnaît des classes générales et la vision ne doit pas déduire un lieu, une identité ou une pratique culturelle hors champ. Toute proposition et tout SME restent modifiables et soumis à la décision humaine.
+- Pour l'analyse réelle des bruitages, installer les dépendances optionnelles une fois : `cd apps/api` puis `uv sync --extra audio-recognition`. Au premier lancement, Transformers télécharge le modèle AudioSet localement. Sans cet extra, l'application indique la commande à exécuter ; le mode `--fake` reste disponible pour la démonstration hors ligne.
 - Les 3 fichiers audio de la bibliothèque sont **absents** tant qu'on n'a pas lancé `scripts/fetch_freesound.py` ou ajouté nos propres enregistrements. L'export ignore alors les sons et le signale.
 - Le glossaire (10 entrées) est en **brouillon** : aucune entrée n'est encore validée par un membre tunisien de l'équipe.
 - Le WER de la transcription darija n'est pas encore mesuré : **[à mesurer]** avec `scripts/eval_asr.py` et une référence humaine.

@@ -6,11 +6,15 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+.pytest-tmp/
 .ruff_cache/
 *.egg-info/
 .ipynb_checkpoints/
 models/
 .cache/
+
+# Checkpoints downloaded locally for development/evaluation (never version model weights).
+/apps/api/Tunisian asr model/
 
 # Données de travail
 samples/
@@ -23,3 +27,4 @@ storage/
 # Scratch of the plan executor (ledger, briefs, review packages)
 .superpowers/
 .worktrees/
+.agents/
