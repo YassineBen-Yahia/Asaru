@@ -144,6 +144,16 @@ class DecisionIn(BaseModel):
     proposal: dict | None = None  # required when decision == "reecrit"
 
 
+class ManualSoundIn(BaseModel):
+    """A sound the user adds by hand, with no AI point: when it plays and which library sound."""
+
+    type: Literal["son"] = "son"
+    start: float
+    end: float
+    chosen: str
+    gain_db: float | None = None  # None: the default foley gain
+
+
 class SmeIn(BaseModel):
     active: bool | None = None  # on or off
     texte: str | None = None  # the SME rewritten for this project; "" goes back to the creator's text

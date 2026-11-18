@@ -35,6 +35,7 @@ from asaru.api.models import (
     LibrarySoundOut,
     LicenceOut,
     LicencesOut,
+    ManualSoundIn,
     PriceIn,
     ProjectOut,
     RegistreStatut,
@@ -84,6 +85,7 @@ from asaru.modules.foley.library import load_library, sound_path
 from asaru.registry import store as registry
 from asaru.validation import subtitles as subtitle_edit
 from asaru.validation.links import SoundWithdrawnError, approve_all, decide, set_sme, sync_sound_notes
+from asaru.validation.manual import ManualSoundError, add_manual_sound, check_interval
 
 # Every route here needs a session (401 otherwise); the public ones live in public_routes.py.
 router = APIRouter(prefix="/api", dependencies=[Depends(current_account)])
@@ -561,8 +563,12 @@ def _check_sound_affordable(project: Project, point: Point, body: DecisionIn, li
         return
     chosen = (body.proposal or {}).get("chosen") if body.decision == "reecrit" else point.proposal.get("chosen")
     rec = library.get(chosen or "")
-    if rec is None:
-        return
+    if rec is not None:
+        _check_affordable(project, rec, account, settings)
+
+
+def _check_affordable(project: Project, rec: LibrarySound, account: Account, settings: Settings) -> None:
+    """The per-sound refusal itself (402), shared by a decision on a point and the creation of a manual sound."""
     with database_for(settings).connect() as con:
         price = sound_cost(con, project.id, account.id, rec, settings.billing).total
         if price <= 0:
@@ -573,6 +579,39 @@ def _check_sound_affordable(project: Project, point: Point, body: DecisionIn, li
         if budget == 0 and free_credits_left(con, account.id) > 0:
             raise PaidSoundLocked
         raise InsufficientCredits(price - budget)
+
+
+@router.post("/projects/{project_id}/points", response_model=DecisionOut, status_code=status.HTTP_201_CREATED)
+def add_sound(project_id: str, body: ManualSoundIn, settings: SettingsDep, repo: RepoDep, runner: RunnerDep,
+              account: AccountDep) -> DecisionOut:
+    """Adds a sound by hand, already placed: no AI point needed. Same gates as placing an AI-suggested sound."""
+    with runner.lock(project_id):
+        project = load_project(project_id, repo, account)
+        ensure_editable(project)
+        try:
+            check_interval(body.start, body.end, project.duration_s)
+        except ManualSoundError as exc:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
+        library, glossary = _references(settings)
+        rec = library.get(body.chosen)
+        if rec is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, f"Son introuvable : {body.chosen}")
+        if rec.statut == "retire":
+            raise HTTPException(status.HTTP_409_CONFLICT, f"Le son « {rec.titre} » a été retiré de la bibliothèque : "
+                                "il ne peut plus être placé.")
+        if not sound_path(rec, settings).exists():
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
+                                "Le fichier audio de ce son est absent de la bibliothèque.")
+        _check_affordable(project, rec, account, settings)
+        points = repo.load_points(project_id)
+        gain = settings.export.foley_default_gain_db if body.gain_db is None else body.gain_db
+        reserved = _used_ids(repo, project_id)
+        point, decision = add_manual_sound(points, project_id, rec.id, body.start, body.end, gain, reserved)
+        created, removed = sync_sound_notes(points, library, glossary, reserved=reserved)
+        repo.save_points(project_id, points)
+        repo.append_decisions(project_id, [decision])
+        mark_edited(project, repo)
+        return DecisionOut(point=point, created=created, removed=removed, project=project_out(project, points))
 
 
 def _used_ids(repo: ProjectRepository, project_id: str) -> list[str]:
