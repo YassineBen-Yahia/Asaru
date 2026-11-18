@@ -43,6 +43,8 @@ from asaru.api.models import (
     RegistreStatut,
     RelaunchIn,
     SmeIn,
+    SoundSuggestionsIn,
+    SoundSuggestionsOut,
     SubtitleNewIn,
     SubtitlesOut,
     SubtitleTextIn,
@@ -82,8 +84,9 @@ from asaru.library.publish import (
     withdraw_sound,
 )
 from asaru.library.store import sound_store
+from asaru.library.suggest import suggest_sounds
 from asaru.modules.culture.glossary import load_glossary
-from asaru.modules.foley.library import load_library, sound_path
+from asaru.modules.foley.library import load_library, searchable, sound_path
 from asaru.registry import store as registry
 from asaru.validation import subtitles as subtitle_edit
 from asaru.validation.links import SoundWithdrawnError, approve_all, decide, set_sme, sync_sound_notes
@@ -658,6 +661,20 @@ def delete_sound(project_id: str, point_id: str, repo: RepoDep, runner: RunnerDe
         repo.save_points(project_id, points)
         mark_edited(project, repo)
         return PointsChangeOut(points=[], removed=removed, project=project_out(project, points))
+
+
+@router.post("/projects/{project_id}/sons/suggestions", response_model=SoundSuggestionsOut)
+def sound_suggestions(project_id: str, body: SoundSuggestionsIn, settings: SettingsDep, repo: RepoDep,
+                      account: AccountDep) -> SoundSuggestionsOut:
+    """Sounds the AI would suggest for a moment of the film. Scaffold: simulated answers in fake mode, 501 otherwise."""
+    load_project(project_id, repo, account)
+    if not settings.fake_mode:
+        raise HTTPException(status.HTTP_501_NOT_IMPLEMENTED,
+                            "Les suggestions de l'IA pour un moment du film ne sont pas encore disponibles.")
+    data = repo.load_artifact(project_id, "subtitles_fr.json") or {"lines": []}
+    dialogue = [ln["fr"] for ln in data["lines"] if ln["start"] < body.end and ln["end"] > body.start]
+    found = suggest_sounds(settings, searchable(load_library(settings)), body.start, body.end, dialogue, body.query)
+    return SoundSuggestionsOut(suggestions=found)
 
 
 def _used_ids(repo: ProjectRepository, project_id: str) -> list[str]:

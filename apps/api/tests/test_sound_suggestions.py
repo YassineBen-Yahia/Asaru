@@ -1,0 +1,60 @@
+"""Scaffold of the AI scene suggestion: canned in fake mode, not built in real mode (route 501, no UI)."""
+
+import pytest
+from fastapi.testclient import TestClient
+
+from asaru.api.app import create_app
+from asaru.library.suggest import suggest_sounds
+from asaru.modules.foley.library import load_library
+
+from .conftest import needs_ffmpeg, register
+from .test_api import InlineExecutor, upload
+
+
+@pytest.fixture
+def app(settings):
+    return create_app(settings, executor=InlineExecutor())
+
+
+@pytest.fixture
+def client(app):
+    with TestClient(app) as c:
+        register(c)
+        yield c
+
+
+def suggest(client, pid, **body):
+    return client.post(f"/api/projects/{pid}/sons/suggestions", json={"start": 0, "end": 2, **body})
+
+
+@needs_ffmpeg
+def test_fake_mode_returns_canned_suggestions_with_a_reason(client, test_video):
+    pid = upload(client, test_video, modules=["subtitles"]).json()["project"]["id"]
+    r = suggest(client, pid, query="souk")
+    assert r.status_code == 200, r.text
+    first = r.json()["suggestions"][0]
+    assert first["sound_id"] == "souk_ambiance" and first["raison"]
+
+
+@needs_ffmpeg
+def test_real_mode_is_not_available_yet(app, settings, client, test_video):
+    pid = upload(client, test_video, modules=["subtitles"]).json()["project"]["id"]
+    settings.providers.asr = settings.providers.llm = "groq"
+    r = suggest(client, pid, query="souk")
+    assert r.status_code == 501
+    assert r.json()["detail"] == "Les suggestions de l'IA pour un moment du film ne sont pas encore disponibles."
+
+
+def test_suggest_sounds_raises_in_real_mode(settings):
+    settings.providers.asr = settings.providers.llm = "groq"
+    with pytest.raises(NotImplementedError):
+        suggest_sounds(settings, load_library(settings), 0, 2, [], "souk")
+
+
+@needs_ffmpeg
+def test_needs_session_and_ownership(app, client, test_video):
+    pid = upload(client, test_video, modules=["subtitles"]).json()["project"]["id"]
+    assert suggest(TestClient(app), pid).status_code == 401
+    other = TestClient(app)
+    register(other, email="bilel@test.tn", pseudonyme="Bilel")
+    assert suggest(other, pid).status_code == 404

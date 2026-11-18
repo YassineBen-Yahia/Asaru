@@ -119,3 +119,12 @@ def fake_foley_search(query: str, library: dict[str, LibrarySound], k: int = 3) 
         if overlap:
             scored.append({"library_id": rec.id, "score": round(overlap / len(words), 3)})
     return sorted(scored, key=lambda c: -c["score"])[:k]
+
+
+def fake_sound_suggestions(query: str, library: dict[str, LibrarySound], k: int = 3) -> list:
+    """Simulated AI suggestions: the keyword overlap of `fake_foley_search`, each with a canned reason."""
+    from asaru.library.suggest import SoundSuggestion
+
+    return [SoundSuggestion(sound_id=hit["library_id"],
+                            raison=f"Suggestion simulée : mots communs avec « {query} ».")
+            for hit in fake_foley_search(query, library, k)]

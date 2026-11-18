@@ -13,6 +13,7 @@ from asaru.billing.export import ExportQuote
 from asaru.billing.pricing import AnalysisQuote, SoundPrice
 from asaru.core.schemas import LibrarySound, Point, Project, Status, SubtitleLine
 from asaru.export.passport import processing_mode
+from asaru.library.suggest import SoundSuggestion
 
 TERMINAL_STATUSES = {"analyse", "valide", "exporte", "echec"}
 
@@ -157,6 +158,16 @@ class ManualSoundIn(BaseModel):
 class IntervalIn(BaseModel):
     start: float
     end: float
+
+
+class SoundSuggestionsIn(BaseModel):
+    start: float
+    end: float
+    query: str = ""
+
+
+class SoundSuggestionsOut(BaseModel):
+    suggestions: list[SoundSuggestion]
 
 
 class SmeIn(BaseModel):
