@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -13,6 +14,7 @@ from asaru.core.schemas import GlossaryEntry
 
 _DIACRITICS = re.compile(r"[ً-ْٰـ]")  # harakat, superscript alef, tatweel
 _ARABIC_MAP = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه"})
+_LATIN_DIGIT_MAP = str.maketrans({"3": "a", "5": "kh", "7": "h", "9": "q"})
 
 
 def load_glossary(path: Path) -> list[GlossaryEntry]:
@@ -23,7 +25,10 @@ def load_glossary(path: Path) -> list[GlossaryEntry]:
 
 
 def normalize(text: str) -> str:
-    text = _DIACRITICS.sub("", text.lower()).translate(_ARABIC_MAP)
+    text = unicodedata.normalize("NFKD", text.lower())
+    text = "".join(char for char in text if not unicodedata.combining(char))
+    text = _DIACRITICS.sub("", text).translate(_ARABIC_MAP).translate(_LATIN_DIGIT_MAP)
+    text = re.sub(r"([aeiou])\1+", r"\1", text)
     text = re.sub(r"[^\w\s]", " ", text)
     return " ".join(text.split())
 

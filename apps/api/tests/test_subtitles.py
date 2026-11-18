@@ -14,7 +14,7 @@ from asaru.export.subtitles import (
     to_ms,
 )
 from asaru.export.ttml import PROFILE, render_ttml
-from asaru.modules.culture.glossary import find_in_text, load_glossary
+from asaru.modules.culture.glossary import find_in_text, load_glossary, normalize
 from asaru.modules.translation.module import LLMLine, normalize_lines
 
 
@@ -117,6 +117,15 @@ def test_glossary_match_prefers_longest_expression():
     assert ids == ["yaatik_essaha"]  # « صحة » not double-counted as saha
     ids = [m.entry.id for m in find_in_text("Inchallah on mange une brik", entries, 88)]
     assert set(ids) == {"inchallah", "brik"}
+
+
+def test_glossary_normalizes_digit_transliteration_and_curated_proverbs():
+    s = load_settings()
+    entries = load_glossary(s.resolve(s.paths.glossary))
+    assert normalize("Ya3tik essaha") == normalize("Yatik essaha")
+    ids = [m.entry.id for m in find_in_text("elli estahaw metou", entries, 88)]
+    assert "tp042_elli_estahaw_metou" in ids
+    assert len(entries) >= 45  # 10 project entries + 35 curated entries with a non-Scribd source
 
 
 TT = "{http://www.w3.org/ns/ttml}"
