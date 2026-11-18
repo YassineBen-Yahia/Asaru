@@ -27,7 +27,9 @@ The older Groq paired-bootstrap comparison remains in `asr_comparison.json`; it 
 
 The new collection contains 40 labelled images: 26 independent source photos and 14 explicit source-derived variants. The evaluator scores only concepts explicitly labelled visible or negative, and reports independent photos separately so variants cannot inflate a score.
 
-The Qwen 40-image run is currently **pending** because Groq applied a temporary quota delay. Qwen remains the active prototype vision model because it is the only accessible Groq vision candidate after Llama Scout was retired; it has passed the earlier one-image smoke test. It is not yet documented as the best vision model: a complete scored Qwen run and at least one second measured candidate are required before `selection.json` may select a vision winner.
+The available guided check covers only 8 images: Qwen obtained precision 0.75 and recall 0.75 (6 correct concepts, 2 false positives and 2 missed concepts), with a mean latency of 19.044 s per image. This is encouraging for a prototype in which the creator reviews every suggestion: roughly three reported concepts out of four are correct, and roughly three annotated concepts out of four are found. It is not reliable enough for automatic cultural labelling, nor is the sample large enough to call the model best; one image changes either score substantially.
+
+The Qwen 40-image run is currently **pending** because Groq applied a temporary quota delay. Qwen remains the active prototype vision model because it is the only accessible Groq vision candidate after Llama Scout was retired; it has also passed a one-image smoke test. A complete scored run on the 26 independent photos, followed by at least one second measured candidate, is required before `selection.json` may select a vision winner. A useful production target is at least 0.85–0.90 precision and recall on an independent, wider collection.
 
 ### Vision comparison protocol
 
