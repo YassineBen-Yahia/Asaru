@@ -22,3 +22,4 @@ storage/
 
 # Scratch of the plan executor (ledger, briefs, review packages)
 .superpowers/
+.worktrees/
