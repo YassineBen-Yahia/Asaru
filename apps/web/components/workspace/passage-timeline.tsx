@@ -1,12 +1,15 @@
 "use client"
 
 import { useEffect, useMemo, useRef, useState } from "react"
+import { PlusIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
 
 import type { VideoClock } from "@/hooks/use-video-clock"
 import type { Point, PointType, SubtitleLine } from "@/lib/api"
 import { timecode } from "@/lib/format"
 import { POINT_STATUS_LABELS, POINT_TYPE_LABELS } from "@/lib/labels"
-import { KEPT, activeAt, packRows, pointTitle } from "@/lib/points"
+import { KEPT, MIN_DRAG_S, activeAt, draftRange, packRows, pointTitle } from "@/lib/points"
 import { cn } from "@/lib/utils"
 
 const TICK_STEPS = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1200, 1800]
@@ -25,7 +28,8 @@ function markerClass(p: Point) {
 
 /**
  * The film as a strip: subtitles, Son and Sens lanes on one time axis.
- * Hollow = to decide, filled = accepted, dashed = rejected. Drag anywhere to scrub.
+ * Hollow = to decide, filled = accepted, dashed = rejected. Drag anywhere to scrub, except on the Son lane,
+ * where a drag draws the range of a new sound (a short drag only seeks).
  */
 export function PassageTimeline({
   clock,
@@ -35,6 +39,9 @@ export function PassageTimeline({
   selectedId,
   onSelect,
   types,
+  draft,
+  onDraft,
+  onAddAtPlayhead,
 }: {
   clock: VideoClock
   duration: number
@@ -43,9 +50,15 @@ export function PassageTimeline({
   selectedId: string | null
   onSelect: (p: Point) => void
   types: PointType[]
+  /** The range of the sound being added, drawn dashed on the Son lane. */
+  draft: { start: number; end: number } | null
+  onDraft: (range: { start: number; end: number }) => void
+  onAddAtPlayhead: () => void
 }) {
   const track = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
+  const [ghost, setGhost] = useState<{ anchor: number; current: number } | null>(null)
+  const dragging = useRef<"scrub" | "son" | null>(null)
   const total = Math.max(duration, 0.001)
 
   useEffect(() => {
@@ -77,10 +90,22 @@ export function PassageTimeline({
   const pct = (t: number) => `${(Math.min(Math.max(t, 0), total) / total) * 100}%`
   const activeLine = activeAt(lines, clock.time)[0]
 
-  function seekFromPointer(e: React.PointerEvent) {
+  function timeAt(e: React.PointerEvent) {
     const rect = track.current!.getBoundingClientRect()
-    clock.seek(((e.clientX - rect.left) / rect.width) * total)
+    return ((e.clientX - rect.left) / rect.width) * total
   }
+
+  function finishDrag(e: React.PointerEvent) {
+    if (dragging.current === "son" && ghost) {
+      const range = draftRange(ghost.anchor, timeAt(e), total)
+      if (range.end - range.start >= MIN_DRAG_S) onDraft(range)
+      else clock.seek(ghost.anchor)
+    }
+    dragging.current = null
+    setGhost(null)
+  }
+
+  const shownRange = ghost ? draftRange(ghost.anchor, ghost.current, total) : draft
 
   return (
     <div className="flex shrink-0 border-t bg-background select-none">
@@ -93,6 +118,18 @@ export function PassageTimeline({
         {lanes.map((l) => (
           <div key={l.type} className="flex items-center px-3 font-medium" style={{ height: LANE_PX }}>
             <span className={l.type === "son" ? "text-son" : "text-sens"}>{POINT_TYPE_LABELS[l.type]}</span>
+            {l.type === "son" && (
+              <Button
+                variant="ghost"
+                size="icon-xs"
+                className="ml-auto"
+                aria-label="Ajouter un son"
+                title="Ajouter un son là où vous êtes (ou faites glisser sur la ligne Son)"
+                onClick={onAddAtPlayhead}
+              >
+                <PlusIcon />
+              </Button>
+            )}
           </div>
         ))}
       </div>
@@ -110,9 +147,24 @@ export function PassageTimeline({
         onPointerDown={(e) => {
           if ((e.target as HTMLElement).closest("[data-marker]")) return
           e.currentTarget.setPointerCapture(e.pointerId)
-          seekFromPointer(e)
+          if ((e.target as HTMLElement).closest('[data-lane="son"]')) {
+            dragging.current = "son"
+            setGhost({ anchor: timeAt(e), current: timeAt(e) })
+          } else {
+            dragging.current = "scrub"
+            clock.seek(timeAt(e))
+          }
         }}
-        onPointerMove={(e) => e.currentTarget.hasPointerCapture(e.pointerId) && seekFromPointer(e)}
+        onPointerMove={(e) => {
+          if (!e.currentTarget.hasPointerCapture(e.pointerId)) return
+          if (dragging.current === "son") setGhost((g) => g && { ...g, current: timeAt(e) })
+          else clock.seek(timeAt(e))
+        }}
+        onPointerUp={finishDrag}
+        onPointerCancel={() => {
+          dragging.current = null
+          setGhost(null)
+        }}
         onKeyDown={(e) => {
           const step = e.shiftKey ? 5 : 1
           if (e.key === "ArrowLeft") clock.seek(clock.time - step)
@@ -151,7 +203,18 @@ export function PassageTimeline({
         </div>
 
         {lanes.map((lane) => (
-          <div key={lane.type} className="relative" style={{ height: LANE_PX }}>
+          <div key={lane.type} data-lane={lane.type} className="relative" style={{ height: LANE_PX }}>
+            {lane.type === "son" && shownRange && (
+              <span
+                aria-hidden
+                className="pointer-events-none absolute top-1 rounded-[3px] border border-dashed border-son bg-son-soft/60"
+                style={{
+                  left: pct(shownRange.start),
+                  width: `calc(${pct(shownRange.end)} - ${pct(shownRange.start)})`,
+                  height: LANE_PX - 8,
+                }}
+              />
+            )}
             {lane.packed.map(({ item: p, row }) => {
               const h = (LANE_PX - 8) / lane.rows
               return (

@@ -8,6 +8,31 @@ export const KEPT: PointStatus[] = ["approuve", "reecrit"]
 /** Length of the draft range opened by the « Ajouter un son » button, in seconds (to confirm with the team). */
 export const DEFAULT_DRAFT_S = 5
 
+/** A drag shorter than this on the Son lane is a plain seek, not a new sound. */
+export const MIN_DRAG_S = 0.5
+
+/** The range between two times of a drag: sorted, kept inside the film, rounded to the hundredth of a second. */
+export function draftRange(anchor: number, current: number, total: number): { start: number; end: number } {
+  const clamp = (t: number) => Math.round(Math.min(Math.max(t, 0), total) * 100) / 100
+  const [a, b] = [clamp(anchor), clamp(current)]
+  return { start: Math.min(a, b), end: Math.max(a, b) }
+}
+
+/** Why a range cannot hold a sound (same rules as the API), or null. `total` 0 = film length unknown. */
+export function rangeError(start: number, end: number, total: number): string | null {
+  if (!Number.isFinite(start) || !Number.isFinite(end)) return "Indiquez le début et la fin, en secondes."
+  if (start < 0) return "Le début ne peut pas être avant le début du film."
+  if (end - start < 0.1) return "Le son doit durer au moins 0,1 s : la fin doit suivre le début."
+  if (total > 0 && end > total) return `La fin dépasse la fin du film (${total.toFixed(1)} s).`
+  return null
+}
+
+/** The range opened by « Ajouter un son »: `DEFAULT_DRAFT_S` from the playhead, kept inside the film. */
+export function defaultDraft(time: number, total: number): { start: number; end: number } {
+  const range = draftRange(time, time + DEFAULT_DRAFT_S, total)
+  return range.end - range.start < 0.1 ? draftRange(total - DEFAULT_DRAFT_S, total, total) : range
+}
+
 /** Who is behind a point: the AI found it, the user added it, or the user swapped the AI's sound for another. */
 export type PointOrigin = "ia" | "manuel" | "choix_humain"
 

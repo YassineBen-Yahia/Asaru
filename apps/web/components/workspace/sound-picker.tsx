@@ -2,7 +2,13 @@
 
 import Link from "next/link"
 import { useMemo, useState } from "react"
-import { CircleAlertIcon, LockIcon, SearchIcon, ShoppingCartIcon, TriangleAlertIcon } from "lucide-react"
+import {
+  CircleAlertIcon,
+  LockIcon,
+  SearchIcon,
+  ShoppingCartIcon,
+  TriangleAlertIcon,
+} from "lucide-react"
 
 import { SoundBadges, SoundPlayer } from "@/components/library/sound-badges"
 import {
@@ -17,8 +23,18 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Field, FieldContent, FieldDescription, FieldLabel, FieldTitle } from "@/components/ui/field"
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldLabel,
+  FieldTitle,
+} from "@/components/ui/field"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Spinner } from "@/components/ui/spinner"
@@ -117,7 +133,9 @@ export function SoundPicker({
 
       {count === 0 ? (
         <div className="flex flex-col items-start gap-2 py-2">
-          <p className="text-sm text-muted-foreground">Aucun son ne correspond.</p>
+          <p className="text-sm text-muted-foreground">
+            Aucun son ne correspond.
+          </p>
           {filtered && (
             <Button
               variant="outline"
@@ -133,11 +151,17 @@ export function SoundPicker({
           )}
         </div>
       ) : (
-        <RadioGroup value={value ?? ""} onValueChange={onChange} aria-label="Son à placer" className="gap-4">
+        <RadioGroup
+          value={value ?? ""}
+          onValueChange={onChange}
+          aria-label="Son à placer"
+          className="gap-4"
+        >
           {suggested.length > 0 && (
             <section className="flex flex-col gap-3">
               <h3 className="text-xs font-medium text-muted-foreground">
-                Suggérés par l&apos;IA{suggested.length > 1 ? ", du plus au moins pertinent" : ""}
+                Suggérés par l&apos;IA
+                {suggested.length > 1 ? ", du plus au moins pertinent" : ""}
               </h3>
               {suggested.map(row)}
             </section>
@@ -145,7 +169,9 @@ export function SoundPicker({
           {others.length > 0 && (
             <section className="flex flex-col gap-3">
               <h3 className="text-xs font-medium text-muted-foreground">
-                {query.trim() ? `Résultats (${others.length})` : `Toute la bibliothèque (${others.length})`}
+                {query.trim()
+                  ? `Résultats (${others.length})`
+                  : `Toute la bibliothèque (${others.length})`}
               </h3>
               {others.map(row)}
             </section>
@@ -172,7 +198,11 @@ function SoundRow({
   const inputId = `sound-${sound.id}`
   // A paying sound that is neither the user's own nor already licensed in this project can be bought here.
   const buyable =
-    sound.file_available && sound.statut !== "retire" && sound.prix_detail.total > 0 && !sound.est_a_moi && !licensed
+    sound.file_available &&
+    sound.statut !== "retire" &&
+    sound.prix_detail.total > 0 &&
+    !sound.est_a_moi &&
+    !licensed
   return (
     <div className="flex flex-col gap-1.5">
       <FieldLabel htmlFor={inputId}>
@@ -183,8 +213,14 @@ function SoundRow({
             <FieldDescription className="flex flex-col gap-1.5">
               <span className="flex flex-wrap items-center gap-1.5">
                 {suggested && <Badge>Suggéré par l&apos;IA</Badge>}
-                <Badge variant={sound.prix_detail.total === 0 ? "secondary" : "outline"}>
-                  {licensed && sound.prix_detail.total > 0 ? "Licence achetée" : priceLabel(sound.prix_detail)}
+                <Badge
+                  variant={
+                    sound.prix_detail.total === 0 ? "secondary" : "outline"
+                  }
+                >
+                  {licensed && sound.prix_detail.total > 0
+                    ? "Licence achetée"
+                    : priceLabel(sound.prix_detail)}
                 </Badge>
               </span>
               <SoundBadges sound={sound} />
@@ -198,29 +234,42 @@ function SoundRow({
               {locked && (
                 <span className="flex items-start gap-1.5 text-destructive">
                   <LockIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-                  Son payant : il se paie avec des crédits achetés, pas avec les crédits offerts à
-                  l&apos;inscription.{" "}
-                  <Link href="/credits" className="font-medium underline underline-offset-4">
+                  Son payant : il se paie avec des crédits achetés, pas avec les
+                  crédits offerts à l&apos;inscription.{" "}
+                  <Link
+                    href="/credits"
+                    className="font-medium underline underline-offset-4"
+                  >
                     Acheter des crédits
                   </Link>
                 </span>
               )}
               {sound.statut === "retire" && (
                 <span className="flex items-start gap-1.5 text-destructive">
-                  <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-                  Retiré de la bibliothèque par son créateur : il ne peut plus être placé, sauf s&apos;il
-                  l&apos;était déjà ici.
+                  <TriangleAlertIcon
+                    className="mt-0.5 size-3.5 shrink-0"
+                    aria-hidden
+                  />
+                  Retiré de la bibliothèque par son créateur : il ne peut plus
+                  être placé, sauf s&apos;il l&apos;était déjà ici.
                 </span>
               )}
               {!sound.file_available && (
                 <span className="flex items-start gap-1.5 text-destructive">
-                  <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-                  Fichier audio absent de la bibliothèque : ce son ne pourra pas être placé à l&apos;export.
+                  <TriangleAlertIcon
+                    className="mt-0.5 size-3.5 shrink-0"
+                    aria-hidden
+                  />
+                  Fichier audio absent de la bibliothèque : ce son ne pourra pas
+                  être placé à l&apos;export.
                 </span>
               )}
               {sound.voix_identifiables == null && (
                 <span className="flex items-start gap-1.5">
-                  <CircleAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+                  <CircleAlertIcon
+                    className="mt-0.5 size-3.5 shrink-0"
+                    aria-hidden
+                  />
                   Voix identifiables : non vérifié.
                 </span>
               )}
@@ -229,35 +278,60 @@ function SoundRow({
         </Field>
       </FieldLabel>
       {/* Outside the radio label, so playing a sound never picks it. */}
-      {sound.file_available && <SoundPlayer sound={sound} projectId={projectId} licensed={licensed} />}
-      {buyable && <BuyLicence projectId={projectId} sound={sound} locked={locked} />}
+      {sound.file_available && (
+        <SoundPlayer sound={sound} projectId={projectId} licensed={licensed} />
+      )}
+      {buyable && (
+        <BuyLicence projectId={projectId} sound={sound} locked={locked} />
+      )}
     </div>
   )
 }
 
 /** Buys the licence of a paying sound for this project, to hear it without the tag. Asks first: it spends credits. */
-function BuyLicence({ projectId, sound, locked }: { projectId: string; sound: LibrarySound; locked: boolean }) {
+function BuyLicence({
+  projectId,
+  sound,
+  locked,
+}: {
+  projectId: string
+  sound: LibrarySound
+  locked: boolean
+}) {
   const [open, setOpen] = useState(false)
   const buy = useBuyLicence(projectId)
   return (
     <>
       <div className="flex flex-col items-start gap-1">
-        <Button variant="outline" size="xs" disabled={locked || buy.isPending} onClick={() => setOpen(true)}>
-          {buy.isPending ? <Spinner data-icon="inline-start" /> : <ShoppingCartIcon data-icon="inline-start" />}
+        <Button
+          variant="outline"
+          size="xs"
+          disabled={locked || buy.isPending}
+          onClick={() => setOpen(true)}
+        >
+          {buy.isPending ? (
+            <Spinner data-icon="inline-start" />
+          ) : (
+            <ShoppingCartIcon data-icon="inline-start" />
+          )}
           Acheter la licence, {priceLabel(sound.prix_detail)}
         </Button>
         <span className="text-[11px] text-muted-foreground">
-          Pour l&apos;écouter sans marque sonore. L&apos;export ne la facture pas une seconde fois.
+          Pour l&apos;écouter sans marque sonore. L&apos;export ne la facture
+          pas une seconde fois.
         </span>
       </div>
       <AlertDialog open={open} onOpenChange={setOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Acheter la licence de « {sound.titre} » ?</AlertDialogTitle>
+            <AlertDialogTitle>
+              Acheter la licence de « {sound.titre} » ?
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              {priceLabel(sound.prix_detail)} seront débités maintenant, pour ce projet uniquement. Le son
-              s&apos;écoute ensuite sans marque sonore, et l&apos;export du kit ne le facture plus. L&apos;achat ne se
-              rembourse pas, même si vous ne placez pas ce son.
+              {priceLabel(sound.prix_detail)} seront débités maintenant, pour ce
+              projet uniquement. Le son s&apos;écoute ensuite sans marque
+              sonore, et l&apos;export du kit ne le facture plus. L&apos;achat
+              ne se rembourse pas, même si vous ne placez pas ce son.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

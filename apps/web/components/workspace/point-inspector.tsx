@@ -6,11 +6,23 @@ import {
   LinkIcon,
   MousePointerClickIcon,
   PlayIcon,
+  Trash2Icon,
   TriangleAlertIcon,
 } from "lucide-react"
 
 import { PointOriginTag, PointStatusLabel, PointTypeTag } from "@/components/points/point-badges"
+import { RangeFields } from "@/components/workspace/range-fields"
 import { SoundPicker } from "@/components/workspace/sound-picker"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
@@ -37,6 +49,9 @@ export interface InspectorActions {
   pending: boolean
   playPassage: () => void
   select: (id: string) => void
+  /** Manual sounds only: change when the sound plays, or delete it with its cultural note. */
+  move: (range: { start: number; end: number }) => void
+  remove: () => void
 }
 
 export function PointInspector({
@@ -47,6 +62,7 @@ export function PointInspector({
   editing,
   onEditingChange,
   actions,
+  duration,
 }: {
   projectId: string
   point: Point | null
@@ -55,6 +71,7 @@ export function PointInspector({
   editing: boolean
   onEditingChange: (editing: boolean) => void
   actions: InspectorActions
+  duration: number
 }) {
   if (!point) {
     return (
@@ -80,6 +97,7 @@ export function PointInspector({
       editing={editing}
       onEditingChange={onEditingChange}
       actions={actions}
+      duration={duration}
     />
   )
 }
@@ -92,6 +110,7 @@ function PointPanel({
   editing,
   onEditingChange,
   actions,
+  duration,
 }: {
   projectId: string
   point: Point
@@ -100,9 +119,11 @@ function PointPanel({
   editing: boolean
   onEditingChange: (editing: boolean) => void
   actions: InspectorActions
+  duration: number
 }) {
   const title = pointTitle(point)
   const origin = pointOrigin(point)
+  const manual = origin === "manuel"
   const linked = point.linked_to.map((id) => points.find((p) => p.id === id)).filter((p): p is Point => !!p)
   // Sound to place: the AI's choice until the user picks another candidate.
   const chosen = point.type === "son" ? point.proposal.chosen : null
@@ -175,6 +196,13 @@ function PointPanel({
           />
         )}
 
+        {manual && duration > 0 && (
+          <>
+            <Separator />
+            <ManualSoundActions point={point} duration={duration} actions={actions} />
+          </>
+        )}
+
         {linked.length > 0 && (
           <>
             <Separator />
@@ -200,8 +228,8 @@ function PointPanel({
           acceptLabel={changed ? "Placer ce son" : "Placer le son"}
           acceptDisabled={!pick || pickedLocked}
           onAccept={() => (changed ? actions.decide("reecrit", { chosen: pick }) : actions.decide("approuve"))}
-          rejectLabel="Ne rien placer"
-          onReject={() => actions.decide("rejete")}
+          rejectLabel={manual ? undefined : "Ne rien placer"}
+          onReject={manual ? undefined : () => actions.decide("rejete")}
         />
       )}
       {point.type === "sens" && !editing && (
@@ -231,6 +259,52 @@ function PointPanel({
 }
 
 /* ---------------------------------------------------------------------------------------------- */
+
+/** A sound added by hand can be moved in time or deleted (the AI's points keep their times). */
+function ManualSoundActions({ point, duration, actions }: { point: Point; duration: number; actions: InspectorActions }) {
+  const [range, setRange] = useState({ start: point.start, end: point.end })
+  const [confirming, setConfirming] = useState(false)
+  const changed = range.start !== point.start || range.end !== point.end
+  return (
+    <section className="flex flex-col gap-3" aria-labelledby="moment-heading">
+      <h3 id="moment-heading" className="text-xs font-medium text-muted-foreground">
+        Moment du son
+      </h3>
+      <RangeFields start={range.start} end={range.end} duration={duration} onChange={setRange} disabled={actions.pending} />
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" variant="outline" disabled={!changed || actions.pending} onClick={() => actions.move(range)}>
+          Modifier le moment
+        </Button>
+        <Button size="sm" variant="ghost" disabled={actions.pending} onClick={() => setConfirming(true)}>
+          <Trash2Icon data-icon="inline-start" />
+          Supprimer
+        </Button>
+      </div>
+      <AlertDialog open={confirming} onOpenChange={setConfirming}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Supprimer ce son ?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Le son quitte le film, avec la note culturelle qui l&apos;accompagne. Vous pourrez le rajouter plus tard,
+              mais il faudra le replacer.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Annuler</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                setConfirming(false)
+                actions.remove()
+              }}
+            >
+              Supprimer
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </section>
+  )
+}
 
 function SonDetail({
   projectId,
@@ -523,7 +597,7 @@ function SensDetail({
 
 /* ---------------------------------------------------------------------------------------------- */
 
-function DecisionBar({
+export function DecisionBar({
   status,
   pending,
   acceptLabel,
@@ -538,8 +612,8 @@ function DecisionBar({
   acceptLabel: string
   acceptDisabled?: boolean
   onAccept: () => void
-  rejectLabel: string
-  onReject: () => void
+  rejectLabel?: string
+  onReject?: () => void
   extra?: React.ReactNode
 }) {
   const accepted = status === "approuve" || status === "reecrit"
@@ -558,17 +632,19 @@ function DecisionBar({
         {acceptLabel}
       </Button>
       {extra}
-      <Button
-        variant="outline"
-        data-decision="reject"
-        aria-keyshortcuts="R"
-        title={`${rejectLabel} (R)`}
-        onClick={onReject}
-        disabled={pending}
-        aria-pressed={status === "rejete"}
-      >
-        {rejectLabel}
-      </Button>
+      {rejectLabel && onReject && (
+        <Button
+          variant="outline"
+          data-decision="reject"
+          aria-keyshortcuts="R"
+          title={`${rejectLabel} (R)`}
+          onClick={onReject}
+          disabled={pending}
+          aria-pressed={status === "rejete"}
+        >
+          {rejectLabel}
+        </Button>
+      )}
     </div>
   )
 }

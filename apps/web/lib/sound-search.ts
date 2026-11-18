@@ -8,7 +8,10 @@ export function fold(text: string): string {
 
 /** Where a word may be found, and how much a hit there is worth. */
 function fieldsOf(s: LibrarySound): [weight: number, text: string][] {
-  const field = (weight: number, value: string | null | undefined): [number, string] => [weight, fold(value ?? "")]
+  const field = (
+    weight: number,
+    value: string | null | undefined
+  ): [number, string] => [weight, fold(value ?? "")]
   return [
     field(4, s.titre),
     field(3, s.tags.join(" ")),
@@ -30,7 +33,11 @@ function distance(a: string, b: string): number {
   for (let i = 1; i <= a.length; i++) {
     const row = [i]
     for (let j = 1; j <= b.length; j++) {
-      row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+      row[j] = Math.min(
+        prev[j] + 1,
+        row[j - 1] + 1,
+        prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      )
     }
     prev = row
   }
@@ -44,7 +51,13 @@ function wordScore(word: string, fields: [number, string][]): number {
   for (const [weight, text] of fields) {
     if (text.includes(word)) best = Math.max(best, weight)
     else if (allowed > 0 && best < weight / 2) {
-      const close = text.split(/[^\p{L}\p{N}]+/u).some((token) => Math.abs(token.length - word.length) <= allowed && distance(token, word) <= allowed)
+      const close = text
+        .split(/[^\p{L}\p{N}]+/u)
+        .some(
+          (token) =>
+            Math.abs(token.length - word.length) <= allowed &&
+            distance(token, word) <= allowed
+        )
       if (close) best = Math.max(best, weight / 2)
     }
   }
@@ -52,15 +65,22 @@ function wordScore(word: string, fields: [number, string][]): number {
 }
 
 /** Sounds matching every word of the query, best first (ties keep the input order). A blank query keeps all. */
-export function searchSounds(sounds: LibrarySound[], query: string): LibrarySound[] {
+export function searchSounds(
+  sounds: LibrarySound[],
+  query: string
+): LibrarySound[] {
   const words = fold(query).split(/\s+/).filter(Boolean)
   if (words.length === 0) return [...sounds]
   const scored = sounds.flatMap((sound, index) => {
     const fields = fieldsOf(sound)
     const scores = words.map((w) => wordScore(w, fields))
-    return scores.every((s) => s > 0) ? [{ sound, index, total: scores.reduce((a, b) => a + b, 0) }] : []
+    return scores.every((s) => s > 0)
+      ? [{ sound, index, total: scores.reduce((a, b) => a + b, 0) }]
+      : []
   })
-  return scored.sort((a, b) => b.total - a.total || a.index - b.index).map((r) => r.sound)
+  return scored
+    .sort((a, b) => b.total - a.total || a.index - b.index)
+    .map((r) => r.sound)
 }
 
 export type PriceFilter = "tous" | "gratuits" | "payants"
@@ -79,15 +99,22 @@ export interface PickerOptions {
  * What the picker lists. Blank query: the AI's candidates first, then the rest by title. With a query: one
  * list, best match first. Withdrawn sounds are hidden unless `keepId`.
  */
-export function pickerResults(sounds: LibrarySound[], opts: PickerOptions): { suggested: LibrarySound[]; others: LibrarySound[] } {
+export function pickerResults(
+  sounds: LibrarySound[],
+  opts: PickerOptions
+): { suggested: LibrarySound[]; others: LibrarySound[] } {
   const visible = sounds.filter(
     (s) =>
       (s.statut === "publie" || s.id === opts.keepId) &&
-      (opts.price === "tous" || (opts.price === "gratuits") === (s.prix_detail.total === 0)) &&
+      (opts.price === "tous" ||
+        (opts.price === "gratuits") === (s.prix_detail.total === 0)) &&
       (!opts.mine || s.est_a_moi)
   )
-  if (opts.query.trim()) return { suggested: [], others: searchSounds(visible, opts.query) }
-  const suggested = opts.candidateIds.flatMap((id) => visible.find((s) => s.id === id) ?? [])
+  if (opts.query.trim())
+    return { suggested: [], others: searchSounds(visible, opts.query) }
+  const suggested = opts.candidateIds.flatMap(
+    (id) => visible.find((s) => s.id === id) ?? []
+  )
   const others = visible
     .filter((s) => !suggested.includes(s))
     .sort((a, b) => a.titre.localeCompare(b.titre, "fr"))

@@ -8,6 +8,7 @@ import { EllipsisIcon, KeyboardIcon, PackageIcon, Trash2Icon } from "lucide-reac
 import { PageHeader } from "@/components/app-shell/page-header"
 import { DeleteProjectDialog } from "@/components/projects/delete-project-dialog"
 import { PassageTimeline } from "@/components/workspace/passage-timeline"
+import { NewSoundPanel } from "@/components/workspace/new-sound-panel"
 import { PointInspector } from "@/components/workspace/point-inspector"
 import { PointsList } from "@/components/workspace/points-list"
 import { SubtitlesList } from "@/components/workspace/subtitles-list"
@@ -28,8 +29,17 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { useHotkeys } from "@/hooks/use-hotkeys"
 import { useVideoClock } from "@/hooks/use-video-clock"
 import { urls, type LibrarySound, type Point, type PointType, type ProjectOut } from "@/lib/api"
-import { byTime, matchesFilters, type StatusFilter, type TypeFilter } from "@/lib/points"
-import { useDecide, useLibrary, usePoints, useSetSme, useSubtitleEdits, useSubtitles } from "@/lib/queries"
+import { byTime, defaultDraft, matchesFilters, type StatusFilter, type TypeFilter } from "@/lib/points"
+import {
+  useDecide,
+  useLibrary,
+  useMoveSound,
+  usePoints,
+  useRemoveSound,
+  useSetSme,
+  useSubtitleEdits,
+  useSubtitles,
+} from "@/lib/queries"
 
 const press = (decision: "accept" | "reject" | "edit") =>
   document.querySelector<HTMLButtonElement>(`[data-decision="${decision}"]:not(:disabled)`)?.click()
@@ -41,8 +51,8 @@ export function Workspace({ data }: { data: ProjectOut }) {
 
   const hasSubtitles = project.modules_resolved.includes("subtitles")
   const types = useMemo(() => {
-    const t: PointType[] = []
-    if (project.modules_resolved.includes("foley")) t.push("son")
+    // The Son lane is always there: the user can add a sound by hand in any project.
+    const t: PointType[] = ["son"]
     if (project.modules_resolved.includes("culture") || project.modules_resolved.includes("foley")) t.push("sens")
     return t
   }, [project.modules_resolved])
@@ -52,10 +62,13 @@ export function Workspace({ data }: { data: ProjectOut }) {
   const libraryQuery = useLibrary()
   const decide = useDecide(project.id)
   const setSme = useSetSme(project.id)
+  const moveSound = useMoveSound(project.id)
+  const removeSound = useRemoveSound(project.id)
   const subtitleEdits = useSubtitleEdits(project.id)
 
   const points = useMemo(() => [...(pointsQuery.data ?? [])].sort(byTime), [pointsQuery.data])
   const lines = subtitlesQuery.data?.lines ?? []
+  const sounds = libraryQuery.data ?? []
   const library = useMemo(
     () => Object.fromEntries((libraryQuery.data ?? []).map((s) => [s.id, s])) as Record<string, LibrarySound>,
     [libraryQuery.data]
@@ -68,6 +81,8 @@ export function Workspace({ data }: { data: ProjectOut }) {
   const [chosenId, setChosenId] = useState<string | null>(null)
   const [tab, setTab] = useState<string | null>(null)
   const [deleting, setDeleting] = useState(false)
+  // The range of a sound being added by hand (drag on the Son lane, or the « + » button).
+  const [draft, setDraft] = useState<{ start: number; end: number } | null>(null)
 
   const visible = points.filter((p) => matchesFilters(p, typeFilter, statusFilter))
   // Until the user picks one, focus the first point still to decide.
@@ -77,11 +92,13 @@ export function Workspace({ data }: { data: ProjectOut }) {
 
   const done = stats.points_total - (stats.by_status.a_valider ?? 0)
   const title = project.title || project.source_video
+  const duration = clock.duration || project.duration_s || 0
 
   function select(p: Point | undefined) {
     if (!p) return
     setChosenId(p.id)
     setEditing(false)
+    setDraft(null)
     clock.seek(p.start)
   }
 
@@ -193,16 +210,37 @@ export function Workspace({ data }: { data: ProjectOut }) {
           />
           <PassageTimeline
             clock={clock}
-            duration={clock.duration || project.duration_s || 0}
+            duration={duration}
             lines={lines}
             points={points}
             selectedId={selectedId}
             onSelect={select}
             types={types}
+            draft={draft}
+            onDraft={(range) => {
+              setDraft(range)
+              clock.seek(range.start)
+            }}
+            onAddAtPlayhead={() => setDraft(defaultDraft(clock.time, duration))}
           />
         </main>
 
         <aside className="order-2 flex min-h-[24rem] flex-col border-l lg:order-3 lg:min-h-0" aria-label="Détail du point">
+          {draft ? (
+            <NewSoundPanel
+              projectId={project.id}
+              draft={draft}
+              duration={duration}
+              sounds={sounds}
+              onChange={setDraft}
+              onPlay={() => clock.playRange(draft.start, draft.end)}
+              onCancel={() => setDraft(null)}
+              onPlaced={(pointId) => {
+                setChosenId(pointId)
+                setDraft(null)
+              }}
+            />
+          ) : (
           <PointInspector
             projectId={project.id}
             point={selected}
@@ -210,8 +248,9 @@ export function Workspace({ data }: { data: ProjectOut }) {
             library={library}
             editing={editing}
             onEditingChange={setEditing}
+            duration={duration}
             actions={{
-              pending: decide.isPending || setSme.isPending,
+              pending: decide.isPending || setSme.isPending || moveSound.isPending || removeSound.isPending,
               decide: (decision, proposal) => {
                 if (!selected) return
                 setChosenId(selected.id) // stay on the decided point: the result is visible right away
@@ -220,8 +259,16 @@ export function Workspace({ data }: { data: ProjectOut }) {
               setSme: (change, onSuccess) => selected && setSme.mutate({ pointId: selected.id, change }, { onSuccess }),
               playPassage: () => selected && clock.playRange(selected.start, selected.end),
               select: (id) => select(points.find((p) => p.id === id)),
+              move: (range) => selected && moveSound.mutate({ pointId: selected.id, ...range }),
+              remove: () => {
+                if (!selected) return
+                const i = points.findIndex((p) => p.id === selected.id)
+                const next = points[i - 1] ?? points[i + 1]
+                removeSound.mutate(selected.id, { onSuccess: () => setChosenId(next?.id ?? null) })
+              },
             }}
           />
+          )}
         </aside>
       </div>
 
