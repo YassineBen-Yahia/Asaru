@@ -146,8 +146,11 @@ def _who_did_what(project: Project, points: list[Point], sounds_used: list[tuple
               if p.type.value == "son" and p.status in PLACED and p.proposal.get("chosen") in used]
     for p, rec in placed:
         ia = p.nature == "ia"
-        facts.append(_fait("Son", "proposé par IA, choisi par l'auteur·rice" if ia
-                           else "choisi par l'auteur·rice hors proposition", rec.titre, ia))
+        if p.source_module == "manuel":
+            mention = "ajouté par l'auteur·rice"
+        else:
+            mention = "proposé par IA, choisi par l'auteur·rice" if ia else "choisi par l'auteur·rice hors proposition"
+        facts.append(_fait("Son", mention, rec.titre, ia))
     for p, rec in placed:
         if p.proposal.get("sme_actif", True):
             if p.proposal.get("sme_texte"):

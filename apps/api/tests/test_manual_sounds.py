@@ -189,3 +189,42 @@ def test_move_and_delete_need_session_and_ownership(app, client, other, test_vid
     assert remove(TestClient(app), pid, sound).status_code == 401
     assert move(other, pid, sound, 1, 2).status_code == 404
     assert remove(other, pid, sound).status_code == 404
+
+
+def quote(client, pid) -> dict:
+    return client.get(f"/api/projects/{pid}/export/devis").json()
+
+
+def export(client, pid):
+    return client.post(f"/api/projects/{pid}/export", json={"total_accepte": quote(client, pid)["total"]})
+
+
+@needs_ffmpeg
+def test_export_mixes_and_licenses_a_manual_sound_without_foley(client, test_video):
+    pid = subtitles_project(client, test_video)
+    add(client, pid)
+    assert [s["sound_id"] for s in quote(client, pid)["sons"]] == ["souk_ambiance"]
+    r = export(client, pid)
+    assert r.status_code == 200, r.text
+    assert client.get(f"/api/projects/{pid}/licences").json()["sons"] == ["souk_ambiance"]
+    passport = client.get(f"/api/projects/{pid}/passport").json()
+    assert [s["id"] for s in passport["sons"]] == ["souk_ambiance"]  # listed only when really mixed
+
+
+@needs_ffmpeg
+def test_passport_says_manual_sound_was_added_by_the_author(client, test_video):
+    pid = subtitles_project(client, test_video)
+    add(client, pid)
+    assert export(client, pid).status_code == 200
+    facts = client.get(f"/api/projects/{pid}/passport").json()["qui_a_fait_quoi"]
+    (son,) = [f for f in facts if f["element"] == "Son"]
+    assert son["mention"] == "ajouté par l'auteur·rice" and son["ia"] is False
+
+
+@needs_ffmpeg
+def test_without_any_sound_the_original_audio_is_kept(client, test_video):
+    pid = subtitles_project(client, test_video)
+    r = export(client, pid)
+    assert r.status_code == 200, r.text
+    assert client.get(f"/api/projects/{pid}/passport").json()["sons"] == []
+    assert not any("foley" in w for w in r.json().get("warnings", []))

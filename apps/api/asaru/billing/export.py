@@ -62,8 +62,6 @@ def placed_sounds(project: Project, points: list[Point], library: dict[str, Libr
                   settings: Settings) -> list[LibrarySound]:
     """The sounds the kit will really mix, so the ones charged: chosen on a kept `son` point, known to the
     library and with their file on disk; once each, in point order. `build_kit` mixes with the same rule."""
-    if "foley" not in project.modules_resolved:
-        return []
     found: dict[str, LibrarySound] = {}
     for p in points:
         if p.type != PointType.son or p.status not in PLACED:

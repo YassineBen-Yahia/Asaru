@@ -115,32 +115,29 @@ def build_kit(project_id: str, settings: Settings, repo: ProjectRepository, out_
     sounds_used = []
     sme_layer: list[tuple[float, float, str]] = []  # SME of the sounds actually placed
     son_points = [p for p in kept if p.type == PointType.son]
-    if "foley" not in project.modules_resolved:
-        audio_desc = "bande sonore d'origine conservée (module foley non sélectionné)"
+    placements = []
+    mixable = {rec.id for rec in placed_sounds(project, points, library, settings)}  # = what is charged
+    for p in son_points:
+        rec = library.get(p.proposal.get("chosen") or "")
+        if rec is None:
+            warnings.append(f"{p.id} : aucun son choisi, ignoré.")
+            continue
+        f = sound_path(rec, settings)
+        if rec.id not in mixable:
+            warnings.append(f"{p.id} : fichier manquant {f.name} ({rec.id}), son non mixé.")
+            continue
+        if rec.nature != "reel":
+            warnings.append(f"{rec.id} : son SYNTHÉTIQUE de test, à ne jamais diffuser.")
+        placements.append(SoundPlacement(f, p.start, p.end,
+                                         float(p.proposal.get("gain_db", -6.0))))
+        sounds_used.append((rec, f"{p.id} à {p.start:.2f} s"))
+        if p.proposal.get("sme_actif", True):
+            sme_layer.append((p.start, p.end, sme_text(p, rec)))
+    if placements:
+        audio = mix(paths.video, placements, paths.work / "mix.m4a", project.duration_s or 0)
+        audio_desc = f"bande d'origine + {len(placements)} son(s) mixé(s) au niveau d'origine"
     else:
-        placements = []
-        mixable = {rec.id for rec in placed_sounds(project, points, library, settings)}  # = what is charged
-        for p in son_points:
-            rec = library.get(p.proposal.get("chosen") or "")
-            if rec is None:
-                warnings.append(f"{p.id} : aucun son choisi, ignoré.")
-                continue
-            f = sound_path(rec, settings)
-            if rec.id not in mixable:
-                warnings.append(f"{p.id} : fichier manquant {f.name} ({rec.id}), son non mixé.")
-                continue
-            if rec.nature != "reel":
-                warnings.append(f"{rec.id} : son SYNTHÉTIQUE de test, à ne jamais diffuser.")
-            placements.append(SoundPlacement(f, p.start, p.end,
-                                             float(p.proposal.get("gain_db", -6.0))))
-            sounds_used.append((rec, f"{p.id} à {p.start:.2f} s"))
-            if p.proposal.get("sme_actif", True):
-                sme_layer.append((p.start, p.end, sme_text(p, rec)))
-        if placements:
-            audio = mix(paths.video, placements, paths.work / "mix.m4a", project.duration_s or 0)
-            audio_desc = f"bande d'origine + {len(placements)} son(s) mixé(s) au niveau d'origine"
-        else:
-            audio_desc = "bande sonore d'origine conservée (aucun son approuvé disponible)"
+        audio_desc = "bande sonore d'origine conservée (aucun son placé)"
 
     # --- subtitle files: every track in the three formats (SRT, WebVTT, IMSC1 TTML) -------------------
     tracks: list[tuple] = []
