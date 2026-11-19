@@ -5,20 +5,22 @@
 Chaque analyse ASARU doit produire deux informations différentes et lisibles :
 
 1. un **devis en crédits**, connu et accepté avant l'envoi de la vidéo ;
-2. une **estimation d'énergie par vidéo**, calculée après le pipeline à partir des durées réellement observées.
+2. une **estimation d'empreinte carbone par vidéo**, calculée après le pipeline à partir des mesures énergétiques réellement observées.
 
 Les crédits sont une unité de facturation du produit. Les watt-heures (Wh) sont une unité physique. Ils ne doivent pas être confondus : une estimation environnementale imparfaite ne doit pas créer une dette surprise pour la créatrice.
 
 ## État du prototype
 
-Le pipeline enregistre maintenant, pour chaque module exécuté, la durée et une mesure GPU locale lorsque `nvidia-smi` est disponible. La mesure est étiquetée `mesure_locale_partielle` : elle couvre la puissance GPU au-dessus du repos, pas encore CPU, RAM, écran, réseau ou cloud. Si la mesure est indisponible, l'artefact indique `non_mesure` au lieu d'inventer un nombre. Le total visible dans l'éditeur ne somme que les modules mesurés.
+Le pipeline enregistre maintenant, pour chaque module exécuté **et pour l'export**, la durée et une mesure GPU locale lorsque `nvidia-smi` est disponible. La mesure est étiquetée `mesure_locale_partielle` : elle couvre la puissance GPU au-dessus du repos, pas encore CPU, RAM, écran, réseau ou cloud. Si la mesure est indisponible, l'artefact indique `non_mesure` au lieu d'inventer un nombre.
+
+Les Wh restent dans le journal technique du projet. L'éditeur ne les affiche pas. Le passeport affiche seulement les grammes de CO₂e, le facteur utilisé et les étapes couvertes.
 
 ## Décisions produit
 
 | Décision | Règle | Pourquoi |
 |---|---|---|
 | Prix prévisible | Le créateur accepte le devis avant l'import ; le débit est ce montant, jamais davantage. | Une vidéo longue ou une panne ne doit pas donner lieu à un prix inconnu. |
-| Énergie après exécution | Le passeport éthique affiche l'énergie estimée par module et au total après l'analyse. | Les mesures nécessitent la durée réelle, le matériel et les appels réellement effectués. |
+| Empreinte après exécution | Le passeport éthique affiche le CO₂e estimé par module et au total, export inclus. | Les mesures nécessitent la durée réelle, le matériel et les appels réellement effectués. |
 | Mesuré ≠ estimé | Chaque valeur porte `mesure_locale`, `profil_cloud` ou `non_mesure`. | Ne pas présenter une approximation cloud comme une mesure physique. |
 | Modules choisis seulement | Un module non choisi ne consomme ni crédits d'analyse ni énergie attribuée. Les dépendances internes sont comptées dans le module qui les demande. | Récompenser un usage proportionné : sous-titres seuls ne lancent pas AudioSet ni la vision. |
 | Échec | Une analyse échouée est remboursée ; son énergie éventuellement mesurée reste dans le journal technique, mais n'est pas attribuée comme un service rendu. | Le crédit paie le résultat utilisable, pas l'échec technique. |
@@ -97,15 +99,15 @@ raison: "Le fournisseur ne publie pas la télémétrie d'inférence nécessaire.
 
 Cette prudence suit les limites explicitement décrites par CodeCarbon : les compteurs matériels donnent de meilleures mesures, tandis que les estimations dépendent des données disponibles.[^codecarbon-accuracy]
 
-## Estimation carbone optionnelle
+## Conversion carbone du passeport
 
-L'énergie est le résultat principal. Le CO₂e est une estimation distincte, dépendante du lieu et de l'heure :
+L'énergie est mesurée en interne ; le CO₂e est l'indicateur public du passeport :
 
 ```text
 CO2e_p (g) = E_total,p (kWh) × intensité_carbone (gCO2e/kWh)
 ```
 
-Une intensité inconnue donne `CO2e: non_mesure`, même si les Wh locaux sont connus. La formule est celle documentée par CodeCarbon.[^codecarbon-method]
+Pour cette première version locale tunisienne, ASARU utilise le facteur national annuel moyen **560 gCO₂e/kWh (2025)**.[^tunisia-grid] Il est enregistré dans chaque passeport avec le pays, l'année et la méthode, afin que le calcul reste vérifiable. Il ne représente ni un facteur horaire, ni une mesure du cloud. La formule est celle documentée par CodeCarbon.[^codecarbon-method]
 
 ## Formule de crédits par vidéo
 
@@ -163,21 +165,20 @@ Après analyse, le passeport doit inclure une structure de ce type :
 ```json
 {
   "energie": {
-    "version_methode": "1.0",
-    "credit_quote": {"accepted": 10, "balance_before": 50, "balance_after": 40, "share_percent": 20.0},
-    "total_wh": 3.42,
-    "total_status": "mixed_measured_and_profiled",
+    "emissions_gco2e": 1.9152,
+    "facteur_gco2e_kwh": 560.0,
+    "pays": "Tunisie",
+    "annee": 2025,
     "modules": [
-      {"name": "transcription", "wh": 2.10, "status": "mesure_locale", "gpu_wh": 1.80, "cpu_wh": 0.22, "ram_wh": 0.08},
-      {"name": "subtitles", "wh": null, "status": "non_mesure", "reason": "Télémétrie Groq non publiée"}
+      {"module": "transcription", "emissions_gco2e": 1.176, "duration_s": 24.2, "status": "mesure_locale_partielle"},
+      {"module": "export", "emissions_gco2e": 0.7392, "duration_s": 8.1, "status": "mesure_locale_partielle"}
     ],
-    "co2e_g": null,
-    "co2e_status": "non_mesure"
+    "mention": "estimation partielle : GPU local mesuré, converti avec le facteur moyen tunisien 2025"
   }
 }
 ```
 
-`total_wh` n'est calculé que sur les modules ayant un Wh mesuré ou profilé ; il doit donc être accompagné de `total_status`. Une barre ou un badge dans l'interface doit dire « estimation partielle » si un module est `non_mesure`.
+Les Wh n'apparaissent pas dans le passeport. Une absence de mesure produit `emissions_gco2e: null`, avec la mention `non mesurée`.
 
 ## Calibration obligatoire avant tarification énergétique
 
@@ -197,3 +198,4 @@ Le rapport doit distinguer mesure locale, estimation de profil cloud et valeur i
 [^codecarbon-accuracy]: [CodeCarbon — Accuracy and validation](https://docs.codecarbon.io/latest/explanation/accuracy/), consulté le 19 novembre 2026. Distingue compteurs matériels et estimations de repli.
 [^google-pue]: [Google Data Centers — Power Usage Effectiveness](https://www.datacenters.google/efficiency/), consulté le 19 novembre 2026. Publie un PUE moyen annuel mondial de 1,09 pour 2025 ; cette valeur est spécifique à Google.
 [^green-algorithms]: [Lannelongue et al., Green Algorithms](https://doi.org/10.1002/advs.202100707), *Advanced Science*, 2021. Méthode évaluée par les pairs combinant matériel, durée, PUE et intensité électrique.
+[^tunisia-grid]: [Africa API — Tunisia grid carbon intensity](https://africa-api.com/data/tunisia/grid-carbon-intensity), consulté le 19 novembre 2026. Source du facteur national annuel tunisien 2025 repris ici ; il doit être revu à chaque nouvelle année de référence.

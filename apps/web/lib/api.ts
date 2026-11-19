@@ -439,7 +439,7 @@ export interface RegistryEntrySealed {
   exporte_mois: string
   statut: string
   contributions_ia: AiContributions
-  energie: { estimation: number | null; mention: string }
+  energie: { emissions_gco2e: number | null; facteur_gco2e_kwh: number; pays: string; annee: number; modules: Array<{ module: string; emissions_gco2e: number | null; duration_s: number | null; status: string }>; mention: string }
   empreinte: string
   empreintes_precedentes: string[]
   /** Salted commitment to the public passport; the salt is published at the reveal. */
@@ -461,7 +461,7 @@ export interface RegistryEntryRevealed {
   asaru_version: string
   sons: RegistrySound[]
   qui_a_fait_quoi: RegistryFact[]
-  energie: { estimation: number | null; mention: string }
+  energie: { emissions_gco2e: number | null; facteur_gco2e_kwh: number; pays: string; annee: number; modules: Array<{ module: string; emissions_gco2e: number | null; duration_s: number | null; status: string }>; mention: string }
   empreinte: string
   empreintes_precedentes: string[]
   statut: string
@@ -588,7 +588,7 @@ export interface Passport {
   }[]
   glossaire: { id: string; statut: string; valide_par: string | null }[]
   statut: string
-  energie: { estimation: number | null; mention: string }
+  energie: { emissions_gco2e: number | null; facteur_gco2e_kwh: number; pays: string; annee: number; modules: Array<{ module: string; emissions_gco2e: number | null; duration_s: number | null; status: string }>; mention: string }
   /** SHA-256 of every file of the kit but the passport itself. */
   empreinte: { algorithme: string; valeur: string; fichiers: Record<string, string> } | null
   qui_a_fait_quoi: RegistryFact[]

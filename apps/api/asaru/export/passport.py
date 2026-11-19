@@ -9,6 +9,7 @@ from typing import NamedTuple
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from asaru import __version__
+from asaru.core.energy import passport_carbon_summary
 from asaru.core.schemas import Decision, GlossaryEntry, LibrarySound, Point, Project, SubtitleLine, utcnow
 from asaru.core.storage import write_json
 from asaru.export.qr import qr_svg
@@ -120,7 +121,7 @@ def build_passport(
         "export": export_info,
         "empreinte": empreinte,
         "statut": "valide",
-        "energie": {"estimation": None, "mention": "non mesurée"},
+        "energie": passport_carbon_summary(project.energy.get("modules", [])),
         "public": public._asdict() if public else None,
         "qui_a_fait_quoi": _who_did_what(project, points, sounds_used, lines or [],
                                          Provenance(points, decisions, project.jobs)),

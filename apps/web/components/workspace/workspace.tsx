@@ -201,8 +201,6 @@ export function Workspace({ data }: { data: ProjectOut }) {
 
   const done = stats.points_total - (stats.by_status.a_valider ?? 0)
   const title = project.title || project.source_video
-  const measuredEnergyWh = project.energy.modules.reduce((total, item) => total + (item.wh ?? 0), 0)
-  const energyMeasured = project.energy.modules.some((item) => item.wh !== null)
   // The API checks ranges against the probed duration: prefer it to the browser's own reading.
   const duration = project.duration_s || clock.duration || 0
   const timeline = useRef<TimelineHandle>(null)
@@ -569,11 +567,6 @@ export function Workspace({ data }: { data: ProjectOut }) {
       <PageHeader
         crumbs={[{ label: "Projets", href: "/projets" }, { label: title }]}
       >
-        {energyMeasured && (
-          <span className="hidden text-sm text-muted-foreground md:inline">
-            Énergie IA estimée : {measuredEnergyWh.toFixed(3)} Wh
-          </span>
-        )}
         {stats.points_total > 0 && (
           <div className="hidden items-center gap-2.5 md:flex">
             <Progress

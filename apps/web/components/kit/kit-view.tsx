@@ -266,6 +266,12 @@ function PassportSummary({ passport }: { passport: Passport }) {
     ],
     ["Statut", passport.statut === "valide" ? "Valide" : passport.statut],
     [
+      "Empreinte carbone",
+      passport.energie.emissions_gco2e === null
+        ? "Non mesurée"
+        : `${passport.energie.emissions_gco2e.toFixed(4)} gCO₂e (Tunisie, 2025)`,
+    ],
+    [
       "Empreinte du kit",
       passport.empreinte ? (
         <span className="font-mono text-xs break-all" title={passport.empreinte.valeur}>

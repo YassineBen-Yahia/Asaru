@@ -9,10 +9,47 @@ from __future__ import annotations
 import subprocess
 import threading
 
+# National average supplied for the prototype's Tunisian local execution.
+# It is a reporting factor, not a direct physical measurement of a GPU.
+TUNISIA_2025_GRID_G_CO2E_PER_KWH = 560.0
+
 
 def gpu_energy_wh(samples: list[float], idle_w: float, interval_s: float) -> float:
     """Integrate sampled board power above an idle baseline, in Wh."""
     return round(sum(max(0.0, power - idle_w) * interval_s for power in samples) / 3600, 6)
+
+
+def co2e_from_wh(wh: float, factor_gco2e_kwh: float = TUNISIA_2025_GRID_G_CO2E_PER_KWH) -> float:
+    """Convert measured watt-hours to grams CO2-equivalent using a stated grid factor."""
+    return round(wh / 1000 * factor_gco2e_kwh, 6)
+
+
+def passport_carbon_summary(modules: list[dict]) -> dict:
+    """Public carbon view of internal energy records; raw Wh deliberately stay out of the passport."""
+    public_modules = [
+        {
+            "module": item.get("module", "inconnu"),
+            "emissions_gco2e": (
+                co2e_from_wh(float(item["wh"])) if isinstance(item.get("wh"), (int, float)) else None
+            ),
+            "duration_s": item.get("duration_s"),
+            "status": item.get("status", "non_mesure"),
+        }
+        for item in modules
+    ]
+    emissions = [item["emissions_gco2e"] for item in public_modules if item["emissions_gco2e"] is not None]
+    total = round(sum(emissions), 6) if emissions else None
+    return {
+        "emissions_gco2e": total,
+        "facteur_gco2e_kwh": TUNISIA_2025_GRID_G_CO2E_PER_KWH,
+        "pays": "Tunisie",
+        "annee": 2025,
+        "modules": public_modules,
+        "mention": (
+            "estimation partielle : GPU local mesuré, converti avec le facteur moyen tunisien 2025"
+            if total is not None else "non mesurée"
+        ),
+    }
 
 
 def nvidia_power_w() -> float | None:

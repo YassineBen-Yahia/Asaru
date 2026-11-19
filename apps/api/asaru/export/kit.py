@@ -9,6 +9,7 @@ from pathlib import Path
 from asaru.billing.export import placed_sounds
 from asaru.core import media
 from asaru.core.config import Settings
+from asaru.core.energy import GpuEnergyTracker
 from asaru.core.media import MediaError
 from asaru.core.schemas import PointType, Status, SubtitleLine
 from asaru.core.storage import ProjectRepository, write_json
@@ -81,6 +82,8 @@ def publish_kit(project_id: str, repo: ProjectRepository, built: Path, info: dic
     built.rename(paths.export)
     project = repo.load_project(project_id)
     project.export_duration_s = info["duree_s"]
+    if record := info.get("_energy_record"):
+        project.energy["modules"] = [*project.energy.get("modules", []), record]
     project.status = "exporte"
     repo.save_project(project)
     shutil.rmtree(paths.root / SET_ASIDE, ignore_errors=True)
@@ -88,6 +91,18 @@ def publish_kit(project_id: str, repo: ProjectRepository, built: Path, info: dic
 
 def build_kit(project_id: str, settings: Settings, repo: ProjectRepository, out_dir: Path,
               licences: dict[str, IssuedLicence], cineaste: str | None, public: PublicInfo | None = None) -> dict:
+    """Measure export computation while the kit is built, then record it in the passport."""
+    tracker = GpuEnergyTracker()
+    tracker.start()
+    try:
+        return _build_kit(project_id, settings, repo, out_dir, licences, cineaste, public, tracker)
+    finally:
+        tracker.stop()
+
+
+def _build_kit(project_id: str, settings: Settings, repo: ProjectRepository, out_dir: Path,
+               licences: dict[str, IssuedLicence], cineaste: str | None, public: PublicInfo | None,
+               export_tracker: GpuEnergyTracker) -> dict:
     """Writes the whole kit into `out_dir` (passport included) without touching the project's status.
 
     `public` (the registry entry of the export) is None for exports outside the registry: no link, no QR."""
@@ -220,11 +235,15 @@ def build_kit(project_id: str, settings: Settings, repo: ProjectRepository, out_
         "duree_s": round(time.perf_counter() - t0, 3),
     }
     empreinte = kit_fingerprint(out, files)  # every file but the passport, which carries the fingerprint
-    passport = build_passport(project, points, decisions, sounds_used, glossary, export_info, licences, cineaste,
+    export_energy = {"module": "export", "duration_s": export_info["duree_s"], **export_tracker.stop()}
+    passport_project = project.model_copy(deep=True)
+    passport_project.energy["modules"] = [*passport_project.energy.get("modules", []), export_energy]
+    passport = build_passport(passport_project, points, decisions, sounds_used, glossary, export_info, licences,
+                              cineaste,
                               public=public, empreinte=empreinte, lines=lines)
     write_passport(passport, out)
     export_info["fichiers"] += ["passport.json", "passport.html"]
-    return export_info
+    return {**export_info, "_energy_record": export_energy}
 
 
 def subtitle_streams(mp4) -> list[dict]:

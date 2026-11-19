@@ -30,8 +30,17 @@
 <h2>Statut</h2>
 <table>
   <tr><th>Passeport</th><td>{{ p.statut }}</td></tr>
-  <tr><th>Énergie</th><td>{{ p.energie.mention }} : aucune estimation de la consommation n'est donnée.</td></tr>
+  <tr><th>Empreinte carbone</th><td>{% if p.energie.emissions_gco2e is none %}{{ p.energie.mention }}.{% else %}{{ "%.4f"|format(p.energie.emissions_gco2e) }} gCO₂e — {{ p.energie.mention }}.{% endif %}</td></tr>
+  <tr><th>Facteur de conversion</th><td>{{ p.energie.facteur_gco2e_kwh }} gCO₂e/kWh — {{ p.energie.pays }}, {{ p.energie.annee }}</td></tr>
 </table>
+{% if p.energie.modules %}
+<table>
+  <tr><th>Étape</th><th>Empreinte carbone</th><th>Durée</th><th>Statut</th></tr>
+  {% for module in p.energie.modules %}
+  <tr><td>{{ module.module }}</td><td>{{ "%.4f"|format(module.emissions_gco2e) }} gCO₂e</td><td>{{ "%.2f s"|format(module.duration_s) if module.duration_s is not none else "—" }}</td><td>{{ module.status }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
 
 <h2>Qui a fait quoi</h2>
 <table>

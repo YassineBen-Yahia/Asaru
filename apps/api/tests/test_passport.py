@@ -197,9 +197,47 @@ def test_passport_subtitles_line_only_with_subtitles_module():
 def test_passport_static_fields():
     p = passport_for([son_point()])
     assert p["statut"] == "valide"
-    assert p["energie"] == {"estimation": None, "mention": "non mesurée"}
+    assert p["energie"] == {
+        "emissions_gco2e": None,
+        "facteur_gco2e_kwh": 560.0,
+        "pays": "Tunisie",
+        "annee": 2025,
+        "modules": [],
+        "mention": "non mesurée",
+    }
     assert p["public"] is None
     assert all("consentement_entrainement" not in s for s in p["sons"])
+
+
+def test_passport_exposes_carbon_not_raw_energy_and_includes_export():
+    project = Project(
+        id="p", source_video="v.mp4", modules_resolved=["subtitles"],
+        energy={"version_methode": "1.0", "modules": [
+            {"module": "subtitles", "wh": 10.0, "duration_s": 4.0, "status": "mesure_locale_partielle"},
+            {"module": "export", "wh": 5.0, "duration_s": 6.0, "status": "mesure_locale_partielle"},
+        ]},
+    )
+    p = build_passport(project, [], [], [], {}, EXPORT_INFO, {}, None)
+    assert p["energie"]["emissions_gco2e"] == 8.4
+    assert p["energie"]["modules"] == [
+        {"module": "subtitles", "emissions_gco2e": 5.6, "duration_s": 4.0, "status": "mesure_locale_partielle"},
+        {"module": "export", "emissions_gco2e": 2.8, "duration_s": 6.0, "status": "mesure_locale_partielle"},
+    ]
+    assert all("wh" not in module for module in p["energie"]["modules"])
+
+
+def test_passport_keeps_an_unmeasured_export_visible():
+    project = Project(
+        id="p", source_video="v.mp4",
+        energy={"version_methode": "1.0", "modules": [
+            {"module": "export", "wh": None, "duration_s": 6.0, "status": "non_mesure"},
+        ]},
+    )
+    p = build_passport(project, [], [], [], {}, EXPORT_INFO, {}, None)
+    assert p["energie"]["emissions_gco2e"] is None
+    assert p["energie"]["modules"] == [
+        {"module": "export", "emissions_gco2e": None, "duration_s": 6.0, "status": "non_mesure"},
+    ]
 
 
 def test_passport_has_no_consent_text():
