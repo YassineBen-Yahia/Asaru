@@ -75,7 +75,7 @@ def add_manual_note(points: list[Point], project_id: str, term: str, note_short:
 def _manual_point(points: list[Point], point_id: str) -> Point:
     pt = next((p for p in points if p.id == point_id), None)
     if pt is None:
-        raise KeyError(f"Point introuvable : {point_id}")
+        raise KeyError("Élément introuvable : il a peut-être été supprimé.")
     if pt.source_module != MANUAL_MODULE:
         raise ManualSoundError("Seuls les sons et les notes ajoutés par vous peuvent être supprimés : "
                                "rejetez celui-ci à la place.")
@@ -90,7 +90,7 @@ def move_point(points: list[Point], point_id: str, start: float, end: float,
     Returns the point and the notes that moved with it."""
     pt = next((p for p in points if p.id == point_id), None)
     if pt is None:
-        raise KeyError(f"Point introuvable : {point_id}")
+        raise KeyError("Élément introuvable : il a peut-être été supprimé.")
     if pt.type == PointType.sens and pt.source_module == LINK_MODULE:
         raise ManualSoundError("Cette note accompagne un son : déplacez le son.")
     check_interval(start, end, duration)

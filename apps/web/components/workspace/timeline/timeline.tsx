@@ -435,7 +435,7 @@ export function Timeline({
       <div
         ref={scrollerRef}
         onScroll={onScroll}
-        // The empty strip under the lanes (not the scrollbars) is empty space too: it gives up an element being added.
+        // The empty strip under the lanes is empty space too: it gives up an element being added.
         onPointerDown={(e) => {
           const el = e.currentTarget
           const rect = el.getBoundingClientRect()
@@ -443,7 +443,7 @@ export function Timeline({
             onDraftDiscard()
           }
         }}
-        className="relative min-h-0 flex-1 overflow-auto"
+        className="no-scrollbar relative min-h-0 flex-1 overflow-auto"
       >
         <div className="relative overflow-x-clip" style={{ width: LABEL_W + contentWidth }}>
           {pps > 0 && <Playhead clock={clock} pps={pps} />}
@@ -734,7 +734,7 @@ function Toolbar({
   onZoomToSelection: () => void
 }) {
   return (
-    <div className="@container/tb flex h-9 shrink-0 items-center gap-1 overflow-x-auto border-b px-2 [&>*]:shrink-0">
+    <div className="@container/tb flex h-9 shrink-0 items-center gap-1 no-scrollbar overflow-x-auto border-b px-2 [&>*]:shrink-0">
       <Tip label="Annuler" hint={history.undoLabel} keys={["Ctrl", "Z"]}>
         <Button variant="ghost" size="icon-sm" aria-label="Annuler" disabled={!history.canUndo} onClick={history.undo}>
           <Undo2Icon />

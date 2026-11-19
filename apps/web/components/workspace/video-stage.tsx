@@ -13,6 +13,7 @@ import {
   VolumeXIcon,
 } from "lucide-react"
 
+import { ElasticSlider } from "@/components/motion/elastic-slider"
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -33,9 +34,9 @@ export interface Volumes {
 }
 
 const LAYERS: { value: Layer; label: string; hint: string; icon: typeof CaptionsIcon }[] = [
-  { value: "subtitles", label: "Sous-titres", hint: "Sous-titres français générés", icon: CaptionsIcon },
-  { value: "sme", label: "SME", hint: "SME des sons placés", icon: EarIcon },
-  { value: "notes", label: "Notes", hint: "Notes culturelles acceptées", icon: InfoIcon },
+  { value: "subtitles", label: "Sous-titres", hint: "Afficher les sous-titres français", icon: CaptionsIcon },
+  { value: "sme", label: "SME", hint: "Afficher les sous-titres pour sourds et malentendants des sons placés", icon: EarIcon },
+  { value: "notes", label: "Notes", hint: "Afficher les notes culturelles acceptées", icon: InfoIcon },
 ]
 
 /** Fits a box of the given aspect ratio inside the element, so overlays sit on the picture itself. */
@@ -150,7 +151,7 @@ export function VideoStage({
         <div className="flex items-center gap-1" role="group" aria-label="Volumes d'écoute dans l'éditeur">
           <VolumeControl
             label="Film"
-            hint="Volume de la piste du film. Écoute dans l'éditeur seulement : l'export garde le niveau d'origine."
+            hint="Pour l'écoute dans l'éditeur seulement : le film exporté garde son niveau d'origine."
             icon={Volume2Icon}
             value={volumes.film}
             muted={volumes.filmMuted}
@@ -159,7 +160,7 @@ export function VideoStage({
           />
           <VolumeControl
             label="Sons placés"
-            hint="Volume des sons placés dans le film. Écoute dans l'éditeur seulement."
+            hint="Pour l'écoute dans l'éditeur seulement."
             icon={AudioLinesIcon}
             value={volumes.sounds}
             muted={volumes.soundsMuted}
@@ -230,15 +231,16 @@ function VolumeControl({
           >
             <Shown />
           </Button>
-          <input
-            type="range"
-            min={0}
-            max={1}
-            step={0.05}
+          <ElasticSlider
             value={muted ? 0 : value}
-            onChange={(e) => onChange(Number(e.target.value))}
-            aria-label={`Volume : ${label}`}
-            className="hidden h-1 w-16 cursor-pointer accent-primary @[46rem]/bar:block"
+            step={0.05}
+            onChange={onChange}
+            ariaLabel={`Volume : ${label}`}
+            valueText={(v) => `${Math.round(v * 100)} %`}
+            thickness={3}
+            activeThickness={7}
+            maxStretch={10}
+            className="hidden w-16 flex-none @[46rem]/bar:flex"
           />
         </div>
       </TooltipTrigger>

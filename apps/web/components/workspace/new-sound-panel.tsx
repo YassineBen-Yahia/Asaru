@@ -73,8 +73,8 @@ export function NewSoundPanel({
             Nouveau son
           </h2>
           <p className="text-sm text-muted-foreground">
-            Choisissez le moment, puis le son. Ce son est ajouté par vous, sans
-            proposition de l&apos;IA.
+            Choisissez le moment, puis le son. Le passeport indiquera que vous
+            l&apos;avez ajouté vous-même.
           </p>
         </div>
 

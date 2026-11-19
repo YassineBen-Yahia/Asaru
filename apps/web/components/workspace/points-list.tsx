@@ -85,11 +85,11 @@ export function PointsList({
             <EmptyMedia variant="icon">
               <ListFilterIcon />
             </EmptyMedia>
-            <EmptyTitle>{total === 0 ? "Aucun point de passage" : "Aucun point pour ce filtre"}</EmptyTitle>
+            <EmptyTitle>{total === 0 ? "Aucune proposition" : "Rien avec ce filtre"}</EmptyTitle>
             <EmptyDescription>
               {total === 0
-                ? "Asaru n'a rien repéré qui risque de se perdre. La liste n'est jamais exhaustive : relisez le film."
-                : "Changez de filtre pour retrouver les autres points."}
+                ? "Asaru n'a rien repéré qui risque de se perdre. Il peut en avoir manqué : regardez le film en entier."
+                : "Changez de filtre pour retrouver les autres propositions."}
             </EmptyDescription>
           </EmptyHeader>
         </Empty>
@@ -97,7 +97,7 @@ export function PointsList({
         <div
           ref={list}
           role="listbox"
-          aria-label="Points de passage"
+          aria-label="Propositions"
           className="flex min-h-0 flex-1 flex-col overflow-y-auto p-1.5"
         >
           {points.map((p) => {

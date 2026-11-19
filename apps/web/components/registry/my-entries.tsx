@@ -16,9 +16,10 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { DatePicker } from "@/components/ui/date-picker"
 import { Label } from "@/components/ui/label"
 import type { MyRegistryEntry } from "@/lib/api"
+import { todayDay } from "@/lib/day"
 import { publicationDay } from "@/lib/format"
 import { useMyRegistryEntries, useRegistryAction } from "@/lib/queries"
 
@@ -46,19 +47,20 @@ export function EmbargoBanner() {
         <Alert key={e.id}>
           <BellRingIcon />
           <AlertTitle>
-            L&apos;identité de « {e.titre || "Sans titre"} » sera révélée {daysLeft(e.jours_restants)}
+            Le titre de « {e.titre || "Sans titre"} » deviendra public {daysLeft(e.jours_restants)}
           </AlertTitle>
           <AlertDescription>
             <p>
-              {e.action === "renouveler" && "Vous pouvez renouveler l'embargo. "}
-              {e.action === "declarer" && "Vous pouvez révéler, ou déclarer que le film n'a pas été rendu public. "}
-              Sans action de votre part, le titre, le cinéaste et les sons deviennent publics le{" "}
-              {publicationDay(e.publie_le)}.
+              {e.action === "renouveler" && "Vous pouvez prolonger le secret. "}
+              {e.action === "declarer" &&
+                "Vous pouvez le rendre public, ou déclarer que le film n'est toujours pas sorti. "}
+              Si vous ne faites rien, le titre, l&apos;auteur·rice et les sons du film seront publics le{" "}
+              {publicationDay(e.publie_le)}. Tout se gère depuis la page « Kit de voyage » du projet.
             </p>
           </AlertDescription>
           <AlertAction>
             <Button asChild size="sm" variant="outline">
-              <Link href="/projets">Voir</Link>
+              <Link href={`/registre/${encodeURIComponent(e.id)}`}>Voir la page publique</Link>
             </Button>
           </AlertAction>
         </Alert>
@@ -75,7 +77,7 @@ export function RegistryPanel({ entryId }: { entryId: string }) {
 
   const link = (
     <Link href={`/registre/${encodeURIComponent(entry.id)}`} className="underline underline-offset-4">
-      Voir l&apos;entrée
+      Voir la page publique
     </Link>
   )
 
@@ -86,8 +88,8 @@ export function RegistryPanel({ entryId }: { entryId: string }) {
         <AlertTitle>Passeport révoqué</AlertTitle>
         <AlertDescription>
           <p>
-            Motif public : {entry.revoque_motif}. L&apos;identité du film est publique depuis le{" "}
-            {publicationDay(entry.publie_le)}. Le statut à jour est celui du registre. {link}
+            Motif : {entry.revoque_motif}. Le titre du film est public depuis le {publicationDay(entry.publie_le)}. Le
+            passeport de votre kit n&apos;est plus valable : seul le registre fait foi. {link}
           </p>
         </AlertDescription>
       </Alert>
@@ -97,10 +99,10 @@ export function RegistryPanel({ entryId }: { entryId: string }) {
     return (
       <Alert>
         <LibraryBigIcon />
-        <AlertTitle>Identité publique dans le registre</AlertTitle>
+        <AlertTitle>Votre film est dans le registre public</AlertTitle>
         <AlertDescription>
           <p>
-            Le passeport complet est consultable par tous depuis le {publicationDay(entry.publie_le)}. {link}
+            Tout le monde peut consulter son passeport depuis le {publicationDay(entry.publie_le)}. {link}
           </p>
         </AlertDescription>
       </Alert>
@@ -113,32 +115,32 @@ function SealedPanel({ entry, link }: { entry: MyRegistryEntry; link: React.Reac
   const act = useRegistryAction()
   const [confirm, setConfirm] = useState<"lever" | "declarer" | null>(null)
   const [newDate, setNewDate] = useState("")
-  const today = new Date().toISOString().slice(0, 10)
+  const today = todayDay()
 
   return (
     <Alert>
       <LibraryBigIcon />
-      <AlertTitle>Identité du film scellée dans le registre</AlertTitle>
+      <AlertTitle>Le titre de votre film est secret dans le registre</AlertTitle>
       <AlertDescription>
         <div className="flex flex-col gap-3">
           <p>
-            L&apos;entrée est publique : types d&apos;IA, énergie, empreinte. Le titre, le cinéaste et les sons
-            deviennent publics au plus tard le <strong>{publicationDay(entry.publie_le)}</strong>
+            Le registre montre déjà ce que l&apos;IA a fait et l&apos;empreinte du kit. Le titre, l&apos;auteur·rice
+            et les sons deviendront publics au plus tard le <strong>{publicationDay(entry.publie_le)}</strong>
             {entry.jours_restants !== null && ` (${daysLeft(entry.jours_restants)})`}. {link}
           </p>
           <ul className="flex flex-col gap-0.5 text-xs text-muted-foreground">
-            {entry.date_prevue && <li>Date de sortie prévue : {publicationDay(entry.date_prevue)}</li>}
+            {entry.date_prevue && <li>Sortie prévue le {publicationDay(entry.date_prevue)}</li>}
             {entry.echeance && <li>Période en cours jusqu&apos;au {publicationDay(entry.echeance)}</li>}
-            {entry.plafond_le && <li>Plafond de l&apos;embargo : {publicationDay(entry.plafond_le)}</li>}
+            {entry.plafond_le && <li>Secret possible au plus tard jusqu&apos;au {publicationDay(entry.plafond_le)}</li>}
             {entry.derniere_declaration_le && (
-              <li>Dernière déclaration de non-sortie : {publicationDay(entry.derniere_declaration_le)}</li>
+              <li>Film déclaré non sorti le {publicationDay(entry.derniere_declaration_le)}</li>
             )}
           </ul>
           {entry.action === null && (
             <p className="text-xs text-muted-foreground">
-              Le renouvellement, ou la déclaration au plafond, sera possible dans les derniers jours avant le{" "}
-              {entry.echeance ? publicationDay(entry.echeance) : "terme"}. Sans action de votre part, l&apos;identité
-              est révélée à l&apos;échéance.
+              Vous pourrez prolonger le secret, ou déclarer que le film n&apos;est pas sorti, peu avant le{" "}
+              {entry.echeance ? publicationDay(entry.echeance) : "terme de la période"}. Si vous ne faites rien, le
+              titre devient public à cette date.
             </p>
           )}
 
@@ -149,13 +151,12 @@ function SealedPanel({ entry, link }: { entry: MyRegistryEntry; link: React.Reac
                   <Label htmlFor={`new-date-${entry.id}`} className="text-xs">
                     Nouvelle date de sortie prévue (facultatif)
                   </Label>
-                  <Input
+                  <DatePicker
                     id={`new-date-${entry.id}`}
-                    type="date"
                     min={today}
                     value={newDate}
-                    onChange={(e) => setNewDate(e.target.value)}
-                    className="w-fit"
+                    onChange={setNewDate}
+                    clearable
                   />
                 </div>
                 {entry.action === "renouveler" ? (
@@ -166,18 +167,18 @@ function SealedPanel({ entry, link }: { entry: MyRegistryEntry; link: React.Reac
                       act.mutate({ id: entry.id, action: "renouveler", datePrevue: newDate || undefined })
                     }
                   >
-                    Renouveler l&apos;embargo
+                    Prolonger le secret
                   </Button>
                 ) : (
                   <Button size="sm" disabled={act.isPending} onClick={() => setConfirm("declarer")}>
-                    Déclarer : film non rendu public
+                    Déclarer que le film n&apos;est pas sorti
                   </Button>
                 )}
               </div>
             )}
             {entry.peut_lever && (
               <Button size="sm" variant="outline" disabled={act.isPending} onClick={() => setConfirm("lever")}>
-                Révéler maintenant
+                Rendre public maintenant
               </Button>
             )}
           </div>
@@ -188,12 +189,12 @@ function SealedPanel({ entry, link }: { entry: MyRegistryEntry; link: React.Reac
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {confirm === "lever" ? "Révéler l'identité du film ?" : "Déclarer que le film n'a pas été rendu public ?"}
+              {confirm === "lever" ? "Rendre le titre public maintenant ?" : "Déclarer que le film n'est pas sorti ?"}
             </AlertDialogTitle>
             <AlertDialogDescription>
               {confirm === "lever"
-                ? "Le titre, le cinéaste et les sons deviennent publics tout de suite. Cette action est définitive."
-                : "L'entrée reste scellée pour une période. La date de cette déclaration est publique. Une fausse déclaration entraîne la révélation forcée, la révocation du passeport et la suspension de l'option d'embargo."}
+                ? "Le titre, l'auteur·rice et les sons du film deviennent publics tout de suite. Vous ne pourrez pas revenir en arrière."
+                : "Le titre reste secret pour une nouvelle période, et la date de votre déclaration devient publique. Une fausse déclaration rend le titre public, révoque le passeport et vous retire la possibilité de garder vos titres secrets."}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -206,7 +207,7 @@ function SealedPanel({ entry, link }: { entry: MyRegistryEntry; link: React.Reac
                 setConfirm(null)
               }}
             >
-              {confirm === "lever" ? "Révéler" : "Je déclare"}
+              {confirm === "lever" ? "Rendre public" : "Je déclare"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

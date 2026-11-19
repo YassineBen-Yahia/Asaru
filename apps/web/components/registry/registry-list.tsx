@@ -39,14 +39,15 @@ export function RegistryList() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <h1 className="text-xl font-semibold tracking-tight">Registre public</h1>
+        <h1 className="text-3xl font-semibold tracking-[-0.02em]">Registre public</h1>
+        <p className="max-w-2xl text-muted-foreground">
+          Chaque film préparé avec Asaru figure ici dès son export : ce que l&apos;IA a proposé, ce que
+          l&apos;auteur·rice a décidé, et les sons utilisés avec le nom de celles et ceux qui les ont enregistrés.
+        </p>
         <p className="max-w-2xl text-sm text-muted-foreground">
-          Chaque film exporté avec Asaru y figure dès l&apos;export : qui a fait quoi, l&apos;IA ou l&apos;humain, et
-          les sons utilisés avec le nom de leurs créateurs. Le titre, le cinéaste et les sons d&apos;un film peuvent
-          rester scellés pour une durée limitée. Les films, les sous-titres, les notes et les prix ne sont jamais
-          publics. Le registre atteste uniquement de ce qu&apos;Asaru a fait : il ne peut pas prouver qu&apos;un film
-          n&apos;utilise pas d&apos;IA ailleurs, et Asaru ne peut pas détecter à lui seul une sortie en dehors de la
-          plateforme.
+          Le titre d&apos;un film pas encore sorti peut rester secret pour un temps limité. Les films eux-mêmes, leurs
+          sous-titres, leurs notes et les prix ne sont jamais publiés. Le registre ne témoigne que de ce qui s&apos;est
+          passé dans Asaru.
         </p>
       </div>
 
@@ -65,7 +66,7 @@ export function RegistryList() {
           <InputGroupInput
             type="search"
             aria-label="Rechercher dans le registre"
-            placeholder="Titre, cinéaste, créateur de sons…"
+            placeholder="Titre, cinéaste, auteur·rice d'un son…"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
           />
@@ -77,7 +78,7 @@ export function RegistryList() {
       {registry.isPending && <ListSkeleton />}
       {registry.isError && (
         <Alert variant="destructive" className="max-w-xl">
-          <AlertTitle>Impossible de charger le registre</AlertTitle>
+          <AlertTitle>Le registre n&apos;a pas pu être chargé</AlertTitle>
           <AlertDescription>{registry.error.message}</AlertDescription>
           <AlertAction>
             <Button size="sm" variant="outline" onClick={() => registry.refetch()}>
@@ -96,7 +97,7 @@ export function RegistryList() {
             <EmptyTitle>{q ? "Aucun résultat" : "Le registre est vide"}</EmptyTitle>
             <EmptyDescription>
               {q
-                ? `Aucune entrée à identité publique ne correspond à « ${q} ». Les entrées scellées ne se cherchent pas.`
+                ? `Aucun film ne correspond à « ${q} ». Les films dont le titre est secret n'apparaissent pas dans la recherche.`
                 : "Aucun film n'a encore été exporté."}
             </EmptyDescription>
           </EmptyHeader>
@@ -145,12 +146,12 @@ function EntryCard({ card }: { card: RegistryCard }) {
     return (
       <Link href={href} className={className}>
         <span className="flex flex-wrap items-center gap-2">
-          <span className="font-medium">Entrée scellée</span>
-          <Badge variant="outline">Identité scellée</Badge>
+          <span className="font-medium">Titre secret</span>
+          <Badge variant="outline">Pas encore sorti</Badge>
         </span>
         <span className="text-sm text-muted-foreground">
-          {aiContributionsLine(card.contributions_ia)} · exportée en {monthLabel(card.exporte_mois)} · identité
-          révélée au plus tard le {publicationDay(card.revelation_prevue)}
+          {aiContributionsLine(card.contributions_ia)} · exporté en {monthLabel(card.exporte_mois)} · titre public au
+          plus tard le {publicationDay(card.revelation_prevue)}
         </span>
       </Link>
     )
@@ -164,8 +165,8 @@ function EntryCard({ card }: { card: RegistryCard }) {
       </span>
       <span className="text-sm text-muted-foreground">
         {card.cineaste ? `Cinéaste : ${card.cineaste} · ` : ""}
-        {card.nb_sons === 0 ? "aucun son ajouté" : `${card.nb_sons} son${card.nb_sons > 1 ? "s" : ""}`} · identité
-        publique depuis le {publicationDay(card.publie_le)}
+        {card.nb_sons === 0 ? "aucun son ajouté" : `${card.nb_sons} son${card.nb_sons > 1 ? "s" : ""}`} · public
+        depuis le {publicationDay(card.publie_le)}
       </span>
     </Link>
   )

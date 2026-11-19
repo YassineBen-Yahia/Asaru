@@ -133,7 +133,7 @@ export function SoundNoteField({
             onChange={(e) => setDraft({ ...draft, short: e.target.value })}
           />
           <FieldDescription>
-            Affichée sous le sous-titre quand le cinéaste garde la note.
+            Affichée avec le sous-titre quand le ou la cinéaste garde la note.
           </FieldDescription>
           {tooLong && (
             <FieldError>{NOTE_SHORT_MAX} caractères au plus.</FieldError>
@@ -292,8 +292,8 @@ export function SoundNoteField({
       )}
       {suggestion?.source === "aucune" && (
         <p className="text-sm text-muted-foreground">
-          Aucune référence culturelle à expliquer n&apos;a été repérée : ce son
-          peut se passer de note.
+          Nous n&apos;avons repéré aucune référence culturelle à expliquer : ce
+          son peut se passer de note.
         </p>
       )}
       {suggest.isError && (

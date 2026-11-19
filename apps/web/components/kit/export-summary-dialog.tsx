@@ -15,21 +15,23 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { CallChip } from "@/components/motion/call-chip"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Input } from "@/components/ui/input"
+import { DatePicker } from "@/components/ui/date-picker"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import type { QuoteSound } from "@/lib/api"
+import { todayDay } from "@/lib/day"
 import { formatCredits } from "@/lib/labels"
 import { useExportQuote, useRunExport } from "@/lib/queries"
 
 const MOTIF_MAX = 200
 
 function soundPrice(s: QuoteSound): React.ReactNode {
-  if (s.deja_licencie) return "Déjà licencié dans ce projet"
+  if (s.deja_licencie) return "Licence déjà acquise"
   if (s.total === 0) return s.est_a_moi ? "Gratuit (votre son)" : "Gratuit"
   return formatCredits(s.total)
 }
@@ -53,7 +55,7 @@ export function ExportSummaryDialog({
   const [motif, setMotif] = useState("")
   const [day, setDay] = useState("")
   const [accepted, setAccepted] = useState(false)
-  const today = new Date().toISOString().slice(0, 10)
+  const today = todayDay()
   const seal = q?.embargo_possible === true && mode === "seal"
   const sealValid =
     !seal || (motif.trim() !== "" && motif.trim().length <= MOTIF_MAX && day !== "" && day >= today && accepted)
@@ -87,7 +89,7 @@ export function ExportSummaryDialog({
         <DialogHeader>
           <DialogTitle>Exporter le kit de voyage</DialogTitle>
           <DialogDescription>
-            Vérifiez ce qui sera débité. Rien ne l&apos;est avant votre confirmation.
+            Voici ce que coûte cet export. Rien n&apos;est débité avant votre confirmation.
           </DialogDescription>
         </DialogHeader>
 
@@ -104,7 +106,7 @@ export function ExportSummaryDialog({
               <li className="flex justify-between gap-4">
                 <span>Frais d&apos;export</span>
                 <span className="tabular text-muted-foreground">
-                  {q.frais_export > 0 ? formatCredits(q.frais_export) : "Déjà payés"}
+                  {q.frais_export > 0 ? formatCredits(q.frais_export) : "Déjà réglés"}
                 </span>
               </li>
               {q.sons.map((s) => (
@@ -116,7 +118,7 @@ export function ExportSummaryDialog({
                     </span>
                     {s.retire && (
                       <Badge variant="outline" className="w-fit">
-                        Retiré par son créateur
+                        Retiré par son auteur·rice
                       </Badge>
                     )}
                   </span>
@@ -124,7 +126,9 @@ export function ExportSummaryDialog({
                 </li>
               ))}
               {q.sons.length === 0 && (
-                <li className="text-muted-foreground">Aucun son à licencier : la bande-son d&apos;origine est conservée.</li>
+                <li className="text-muted-foreground">
+                  Aucun son ajouté : la bande-son d&apos;origine est gardée telle quelle.
+                </li>
               )}
             </ul>
 
@@ -145,42 +149,42 @@ export function ExportSummaryDialog({
 
             {q.sons.some((s) => !s.deja_licencie) && (
               <p className="text-xs text-muted-foreground">
-                Chaque son devient une licence pour ce projet, perpétuelle et non exclusive. Elle figure dans le
-                passeport sans son prix.
+                Chaque son vous est accordé pour ce film, sans limite de durée et sans exclusivité. Le passeport
+                mentionne la licence, jamais son prix.
               </p>
             )}
 
             {q.embargo_suspendu && (
               <p className="border-t pt-3 text-xs text-muted-foreground">
-                Votre option d&apos;embargo est suspendue : l&apos;identité du film sera publique dès l&apos;export.
+                Vous ne pouvez plus garder l&apos;identité de vos films secrète : elle sera publique dès l&apos;export.
               </p>
             )}
             {q.embargo_possible && (
               <fieldset className="flex flex-col gap-2 border-t pt-3">
-                <legend className="mb-1 font-medium">Identité du film dans le registre public</legend>
+                <legend className="mb-1 font-medium">Votre film dans le registre public</legend>
                 <p className="text-xs text-muted-foreground">
-                  L&apos;entrée du registre est créée dès l&apos;export, sans exception : elle dit quels types d&apos;IA
-                  ont servi (sous-titres, notes, sons), l&apos;énergie et l&apos;empreinte du kit. Seuls le titre, le
-                  cinéaste et les sons peuvent être scellés, pour une durée limitée.
+                  Chaque export apparaît dans le registre public : on y voit ce que l&apos;IA a fait (sous-titres,
+                  notes, sons) et l&apos;empreinte du kit. Si votre film n&apos;est pas encore sorti, vous pouvez
+                  garder secrets son titre, son ou sa cinéaste et ses sons, pour un temps limité.
                 </p>
                 <RadioGroup value={mode} onValueChange={(v) => setMode(v as "now" | "seal")}>
                   <div className="flex items-center gap-2">
                     <RadioGroupItem value="now" id="publish-now" />
                     <Label htmlFor="publish-now" className="font-normal">
-                      Rendre l&apos;identité publique dès l&apos;export
+                      Rendre le titre public dès maintenant
                     </Label>
                   </div>
                   <div className="flex items-center gap-2">
                     <RadioGroupItem value="seal" id="publish-seal" />
                     <Label htmlFor="publish-seal" className="font-normal">
-                      Sceller l&apos;identité du film
+                      Garder le titre secret jusqu&apos;à la sortie du film
                     </Label>
                   </div>
                 </RadioGroup>
                 {mode === "seal" && (
                   <div className="flex flex-col gap-3 rounded-md border p-3">
                     <div className="flex flex-col gap-1.5">
-                      <Label htmlFor="seal-motif">Motif</Label>
+                      <Label htmlFor="seal-motif">Pourquoi le garder secret ?</Label>
                       <Textarea
                         id="seal-motif"
                         rows={2}
@@ -190,30 +194,32 @@ export function ExportSummaryDialog({
                         onChange={(e) => setMotif(e.target.value)}
                       />
                       <p className="text-xs text-muted-foreground">
-                        Vu seulement par l&apos;équipe d&apos;Asaru si un signalement doit être vérifié.
+                        Seule l&apos;équipe d&apos;Asaru le lira, et seulement pour vérifier un signalement.
                       </p>
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <Label htmlFor="seal-date">Date de sortie prévue</Label>
-                      <Input
+                      <DatePicker
                         id="seal-date"
-                        type="date"
                         value={day}
                         min={today}
-                        onChange={(e) => setDay(e.target.value)}
-                        className="w-fit"
+                        onChange={setDay}
+                        presets={[
+                          { label: "Dans 3 mois", months: 3 },
+                          { label: "Dans 6 mois", months: 6 },
+                          { label: "Dans 1 an", months: 12 },
+                        ]}
                       />
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      L&apos;identité est révélée à la première de ces dates : la date de sortie prévue, la levée
-                      anticipée par vous, ou la fin de la période ({q.embargo_initial_mois} mois, renouvelable par pas
-                      de 6 mois jusqu&apos;à {q.embargo_plafond_mois} mois). Au plafond, si le film n&apos;est pas sorti,
-                      vous révélez ou vous déclarez qu&apos;il n&apos;a pas été rendu public ; la déclaration est datée
-                      et publique, et se répète à chaque période.{" "}
+                      Le titre devient public à la date de sortie prévue, plus tôt si vous le décidez, et au plus tard
+                      dans {q.embargo_initial_mois} mois. Vous pourrez prolonger par périodes de 6 mois, jusqu&apos;à{" "}
+                      {q.embargo_plafond_mois} mois. Au-delà, si le film n&apos;est toujours pas sorti, vous le
+                      déclarerez : cette déclaration est datée et publique.{" "}
                       <strong className="font-medium text-foreground">
-                        Sans action de votre part, l&apos;identité est révélée à l&apos;échéance.
+                        Si vous ne faites rien, le titre devient public à l&apos;échéance.
                       </strong>{" "}
-                      Aucun e-mail n&apos;est envoyé : un bandeau vous le rappelle dans l&apos;application.
+                      Un rappel s&apos;affichera dans votre liste de projets.
                     </p>
                     <ul className="flex list-disc flex-col gap-1 pl-4 text-xs">
                       {q.conditions.map((c) => (
@@ -227,14 +233,13 @@ export function ExportSummaryDialog({
                         onCheckedChange={(v) => setAccepted(v === true)}
                       />
                       <Label htmlFor="seal-conditions" className="font-normal">
-                        J&apos;accepte ces conditions.
+                        J&apos;ai lu et j&apos;accepte ces conditions.
                       </Label>
                     </div>
                   </div>
                 )}
                 <p className="text-xs text-muted-foreground">
-                  Le choix se fait maintenant : il ne pourra plus changer aux prochains exports. Le registre atteste
-                  uniquement de ce qu&apos;Asaru a fait.
+                  Ce choix est définitif : il ne pourra plus changer lors des prochains exports.
                 </p>
               </fieldset>
             )}
@@ -242,9 +247,9 @@ export function ExportSummaryDialog({
             {q.manque_credits_achetes > 0 && q.solde >= q.total && (
               <Alert variant="destructive">
                 <AlertDescription>
-                  Les sons payants se paient avec des crédits achetés : les crédits offerts à l&apos;inscription ne
-                  peuvent pas les régler. Il vous manque {formatCredits(q.manque_credits_achetes)} achetés, ou
-                  remplacez ces sons par des sons gratuits dans le projet.{" "}
+                  Les sons payants se règlent avec des crédits achetés, pas avec les crédits offerts à
+                  l&apos;inscription. Il vous manque {formatCredits(q.manque_credits_achetes)} achetés. Vous pouvez
+                  aussi remplacer ces sons par des sons gratuits.{" "}
                   <Link href="/credits" className="font-medium underline underline-offset-4">
                     Acheter des crédits
                   </Link>
@@ -264,6 +269,16 @@ export function ExportSummaryDialog({
           </div>
         )}
 
+        {run.isPending && (
+          <CallChip
+            icon={PackageIcon}
+            name="Préparation du kit"
+            detail="mixage, sous-titres, passeport"
+            status="running"
+            expectedMs={20_000}
+            className="w-full"
+          />
+        )}
         {run.isError && (
           <Alert variant="destructive">
             <AlertDescription>{run.error.message}</AlertDescription>

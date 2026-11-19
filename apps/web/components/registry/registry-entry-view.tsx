@@ -49,7 +49,7 @@ export function RegistryEntryView({ id }: { id: string }) {
     }
     return (
       <Alert variant="destructive" className="max-w-xl">
-        <AlertTitle>Impossible de charger cette entrée</AlertTitle>
+        <AlertTitle>Cette page n&apos;a pas pu être chargée</AlertTitle>
         <AlertDescription>{entry.error.message}</AlertDescription>
         <AlertAction>
           <Button size="sm" variant="outline" onClick={() => entry.refetch()}>
@@ -94,13 +94,13 @@ function Fingerprint({ value, previous }: { value: string; previous: string[] })
       </h2>
       <p className="font-mono text-xs break-all select-all">{value}</p>
       <p className="text-xs text-muted-foreground">
-        SHA-256 des fichiers du kit (le passeport lui-même n&apos;est pas couvert). Elle permet de vérifier
-        qu&apos;un kit correspond à son passeport.
+        Calculée (SHA-256) sur tous les fichiers du kit, sauf le passeport. Elle permet de vérifier qu&apos;un kit est
+        bien celui décrit ici.
       </p>
       {previous.length > 0 && (
         <div className="flex flex-col gap-1">
           <p className="text-xs text-muted-foreground">
-            Empreintes des exports précédents (un ré-export ne réécrit jamais une empreinte sans le dire) :
+            Empreintes des exports précédents, toujours conservées :
           </p>
           {previous.map((p) => (
             <p key={p} className="font-mono text-xs break-all text-muted-foreground">
@@ -118,15 +118,15 @@ function Declarations({ dates }: { dates: string[] }) {
   return (
     <section className="flex flex-col gap-3" aria-labelledby="declarations-heading">
       <h2 id="declarations-heading" className="text-sm font-semibold">
-        Déclarations de non-sortie
+        Film déclaré non sorti
       </h2>
       <ul className="flex flex-col gap-1 text-sm">
         {dates.map((d) => (
-          <li key={d}>Le {publicationDay(d)}, l&apos;auteur·rice a déclaré que ce film n&apos;a pas été rendu public.</li>
+          <li key={d}>Le {publicationDay(d)}, l&apos;auteur·rice a déclaré que ce film n&apos;était pas sorti.</li>
         ))}
       </ul>
       <p className="text-xs text-muted-foreground">
-        Une déclaration est la parole de l&apos;auteur·rice : Asaru ne peut pas la vérifier hors de la plateforme.
+        C&apos;est la parole de l&apos;auteur·rice : Asaru ne peut pas savoir si un film a été montré ailleurs.
       </p>
     </section>
   )
@@ -137,22 +137,22 @@ function SealedEntry({ e }: { e: RegistryEntrySealed }) {
     <article className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
         <BackLink />
-        <h1 className="text-xl font-semibold tracking-tight">Entrée scellée</h1>
+        <h1 className="text-3xl font-semibold tracking-[-0.02em]">Titre secret</h1>
         <p className="text-sm text-muted-foreground">
-          Exportée en {monthLabel(e.exporte_mois)} (identifiant {e.id})
+          Exporté en {monthLabel(e.exporte_mois)} · identifiant <span className="font-mono">{e.id}</span>
         </p>
         <p className="flex flex-wrap items-center gap-2">
-          <Badge variant="outline">Statut : {e.statut}</Badge>
+          <Badge variant="outline">Passeport {e.statut}</Badge>
         </p>
       </div>
 
       <Alert>
-        <AlertTitle>L&apos;identité de ce film est cachée pour une durée limitée</AlertTitle>
+        <AlertTitle>Ce film n&apos;est pas encore sorti</AlertTitle>
         <AlertDescription>
           <p>
-            Le titre, le cinéaste et les sons (avec leurs créateurs) ne sont pas affichés. Ils seront publics au plus
-            tard le <strong>{publicationDay(e.revelation_prevue)}</strong>, sauf déclaration de non-sortie par
-            l&apos;auteur·rice au terme de l&apos;embargo.
+            Son titre, son auteur·rice et ses sons restent secrets pour l&apos;instant. Ils seront publics au plus
+            tard le <strong>{publicationDay(e.revelation_prevue)}</strong>, sauf si l&apos;auteur·rice déclare alors
+            que le film n&apos;est toujours pas sorti.
           </p>
         </AlertDescription>
       </Alert>
@@ -188,8 +188,8 @@ function SealedEntry({ e }: { e: RegistryEntrySealed }) {
         </h2>
         <p className="font-mono text-xs break-all select-all">{e.engagement ?? "—"}</p>
         <p className="text-xs text-muted-foreground">
-          Empreinte salée du passeport public (titre, cinéaste, sons, qui a fait quoi). À la révélation, l&apos;entrée
-          publie le sel : chacun peut alors recalculer cette valeur et vérifier que le passeport n&apos;a pas changé.
+          Une empreinte du passeport, publiée dès maintenant. Quand le titre deviendra public, chacun pourra la
+          recalculer et vérifier que le passeport n&apos;a pas été modifié entre-temps.
         </p>
       </section>
 
@@ -198,7 +198,7 @@ function SealedEntry({ e }: { e: RegistryEntrySealed }) {
       <div className="flex flex-col gap-3 border-t pt-4">
         <p className="text-xs text-muted-foreground">{e.limite}</p>
         <div>
-          <ReportDialog publicId={e.id} label="Signaler : ce film est public" />
+          <ReportDialog publicId={e.id} label="Signaler : ce film est déjà sorti" />
         </div>
       </div>
     </article>
@@ -213,11 +213,11 @@ function RevealedEntry({ e }: { e: RegistryEntryRevealed }) {
         <BackLink />
         <h1 className="text-xl font-semibold tracking-tight">{e.titre || "Sans titre"}</h1>
         <p className="text-sm text-muted-foreground">
-          {e.cineaste ? `Cinéaste : ${e.cineaste} · ` : ""}identité publique depuis le {publicationDay(e.publie_le)} ·
+          {e.cineaste ? `Un film de ${e.cineaste} · ` : ""}public depuis le {publicationDay(e.publie_le)} ·
           exporté le {publicationDay(e.exporte_le)} (Asaru {e.asaru_version})
         </p>
         <p>
-          <Badge variant={revoked ? "destructive" : "outline"}>Passeport : {e.statut}</Badge>
+          <Badge variant={revoked ? "destructive" : "outline"}>Passeport {e.statut}</Badge>
         </p>
       </div>
 
@@ -226,8 +226,8 @@ function RevealedEntry({ e }: { e: RegistryEntryRevealed }) {
           <AlertTitle>Passeport révoqué</AlertTitle>
           <AlertDescription>
             <p>
-              Motif : {e.revoque.motif}. Le film est devenu public le {publicationDay(e.revoque.public_depuis)} ;
-              l&apos;identité a été révélée à cette date. Les licences des sons restent valables.
+              Motif : {e.revoque.motif}. Le film était sorti le {publicationDay(e.revoque.public_depuis)} ; son titre
+              est public depuis cette date. Les licences des sons restent valables.
             </p>
           </AlertDescription>
         </Alert>
@@ -272,7 +272,7 @@ function RevealedEntry({ e }: { e: RegistryEntryRevealed }) {
         </h2>
         {e.sons.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            Aucun son ajouté : la bande sonore d&apos;origine est conservée.
+            Aucun son ajouté : la bande-son d&apos;origine est gardée telle quelle.
           </p>
         ) : (
           <Table>
@@ -318,7 +318,7 @@ function Verification({ e }: { e: RegistryEntryRevealed }) {
           Engagement sur le passeport
         </h2>
         <p className="text-xs text-muted-foreground">
-          Cette entrée est antérieure à l&apos;engagement salé : aucune valeur n&apos;a été publiée.
+          Ce film a été exporté avant la mise en place de cette vérification : aucune empreinte n&apos;a été publiée.
         </p>
       </section>
     )
@@ -333,14 +333,15 @@ function Verification({ e }: { e: RegistryEntryRevealed }) {
         Engagement sur le passeport
       </h2>
       <dl className="flex flex-col gap-1 text-xs">
-        <dt className="text-muted-foreground">Engagement publié à l&apos;export</dt>
+        <dt className="text-muted-foreground">Empreinte publiée à l&apos;export</dt>
         <dd className="font-mono break-all select-all">{engagement}</dd>
-        <dt className="mt-1 text-muted-foreground">Sel (publié à la révélation)</dt>
+        <dt className="mt-1 text-muted-foreground">Sel (publié quand le titre est devenu public)</dt>
         <dd className="font-mono break-all select-all">{sel}</dd>
       </dl>
       <p className="text-xs text-muted-foreground">
-        Engagement = SHA-256 du sel suivi du JSON canonique (clés triées, sans espaces) des champs titre, cineaste,
-        exporte_le, asaru_version, sons, qui_a_fait_quoi, energie et empreinte de cette page.
+        Pour les curieux : SHA-256 du sel suivi du JSON canonique (clés triées, sans espaces) des champs titre,
+        cineaste, exporte_le, asaru_version, sons, qui_a_fait_quoi, energie et empreinte de cette page. Le bouton
+        ci-dessous fait ce calcul dans votre navigateur.
       </p>
       <div className="flex flex-wrap items-center gap-3">
         <Button size="sm" variant="outline" onClick={check}>

@@ -572,10 +572,10 @@ export function Workspace({ data }: { data: ProjectOut }) {
             <Progress
               value={(done / stats.points_total) * 100}
               className="h-1 w-24"
-              aria-label="Points traités"
+              aria-label="Propositions décidées"
             />
             <span className="text-sm text-muted-foreground tabular">
-              {done} sur {stats.points_total} traités
+              {done} sur {stats.points_total} décidée{done > 1 ? "s" : ""}
             </span>
           </div>
         )}
@@ -615,7 +615,7 @@ export function Workspace({ data }: { data: ProjectOut }) {
       <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[18rem_minmax(0,1fr)_21rem] lg:overflow-hidden xl:grid-cols-[20rem_minmax(0,1fr)_24rem]">
         <aside
           className="order-3 flex min-h-[28rem] flex-col border-r lg:order-1 lg:min-h-0"
-          aria-label="Points et sous-titres"
+          aria-label="Propositions et sous-titres"
         >
           <Tabs
             value={activeTab}
@@ -677,8 +677,10 @@ export function Workspace({ data }: { data: ProjectOut }) {
             orientation="vertical"
             className="min-h-0 flex-1"
           >
-            <ResizablePanel defaultSize="56" minSize="22">
-              <div className="flex h-full min-h-0 flex-col">
+            {/* the panels would scroll by themselves when their content is a few pixels wider; the stage and the
+                timeline each handle their own overflow */}
+            <ResizablePanel defaultSize="56" minSize="22" className="overflow-hidden!">
+              <div className="flex h-full min-h-0 min-w-0 flex-col">
                 <VideoStage
                   src={urls.video(project.id)}
                   clock={clock}
@@ -693,8 +695,8 @@ export function Workspace({ data }: { data: ProjectOut }) {
               </div>
             </ResizablePanel>
             <ResizableHandle withHandle aria-label="Redimensionner la frise" />
-            <ResizablePanel defaultSize="44" minSize="22">
-              <div className="flex h-full min-h-0 flex-col">
+            <ResizablePanel defaultSize="44" minSize="22" className="overflow-hidden!">
+              <div className="flex h-full min-h-0 min-w-0 flex-col">
                 <Timeline
                   ref={timeline}
                   clock={clock}
@@ -864,7 +866,7 @@ export function Workspace({ data }: { data: ProjectOut }) {
 
 function ShortcutsHint() {
   const rows: [string, string][] = [
-    ["J  K", "Point suivant, précédent"],
+    ["J  K", "Proposition suivante, précédente"],
     ["Espace", "Lecture, pause"],
     ["A", "Accepter ou placer"],
     ["E", "Réécrire la note"],

@@ -22,3 +22,7 @@ storage/
 
 # Scratch of the plan executor (ledger, briefs, review packages)
 .superpowers/
+
+# Impeccable: local screenshots and detector cache (the surface briefs are kept)
+.impeccable/review/
+**/.impeccable/hook.cache.json

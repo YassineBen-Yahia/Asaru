@@ -93,7 +93,7 @@ function SoundDetail({ sound }: { sound: LibrarySound }) {
   return (
     <>
       <div className="flex flex-col gap-3">
-        <h1 className="text-xl font-semibold tracking-tight">{sound.titre}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{sound.titre}</h1>
         <SoundBadges sound={sound} />
         {sound.description && (
           <p className="text-sm leading-relaxed">{sound.description}</p>
@@ -102,14 +102,14 @@ function SoundDetail({ sound }: { sound: LibrarySound }) {
       </div>
 
       <dl className="grid gap-x-6 gap-y-4 text-sm sm:grid-cols-[12rem_1fr]">
-        <Row label="Créateur·rice">{sound.auteur ?? "À compléter"}</Row>
+        <Row label="Auteur·rice">{sound.auteur ?? "Non renseigné"}</Row>
         <Row label="Lieu">{sound.lieu ?? "Non renseigné"}</Row>
         {sound.contexte && <Row label="Contexte">{sound.contexte}</Row>}
         <Row label="Mots-clés">{sound.tags.join(", ") || "Aucun"}</Row>
         <Row label="Sous-titre SME">
           <span className="font-mono text-xs">{sound.sme_fr}</span>
           <span className="block text-xs text-muted-foreground">
-            {mine ? "Écrit par le créateur du son." : "Rédigé par l'équipe."}
+            {mine ? "Écrit par vous." : "Écrit par l'auteur·rice du son."}
           </span>
         </Row>
         <Row label="Voix reconnaissables">
@@ -126,7 +126,7 @@ function SoundDetail({ sound }: { sound: LibrarySound }) {
           {priceLabel(sound.prix_detail)}
           {sound.prix_detail.commission > 0 && (
             <span className="block text-xs text-muted-foreground">
-              Dont {sound.prix_detail.commission} de commission Asaru ; le créateur touche{" "}
+              Dont {sound.prix_detail.commission} de commission Asaru ; l&apos;auteur·rice reçoit{" "}
               {sound.prix_detail.createur}.
             </span>
           )}
@@ -134,14 +134,14 @@ function SoundDetail({ sound }: { sound: LibrarySound }) {
         <Row label="Licence">
           {mine ? (
             <span>
-              Licence par projet, perpétuelle et non exclusive, émise à l&apos;export d&apos;un film qui
-              utilise le son.
+              Chaque film qui utilise ce son reçoit sa licence à l&apos;export : sans limite de durée et sans
+              exclusivité.
             </span>
           ) : (
             <span>
-              {sound.licence ?? "À compléter"}
+              {sound.licence ?? "Non renseignée"}
               <span className="block text-xs text-muted-foreground">
-                Une licence par projet est aussi émise à l&apos;export, sans frais.
+                Votre film reçoit aussi sa propre licence à l&apos;export, sans frais.
               </span>
             </span>
           )}
@@ -204,8 +204,7 @@ function SoundDetail({ sound }: { sound: LibrarySound }) {
       ) : (
         !mine && (
           <p className="border-t pt-6 text-sm text-muted-foreground">
-            Son de l&apos;équipe : il se gère dans le dépôt
-            (data/library/records.yaml), pas depuis cette page.
+            Ce son a été enregistré par l&apos;équipe d&apos;Asaru.
           </p>
         )
       )}
@@ -244,15 +243,15 @@ function OwnerTools({ sound }: { sound: LibrarySound }) {
           <Button asChild variant="outline">
             <a href={urls.soundFile(sound.id)} download>
               <DownloadIcon data-icon="inline-start" />
-              Télécharger le fichier propre
+              Télécharger le fichier original
             </a>
           </Button>
         )}
       </div>
       <p className="text-xs text-muted-foreground">
         {sound.prix > 0
-          ? "Les autres comptes n'écoutent qu'un aperçu avec marque sonore ; le fichier propre n'est livré qu'au projet dont la licence est payée (depuis l'éditeur ou à l'export)."
-          : "Ce son est gratuit : les autres comptes l'écoutent tel quel."}
+          ? "Les autres l'écoutent avec un léger signal sonore. La version complète n'est livrée qu'aux films qui en ont acquis la licence."
+          : "Ce son est gratuit : tout le monde l'écoute et l'utilise tel quel."}
       </p>
       <PriceDialog sound={sound} open={editing} onOpenChange={setEditing} />
     </section>
@@ -314,8 +313,8 @@ function PriceDialog({
             {shown && (
               <FieldDescription aria-live="polite">
                 {shown.total === 0
-                  ? "Gratuit pour le cinéaste."
-                  : `Le cinéaste verra ${priceLabel(shown)}, dont ${shown.commission} de commission Asaru.`}
+                  ? "Gratuit pour les cinéastes."
+                  : `Les cinéastes verront ${priceLabel(shown)}, dont ${shown.commission} de commission Asaru.`}
               </FieldDescription>
             )}
             {error && <FieldError>{error}</FieldError>}
@@ -379,9 +378,9 @@ function Withdrawals({ sound }: { sound: LibrarySound }) {
             <AlertDialogHeader>
               <AlertDialogTitle>Retirer votre consentement ?</AlertDialogTitle>
               <AlertDialogDescription>
-                Ce son ne servira à aucun entraînement futur des modèles
-                d&apos;Asaru. Un entraînement déjà fait ne peut pas être défait
-                (Asaru n&apos;en a fait aucun à ce jour). Ce retrait est
+                Ce son ne servira à aucun futur entraînement d&apos;IA chez
+                Asaru. Un entraînement passé ne pourrait pas être défait, mais
+                Asaru n&apos;en a fait aucun à ce jour. Ce retrait est
                 définitif.
               </AlertDialogDescription>
             </AlertDialogHeader>

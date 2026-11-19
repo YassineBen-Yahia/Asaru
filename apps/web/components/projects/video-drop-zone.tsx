@@ -112,7 +112,7 @@ export function VideoDropZone({
       <span className="text-sm">
         <span className="font-medium text-primary">Choisissez un clip</span> ou déposez-le ici
       </span>
-      <span className="text-xs text-muted-foreground">MP4, MOV, MKV… Fiction ou documentaire, toute durée.</span>
+      <span className="text-xs text-muted-foreground">MP4, MOV, MKV… Fiction ou documentaire, de toute durée.</span>
     </label>
   )
 }

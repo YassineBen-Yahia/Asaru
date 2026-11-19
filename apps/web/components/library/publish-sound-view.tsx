@@ -7,6 +7,8 @@ import { FileAudioIcon, UploadIcon } from "lucide-react"
 import { toast } from "sonner"
 
 import { PageHeader } from "@/components/app-shell/page-header"
+import { AudioPlayer } from "@/components/audio-player"
+import { CallChip } from "@/components/motion/call-chip"
 import { SoundNoteField } from "@/components/library/sound-note-field"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -22,7 +24,6 @@ import {
   FieldTitle,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Progress } from "@/components/ui/progress"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Textarea } from "@/components/ui/textarea"
 import { publishSound, type GuaranteeKey, type SoundNote } from "@/lib/api"
@@ -114,7 +115,7 @@ export function PublishSoundView() {
     if (!description.trim()) found.description = "Décrivez ce qu'on entend."
     if (tags.length === 0)
       found.tags =
-        "Ajoutez au moins un mot-clé : ils servent à proposer le son."
+        "Ajoutez au moins un mot-clé : c'est grâce à eux qu'on trouve votre son."
     if (!lieu.trim()) found.lieu = "Indiquez où le son a été enregistré."
     const sError = smeError(sme)
     if (sError) found.sme = sError
@@ -193,9 +194,9 @@ export function PublishSoundView() {
               Publier un son
             </h1>
             <p className="text-sm text-muted-foreground">
-              Un enregistrement réel, fait par vous. Il est publié dès
-              l&apos;envoi et proposé aux cinéastes quand leur film manque de ce
-              son. Vous pourrez le retirer à tout moment.
+              Un enregistrement réel, fait par vous. Il est en ligne dès
+              l&apos;envoi, et les cinéastes peuvent le placer dans leur film.
+              Vous pourrez le retirer à tout moment.
             </p>
           </div>
 
@@ -312,8 +313,8 @@ export function PublishSoundView() {
             <FieldLegend>Sous-titre SME</FieldLegend>
             <FieldDescription>
               Obligatoire. Il décrit le son aux spectateurs sourds ou
-              malentendants : il rejoint leur couche de sous-titres chaque fois
-              qu&apos;un film place ce son.
+              malentendants, et s&apos;affiche avec leurs sous-titres dans
+              chaque film qui utilise ce son.
             </FieldDescription>
             <Field data-invalid={!!errors.sme || undefined}>
               <div className="flex items-baseline justify-between">
@@ -365,8 +366,8 @@ export function PublishSoundView() {
             <FieldDescription>
               Si ce son porte une référence qu&apos;un public étranger ne
               comprendra pas (youyous, appel à la prière, métier…), une note
-              l&apos;accompagne. Le cinéaste qui place le son décide ensuite de
-              la garder ou non.
+              l&apos;accompagne. Chaque cinéaste qui place le son décide de la
+              garder ou non.
             </FieldDescription>
             <SoundNoteField
               value={note}
@@ -419,8 +420,7 @@ export function PublishSoundView() {
                 fait ne peut pas être défait.
               </li>
               <li>
-                Votre réponse est affichée sur la fiche du son et dans le
-                passeport des films qui l&apos;utilisent.
+                Votre réponse est affichée sur la page du son.
               </li>
             </ul>
             <p className="text-sm text-muted-foreground">
@@ -444,9 +444,8 @@ export function PublishSoundView() {
           <FieldSet data-invalid={!!errors.prix || undefined}>
             <FieldLegend>Prix</FieldLegend>
             <FieldDescription>
-              Chaque licence vendue vous rapporte ce prix en gains. Asaru ajoute sa commission : le cinéaste voit le
-              prix commission comprise. Vous pourrez modifier votre prix à tout moment ; les licences déjà vendues ne
-              changent pas.
+              Chaque licence vendue vous rapporte ce prix en gains. Asaru ajoute sa commission au prix affiché aux
+              cinéastes. Vous pourrez changer votre prix à tout moment ; les licences déjà vendues ne changent pas.
             </FieldDescription>
             <Field data-invalid={!!errors.prix || undefined}>
               <FieldLabel htmlFor="prix">Votre prix, en crédits (0 = gratuit)</FieldLabel>
@@ -465,8 +464,8 @@ export function PublishSoundView() {
               {shown && billing && (
                 <FieldDescription aria-live="polite">
                   {shown.total === 0
-                    ? "Gratuit pour le cinéaste. Le son reste licencié par projet, sans commission."
-                    : `Le cinéaste verra ${priceLabel(shown)}, dont ${shown.commission} de commission Asaru.`}
+                    ? "Gratuit pour les cinéastes, sans commission. Chaque film reçoit tout de même sa licence."
+                    : `Les cinéastes verront ${priceLabel(shown)}, dont ${shown.commission} de commission Asaru.`}
                   {shown.total > 0 &&
                     yesNo(consent) === true &&
                     " Commission réduite : vous avez consenti à l'entraînement."}
@@ -480,7 +479,7 @@ export function PublishSoundView() {
           <FieldSet data-invalid={!!errors.garanties || undefined}>
             <FieldLegend>Vos garanties</FieldLegend>
             <FieldDescription>
-              Le son est publié sans relecture préalable : vous en répondez.
+              Votre son est mis en ligne sans vérification préalable : vous en êtes responsable.
             </FieldDescription>
             <FieldGroup className="gap-3">
               {required.map((g) => (
@@ -518,23 +517,15 @@ export function PublishSoundView() {
 
           <div className="flex flex-col gap-3 border-t pt-6">
             {uploading ? (
-              <div className="flex items-center gap-4">
-                <div className="flex flex-1 flex-col gap-1.5">
-                  <div className="flex justify-between text-sm">
-                    <span>
-                      {progress < 1
-                        ? "Envoi de l'enregistrement…"
-                        : "Vérification du fichier…"}
-                    </span>
-                    <span className="text-muted-foreground tabular">
-                      {Math.round(progress * 100)} %
-                    </span>
-                  </div>
-                  <Progress
-                    value={progress * 100}
-                    aria-label="Envoi de l'enregistrement"
-                  />
-                </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <CallChip
+                  icon={progress < 1 ? UploadIcon : FileAudioIcon}
+                  name={progress < 1 ? "Envoi de l'enregistrement" : "Vérification du fichier"}
+                  status="running"
+                  progress={progress < 1 ? progress : undefined}
+                  expectedMs={4_000}
+                  className="min-w-0 flex-1"
+                />
                 {progress < 1 && (
                   <Button
                     type="button"
@@ -702,12 +693,7 @@ function AudioDropZone({
           </Button>
         </div>
         {/* Local playback, before anything is sent */}
-        <audio
-          controls
-          src={preview}
-          className="h-8 w-full"
-          aria-label="Réécouter avant l'envoi"
-        />
+        <AudioPlayer src={preview} label="votre enregistrement" preload="metadata" className="w-full" />
       </div>
     )
   }

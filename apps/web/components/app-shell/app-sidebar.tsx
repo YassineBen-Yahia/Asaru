@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
+  ArrowUpRightIcon,
   AudioLinesIcon,
   CoinsIcon,
   FilmIcon,
@@ -11,7 +12,6 @@ import {
   PlusIcon,
   TrendingUpIcon,
   UploadIcon,
-  UserRoundIcon,
 } from "lucide-react"
 
 import { AccountMenu } from "@/components/app-shell/account-menu"
@@ -59,25 +59,46 @@ export function AppSidebar() {
       </SidebarHeader>
 
       <SidebarContent>
-        <SidebarGroup>
+        <SidebarGroup className="pb-0">
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={pathname === "/projets/nouveau"} tooltip="Nouveau projet">
+                <SidebarMenuButton
+                  asChild
+                  isActive={pathname === "/projets/nouveau"}
+                  tooltip="Nouveau projet"
+                  className="bg-primary text-primary-foreground hover:bg-primary/85 hover:text-primary-foreground active:bg-primary/85 active:text-primary-foreground data-[active=true]:bg-primary data-[active=true]:text-primary-foreground"
+                >
                   <Link href="/projets/nouveau">
                     <PlusIcon />
                     <span>Nouveau projet</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Films</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={pathname === "/projets"} tooltip="Projets">
+                <SidebarMenuButton asChild isActive={pathname === "/projets"} tooltip="Mes projets">
                   <Link href="/projets">
                     <FilmIcon />
-                    <span>Projets</span>
+                    <span>Mes projets</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Sons</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton
                   asChild
@@ -98,44 +119,14 @@ export function AppSidebar() {
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild tooltip="Registre public">
-                  <Link href="/registre">
-                    <LibraryBigIcon />
-                    <span>Registre public</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              {me?.est_admin && (
-                <SidebarMenuItem>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={pathname === "/admin/signalements"}
-                    tooltip="Signalements du registre"
-                  >
-                    <Link href="/admin/signalements">
-                      <FlagIcon />
-                      <span>Signalements</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              )}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
 
         <SidebarGroup>
-          <SidebarGroupLabel>Mon compte</SidebarGroupLabel>
+          <SidebarGroupLabel>Compte</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={pathname === "/profil"} tooltip="Profil">
-                  <Link href="/profil">
-                    <UserRoundIcon />
-                    <span>Profil</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton
                   asChild
@@ -168,6 +159,28 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
+        {me?.est_admin && (
+          <SidebarGroup>
+            <SidebarGroupLabel>Administration</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={pathname === "/admin/signalements"}
+                    tooltip="Signalements du registre"
+                  >
+                    <Link href="/admin/signalements">
+                      <FlagIcon />
+                      <span>Signalements</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
+
         <SidebarGroup className="group-data-[collapsible=icon]:hidden">
           <SidebarGroupLabel>Récents</SidebarGroupLabel>
           <SidebarGroupContent>
@@ -194,7 +207,7 @@ export function AppSidebar() {
                 )
               })}
               {projects.isSuccess && recent.length === 0 && (
-                <p className="px-2 py-1 text-xs text-muted-foreground">Vos projets apparaîtront ici.</p>
+                <p className="px-2 py-1 text-xs text-muted-foreground">Vos derniers projets s&apos;afficheront ici.</p>
               )}
             </SidebarMenu>
           </SidebarGroupContent>
@@ -202,6 +215,17 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton asChild tooltip="Registre public (s'ouvre dans un nouvel onglet)">
+              <Link href="/registre" target="_blank" rel="noopener">
+                <LibraryBigIcon />
+                <span>Registre public</span>
+                <ArrowUpRightIcon className="ml-auto opacity-60" aria-label="S'ouvre dans un nouvel onglet" />
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
         <SystemStatus />
         <ThemeMenu />
         <AccountMenu />

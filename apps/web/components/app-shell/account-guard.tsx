@@ -22,7 +22,7 @@ export function AccountGuard({ children }: { children: React.ReactNode }) {
             <EmptyMedia variant="icon">
               <UnplugIcon />
             </EmptyMedia>
-            <EmptyTitle>Impossible de vérifier votre session</EmptyTitle>
+            <EmptyTitle>Nous n&apos;arrivons pas à vérifier votre connexion</EmptyTitle>
             <EmptyDescription>{me.error.message}</EmptyDescription>
           </EmptyHeader>
           <Button variant="outline" onClick={() => me.refetch()}>

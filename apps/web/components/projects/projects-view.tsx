@@ -50,7 +50,7 @@ export function ProjectsView() {
         {projects.isError && (
           <div className="mx-auto max-w-xl p-6">
             <Alert variant="destructive">
-              <AlertTitle>Impossible de charger les projets</AlertTitle>
+              <AlertTitle>Vos projets n&apos;ont pas pu être chargés</AlertTitle>
               <AlertDescription>{projects.error.message}</AlertDescription>
               <AlertAction>
                 <Button size="sm" variant="outline" onClick={() => projects.refetch()}>
@@ -77,8 +77,8 @@ function NoProjects() {
         </EmptyMedia>
         <EmptyTitle>Préparez votre premier film</EmptyTitle>
         <EmptyDescription>
-          Importez un clip : Asaru génère les sous-titres français et repère ce qui risque de se perdre à
-          l&apos;étranger. Vous décidez de chaque proposition.
+          Importez un clip : Asaru écrit les sous-titres français, repère ce qui risque de se perdre à
+          l&apos;étranger et vous laisse décider de tout.
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
@@ -104,7 +104,7 @@ function ProjectsTable({ projects }: { projects: ProjectOut[] }) {
           <TableRow className="hover:bg-transparent">
             <TableHead className="w-[40%]">Titre</TableHead>
             <TableHead>Statut</TableHead>
-            <TableHead>Points traités</TableHead>
+            <TableHead>Décisions</TableHead>
             <TableHead className="text-right">Durée</TableHead>
             <TableHead className="text-right">Créé</TableHead>
             <TableHead className="w-10">
@@ -131,10 +131,14 @@ function ProjectsTable({ projects }: { projects: ProjectOut[] }) {
                   {isAnalysing(project.status) || project.status === "echec" ? (
                     <span className="text-muted-foreground">—</span>
                   ) : stats.points_total === 0 ? (
-                    <span className="text-muted-foreground">Aucun point</span>
+                    <span className="text-muted-foreground">Aucune proposition</span>
                   ) : (
                     <div className="flex items-center gap-3">
-                      <Progress value={(done / stats.points_total) * 100} className="h-1 w-20" aria-label="Points traités" />
+                      <Progress
+                        value={(done / stats.points_total) * 100}
+                        className="h-1 w-20"
+                        aria-label="Propositions décidées"
+                      />
                       <span className="tabular text-muted-foreground">
                         {done} / {stats.points_total}
                       </span>

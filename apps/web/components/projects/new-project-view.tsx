@@ -4,9 +4,10 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useRef, useState } from "react"
 import { useQueryClient } from "@tanstack/react-query"
-import { CloudIcon, CoinsIcon, FlaskConicalIcon, HardDriveIcon } from "lucide-react"
+import { CloudIcon, CoinsIcon, FilmIcon, FlaskConicalIcon, HardDriveIcon, UploadIcon } from "lucide-react"
 
 import { PageHeader } from "@/components/app-shell/page-header"
+import { CallChip } from "@/components/motion/call-chip"
 import { VideoDropZone } from "@/components/projects/video-drop-zone"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -23,7 +24,6 @@ import {
   FieldTitle,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Progress } from "@/components/ui/progress"
 import { ApiError, createProject, type AnalysisQuote, type ModuleId, type SystemInfo } from "@/lib/api"
 import { formatCredits, MODULE_LABELS } from "@/lib/labels"
 import { keys, useAnalysisQuote, useSystem } from "@/lib/queries"
@@ -129,11 +129,10 @@ export function NewProjectView() {
       <div className="flex-1 overflow-y-auto">
         <form onSubmit={submit} noValidate className="mx-auto flex max-w-2xl flex-col gap-8 px-6 py-10">
           <div className="flex flex-col gap-1">
-            <h1 className="text-xl font-semibold tracking-tight">Nouveau projet</h1>
+            <h1 className="text-2xl font-semibold tracking-tight">Nouveau projet</h1>
             <p className="text-sm text-muted-foreground">
-              Asaru ne modifie jamais le clip. Vous pouvez l&apos;importer sans analyse et tout faire à la main : une
-              analyse par IA est un choix, à faire maintenant ou plus tard. Ce qu&apos;elle propose reste une couche
-              séparée que vous acceptez ou refusez.
+              Asaru ne modifie jamais votre clip. Importez-le tel quel et travaillez à la main, ou demandez à
+              l&apos;IA de vous faire des propositions, maintenant ou plus tard. Vous gardez le dernier mot.
             </p>
           </div>
 
@@ -169,10 +168,10 @@ export function NewProjectView() {
             </Field>
 
             <FieldSet>
-              <FieldLegend variant="label">Analyses par IA (facultatif)</FieldLegend>
+              <FieldLegend variant="label">Propositions de l&apos;IA (facultatif)</FieldLegend>
               <FieldDescription>
-                Aucune case cochée : le clip est importé tel quel, sans coût. Vous pourrez accepter, réécrire ou rejeter
-                chaque proposition.
+                Sans rien cocher, l&apos;import est gratuit. Chaque proposition de l&apos;IA attendra votre décision :
+                accepter, réécrire ou rejeter.
               </FieldDescription>
               <FieldGroup className="gap-2">
                 {modules.map(({ id }) => {
@@ -216,7 +215,7 @@ export function NewProjectView() {
               <FieldContent>
                 <FieldLabel htmlFor="rights">Je déclare avoir les droits sur ce clip</FieldLabel>
                 <FieldDescription>
-                  Vous êtes autorisé·e à le faire traiter. Il reste privé et ne sert jamais à entraîner un modèle.
+                  Vous avez le droit de le faire traiter. Il reste privé et ne sert jamais à entraîner une IA.
                 </FieldDescription>
                 {errors.rights && <FieldError>{errors.rights}</FieldError>}
               </FieldContent>
@@ -242,13 +241,25 @@ export function NewProjectView() {
 
           <div className="flex flex-col gap-3 border-t pt-6">
             {uploading ? (
-              <div className="flex items-center gap-4">
-                <div className="flex flex-1 flex-col gap-1.5">
-                  <div className="flex justify-between text-sm">
-                    <span>{progress < 1 ? "Envoi du clip…" : "Préparation du projet…"}</span>
-                    <span className="tabular text-muted-foreground">{Math.round(progress * 100)} %</span>
-                  </div>
-                  <Progress value={progress * 100} aria-label="Envoi du clip" />
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex min-w-0 flex-1 flex-col gap-2">
+                  <CallChip
+                    icon={UploadIcon}
+                    name="Envoi du clip"
+                    detail={file?.name}
+                    status={progress < 1 ? "running" : "done"}
+                    progress={progress}
+                    className="w-full"
+                  />
+                  {progress >= 1 && (
+                    <CallChip
+                      icon={FilmIcon}
+                      name="Préparation du projet"
+                      status="running"
+                      expectedMs={6_000}
+                      className="w-full"
+                    />
+                  )}
                 </div>
                 {progress < 1 && (
                   <Button type="button" variant="outline" onClick={() => abort.current?.abort()}>
@@ -321,12 +332,12 @@ function CostSummary({
       ) : confirm ? (
         <p>
           L&apos;analyse coûte <strong className="tabular">{formatCredits(confirm.total)}</strong>.{" "}
-          {short ? "" : "Cliquez de nouveau sur le bouton pour la lancer à ce prix."}
+          {short ? "" : "Cliquez de nouveau pour la lancer à ce prix."}
         </p>
       ) : unreadable ? (
         <p className="text-muted-foreground">
-          Votre navigateur ne lit pas la durée de ce clip : le coût sera calculé après l&apos;envoi, et vous le
-          confirmerez avant que quoi que ce soit soit débité.
+          Votre navigateur ne peut pas lire la durée de ce clip. Le coût s&apos;affichera après l&apos;envoi, et rien
+          ne sera débité avant votre confirmation.
         </p>
       ) : pending ? (
         <p className="text-muted-foreground">Calcul du coût…</p>
@@ -335,8 +346,8 @@ function CostSummary({
       )}
       {solde !== null && (
         <p className="text-xs text-muted-foreground">
-          Votre solde : <span className="tabular">{formatCredits(solde)}</span>. Le coût est débité au lancement et
-          remboursé si l&apos;analyse échoue.
+          Votre solde : <span className="tabular">{formatCredits(solde)}</span>. Les crédits sont débités au
+          lancement, et rendus si l&apos;analyse échoue.
         </p>
       )}
       {short && (
@@ -358,15 +369,15 @@ function ProcessingNote({ system, analysing }: { system?: SystemInfo; analysing:
     return (
       <p className="flex items-start gap-2 text-xs text-muted-foreground">
         <HardDriveIcon className="mt-px size-3.5 shrink-0" aria-hidden />
-        Sans analyse, rien n&apos;est envoyé à un fournisseur.
+        Sans analyse, votre clip ne quitte pas Asaru.
       </p>
     )
   }
   const [Icon, text] = system.fake_mode
-    ? [FlaskConicalIcon, "Mode simulé : aucun modèle n'est appelé, les réponses sont figées."]
+    ? [FlaskConicalIcon, "Mode simulé : les propositions sont des exemples préparés, aucune IA n'est appelée."]
     : system.cloud_allowed && [system.providers.asr, system.providers.llm].includes("groq")
-      ? [CloudIcon, "La bande-son et la transcription sont envoyées au fournisseur cloud configuré (Groq)."]
-      : [HardDriveIcon, "Tout le traitement reste sur ce poste."]
+      ? [CloudIcon, "Pour l'analyse, le son du clip et sa transcription sont envoyés à notre prestataire d'IA, Groq."]
+      : [HardDriveIcon, "L'analyse se fait entièrement sur nos serveurs."]
   return (
     <p className="flex items-start gap-2 text-xs text-muted-foreground">
       <Icon className="mt-px size-3.5 shrink-0" aria-hidden />

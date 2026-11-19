@@ -76,8 +76,8 @@ export function NewNotePanel({
           </div>
           <h2 className="text-left text-lg leading-snug font-semibold">Nouvelle note culturelle</h2>
           <p className="text-sm text-muted-foreground">
-            Expliquez ce qu&apos;un spectateur étranger perdrait. La note est de vous, sans proposition de l&apos;IA, et
-            le passeport le dit.
+            Expliquez ce qu&apos;un public étranger risque de manquer. Le passeport indiquera que vous avez écrit
+            cette note.
           </p>
         </div>
 

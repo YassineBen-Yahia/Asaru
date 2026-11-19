@@ -1,5 +1,6 @@
 import { CircleAlertIcon } from "lucide-react"
 
+import { AudioPlayer } from "@/components/audio-player"
 import { Badge } from "@/components/ui/badge"
 import { urls, type LibrarySound } from "@/lib/api"
 import { SOUND_ORIGIN_LABELS } from "@/lib/labels"
@@ -19,12 +20,12 @@ export function SoundBadges({
       {sound.nature === "reel" ? (
         <Badge variant="secondary">Enregistrement réel</Badge>
       ) : (
-        <Badge variant="destructive">Son de test, à ne pas diffuser</Badge>
+        <Badge variant="destructive">Son de test, ne pas diffuser</Badge>
       )}
       <Badge variant="outline">{SOUND_ORIGIN_LABELS[sound.origine]}</Badge>
       {sound.est_a_moi && <Badge variant="secondary">Votre son</Badge>}
       {(sound.note || sound.glossary_ref) && (
-        <Badge variant="outline">Note culturelle jointe</Badge>
+        <Badge variant="outline">Avec note culturelle</Badge>
       )}
     </span>
   )
@@ -35,7 +36,7 @@ export function VoicesNotChecked({ sound }: { sound: LibrarySound }) {
   return (
     <span className="flex items-start gap-1.5 text-xs text-muted-foreground">
       <CircleAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-      Voix identifiables : non vérifié.
+      Présence de voix reconnaissables : non vérifiée.
     </span>
   )
 }
@@ -59,24 +60,22 @@ export function SoundPlayer({
   if (!sound.file_available) {
     return (
       <span className={cn("text-xs text-muted-foreground", className)}>
-        Enregistrement en attente
+        Fichier pas encore disponible
       </span>
     )
   }
   return (
-    <span className="flex flex-col gap-0.5">
-      <audio
-        controls
-        preload="none"
+    <div className="flex flex-col gap-0.5">
+      <AudioPlayer
         src={urls.soundAudio(sound.id, clean ? projectId : undefined)}
-        aria-label={`Écouter l'aperçu de « ${sound.titre} »`}
-        className={cn("h-8 w-full min-w-48", className)}
+        label={sound.titre}
+        className={cn("w-full", className)}
       />
       {sound.prix > 0 && (
         <span className="text-[11px] text-muted-foreground">
-          {clean ? "Écoute sans marque sonore" : "Aperçu avec marque sonore"}
+          {clean ? "Version complète, sans signal sonore" : "Écoute avec un léger signal sonore, retiré une fois la licence acquise"}
         </span>
       )}
-    </span>
+    </div>
   )
 }

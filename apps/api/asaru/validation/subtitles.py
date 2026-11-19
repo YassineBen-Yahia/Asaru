@@ -36,7 +36,7 @@ def check_text(text: str, max_lines: int, max_chars: int) -> str:
 def _find(lines: list[SubtitleLine], index: int) -> SubtitleLine:
     line = next((ln for ln in lines if ln.index == index), None)
     if line is None:
-        raise KeyError(f"Ligne introuvable : {index}")
+        raise KeyError("Ligne de sous-titre introuvable : elle a peut-être été supprimée.")
     return line
 
 

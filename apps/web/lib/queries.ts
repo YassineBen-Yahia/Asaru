@@ -7,6 +7,7 @@ import { toast } from "sonner"
 
 import {
   api,
+  ApiError,
   urls,
   type Decision,
   type EmbargoIn,
@@ -52,6 +53,25 @@ export const useSystem = () =>
 
 /** The signed-in account with its balances; a 401 here sends the user to the sign-in page (providers.tsx). */
 export const useMe = () => useQuery({ queryKey: keys.me, queryFn: api.me, staleTime: 30_000 })
+
+/**
+ * The account if a session exists, else `null`: for public pages, which must never send a visitor to the sign-in
+ * page. The 401 is caught inside the query function, so the global 401 handler never sees it.
+ */
+export const useOptionalMe = () =>
+  useQuery({
+    queryKey: ["me", "optional"] as const,
+    queryFn: async (): Promise<Me | null> => {
+      try {
+        return await api.me()
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 401) return null
+        throw error
+      }
+    },
+    staleTime: 30_000,
+    retry: false,
+  })
 
 /** Only follow a `suite` parameter that stays on this site. */
 export function safeNext(suite: string | null | undefined): string {

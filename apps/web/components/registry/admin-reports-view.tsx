@@ -9,10 +9,11 @@ import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/u
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
-import { Input } from "@/components/ui/input"
+import { DatePicker } from "@/components/ui/date-picker"
 import { Label } from "@/components/ui/label"
 import { Skeleton } from "@/components/ui/skeleton"
 import type { AdminReport, ReportCandidate } from "@/lib/api"
+import { todayDay } from "@/lib/day"
 import { monthLabel, publicationDay } from "@/lib/format"
 import { useAdminReports, useMe, useReportDecision } from "@/lib/queries"
 
@@ -37,14 +38,14 @@ export function AdminReportsView() {
                   <ShieldAlertIcon />
                 </EmptyMedia>
                 <EmptyTitle>Page réservée</EmptyTitle>
-                <EmptyDescription>Seuls les administrateurs du registre peuvent traiter les signalements.</EmptyDescription>
+                <EmptyDescription>Seule l&apos;équipe du registre traite les signalements.</EmptyDescription>
               </EmptyHeader>
             </Empty>
           )}
           {(me.isPending || (isAdmin && reports.isPending)) && <Skeleton className="h-48" aria-busy />}
           {reports.isError && (
             <Alert variant="destructive">
-              <AlertTitle>Impossible de charger les signalements</AlertTitle>
+              <AlertTitle>Les signalements n&apos;ont pas pu être chargés</AlertTitle>
               <AlertDescription>{reports.error.message}</AlertDescription>
               <AlertAction>
                 <Button size="sm" variant="outline" onClick={() => reports.refetch()}>
@@ -68,10 +69,10 @@ export function AdminReportsView() {
           {reports.data && reports.data.length > 0 && (
             <>
               <p className="text-sm text-muted-foreground">
-                Vérifiez le lien, puis confirmez pour l&apos;entrée concernée : l&apos;identité est révélée à la date
-                de sortie réelle, le passeport est révoqué (« fausse déclaration de non-sortie ») et l&apos;option
-                d&apos;embargo est suspendue pour ce compte. Les licences de sons restent valables. Le délai de réponse
-                laissé à l&apos;auteur·rice (proposition : 14 jours) se gère à la main : aucun e-mail n&apos;est envoyé.
+                Vérifiez le lien, puis confirmez pour l&apos;entrée concernée. L&apos;identité du film devient publique
+                à sa date de sortie réelle, son passeport est révoqué pour « fausse déclaration de non-sortie » et le
+                compte ne peut plus garder de titre secret. Les licences de sons restent valables. Prévenez
+                l&apos;auteur·rice et laissez-lui 14 jours pour répondre avant de confirmer.
               </p>
               <ul className="flex flex-col gap-4">
                 {reports.data.map((r) => (
@@ -133,7 +134,7 @@ function ReportCard({ report: r }: { report: AdminReport }) {
 
       {r.candidats.length === 0 ? (
         <p className="text-xs text-muted-foreground">
-          Aucune entrée scellée n&apos;a licencié ce son et aucune entrée n&apos;est indiquée.
+          Aucun film secret n&apos;utilise ce son, et le signalement ne désigne aucune entrée.
         </p>
       ) : (
         <ul className="flex flex-col gap-3">
@@ -159,7 +160,7 @@ function ReportCard({ report: r }: { report: AdminReport }) {
 function Candidate({ report, candidate: c }: { report: AdminReport; candidate: ReportCandidate }) {
   const { confirm } = useReportDecision()
   const [day, setDay] = useState(report.date_publique)
-  const today = new Date().toISOString().slice(0, 10)
+  const today = todayDay()
   return (
     <div className="flex flex-col gap-2 rounded-md bg-muted/40 p-3">
       <p className="flex flex-wrap items-center gap-2">
@@ -185,14 +186,7 @@ function Candidate({ report, candidate: c }: { report: AdminReport; candidate: R
             <Label htmlFor={`pub-${report.id}-${c.id}`} className="text-xs">
               Date de sortie réelle
             </Label>
-            <Input
-              id={`pub-${report.id}-${c.id}`}
-              type="date"
-              max={today}
-              value={day}
-              onChange={(e) => setDay(e.target.value)}
-              className="w-fit"
-            />
+            <DatePicker id={`pub-${report.id}-${c.id}`} value={day} max={today} onChange={setDay} />
           </div>
           <Button
             size="sm"

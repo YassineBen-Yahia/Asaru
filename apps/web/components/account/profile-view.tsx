@@ -69,10 +69,10 @@ function PseudonymForm({ current }: { current: string }) {
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <h1 className="text-xl font-semibold tracking-tight">Pseudonyme</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Pseudonyme</h1>
         <p className="text-sm text-muted-foreground">
-          Il signe vos notes et les sons que vous publiez. Il est unique. Les sons déjà publiés prennent le nouveau
-          pseudonyme ; les kits déjà exportés gardent l&apos;ancien.
+          C&apos;est le nom affiché sur les sons que vous publiez, et il doit être unique. Si vous le changez, vos sons
+          prennent le nouveau nom ; les kits déjà exportés gardent l&apos;ancien.
         </p>
       </div>
       <Field data-invalid={!!message || undefined}>
@@ -145,7 +145,7 @@ function PasswordForm() {
       <div className="flex flex-col gap-1">
         <h2 className="text-xl font-semibold tracking-tight">Mot de passe</h2>
         <p className="text-sm text-muted-foreground">
-          Changer votre mot de passe déconnecte vos autres appareils ; cette session reste ouverte.
+          Changer de mot de passe vous déconnecte de vos autres appareils. Vous restez connecté·e ici.
         </p>
       </div>
       <FieldGroup>

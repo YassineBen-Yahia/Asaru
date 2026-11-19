@@ -80,8 +80,8 @@ export function PointInspector({
           <EmptyMedia variant="icon">
             <MousePointerClickIcon />
           </EmptyMedia>
-          <EmptyTitle>Aucun point sélectionné</EmptyTitle>
-          <EmptyDescription>Choisissez un point dans la liste ou sur la ligne de temps.</EmptyDescription>
+          <EmptyTitle>Rien n&apos;est sélectionné</EmptyTitle>
+          <EmptyDescription>Choisissez une proposition dans la liste, ou un élément sur la timeline.</EmptyDescription>
         </EmptyHeader>
       </Empty>
     )
@@ -215,7 +215,7 @@ function PointPanel({
           <>
             <Separator />
             <section className="flex flex-col gap-2">
-              <h3 className="text-xs font-medium text-muted-foreground">Points liés</h3>
+              <h3 className="text-xs font-medium text-muted-foreground">Va avec</h3>
               <div className="flex flex-wrap gap-1.5">
                 {linked.map((l) => (
                   <Button key={l.id} variant="outline" size="xs" onClick={() => actions.select(l.id)}>
@@ -436,8 +436,8 @@ function SonDetail({
           <p className="text-sm text-muted-foreground">
             Ce son est accompagné d&apos;une note culturelle,{" "}
             {pickedSound.note ? NOTE_AUTHOR_LABELS[pickedSound.note.redigee_par] : "tirée du dictionnaire culturel"}.
-            Elle est ajoutée aux points quand vous placez le son : vous pouvez la rejeter et garder le son. Si le
-            son n&apos;est pas placé, la note est retirée.
+            Elle s&apos;ajoute à vos propositions quand vous placez le son ; vous pourrez la rejeter et garder le
+            son. Si le son n&apos;est pas placé, la note part avec lui.
           </p>
         </section>
       )}
@@ -562,15 +562,15 @@ function SensDetail({
       <BookCheckIcon className="mt-px size-3.5 shrink-0" aria-hidden />
       <span>
         Rédigée à partir du dictionnaire culturel
-        {p.glossary_statut !== "valide" && ", entrée encore en brouillon (non relue par un locuteur tunisien)"}.
+        {p.glossary_statut !== "valide" && ", entrée pas encore relue par une personne tunisienne"}.
       </span>
     </p>
   ) : point.source_module === "manuel" ? null : (
     <p className="flex items-start gap-2 rounded-md bg-sens-soft px-2.5 py-2 text-xs text-sens">
       <TriangleAlertIcon className="mt-px size-3.5 shrink-0" aria-hidden />
       <span>
-        <strong className="font-semibold">Non vérifié.</strong> Cette référence n&apos;est pas dans le
-        dictionnaire culturel : contrôlez la note vous-même.
+        <strong className="font-semibold">À vérifier.</strong> Cette référence n&apos;est pas dans le
+        dictionnaire culturel : relisez la note avec attention.
       </span>
     </p>
   )
@@ -601,9 +601,9 @@ function SensDetail({
             aria-invalid={tooLong || empty || undefined}
             onChange={(e) => setShort(e.target.value)}
           />
-          <FieldDescription>Affichée sous le sous-titre, signée comme une note de l&apos;auteur·rice.</FieldDescription>
+          <FieldDescription>Affichée avec le sous-titre, et signée de votre nom.</FieldDescription>
           {tooLong && <FieldError>La note courte ne doit pas dépasser {NOTE_SHORT_MAX} caractères.</FieldError>}
-          {empty && <FieldError>Écrivez une note courte, ou rejetez le point.</FieldError>}
+          {empty && <FieldError>Écrivez une note courte, ou rejetez la proposition.</FieldError>}
         </Field>
         <Field>
           <FieldLabel htmlFor="note-long">Note longue</FieldLabel>

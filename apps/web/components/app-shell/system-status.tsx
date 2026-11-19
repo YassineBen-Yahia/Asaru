@@ -7,30 +7,35 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { useSystem } from "@/lib/queries"
 import { cn } from "@/lib/utils"
 
+const PROVIDERS: Record<string, string> = { groq: "Groq", fake: "exemples préparés" }
+const provider = (id: string) => PROVIDERS[id] ?? id
+
 /** Where the models run, stated plainly: transparency is part of the product. */
 export function SystemStatus() {
   const system = useSystem()
 
   let Icon = HardDriveIcon
   let label = "Connexion…"
-  let detail = "Connexion au serveur Asaru."
+  let detail = "Connexion à Asaru en cours."
   let tone = "text-muted-foreground"
 
   if (system.isError) {
     Icon = UnplugIcon
-    label = "Serveur injoignable"
-    detail = "Lancez le serveur Asaru (apps/api), puis cliquez pour réessayer."
+    label = "Asaru ne répond pas"
+    detail = "Le service est momentanément indisponible. Cliquez pour réessayer."
     tone = "text-destructive"
   } else if (system.data?.fake_mode) {
     Icon = FlaskConicalIcon
     label = "Mode simulé"
-    detail = "Les réponses de transcription et du modèle de langue sont figées : aucun modèle n'est appelé."
+    detail = "Démonstration : la transcription et les propositions sont des exemples préparés. Aucune IA n'est appelée."
     tone = "text-sens"
   } else if (system.data) {
     const cloud = system.data.cloud_allowed && [system.data.providers.asr, system.data.providers.llm].includes("groq")
     Icon = cloud ? CloudIcon : HardDriveIcon
-    label = cloud ? "Modèles dans le cloud" : "Modèles en local"
-    detail = `Transcription : ${system.data.providers.asr} · Langage : ${system.data.providers.llm}`
+    label = cloud ? "IA hébergée en ligne" : "IA sur ce serveur"
+    detail = cloud
+      ? `Pour l'analyse, le son du clip et son texte sont envoyés à ${provider(system.data.providers.asr)} (transcription) et ${provider(system.data.providers.llm)} (rédaction).`
+      : `Transcription : ${provider(system.data.providers.asr)} · Rédaction : ${provider(system.data.providers.llm)}. Rien ne quitte ce serveur.`
   }
 
   return (

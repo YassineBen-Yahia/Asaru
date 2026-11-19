@@ -33,10 +33,10 @@ import { POINT_STATUS_LABELS, POINT_TYPE_LABELS, isAnalysing } from "@/lib/label
 import { useExport, usePassport, useProject } from "@/lib/queries"
 
 const FILES: { test: RegExp; label: string; icon: typeof FilmIcon }[] = [
-  { test: /_asaru\.mp4$/, label: "Le film, image non modifiée, avec ses pistes de sous-titres activables", icon: FilmIcon },
+  { test: /_asaru\.mp4$/, label: "Le film, image intacte, avec ses pistes de sous-titres à activer dans le lecteur", icon: FilmIcon },
   {
     test: /_asaru_incruste\.mp4$/,
-    label: "Copie de visionnage : sous-titres, SME et notes dessinés dans l'image (image ré-encodée), lisible partout",
+    label: "Copie de visionnage, lisible partout : sous-titres, SME et notes inscrits dans l'image (image réencodée)",
     icon: FilmIcon,
   },
   { test: /^fr\.(srt|vtt|ttml)$/, label: "Sous-titres français", icon: CaptionsIcon },
@@ -47,7 +47,7 @@ const FILES: { test: RegExp; label: string; icon: typeof FilmIcon }[] = [
   },
   {
     test: /^fr_contexte\.(srt|vtt|ttml)$/,
-    label: "Sous-titres + notes culturelles (notes petites en haut à gauche en VTT et TTML)",
+    label: "Sous-titres + notes culturelles (en VTT et TTML, les notes s'affichent en petit en haut à gauche)",
     icon: InfoIcon,
   },
   {
@@ -55,9 +55,9 @@ const FILES: { test: RegExp; label: string; icon: typeof FilmIcon }[] = [
     label: "Sous-titres + SME + notes culturelles",
     icon: LayersIcon,
   },
-  { test: /^notes\.json$/, label: "Notes culturelles signées", icon: FileJsonIcon },
-  { test: /^passport\.json$/, label: "Passeport : qui a fait quoi, l'IA ou l'humain", icon: IdCardIcon },
-  { test: /^passport\.html$/, label: "Passeport, version lisible", icon: FileTextIcon },
+  { test: /^notes\.json$/, label: "Notes culturelles, avec leur auteur", icon: FileJsonIcon },
+  { test: /^passport\.json$/, label: "Passeport, pour les logiciels : ce que l'IA a fait, ce que vous avez décidé", icon: IdCardIcon },
+  { test: /^passport\.html$/, label: "Passeport, à lire ou imprimer", icon: FileTextIcon },
 ]
 
 function describe(name: string) {
@@ -93,10 +93,10 @@ export function KitView({ id }: { id: string }) {
         <div className="mx-auto flex max-w-3xl flex-col gap-8 px-6 py-10">
           <div className="flex items-start justify-between gap-6">
             <div className="flex flex-col gap-1">
-              <h1 className="text-xl font-semibold tracking-tight">Kit de voyage</h1>
+              <h1 className="text-2xl font-semibold tracking-tight">Kit de voyage</h1>
               <p className="max-w-prose text-sm text-muted-foreground">
-                Le livrable que le film emporte : sous-titres, SME, notes culturelles et passeport. Seules vos
-                décisions acceptées y entrent. Le clip d&apos;origine n&apos;est jamais modifié.
+                Tout ce que votre film emporte à l&apos;étranger : sous-titres, sous-titres SME, notes culturelles
+                et passeport. Seul ce que vous avez accepté y entre, et l&apos;image du film reste intacte.
               </p>
             </div>
             {project.data && !isAnalysing(project.data.project.status) && project.data.project.status !== "echec" && (
@@ -113,7 +113,7 @@ export function KitView({ id }: { id: string }) {
           {(project.isPending || (kit.isPending && kit.fetchStatus !== "idle")) && <Skeleton className="h-64" />}
           {kit.isError && !notFound && (
             <Alert variant="destructive">
-              <AlertTitle>Impossible de lire le kit</AlertTitle>
+              <AlertTitle>Le kit n&apos;a pas pu être chargé</AlertTitle>
               <AlertDescription>{kit.error.message}</AlertDescription>
             </Alert>
           )}
@@ -135,7 +135,7 @@ function BeforeExport({ data, kit }: { data: ProjectOut; kit?: ExportOut }) {
       <Alert>
         <Spinner />
         <AlertTitle>Analyse en cours</AlertTitle>
-        <AlertDescription>Le kit pourra être exporté une fois l&apos;analyse terminée.</AlertDescription>
+        <AlertDescription>Vous pourrez exporter le kit dès la fin de l&apos;analyse.</AlertDescription>
       </Alert>
     )
   }
@@ -144,21 +144,21 @@ function BeforeExport({ data, kit }: { data: ProjectOut; kit?: ExportOut }) {
       {kit?.stale && (
         <Alert>
           <InfoIcon />
-          <AlertTitle>Vos décisions ont changé depuis le dernier export</AlertTitle>
-          <AlertDescription>Réexportez pour que le kit corresponde à vos choix actuels.</AlertDescription>
+          <AlertTitle>Le kit ne correspond plus à vos choix</AlertTitle>
+          <AlertDescription>Vous avez modifié le projet depuis le dernier export. Réexportez pour le mettre à jour.</AlertDescription>
         </Alert>
       )}
       {pending > 0 && (
         <Alert>
           <TriangleAlertIcon />
           <AlertTitle>
-            {pending} point{pending > 1 ? "s" : ""} encore à traiter
+            {pending} proposition{pending > 1 ? "s" : ""} en attente de votre décision
           </AlertTitle>
           <AlertDescription>
             <p>
-              Ils ne seront pas dans le kit.{" "}
+              {pending > 1 ? "Elles ne seront pas" : "Elle ne sera pas"} dans le kit.{" "}
               <Link href={`/projets/${project.id}`} className="underline underline-offset-4">
-                Revenir aux points
+                Retour au projet
               </Link>
             </p>
           </AlertDescription>
@@ -172,11 +172,11 @@ function KitFiles({ id, kit }: { id: string; kit: ExportOut }) {
   return (
     <section className="flex flex-col gap-3" aria-labelledby="files-heading">
       <div className="flex items-baseline justify-between">
-        <h2 id="files-heading" className="text-sm font-semibold">
+        <h2 id="files-heading" className="text-base font-semibold">
           Fichiers du kit
         </h2>
         <div className="flex items-center gap-3">
-          <span className="tabular text-xs text-muted-foreground">Exporté en {duration(kit.info.duree_s)}</span>
+          <span className="tabular text-xs text-muted-foreground">Préparé en {duration(kit.info.duree_s)}</span>
           <Button asChild variant="outline" size="sm">
             <a href={urls.exportZip(id)} download aria-label="Télécharger tous les fichiers du kit en un seul zip">
               <FileArchiveIcon data-icon="inline-start" />
@@ -216,7 +216,7 @@ function KitFiles({ id, kit }: { id: string; kit: ExportOut }) {
       {kit.info.avertissements.length > 0 && (
         <Alert>
           <TriangleAlertIcon />
-          <AlertTitle>Points d&apos;attention</AlertTitle>
+          <AlertTitle>À savoir</AlertTitle>
           <AlertDescription>
             <ul className="list-disc pl-4">
               {kit.info.avertissements.map((w) => (
@@ -240,7 +240,7 @@ function PassportSummary({ passport }: { passport: Passport }) {
         : "Aucun modèle appelé",
     ],
     [
-      "Points",
+      "Propositions",
       Object.entries(passport.points.par_type)
         .map(([t, n]) => `${n} ${POINT_TYPE_LABELS[t as "son" | "sens"] ?? t}`)
         .join(", ") || "Aucun",
@@ -262,9 +262,9 @@ function PassportSummary({ passport }: { passport: Passport }) {
                 })`
             )
             .join(", ")
-        : "Aucun : bande-son d'origine",
+        : "Aucun, la bande-son d'origine est gardée",
     ],
-    ["Statut", passport.statut],
+    ["Statut", passport.statut === "valide" ? "Valide" : passport.statut],
     [
       "Empreinte du kit",
       passport.empreinte ? (
@@ -279,7 +279,7 @@ function PassportSummary({ passport }: { passport: Passport }) {
       "Dictionnaire culturel",
       passport.glossaire.length
         ? `${passport.glossaire.length} entrée${passport.glossaire.length > 1 ? "s" : ""}, ${
-            passport.glossaire.every((g) => g.statut === "valide") ? "validées" : "dont des brouillons non relus"
+            passport.glossaire.every((g) => g.statut === "valide") ? "toutes relues" : "dont certaines pas encore relues"
           }`
         : "Non utilisé",
     ],
@@ -288,13 +288,13 @@ function PassportSummary({ passport }: { passport: Passport }) {
   return (
     <section className="flex flex-col gap-3" aria-labelledby="passport-heading">
       <div className="flex items-center gap-2">
-        <h2 id="passport-heading" className="text-sm font-semibold">
+        <h2 id="passport-heading" className="text-base font-semibold">
           Passeport
         </h2>
-        {passport.validation_complete_par_approve_all && <Badge variant="destructive">Validé en bloc</Badge>}
+        {passport.validation_complete_par_approve_all && <Badge variant="destructive">Tout accepté en une fois</Badge>}
       </div>
       <p className="text-sm text-muted-foreground">
-        Il dit qui a fait quoi, l&apos;IA ou l&apos;humain, et ne dit que ce qui est vrai.
+        Pour chaque élément du kit, il indique ce que l&apos;IA a proposé et ce que vous avez décidé.
       </p>
       <dl className="grid grid-cols-[10rem_1fr] gap-x-6 gap-y-2.5 rounded-lg border p-4 text-sm">
         {rows.map(([k, v]) => (

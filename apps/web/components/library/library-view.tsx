@@ -82,15 +82,14 @@ export function LibraryView() {
       <div className="flex-1 overflow-y-auto">
         <div className="flex flex-col gap-4 px-6 py-4">
           <div className="flex flex-col gap-1">
-            <h1 className="text-xl font-semibold tracking-tight">
+            <h1 className="text-2xl font-semibold tracking-tight">
               Bibliothèque sonore
             </h1>
             <p className="max-w-3xl text-sm text-muted-foreground">
-              Des enregistrements tunisiens réels, chacun avec son sous-titre
-              SME. Asaru les propose quand un son manque dans un film. Vous les
-              écoutez ici gratuitement, autant de fois que vous voulez. Les
-              sons payants ont un aperçu avec une marque sonore : leur fichier
-              propre n&apos;est livré qu&apos;au projet dont la licence est payée.
+              Des sons enregistrés en Tunisie, chacun avec sa ligne de
+              sous-titres pour sourds et malentendants (SME). Écoutez-les
+              librement : les sons payants s&apos;écoutent avec un léger signal
+              sonore, qui disparaît une fois la licence acquise pour votre film.
             </p>
           </div>
 
@@ -130,7 +129,7 @@ export function LibraryView() {
           {library.isPending && <LibrarySkeleton />}
           {library.isError && (
             <Alert variant="destructive" className="max-w-xl">
-              <AlertTitle>Impossible de charger la bibliothèque</AlertTitle>
+              <AlertTitle>La bibliothèque n&apos;a pas pu être chargée</AlertTitle>
               <AlertDescription>{library.error.message}</AlertDescription>
               <AlertAction>
                 <Button
@@ -164,7 +163,7 @@ function SoundsTable({ sounds }: { sounds: LibrarySound[] }) {
       <TableHeader>
         <TableRow className="hover:bg-transparent">
           <TableHead className="w-[32%]">Son</TableHead>
-          <TableHead>Créateur·rice</TableHead>
+          <TableHead>Auteur·rice</TableHead>
           <TableHead>Sous-titre SME</TableHead>
           <TableHead>Prix</TableHead>
           <TableHead>Entraînement</TableHead>
@@ -195,7 +194,7 @@ function SoundsTable({ sounds }: { sounds: LibrarySound[] }) {
                 <SoundBadges sound={s} className="mt-1.5" />
               </TableCell>
               <TableCell className="text-muted-foreground">
-                {s.auteur ?? "À compléter"}
+                {s.auteur ?? "Non renseigné"}
               </TableCell>
               <TableCell className="font-mono text-xs">{s.sme_fr}</TableCell>
               <TableCell className="tabular whitespace-nowrap">{priceLabel(s.prix_detail)}</TableCell>
@@ -222,8 +221,8 @@ function EmptyLibrary() {
         </EmptyMedia>
         <EmptyTitle>La bibliothèque est vide</EmptyTitle>
         <EmptyDescription>
-          Publiez un enregistrement tunisien : il sera proposé aux cinéastes
-          quand un son manque dans leur film.
+          Publiez un enregistrement fait en Tunisie : les cinéastes pourront
+          le placer là où un son manque dans leur film.
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>

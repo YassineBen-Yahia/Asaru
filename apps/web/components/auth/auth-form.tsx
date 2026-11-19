@@ -16,12 +16,14 @@ type Errors = Partial<Record<"email" | "password" | "pseudonyme", string>>
 
 const COPY = {
   connexion: {
-    title: "Connexion",
+    title: "Se connecter",
+    lead: "Retrouvez vos projets là où vous les avez laissés.",
     submit: "Se connecter",
     other: { href: "/inscription", text: "Pas encore de compte ?", link: "Créer un compte" },
   },
   inscription: {
     title: "Créer un compte",
+    lead: "Des crédits vous sont offerts pour préparer votre premier film.",
     submit: "Créer mon compte",
     other: { href: "/connexion", text: "Déjà un compte ?", link: "Se connecter" },
   },
@@ -43,13 +45,13 @@ export function AuthForm({ mode }: { mode: Mode }) {
   function submit(e: React.FormEvent) {
     e.preventDefault()
     const found: Errors = {}
-    if (!email.includes("@")) found.email = "Saisissez une adresse e-mail valide."
+    if (!email.includes("@")) found.email = "Cette adresse e-mail ne semble pas valide."
     if (!password) found.password = "Saisissez votre mot de passe."
     else if (mode === "inscription" && password.length < 8) {
-      found.password = "Le mot de passe doit faire 8 caractères au moins."
+      found.password = "Choisissez un mot de passe d'au moins 8 caractères."
     }
     if (mode === "inscription" && pseudonyme.trim().length < 2) {
-      found.pseudonyme = "Choisissez un pseudonyme de 2 caractères au moins."
+      found.pseudonyme = "Choisissez un pseudonyme d'au moins 2 caractères."
     }
     setErrors(found)
     if (Object.keys(found).length) return
@@ -61,7 +63,10 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-6">
-      <h1 className="text-xl font-semibold tracking-tight">{copy.title}</h1>
+      <div className="flex flex-col gap-1.5">
+        <h1 className="text-2xl font-semibold tracking-tight">{copy.title}</h1>
+        <p className="text-sm text-muted-foreground">{copy.lead}</p>
+      </div>
 
       <FieldGroup>
         {mode === "inscription" && (
@@ -80,8 +85,8 @@ export function AuthForm({ mode }: { mode: Mode }) {
               }}
             />
             <FieldDescription>
-              Il signe vos notes et les sons que vous publiez. Il est unique, et vous pourrez le modifier dans votre
-              profil.
+              C&apos;est le nom affiché sur les sons que vous publiez. Il doit être unique ; vous pourrez le changer
+              plus tard.
             </FieldDescription>
             {errors.pseudonyme && <FieldError>{errors.pseudonyme}</FieldError>}
           </Field>

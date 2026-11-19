@@ -225,7 +225,7 @@ function SoundRow({
               </span>
               <SoundBadges sound={sound} />
               <span>
-                {sound.auteur ? `Par ${sound.auteur}` : "Créateur à compléter"}
+                {sound.auteur ? `Par ${sound.auteur}` : "Auteur·rice non renseigné·e"}
                 {sound.lieu ? `, ${sound.lieu}` : ""}
               </span>
               {sound.prix_detail.total > 0 && !licensed && !sound.est_a_moi && (
@@ -250,8 +250,8 @@ function SoundRow({
                     className="mt-0.5 size-3.5 shrink-0"
                     aria-hidden
                   />
-                  Retiré de la bibliothèque par son créateur : il ne peut plus
-                  être placé, sauf s&apos;il l&apos;était déjà ici.
+                  Retiré de la bibliothèque par son auteur·rice : il ne peut
+                  plus être placé, sauf s&apos;il l&apos;était déjà ici.
                 </span>
               )}
               {!sound.file_available && (
@@ -260,8 +260,8 @@ function SoundRow({
                     className="mt-0.5 size-3.5 shrink-0"
                     aria-hidden
                   />
-                  Fichier audio absent de la bibliothèque : ce son ne pourra pas
-                  être placé à l&apos;export.
+                  Fichier pas encore disponible : ce son ne serait pas mixé dans
+                  le film exporté.
                 </span>
               )}
               {sound.voix_identifiables == null && (
@@ -270,7 +270,7 @@ function SoundRow({
                     className="mt-0.5 size-3.5 shrink-0"
                     aria-hidden
                   />
-                  Voix identifiables : non vérifié.
+                  Présence de voix reconnaissables : non vérifiée.
                 </span>
               )}
             </FieldDescription>
@@ -317,8 +317,8 @@ function BuyLicence({
           Acheter la licence, {priceLabel(sound.prix_detail)}
         </Button>
         <span className="text-[11px] text-muted-foreground">
-          Pour l&apos;écouter sans marque sonore. L&apos;export ne la facture
-          pas une seconde fois.
+          Pour l&apos;écouter sans signal sonore. L&apos;export ne vous la
+          facturera pas une seconde fois.
         </span>
       </div>
       <AlertDialog open={open} onOpenChange={setOpen}>
@@ -329,9 +329,9 @@ function BuyLicence({
             </AlertDialogTitle>
             <AlertDialogDescription>
               {priceLabel(sound.prix_detail)} seront débités maintenant, pour ce
-              projet uniquement. Le son s&apos;écoute ensuite sans marque
-              sonore, et l&apos;export du kit ne le facture plus. L&apos;achat
-              ne se rembourse pas, même si vous ne placez pas ce son.
+              projet uniquement. Vous l&apos;écouterez ensuite sans signal
+              sonore, et l&apos;export ne le facturera plus. L&apos;achat
+              n&apos;est pas remboursé si vous ne placez pas ce son.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

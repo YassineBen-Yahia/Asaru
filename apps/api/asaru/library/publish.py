@@ -201,7 +201,7 @@ def _creator_sound(sound_id: str, settings: Settings, account_id: str) -> Librar
     if rec is None:
         raise KeyError(sound_id)
     if rec.origine != "createur":
-        raise LibraryConflict("Les sons de l'équipe se gèrent dans data/library/records.yaml.")
+        raise LibraryConflict("Les sons enregistrés par l'équipe d'Asaru ne se modifient pas ici.")
     if rec.owner_id != account_id:
         raise NotOwner
     return rec

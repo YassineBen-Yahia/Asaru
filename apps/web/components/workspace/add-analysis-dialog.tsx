@@ -77,13 +77,14 @@ export function AddAnalysisDialog({
               La dernière analyse a échoué à l&apos;étape « {STEP_LABELS[lastFailure.module] ?? lastFailure.module} »
             </AlertTitle>
             <AlertDescription className="break-words">
-              {lastFailure.error ?? "Erreur inconnue."} Ses crédits ont été remboursés et votre travail est intact.
+              {lastFailure.error ?? "Une erreur inattendue est survenue."} Ses crédits vous ont été rendus et votre
+              travail est intact.
             </AlertDescription>
           </Alert>
         )}
 
         {available.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Toutes les analyses ont déjà été faites sur ce projet.</p>
+          <p className="text-sm text-muted-foreground">Toutes les analyses ont déjà été lancées sur ce projet.</p>
         ) : (
           <FieldGroup className="gap-2">
             {available.map((id) => {
@@ -116,8 +117,8 @@ export function AddAnalysisDialog({
           <p className="text-sm text-muted-foreground">
             {total !== null ? (
               <>
-                Coût : <strong className="tabular text-foreground">{formatCredits(total)}</strong>, débité au
-                lancement et remboursé si l&apos;analyse échoue.
+                Coût : <strong className="tabular text-foreground">{formatCredits(total)}</strong>, débités au
+                lancement et rendus si l&apos;analyse échoue.
               </>
             ) : (
               "Calcul du coût…"

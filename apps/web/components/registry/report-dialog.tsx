@@ -14,10 +14,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+import { DatePicker } from "@/components/ui/date-picker"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
+import { todayDay } from "@/lib/day"
 import { useReportEntry } from "@/lib/queries"
 
 /**
@@ -31,7 +33,7 @@ export function ReportDialog({ publicId, label = "Signaler une sortie publique" 
   const [sound, setSound] = useState("")
   const [details, setDetails] = useState("")
   const report = useReportEntry()
-  const today = new Date().toISOString().slice(0, 10)
+  const today = todayDay()
   const valid = /^https?:\/\/\S+$/.test(lien.trim()) && day !== "" && day <= today
 
   function submit(e: React.FormEvent) {
@@ -75,10 +77,8 @@ export function ReportDialog({ publicId, label = "Signaler une sortie publique" 
           <DialogHeader>
             <DialogTitle>Signaler une sortie publique</DialogTitle>
             <DialogDescription>
-              Vous avez vu un film dont l&apos;identité est scellée dans le registre, rendu public ailleurs ? Indiquez
-              où et depuis quand. Une personne de l&apos;équipe vérifie le signalement avant toute décision : il ne
-              change rien tout seul. Le registre atteste uniquement de ce qu&apos;Asaru a fait ; Asaru ne peut pas
-              détecter à lui seul une sortie en dehors de la plateforme.
+              Un film dont le titre est secret dans le registre a été montré en public ? Dites-nous où et depuis
+              quand. L&apos;équipe d&apos;Asaru vérifie chaque signalement avant de prendre une décision.
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col gap-1.5">
@@ -94,15 +94,7 @@ export function ReportDialog({ publicId, label = "Signaler une sortie publique" 
           </div>
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="report-date">Date de sortie publique</Label>
-            <Input
-              id="report-date"
-              type="date"
-              required
-              max={today}
-              value={day}
-              onChange={(e) => setDay(e.target.value)}
-              className="w-fit"
-            />
+            <DatePicker id="report-date" value={day} max={today} onChange={setDay} />
           </div>
           {!publicId && (
             <div className="flex flex-col gap-1.5">
@@ -111,12 +103,12 @@ export function ReportDialog({ publicId, label = "Signaler une sortie publique" 
                 id="report-son"
                 value={sound}
                 maxLength={100}
-                placeholder="Identifiant du son, depuis sa page dans la bibliothèque"
+                placeholder="L'identifiant affiché sur la page du son"
                 onChange={(e) => setSound(e.target.value)}
               />
               <p className="text-xs text-muted-foreground">
-                Si vous avez publié un son que ce film utilise, Asaru vérifie en interne quels films scellés l&apos;ont
-                licencié.
+                Si ce film utilise un son que vous avez publié, nous retrouverons les films secrets qui l&apos;ont
+                choisi.
               </p>
             </div>
           )}

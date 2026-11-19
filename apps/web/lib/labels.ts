@@ -17,15 +17,15 @@ import type {
 export const MODULE_LABELS: Record<ModuleId, { title: string; description: string }> = {
   subtitles: {
     title: "Sous-titres",
-    description: "Transcrit la darija et génère les sous-titres français de tout le clip.",
+    description: "Transcrit la darija et écrit les sous-titres français de tout le clip.",
   },
   culture: {
-    title: "Sens",
-    description: "Repère les références culturelles qui ne passeront pas et rédige un brouillon de note.",
+    title: "Sens : notes culturelles",
+    description: "Repère les références qu'un public étranger risque de manquer et rédige une première note.",
   },
   foley: {
-    title: "Son",
-    description: "Repère les moments où le son manque et propose des sons tunisiens de la bibliothèque.",
+    title: "Son : sons manquants",
+    description: "Repère les moments où un son manque et propose des enregistrements tunisiens de la bibliothèque.",
   },
 }
 
@@ -59,7 +59,7 @@ export const PROJECT_STATUS_LABELS: Record<ProjectStatus, string> = {
   importe: "Importé",
   en_analyse: "Analyse en cours",
   analyse: "À traiter",
-  valide: "En cours de décision",
+  valide: "En cours",
   exporte: "Kit exporté",
   echec: "Analyse échouée",
 }
@@ -87,9 +87,9 @@ export const SOUND_STATUS_LABELS: Record<SoundStatus, string> = { publie: "Publi
 
 export const NOTE_AUTHOR_LABELS: Record<SoundNote["redigee_par"], string> = {
   glossaire: "reprise du dictionnaire culturel",
-  ia: "proposée par l'IA, approuvée par le créateur du son",
-  ia_reecrite: "proposée par l'IA, réécrite par le créateur du son",
-  createur: "écrite par le créateur du son",
+  ia: "proposée par l'IA, approuvée par l'auteur·rice du son",
+  ia_reecrite: "proposée par l'IA, réécrite par l'auteur·rice du son",
+  createur: "écrite par l'auteur·rice du son",
 }
 
 // Same wording as the API (asaru/library/publish.py, GARANTIES).
@@ -118,7 +118,7 @@ export const NOTE_SHORT_MAX = 80
 /** French message if the SME breaks the writing rules the API enforces, else null. */
 export function smeError(sme: string): string | null {
   const text = sme.trim()
-  if (!text) return "Le sous-titre SME est obligatoire : un son ne peut pas être publié sans lui."
+  if (!text) return "Écrivez le sous-titre SME : un son ne peut pas être publié sans lui."
   if (!text.startsWith("[") || !text.endsWith("]") || text.length < 3)
     return "Écrivez-le entre crochets, par exemple « [Brouhaha du souk] »."
   if (text.length > SME_MAX) return `Une ligne au plus : ${SME_MAX} caractères (il en fait ${text.length}).`
@@ -148,5 +148,5 @@ export function aiContributionsLine(c: { sous_titres: boolean; notes: boolean; s
   const used = (Object.keys(AI_CONTRIBUTION_LABELS) as (keyof typeof AI_CONTRIBUTION_LABELS)[])
     .filter((k) => c[k])
     .map((k) => AI_CONTRIBUTION_LABELS[k].toLowerCase())
-  return used.length > 0 ? `IA déclarée : ${used.join(", ")}` : "Aucune contribution IA enregistrée par Asaru"
+  return used.length > 0 ? `IA utilisée pour : ${used.join(", ")}` : "Aucune contribution de l'IA"
 }

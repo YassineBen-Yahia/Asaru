@@ -54,7 +54,7 @@ def decide(points: list[Point], point_id: str, decision: DecisionKind,
     sur ce point (les projets qui l'ont placé le gardent)."""
     pt = next((p for p in points if p.id == point_id), None)
     if pt is None:
-        raise KeyError(f"Point introuvable : {point_id}")
+        raise KeyError("Élément introuvable : il a peut-être été supprimé.")
     if library is not None and pt.type == PointType.son and decision != "rejete":
         _ensure_placeable(pt, (new_proposal or {}) if decision == "reecrit" else {}, library)
     if decision == "reecrit":
@@ -94,9 +94,9 @@ def set_sme(points: list[Point], point_id: str, active: bool | None = None, text
     sur le point : son statut ne change pas."""
     pt = next((p for p in points if p.id == point_id), None)
     if pt is None:
-        raise KeyError(f"Point introuvable : {point_id}")
+        raise KeyError("Élément introuvable : il a peut-être été supprimé.")
     if pt.type != PointType.son:
-        raise ValueError(f"{point_id} n'est pas un point son : il n'a pas de SME.")
+        raise ValueError("Seul un son a un sous-titre SME.")
     if active is not None:
         pt.proposal["sme_actif"] = active
     if text is not None:

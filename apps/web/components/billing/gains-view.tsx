@@ -28,7 +28,7 @@ export function GainsView() {
         <div className="mx-auto flex max-w-4xl flex-col gap-8 px-6 py-10">
           {gains.isError ? (
             <Alert variant="destructive">
-              <AlertTitle>Impossible de charger vos gains</AlertTitle>
+              <AlertTitle>Vos gains n&apos;ont pas pu être chargés</AlertTitle>
               <AlertDescription>{gains.error.message}</AlertDescription>
               <AlertAction>
                 <Button size="sm" variant="outline" onClick={() => gains.refetch()}>
@@ -73,7 +73,7 @@ function GainsContent({ gains }: { gains: Gains }) {
           <p className="tabular text-4xl font-semibold tracking-tight">{gains.disponibles.toLocaleString("fr-FR")}</p>
         </div>
         <div className="flex flex-col gap-1">
-          <p className="text-sm text-muted-foreground">En attente de rétention</p>
+          <p className="text-sm text-muted-foreground">Bientôt disponibles</p>
           <p className="tabular text-4xl font-semibold tracking-tight">{gains.en_attente.toLocaleString("fr-FR")}</p>
           {gains.prochaine_disponibilite && (
             <p className="text-xs text-muted-foreground">
@@ -84,9 +84,9 @@ function GainsContent({ gains }: { gains: Gains }) {
       </div>
 
       <p className="text-sm text-muted-foreground">
-        Chaque licence vendue pour l&apos;un de vos sons crédite vos gains, hors commission d&apos;Asaru. Les gains
-        ne se dépensent pas dans Asaru : ils se retirent. Ils restent en attente quelques jours avant d&apos;être
-        disponibles.
+        Chaque fois qu&apos;un film acquiert la licence de l&apos;un de vos sons, son prix s&apos;ajoute à vos gains
+        (la commission d&apos;Asaru est à part). Vos gains se retirent ; ils ne servent pas à payer dans Asaru. Une
+        vente devient disponible au retrait après quelques jours.
       </p>
 
       <form onSubmit={submit} noValidate className="flex max-w-sm flex-col gap-3">

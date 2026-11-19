@@ -109,12 +109,14 @@ log = logging.getLogger("asaru.api")
 PROJECT_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}$")
 SOUND_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,80}$")
 SSE_POLL_S = 0.4
+# A point the user is looking at that no longer exists (deleted in another tab, undone).
+MISSING_ITEM = "Élément introuvable : il a peut-être été supprimé."
 
 
 def load_project(project_id: str, repo: ProjectRepository, account: Account) -> Project:
     """The project, if it belongs to the account. Someone else's (or an ownerless one) answers the same 404
     as a missing one, so its existence is not revealed."""
-    not_found = HTTPException(status.HTTP_404_NOT_FOUND, f"Projet introuvable : {project_id}")
+    not_found = HTTPException(status.HTTP_404_NOT_FOUND, "Projet introuvable : il a peut-être été supprimé.")
     if not PROJECT_ID.match(project_id) or not repo.exists(project_id):
         raise not_found
     project = repo.load_project(project_id)
@@ -131,7 +133,7 @@ def owned_project(project_id: str, repo: RepoDep, account: AccountDep) -> Projec
 def ensure_editable(project: Project) -> None:
     if project.status in ("cree", "en_analyse"):
         raise HTTPException(status.HTTP_409_CONFLICT,
-                            "L'analyse est en cours : les points ne peuvent pas encore être modifiés.")
+                            "L'analyse est en cours : attendez qu'elle se termine pour modifier le projet.")
     if project.status == "echec":
         raise HTTPException(status.HTTP_409_CONFLICT,
                             "L'analyse a échoué : ce projet ne peut pas être modifié.")
@@ -157,7 +159,7 @@ def sound_out(rec: LibrarySound, settings: Settings, account: Account) -> Librar
 def load_sound(sound_id: str, settings: Settings) -> LibrarySound:
     rec = sound_store(settings).get(sound_id) if SOUND_ID.match(sound_id) else None
     if rec is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, f"Son introuvable : {sound_id}")
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Son introuvable : il n'est plus dans la bibliothèque.")
     return rec
 
 
@@ -618,7 +620,7 @@ def decide_point(project_id: str, point_id: str, body: DecisionIn,
         ensure_editable(project)
         points = repo.load_points(project_id)
         if not any(p.id == point_id for p in points):
-            raise HTTPException(status.HTTP_404_NOT_FOUND, f"Point introuvable : {point_id}")
+            raise HTTPException(status.HTTP_404_NOT_FOUND, MISSING_ITEM)
         if body.decision == "reecrit" and not body.proposal:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT,
                                 "Une réécriture demande une nouvelle proposition.")
@@ -682,7 +684,7 @@ def add_sound(project_id: str, body: ManualSoundIn, settings: SettingsDep, repo:
         library, glossary = _references(settings)
         rec = library.get(body.chosen)
         if rec is None:
-            raise HTTPException(status.HTTP_404_NOT_FOUND, f"Son introuvable : {body.chosen}")
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Son introuvable : il n'est plus dans la bibliothèque.")
         if rec.statut == "retire":
             raise HTTPException(status.HTTP_409_CONFLICT, f"Le son « {rec.titre} » a été retiré de la bibliothèque : "
                                 "il ne peut plus être placé.")
@@ -737,7 +739,7 @@ def move_sound(project_id: str, point_id: str, body: IntervalIn, repo: RepoDep, 
         try:
             moved = move_point(points, point_id, body.start, body.end, project.duration_s)
         except KeyError as exc:
-            raise HTTPException(status.HTTP_404_NOT_FOUND, f"Point introuvable : {point_id}") from exc
+            raise HTTPException(status.HTTP_404_NOT_FOUND, MISSING_ITEM) from exc
         except ManualSoundError as exc:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
         repo.save_points(project_id, points)
@@ -756,7 +758,7 @@ def delete_sound(project_id: str, point_id: str, repo: RepoDep, runner: RunnerDe
         try:
             removed = remove_manual_sound(points, point_id)
         except KeyError as exc:
-            raise HTTPException(status.HTTP_404_NOT_FOUND, f"Point introuvable : {point_id}") from exc
+            raise HTTPException(status.HTTP_404_NOT_FOUND, MISSING_ITEM) from exc
         except ManualSoundError as exc:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
         repo.save_points(project_id, points)
@@ -789,7 +791,7 @@ def toggle_sme(project_id: str, point_id: str, body: SmeIn, settings: SettingsDe
     """Switches the SME of a sound on or off, and/or rewrites it for this project (`texte`, in brackets, on one
     line like at publication; an empty text goes back to the creator's)."""
     if body.active is None and body.texte is None:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Rien à modifier : indiquez `active` ou `texte`.")
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Rien à modifier.")
     try:
         texte = check_sme(body.texte, settings.subtitles.max_chars_per_line) if body.texte else body.texte
     except PublishError as exc:
@@ -801,7 +803,7 @@ def toggle_sme(project_id: str, point_id: str, body: SmeIn, settings: SettingsDe
         try:
             point = set_sme(points, point_id, body.active, texte)
         except KeyError as exc:
-            raise HTTPException(status.HTTP_404_NOT_FOUND, f"Point introuvable : {point_id}") from exc
+            raise HTTPException(status.HTTP_404_NOT_FOUND, MISSING_ITEM) from exc
         except ValueError as exc:  # not a sound point
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc)) from exc
         repo.save_points(project_id, points)
