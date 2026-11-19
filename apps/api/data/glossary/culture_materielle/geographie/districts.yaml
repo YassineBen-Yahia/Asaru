@@ -1,0 +1,63 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: district_1
+  formes:
+  - premier district
+  - district 1
+  - الإقليم الأول
+  type: lieu
+  note_courte: 'Premier district : l''un des cinq districts de Tunisie.'
+  note_longue: District (iqlim) qui regroupe les gouvernorats de Bizerte, Béja, Jendouba et Le Kef.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : districts.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: district_2
+  formes:
+  - deuxième district
+  - district 2
+  - الإقليم الثاني
+  type: lieu
+  note_courte: 'Deuxième district : l''un des cinq districts de Tunisie.'
+  note_longue: District (iqlim) qui regroupe les gouvernorats de Tunis, Ariana, Ben Arous, La Manouba, Nabeul et Zaghouan.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : districts.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: district_3
+  formes:
+  - troisième district
+  - district 3
+  - الإقليم الثالث
+  type: lieu
+  note_courte: 'Troisième district : l''un des cinq districts de Tunisie.'
+  note_longue: District (iqlim) qui regroupe les gouvernorats de Siliana, Kairouan, Kasserine, Sousse, Monastir et Mahdia.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : districts.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: district_4
+  formes:
+  - quatrième district
+  - district 4
+  - الإقليم الرابع
+  type: lieu
+  note_courte: 'Quatrième district : l''un des cinq districts de Tunisie.'
+  note_longue: District (iqlim) qui regroupe les gouvernorats de Sidi Bouzid, Sfax, Gafsa et Tozeur.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : districts.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: district_5
+  formes:
+  - cinquième district
+  - district 5
+  - الإقليم الخامس
+  type: lieu
+  note_courte: 'Cinquième district : l''un des cinq districts de Tunisie.'
+  note_longue: District (iqlim) qui regroupe les gouvernorats de Kébili, Gabès, Médenine et Tataouine.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : districts.csv (données administratives ; codes INS, OpenStreetMap)'
+

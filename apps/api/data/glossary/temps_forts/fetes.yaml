@@ -1,0 +1,241 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: nouvel_an_gregorien
+  formes:
+  - رأس السنة الميلادية
+  - jour de l'an
+  - nouvel an grégorien
+  type: fete
+  note_courte: Jour de l'an du 1er janvier, férié en Tunisie depuis 1961.
+  note_longue: Fête civile du calendrier grégorien. À ne pas confondre avec le nouvel an du calendrier musulman, qui se fête à une autre date.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; vérifié et complété par : https://www.tuniscope.com/article/319796/actualites/politique/tunisie-4216105'
+
+- id: fete_independance
+  formes:
+  - عيد الاستقلال
+  - fête de l'indépendance
+  type: fete
+  note_courte: Fête nationale du 20 mars, qui célèbre l'indépendance de la Tunisie en 1956.
+  note_longue: Elle marque l'avènement de l'indépendance en 1956 et est fériée depuis 1961. L'État et les Tunisiens y célèbrent la victoire de leur pays.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; vérifié et complété par : https://fr.vikidia.org/wiki/Les_f%C3%AAtes_en_Tunisie, https://www.tuniscope.com/article/319796/actualites/politique/tunisie-4216105'
+
+- id: fete_martyrs
+  formes:
+  - عيد الشهداء
+  - fête des martyrs
+  - commémoration des martyrs
+  type: fete
+  note_courte: Le 9 avril, hommage aux victimes de la répression nationaliste de 1938.
+  note_longue: Cette commémoration rappelle la répression de manifestations nationalistes par les troupes françaises en 1938. Elle est fériée depuis 1961.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; vérifié et complété par : https://www.tuniscope.com/article/319796/actualites/politique/tunisie-4216105'
+
+- id: fete_travail
+  formes:
+  - عيد الشغل
+  - fête du travail
+  type: fete
+  note_courte: Le 1er mai, fête du Travail, fériée en Tunisie depuis 1961.
+  note_longue: Fête internationale des travailleurs, observée comme jour férié depuis 1961.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; vérifié et complété par : https://www.tuniscope.com/article/319796/actualites/politique/tunisie-4216105'
+
+- id: fete_republique
+  formes:
+  - عيد الجمهورية
+  - fête de la république
+  type: fete
+  note_courte: Le 25 juillet, fête de la proclamation de la République en 1957.
+  note_longue: Elle célèbre la proclamation de la République tunisienne en 1957 et est fériée depuis 1961.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; vérifié et complété par : https://fr.vikidia.org/wiki/Les_f%C3%AAtes_en_Tunisie, https://www.tuniscope.com/article/319796/actualites/politique/tunisie-4216105'
+
+- id: fete_femme
+  formes:
+  - عيد المرأة
+  - fête de la femme
+  - journée de la femme
+  type: fete
+  note_courte: Le 13 août, fête de la Femme, en souvenir du Code du statut personnel de 1956.
+  note_longue: Elle commémore la promulgation du Code du statut personnel en 1956 et est fériée depuis 1965.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; vérifié et complété par : https://www.tuniscope.com/article/319796/actualites/politique/tunisie-4216105'
+
+- id: fete_evacuation
+  formes:
+  - عيد الجلاء
+  - fête de l'évacuation
+  type: fete
+  note_courte: '15 octobre : fête du départ des dernières troupes françaises de Bizerte (1963).'
+  note_longue: Elle rappelle le départ des dernières troupes françaises de la base de Bizerte, en 1963. Elle est fériée depuis 1964.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; vérifié et complété par : https://www.tuniscope.com/article/319796/actualites/politique/tunisie-4216105'
+
+- id: fete_revolution
+  formes:
+  - عيد الثورة
+  - fête de la révolution
+  type: fete
+  note_courte: '17 décembre : fête de la Révolution, déclenchée en 2010.'
+  note_longue: 'Jour férié depuis le décret du 7 décembre 2021. Le nom « fête de la Révolution » a désigné d''autres dates : le 18 janvier (1961–1987), qui rappelait le début de la guérilla contre les autorités françaises en 1952, puis le 14 janvier (2011–2021).'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; vérifié et complété par : https://www.tuniscope.com/article/319796/actualites/politique/tunisie-4216105'
+
+- id: ras_el_am_hejri
+  formes:
+  - رأس العام الهجري
+  - رأس العام
+  - ras el am
+  - ras el âm
+  - nouvel an hégirien
+  - nouvel an de l'hégire
+  - 1er mouharram
+  type: fete
+  note_courte: Nouvel an du calendrier musulman, fêté avec un couscous aux fèves et au qadid.
+  note_longue: Premier jour du mois de mouharram, il est férié depuis 1961. Selon les familles et les régions, on prépare le couscous au qadid et aux fèves ou la mloukhia, et l'on évite la harissa et les condiments piquants pour que l'année ne soit pas « brûlante ». À Nabeul, on offre des poupées de sucre aux enfants.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; vérifié et complété par : https://www.webdo.tn/fr/actualite/chroniques/le-couscous-du-nouvel-an-hegirien-entre-coutumes-et-symboles/378278/, https://www.webdo.tn/fr/?p=187216, https://www.webdo.tn/fr/actualite/chroniques/entre-aid-el-idhha-et-ras-el-am/189122/, https://www.lapresse.tn/2026/06/16/nouvel-an-de-lhegire-pourquoi-les-tunisiens-preparent-couscous-et-meloukhia/, https://www.lapresse.tn/?p=4340834'
+
+- id: poupees_de_sucre_nabeul
+  formes:
+  - عروسة السكر
+  - poupées de sucre
+  - poupée de sucre
+  - arousat soukr
+  - arousset soukr
+  type: rite
+  note_courte: Figurines de sucre de Nabeul, offertes aux enfants au nouvel an de l'Hégire.
+  note_longue: Tradition typique de Nabeul. Les figurines de sucre (poupées, lion, coq) ornent le « methred », plat de poterie émaillée rempli de friandises et de fruits secs. Dans le Cap Bon, on les place aussi au milieu du couscous de la veille du nouvel an. Un festival leur est consacré chaque année à Nabeul.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://www.lapresse.tn/?p=4340834, https://kapitalis.com/tunisie/?p=9069682'
+
+- id: achoura
+  formes:
+  - عاشوراء
+  - achoura
+  - ashura
+  type: fete
+  note_courte: Dixième jour de mouharram, jour de jeûne recommandé aux coutumes variables.
+  note_longue: Son nom vient du mot « dix ». Dix jours après le nouvel an hégirien, on recommande de jeûner le dixième jour, de préférence avec le neuvième. L'origine renvoie à la tradition de Moïse. Les coutumes diffèrent selon les régions et les familles. Achoura a été jour férié de 1961 à 1965.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; vérifié et complété par : https://www.webdo.tn/fr/actualite/chroniques/traditions-comment-celebre-t-on-la-achoura-en-tunisie/207440/, https://www.lapresse.tn/?p=4343305'
+
+- id: mouled
+  formes:
+  - المولد
+  - المولد النبوي
+  - المولد النبوي الشريف
+  - mouled
+  - mouled ennabaoui
+  - mawlid
+  type: fete
+  note_courte: Fête de la naissance du Prophète, marquée par l'assida au zgougou.
+  note_longue: Fêtée le 12 de rabi' al-awwal, férié d'un jour. Elle réunit veillées, récitations du Coran, chants religieux et repas en famille. Les foyers préparent l'assida au zgougou et en offrent des assiettes aux voisins.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; vérifié et complété par : https://www.lapresse.tn/2026/08/24/le-mouled-en-tunisie-lassida-au-coeur-dune-tradition-seculaire/, https://www.tuniscope.com/article/319796/actualites/politique/tunisie-4216105'
+
+- id: aid_el_fitr
+  formes:
+  - عيد الفطر
+  - العيد الصغير
+  - aid el fitr
+  - aïd el fitr
+  - aid el sghir
+  - aid essghir
+  - aïd es-seghir
+  type: fete
+  note_courte: 'Fête de la fin du Ramadan : prière, visites, gâteaux et étrennes aux enfants.'
+  note_longue: Célébrée le 1er chawwal, c'est la « petite fête », par opposition à l'Aïd el-Kébir. Les familles se rendent visite avec des gâteaux traditionnels, les enfants portent des habits neufs et reçoivent la mahba. Le décret de 2021 prévoit trois jours fériés.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; vérifié et complété par : https://lepetitjournal.com/tunis/actualites/ramadan-tout-savoir-aid-el-fitr-53928, https://www.lapresse.tn/?p=4322085, https://www.tuniscope.com/article/319796/actualites/politique/tunisie-4216105'
+
+- id: mahba_aid
+  formes:
+  - مهبة
+  - مهبة العيد
+  - mahba
+  - mehba
+  - mahbet el aid
+  type: rite
+  note_courte: Étrennes en argent offertes aux enfants le jour de l'Aïd.
+  note_longue: Petite somme d'argent donnée aux enfants par les oncles, les voisins et la famille, pour acheter des friandises ou des jouets. À Nabeul, chaque enfant rend visite à la famille avec une assiette de gâteaux dans une serviette neuve et reçoit la mahba.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://www.lapresse.tn/?p=4322085, https://www.leconomistemaghrebin.com/2018/06/14/aid-el-fitr-traditions-tunisiennes/, https://www.noonpost.com/23726/'
+
+- id: kharja_aid
+  formes:
+  - خرجة العيد
+  - kharja de l'aïd
+  - kharja de l'aid
+  - khorja de l'aid
+  type: rite
+  note_courte: Procession à l'aube de l'Aïd, qui mène les fidèles vers les mosquées.
+  note_longue: Cortège festif et religieux de l'aube du premier jour de l'Aïd el-Fitr, notamment dans les vieux quartiers de Tunis. Autrefois pratiqué avant la prière de l'Aïd, il a été suspendu en 2021 à cause du Covid-19, puis a repris.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://lapresse.tn/2025/03/31/la-kharja-de-laid-ne-tradition-retrouvee-dans-les-rues-de-la-tunisie/, https://www.lapresse.tn/?p=229364, https://www.noonpost.com/23726/'
+
+- id: aid_el_idha
+  formes:
+  - عيد الأضحى
+  - عيد الاضحى
+  - العيد الكبير
+  - aid el idha
+  - aid el adha
+  - aid el kebir
+  - aïd el kébir
+  - aid el allouch
+  type: fete
+  note_courte: 'Fête du sacrifice : on égorge un mouton en souvenir du sacrifice d''Abraham.'
+  note_longue: 'Célébrée le 10 dhou al-hijja, c''est la « grande fête ». Elle s''appelle aussi la fête du mouton. Au menu : grillades, merguez, couscous à l''osbane, selon les régions. Le décret de 2021 prévoit deux jours fériés.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; vérifié et complété par : https://kapitalis.com/tunisie/2016/09/11/aid-el-kebir-rituels-senteurs-et-saveurs/, https://www.webdo.tn/fr/actualite/chroniques/aid-el-idhha-explique-a-voisin-francais-rites-usages-superstitions/187190/, https://www.webdo.tn/fr/actualite/chroniques/entre-aid-el-idhha-et-ras-el-am/189122/, https://www.tuniscope.com/article/319796/actualites/politique/tunisie-4216105'
+
+- id: allouch_aid
+  formes:
+  - علوش العيد
+  - allouch el aid
+  - allouch de l'aïd
+  - mouton de l'aïd
+  type: rite
+  note_courte: Le mouton de l'Aïd, qu'on achète coûte que coûte pour la fête.
+  note_longue: Dans l'usage tunisien, le mot « allouch » désigne le mouton. L'animal du sacrifice est une affaire sacrée pour la famille, même quand le budget est serré. Il fait partie de la mémoire collective de la fête.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://kapitalis.com/tunisie/2016/09/11/aid-el-kebir-rituels-senteurs-et-saveurs/, https://www.webdo.tn/fr/actualite/chroniques/aid-el-idhha-explique-a-voisin-francais-rites-usages-superstitions/187190/, https://www.webmanagercenter.com/2026/05/21/567198/moutons-de-laid-en-tunisie-entre-hausse-des-prix-inflation-et-attachement-a-la-tradition/'
+
+# --- Entrées de l'ancien glossaire (tn_culture.yaml), fusionnées le 19/11/2026 ---
+
+- id: kharja_sidi_bou_said
+  formes:
+  - kharja de sidi bou said
+  - kharja
+  - خرجة سيدي بوسعيد
+  - خرجة
+  - الخرجة
+  type: fete
+  note_courte: 'Kharja : procession soufie annuelle en l''honneur du saint de Sidi Bou Saïd.'
+  note_longue: La kharja (« sortie ») de Sidi Bou Saïd est une procession annuelle de la confrérie soufie du village, en l'honneur
+    du saint Abou Saïd el-Béji. Bannières, chants et percussions accompagnent le cortège dans les ruelles. C'est un moment
+    de dévotion et de fête populaire.
+  valide_par: null
+  statut: brouillon
+  source: connaissance de l'équipe

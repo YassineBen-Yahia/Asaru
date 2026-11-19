@@ -34,7 +34,7 @@ class HttpCfg(BaseModel):
 
 class Paths(BaseModel):
     storage: Path = Path("storage/projects")
-    glossary: Path = Path("data/glossary/tn_culture.yaml")
+    glossary: Path = Path("data/glossary")  # dossier décrit par index.yaml (un fichier .yaml reste accepté)
     library: Path = Path("data/library/records.yaml")
     library_sounds: Path = Path("data/library/sounds")
     database: Path = Path("storage/asaru.db")

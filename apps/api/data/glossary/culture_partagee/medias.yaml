@@ -1,0 +1,520 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: wataniya_1
+  formes:
+  - Wataniya 1
+  - Al Wataniya 1
+  - Télévision tunisienne 1
+  - الوطنية الأولى
+  - Tunis 7
+  type: media
+  note_courte: Première chaîne de la télévision publique tunisienne.
+  note_longue: Elle s'appelait Tunis 7 sous Ben Ali. Elle diffuse chaque Ramadan les grands feuilletons publics.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: wataniya_2
+  formes:
+  - Wataniya 2
+  - Al Wataniya 2
+  - Télévision tunisienne 2
+  - الوطنية الثانية
+  type: media
+  note_courte: Deuxième chaîne de la télévision publique tunisienne.
+  note_longue: Elle rediffuse notamment des séries cultes comme Choufli Hal.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: el_hiwar_ettounsi
+  formes:
+  - El Hiwar Ettounsi
+  - El Hiwar El Tounsi
+  - Al Hiwar
+  - الحوار التونسي
+  type: media
+  note_courte: Chaîne de télévision privée parmi les plus regardées en Tunisie.
+  note_longue: Elle diffuse des feuilletons à forte audience, comme Ouled Moufida ou Khotifa, et des talk-shows.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: nessma_el_jadida
+  formes:
+  - Nessma
+  - Nessma El Jadida
+  - Nessma TV
+  - نسمة
+  - نسمة الجديدة
+  type: media
+  note_courte: Chaîne de télévision privée tunisienne, connue pour ses séries et sitcoms.
+  note_longue: Elle a diffusé Nsibti Laaziza, Nouba et Ragouj, et domine souvent les audiences du Ramadan.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: attessia_tv
+  formes:
+  - Attessia TV
+  - Attessia
+  - التاسعة
+  type: media
+  note_courte: Chaîne de télévision privée tunisienne.
+  note_longue: Elle propose talk-shows, divertissement et séries.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: hannibal_tv
+  formes:
+  - Hannibal TV
+  - قناة حنبعل
+  type: media
+  note_courte: Première chaîne de télévision privée de Tunisie.
+  note_longue: Elle diffuse divertissement, sport et sitcoms.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: carthage_plus
+  formes:
+  - Carthage+
+  - Carthage Plus
+  - قرطاج+
+  type: media
+  note_courte: Chaîne de télévision privée tunisienne.
+  note_longue: Chaîne généraliste citée dans le paysage audiovisuel privé.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: al_janoubiya_tv
+  formes:
+  - Al Janoubiya
+  - Al Janoubia TV
+  - الجنوبية
+  type: media
+  note_courte: Chaîne de télévision privée tunisienne.
+  note_longue: Elle a obtenu sa licence de diffusion en 2015, après avoir émis sans autorisation.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx ; vérifié par : https://www.leconomistemaghrebin.com/?p=107639'
+
+- id: telvza_tv
+  formes:
+  - Telvza TV
+  - Telvza
+  - تلفزة تي في
+  type: media
+  note_courte: Chaîne de télévision privée tunisienne, autorisée en 2014.
+  note_longue: Elle a notamment diffusé la série Al Zaïm en 2025.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx ; vérifié par : https://www.webdo.tn/fr/actualite/blog/15-nouvelles-radios-televisions-tunisiennes-autorisees-haica-2/184727/, https://www.webmanagercenter.com/2025/03/01/541812/ramadan-2025-les-series-tunisiennes-a-ne-pas-manquer-et-leurs-chaines-de-diffusion/'
+
+- id: jawhara_tv
+  formes:
+  - Jawhara TV
+  - قناة الجوهرة
+  type: media
+  note_courte: Chaîne de télévision privée tunisienne, liée à Jawhara FM.
+  note_longue: Basée dans la région de Sousse.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: m_tunisia
+  formes:
+  - M Tunisia
+  - M Tunisia TV
+  type: media
+  note_courte: Chaîne de télévision privée tunisienne.
+  note_longue: Chaîne généraliste citée dans le paysage audiovisuel privé.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: radio_nationale
+  formes:
+  - Radio Nationale
+  - Radio Tunis
+  - الإذاعة الوطنية
+  type: media
+  note_courte: Première station de la radio publique tunisienne.
+  note_longue: Elle dépend de l'Établissement de la radio tunisienne, qui compte aussi des radios régionales.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx ; vérifié par : https://statemediamonitor.com/?p=1034'
+
+- id: rtci
+  formes:
+  - RTCI
+  - Radio Tunis Chaîne Internationale
+  type: media
+  note_courte: Radio publique tunisienne qui émet surtout en français.
+  note_longue: Elle fait partie de l'Établissement de la radio tunisienne.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx ; vérifié par : https://statemediamonitor.com/?p=1034'
+
+- id: radio_jeunes
+  formes:
+  - Radio Jeunes
+  - إذاعة الشباب
+  type: media
+  note_courte: Radio publique tunisienne destinée aux jeunes.
+  note_longue: Elle fait partie de l'Établissement de la radio tunisienne.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx ; vérifié par : https://statemediamonitor.com/?p=1034'
+
+- id: radio_tunisie_culture
+  formes:
+  - Radio Tunisie Culture
+  - Radio culturelle
+  - الإذاعة الثقافية
+  type: media
+  note_courte: Radio publique tunisienne consacrée à la culture.
+  note_longue: Elle fait partie de l'Établissement de la radio tunisienne.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx ; vérifié par : https://statemediamonitor.com/?p=1034'
+
+- id: radios_regionales_publiques
+  formes:
+  - Radio Sfax
+  - Radio Monastir
+  - Radio Gafsa
+  - Radio Le Kef
+  - Radio Tataouine
+  - Radio Kasserine
+  type: media
+  note_courte: Radios publiques régionales tunisiennes.
+  note_longue: Le service public compte des stations à Sfax, Monastir, Gafsa, Le Kef, Tataouine et Kasserine.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx ; vérifié et complété par : https://statemediamonitor.com/?p=1034'
+
+- id: radio_panorama
+  formes:
+  - Radio Panorama
+  - إذاعة بانوراما
+  type: media
+  note_courte: Radio publique lancée en 2016, qui relaie les radios régionales.
+  note_longue: Elle diffuse dans le Grand Tunis des programmes produits par les stations régionales.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx ; vérifié par : https://Www.wikipedia.org/wiki/Radio_Tunisienne, https://statemediamonitor.com/?p=1034'
+
+- id: radio_zitouna
+  formes:
+  - Radio Zitouna
+  - Zitouna FM
+  - إذاعة الزيتونة
+  type: media
+  note_courte: Radio religieuse créée en 2007, rattachée au service public en 2021.
+  note_longue: Confisquée après la révolution, elle a été rattachée à l'Établissement de la radio tunisienne en novembre 2021.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx ; corrigé par : https://managers.tn/2021/11/12/al-karama-holding-finalise-le-transfert-de-la-radio-zitouna-a-letablissement-de-la-radio-tunisienne/, https://statemediamonitor.com/?p=1034'
+
+- id: mosaique_fm
+  formes:
+  - Mosaïque FM
+  - Mosaique FM
+  - موزاييك
+  type: media
+  note_courte: Radio privée tunisienne, la plus écoutée du pays.
+  note_longue: Radio d'information et de divertissement, en tête des audiences selon les mesures publiées.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx ; vérifié par : https://www.webdo.tn/fr/actualite/culture/en-audiences-cumulees-la-radio-tunisienne-est-a-la-deuxieme-place-du-paysage-audiovisuel/211978/'
+
+- id: jawhara_fm
+  formes:
+  - Jawhara FM
+  - جوهرة أف أم
+  type: media
+  note_courte: Radio privée tunisienne basée à Sousse.
+  note_longue: Une des radios privées les plus écoutées, surtout dans le Sahel.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: shems_fm
+  formes:
+  - Shems FM
+  - شمس أف أم
+  type: media
+  note_courte: Radio privée tunisienne.
+  note_longue: Radio musicale et d'information, confisquée après la révolution.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx ; vérifié par : https://tunisia.mom-rsf.org/en/owners/companies/detail/company/company/show/tunisian-state-confiscated-property/'
+
+- id: express_fm
+  formes:
+  - Express FM
+  - إكسبراس أف أم
+  type: media
+  note_courte: Radio privée tunisienne tournée vers l'économie et l'actualité.
+  note_longue: Radio d'information générale et économique.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: ifm
+  formes:
+  - IFM
+  - Ibtissama FM
+  - إبتسامة أف أم
+  type: media
+  note_courte: Radio privée tunisienne, d'abord connue pour l'humour.
+  note_longue: Son nom complet signifie « sourire ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: diwan_fm
+  formes:
+  - Diwan FM
+  - ديوان أف أم
+  type: media
+  note_courte: Radio privée tunisienne.
+  note_longue: Radio généraliste autorisée en 2015.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx ; vérifié par : https://www.leconomistemaghrebin.com/?p=107639'
+
+- id: radios_privees_autres
+  formes:
+  - Sabra FM
+  - Misk FM
+  - Radio Med
+  - Cap FM
+  - Oxygène FM
+  - KnOOz FM
+  - Kounouz FM
+  - Ulysse FM
+  type: media
+  note_courte: Radios privées tunisiennes, nationales ou régionales.
+  note_longue: Stations privées citées dans le paysage radiophonique tunisien.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx ; Kounouz FM vérifiée par : https://www.webdo.tn/fr/actualite/blog/15-nouvelles-radios-televisions-tunisiennes-autorisees-haica-2/184727/'
+
+- id: la_presse_de_tunisie
+  formes:
+  - La Presse de Tunisie
+  - journal La Presse
+  - لابراس
+  type: media
+  note_courte: Quotidien tunisien public de langue française.
+  note_longue: Il est édité par la SNIPE, société de presse publique.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: assabah
+  formes:
+  - Assabah
+  - journal Assabah
+  - جريدة الصباح
+  type: media
+  note_courte: Quotidien tunisien de langue arabe, édité par Dar Assabah.
+  note_longue: Dar Assabah publie aussi le quotidien francophone Le Temps.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: le_temps_tunisie
+  formes:
+  - journal Le Temps
+  - Le Temps de Tunisie
+  type: media
+  note_courte: Quotidien tunisien de langue française, édité par Dar Assabah.
+  note_longue: Il appartient au même groupe de presse que le quotidien Assabah.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: al_chourouk
+  formes:
+  - Al Chourouk
+  - Echourouk
+  - جريدة الشروق
+  type: media
+  note_courte: Quotidien tunisien de langue arabe, édité par Dar Al Anwar.
+  note_longue: Un des quotidiens arabophones les plus lus.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: tunis_hebdo
+  formes:
+  - Tunis-Hebdo
+  - Tunis Hebdo
+  type: media
+  note_courte: Hebdomadaire tunisien de langue française.
+  note_longue: Journal d'actualité et de chroniques.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: agence_tap
+  formes:
+  - TAP
+  - Agence Tunis Afrique Presse
+  - وكالة تونس إفريقيا للأنباء
+  - وات
+  type: media
+  note_courte: Agence de presse nationale tunisienne.
+  note_longue: Elle diffuse les dépêches officielles et l'actualité nationale reprises par les médias.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: presse_en_ligne
+  formes:
+  - Business News
+  - Tunisie Numérique
+  - Babnet
+  - Kapitalis
+  - Nawaat
+  - Inkyfada
+  - Leaders
+  - Webdo
+  - Tuniscope
+  - African Manager
+  - Espace Manager
+  type: media
+  note_courte: Sites d'information tunisiens en ligne.
+  note_longue: Nawaat et Inkyfada font surtout du journalisme d'enquête.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx'
+
+- id: haica
+  formes:
+  - HAICA
+  - الهايكا
+  - الهيئة العليا المستقلة للاتصال السمعي والبصري
+  type: media
+  note_courte: Ancienne autorité de régulation de l'audiovisuel, créée après la révolution.
+  note_longue: Elle délivrait les licences des radios et télévisions. Selon la presse, elle a cessé de fonctionner.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://www.leconomistemaghrebin.com/?p=96519, https://www.tunisienumerique.com/ramadan-2025-lexplosion-des-publicites-sur-les-televisions-tunisiennes-agace-les-telespectateurs/'
+
+- id: zitouna_tv
+  formes:
+  - Zitouna TV
+  - قناة الزيتونة
+  type: media
+  note_courte: Chaîne de télévision religieuse tunisienne.
+  note_longue: En 2015, l'autorité de régulation lui a ordonné de cesser d'émettre faute de licence.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx — vérification partielle : https://www.leconomistemaghrebin.com/?p=96519 ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: al_insen_tv
+  formes:
+  - Al Insen TV
+  - Al Insan TV
+  - قناة الإنسان
+  type: media
+  note_courte: Chaîne de télévision tunisienne.
+  note_longue: En 2015, l'autorité de régulation lui a ordonné de cesser d'émettre.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx — vérification partielle : https://www.leconomistemaghrebin.com/?p=96519 ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tunisna_tv
+  formes:
+  - Tunisna TV
+  - تونسنا
+  type: media
+  note_courte: Chaîne de télévision tunisienne.
+  note_longue: En 2015, l'autorité de régulation lui a ordonné de cesser d'émettre.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx — vérification partielle : https://www.leconomistemaghrebin.com/?p=96519 ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: radio_saint_coran
+  formes:
+  - Radio du Saint Coran
+  - إذاعة القرآن الكريم
+  type: media
+  note_courte: Radio religieuse tunisienne, distincte de Radio Zitouna.
+  note_longue: Elle émettait sans licence et a reçu l'ordre de cesser en 2015.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx — vérification partielle (la liste la confondait avec Zitouna FM) : https://www.leconomistemaghrebin.com/?p=96519, https://www.arab-reform.net/?p=35880 ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: mfm_sousse
+  formes:
+  - MFM
+  - MFM Tunisie
+  type: media
+  note_courte: Radio privée basée à Sousse.
+  note_longue: Elle figurait en 2015 parmi les radios sommées de cesser d'émettre.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx — vérification partielle : https://www.leconomistemaghrebin.com/?p=96519 ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: radio_nationale_visuelle
+  formes:
+  - Radio Nationale Visuelle
+  type: media
+  note_courte: Version filmée de la Radio nationale, citée parmi les chaînes publiques.
+  note_longue: Déclinaison filmée de la Radio nationale.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx — vérification partielle : non retrouvé ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: le_maghreb_journal
+  formes:
+  - journal Le Maghreb
+  - جريدة المغرب
+  type: media
+  note_courte: Quotidien tunisien.
+  note_longue: Quotidien publié en arabe et en français.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx — vérification partielle ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: al_akhbar_hebdo
+  formes:
+  - Al Akhbar
+  - جريدة الأخبار
+  type: media
+  note_courte: Hebdomadaire tunisien de langue arabe.
+  note_longue: Hebdomadaire d'actualité.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx — vérification partielle ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: realites_magazine
+  formes:
+  - magazine Réalités
+  - Réalités
+  type: media
+  note_courte: Magazine d'actualité tunisien.
+  note_longue: Titre de la presse tunisienne.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx — vérification partielle ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: al_masdar
+  formes:
+  - Al Masdar
+  - site Al Masdar
+  type: media
+  note_courte: Site d'information tunisien.
+  note_longue: Titre de la presse tunisienne.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Médias.docx — vérification partielle ; confirmé par l''équipe (Hind, 19/11/2026)'
+

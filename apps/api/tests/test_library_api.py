@@ -193,7 +193,7 @@ def test_note_suggestion_glossary(client, settings):
 
 def test_note_suggestion_llm_fake(client):
     before = client.get("/api/library").json()
-    r = client.post("/api/library/note-suggestion", json={"titre": "Pas sur les pavés", "lieu": "Sidi Bou Saïd"})
+    r = client.post("/api/library/note-suggestion", json={"titre": "Pas sur les pavés", "lieu": "Cour intérieure"})
     assert r.status_code == 200, r.text
     out = r.json()
     assert out["source"] == "llm" and out["note"]["redigee_par"] == "ia"

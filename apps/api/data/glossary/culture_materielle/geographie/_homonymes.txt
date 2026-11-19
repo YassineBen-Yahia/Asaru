@@ -1,0 +1,536 @@
+ 11  el bassatine  ->  municipalites:municipality_7102143, secteurs:sector_116061, secteurs:sector_125253, secteurs:sector_125754, secteurs:sector_135652, secteurs:sector_145457, secteurs:sector_336055, secteurs:sector_345154, secteurs:sector_425153, secteurs:sector_525555, secteurs:sector_535457
+ 11  البساتين  ->  municipalites:municipality_7102143, secteurs:sector_116061, secteurs:sector_125253, secteurs:sector_125754, secteurs:sector_135652, secteurs:sector_145457, secteurs:sector_336055, secteurs:sector_345154, secteurs:sector_425153, secteurs:sector_525555, secteurs:sector_535457
+ 10  el ksar  ->  delegations:delegation_6153, municipalites:municipality_7168946, secteurs:sector_215954, secteurs:sector_235361, secteurs:sector_336151, secteurs:sector_425563, secteurs:sector_435553, secteurs:sector_515752, secteurs:sector_615351, villes:city_n7372876054
+ 10  القصر  ->  delegations:delegation_6153, municipalites:municipality_7168946, secteurs:sector_215954, secteurs:sector_235361, secteurs:sector_336151, secteurs:sector_425563, secteurs:sector_435553, secteurs:sector_515752, secteurs:sector_615351, villes:city_n7372876054
+  9  المدينة  ->  delegations:delegation_1152, secteurs:sector_115251, secteurs:sector_175154, secteurs:sector_175856, secteurs:sector_315152, secteurs:sector_315551, secteurs:sector_325151, secteurs:sector_345151, secteurs:sector_535456
+  8  الناظور  ->  delegations:delegation_1655, municipalites:municipality_7164400, secteurs:sector_165551, secteurs:sector_235754, secteurs:sector_346362, secteurs:sector_426354, secteurs:sector_615462, villes:city_n1419136771
+  7  الزهور  ->  delegations:delegation_1162, delegations:delegation_4253, municipalites:municipality_7210472, secteurs:sector_116251, secteurs:sector_225253, secteurs:sector_315254, secteurs:sector_535553
+  7  فرحات حشاد  ->  secteurs:sector_115956, secteurs:sector_116754, secteurs:sector_135356, secteurs:sector_135454, secteurs:sector_175352, secteurs:sector_175754, secteurs:sector_515756
+  6  ezzouhour  ->  delegations:delegation_1162, delegations:delegation_4253, municipalites:municipality_7210472, secteurs:sector_116251, secteurs:sector_225253, secteurs:sector_315254
+  6  ennadhour  ->  delegations:delegation_1655, municipalites:municipality_7164400, secteurs:sector_165551, secteurs:sector_346362, secteurs:sector_426354, villes:city_n1419136771
+  6  el amra  ->  delegations:delegation_3459, municipalites:municipality_7286825, secteurs:sector_345951, secteurs:sector_435255, secteurs:sector_435452, villes:city_n6522309697
+  6  العامرة  ->  delegations:delegation_3459, municipalites:municipality_7286825, secteurs:sector_345951, secteurs:sector_435255, secteurs:sector_435452, villes:city_n6522309697
+  6  el ayoun  ->  delegations:delegation_4258, municipalites:municipality_7167928, secteurs:sector_425851, secteurs:sector_435455, secteurs:sector_625455, villes:city_n5316229408
+  6  العيون  ->  delegations:delegation_4258, municipalites:municipality_7167928, secteurs:sector_425851, secteurs:sector_435455, secteurs:sector_625455, villes:city_n5316229408
+  6  farhat hached  ->  secteurs:sector_115956, secteurs:sector_116754, secteurs:sector_135356, secteurs:sector_135454, secteurs:sector_175352, secteurs:sector_515756
+  6  ennasr  ->  secteurs:sector_125753, secteurs:sector_346052, secteurs:sector_416159, secteurs:sector_435160, secteurs:sector_435859, secteurs:sector_535153
+  5  ben arous  ->  delegations:delegation_1351, gouvernorats:gouvernorat_tn_13, municipalites:municipality_7209941, municipalites:municipality_7304421, villes:city_n287550909
+  5  بن عروس  ->  delegations:delegation_1351, gouvernorats:gouvernorat_tn_13, municipalites:municipality_7209941, municipalites:municipality_7304421, villes:city_n287550909
+  5  manouba  ->  delegations:delegation_1451, gouvernorats:gouvernorat_tn_14, municipalites:municipality_7090535, secteurs:sector_145151, villes:city_n2988385577
+  5  منوبة  ->  delegations:delegation_1451, gouvernorats:gouvernorat_tn_14, municipalites:municipality_7090535, secteurs:sector_145151, villes:city_n2988385577
+  5  mahdia  ->  delegations:delegation_3351, gouvernorats:gouvernorat_tn_53, municipalites:municipality_7292801, secteurs:sector_335151, villes:city_n287621836
+  5  المهدية  ->  delegations:delegation_3351, gouvernorats:gouvernorat_tn_53, municipalites:municipality_7292801, secteurs:sector_335151, villes:city_n287621836
+  5  سكرة  ->  delegations:delegation_1252, municipalites:municipality_7209681, secteurs:sector_125251, secteurs:sector_345253, villes:city_n7390818324
+  5  ezzahra  ->  delegations:delegation_1357, municipalites:municipality_7209942, secteurs:sector_335159, secteurs:sector_535159, villes:city_n1204588103
+  5  المحمدية  ->  delegations:delegation_1360, municipalites:municipality_7209935, secteurs:sector_136051, secteurs:sector_435552, villes:city_n2988370656
+  5  fouchana  ->  delegations:delegation_1361, municipalites:municipality_7209947, municipalites:municipality_7209948, secteurs:sector_136151, villes:city_n286354073
+  5  فوشانة  ->  delegations:delegation_1361, municipalites:municipality_7209947, municipalites:municipality_7209948, secteurs:sector_136151, villes:city_n286354073
+  5  الجديدة  ->  delegations:delegation_1456, municipalites:municipality_7099099, secteurs:sector_145651, secteurs:sector_616154, villes:city_n7359785747
+  5  el mida  ->  delegations:delegation_1556, municipalites:municipality_7100601, secteurs:sector_155652, secteurs:sector_515557, villes:city_n2080476679
+  5  الميدة  ->  delegations:delegation_1556, municipalites:municipality_7100601, secteurs:sector_155652, secteurs:sector_515557, villes:city_n2080476679
+  5  ghezala  ->  delegations:delegation_1757, municipalites:municipality_7209222, secteurs:sector_175751, secteurs:sector_225952, villes:city_n1310557105
+  5  غزالة  ->  delegations:delegation_1757, municipalites:municipality_7209222, secteurs:sector_175751, secteurs:sector_225952, villes:city_n1310557105
+  5  el ksour  ->  delegations:delegation_2359, municipalites:municipality_7202459, secteurs:sector_235951, secteurs:sector_416055, villes:city_n2841662850
+  5  القصور  ->  delegations:delegation_2359, municipalites:municipality_7202459, secteurs:sector_235951, secteurs:sector_416055, villes:city_n2841662850
+  5  الصخيرة  ->  delegations:delegation_3464, municipalites:municipality_7111390, secteurs:sector_215759, secteurs:sector_346454, villes:city_n559394563
+  5  السند  ->  delegations:delegation_6161, municipalites:municipality_7168963, secteurs:sector_535453, secteurs:sector_616151, villes:city_n2178146164
+  5  ennour  ->  municipalites:municipality_7167979, secteurs:sector_155152, secteurs:sector_225153, secteurs:sector_316461, secteurs:sector_435152
+  5  النور  ->  municipalites:municipality_7167979, secteurs:sector_155152, secteurs:sector_225153, secteurs:sector_316461, secteurs:sector_435152
+  5  sidi ameur  ->  municipalites:municipality_7288273, secteurs:sector_175355, secteurs:sector_215762, secteurs:sector_325353, villes:city_n1206447367
+  5  سيدي عامر  ->  municipalites:municipality_7288273, secteurs:sector_175355, secteurs:sector_215762, secteurs:sector_325353, villes:city_n1206447367
+  5  المنجي سليم  ->  secteurs:sector_115354, secteurs:sector_125553, secteurs:sector_125656, secteurs:sector_135855, secteurs:sector_136052
+  5  السعادة  ->  secteurs:sector_116062, secteurs:sector_116253, secteurs:sector_225154, secteurs:sector_336062, secteurs:sector_535162
+  5  الخضراء  ->  secteurs:sector_225254, secteurs:sector_346452, secteurs:sector_415263, secteurs:sector_425154, secteurs:sector_425560
+  5  النصر  ->  secteurs:sector_346052, secteurs:sector_416159, secteurs:sector_435160, secteurs:sector_435859, secteurs:sector_535153
+  4  nabeul  ->  delegations:delegation_1551, gouvernorats:gouvernorat_tn_21, municipalites:municipality_7103333, villes:city_n287534172
+  4  نابل  ->  delegations:delegation_1551, gouvernorats:gouvernorat_tn_21, municipalites:municipality_7103333, villes:city_n287534172
+  4  zaghouan  ->  delegations:delegation_1651, gouvernorats:gouvernorat_tn_22, municipalites:municipality_7164068, villes:city_n1216174459
+  4  زغوان  ->  delegations:delegation_1651, gouvernorats:gouvernorat_tn_22, municipalites:municipality_7164068, villes:city_n1216174459
+  4  béja  ->  gouvernorats:gouvernorat_tn_31, municipalites:municipality_7209120, secteurs:sector_215151, villes:city_n287590041
+  4  باجة  ->  gouvernorats:gouvernorat_tn_31, municipalites:municipality_7209120, secteurs:sector_215151, villes:city_n287590041
+  4  jendouba  ->  delegations:delegation_2251, gouvernorats:gouvernorat_tn_32, municipalites:municipality_7304406, villes:city_n287625095
+  4  monastir  ->  delegations:delegation_3251, gouvernorats:gouvernorat_tn_52, municipalites:municipality_7287983, villes:city_n287553320
+  4  المنستير  ->  delegations:delegation_3251, gouvernorats:gouvernorat_tn_52, municipalites:municipality_7287983, villes:city_n287553320
+  4  tozeur  ->  delegations:delegation_6251, gouvernorats:gouvernorat_tn_72, municipalites:municipality_7167903, villes:city_n298018887
+  4  توزر  ->  delegations:delegation_6251, gouvernorats:gouvernorat_tn_72, municipalites:municipality_7167903, villes:city_n298018887
+  4  باردو  ->  delegations:delegation_1160, municipalites:municipality_7209744, secteurs:sector_116051, villes:city_n287558953
+  4  sidi hassine  ->  delegations:delegation_1164, municipalites:municipality_7209931, secteurs:sector_116452, villes:city_n3145829326
+  4  سيدي حسين  ->  delegations:delegation_1164, municipalites:municipality_7209931, secteurs:sector_116452, villes:city_n3145829326
+  4  la goulette  ->  delegations:delegation_1169, municipalites:municipality_7209745, secteurs:sector_116951, villes:city_n283645091
+  4  حلق الوادي  ->  delegations:delegation_1169, municipalites:municipality_7209745, secteurs:sector_116951, villes:city_n283645091
+  4  soukra  ->  delegations:delegation_1252, municipalites:municipality_7209681, secteurs:sector_125251, secteurs:sector_345253
+  4  raoued  ->  delegations:delegation_1253, municipalites:municipality_7209682, secteurs:sector_125355, villes:city_n1156944210
+  4  رواد  ->  delegations:delegation_1253, municipalites:municipality_7209682, secteurs:sector_125355, villes:city_n1156944210
+  4  sidi thabet  ->  delegations:delegation_1255, municipalites:municipality_7209676, secteurs:sector_125551, villes:city_n660826515
+  4  سيدي ثابت  ->  delegations:delegation_1255, municipalites:municipality_7209676, secteurs:sector_125551, villes:city_n660826515
+  4  حمام الشط  ->  delegations:delegation_1355, municipalites:municipality_7209945, secteurs:sector_135553, villes:city_n2063816292
+  4  الزهراء  ->  delegations:delegation_1357, municipalites:municipality_7209942, secteurs:sector_335159, villes:city_n1204588103
+  4  mohamedia  ->  delegations:delegation_1360, municipalites:municipality_7209935, secteurs:sector_136051, villes:city_n2988370656
+  4  mornag  ->  delegations:delegation_1362, municipalites:municipality_7209946, secteurs:sector_136251, villes:city_n1157744669
+  4  مرناق  ->  delegations:delegation_1362, municipalites:municipality_7209946, secteurs:sector_136251, villes:city_n1157744669
+  4  douar hicher  ->  delegations:delegation_1452, municipalites:municipality_7090952, secteurs:sector_145251, villes:city_n7720714782
+  4  oued ellil  ->  delegations:delegation_1453, municipalites:municipality_7091762, secteurs:sector_145351, villes:city_n287619187
+  4  وادي الليل  ->  delegations:delegation_1453, municipalites:municipality_7091762, secteurs:sector_145351, villes:city_n287619187
+  4  mornaguia  ->  delegations:delegation_1454, municipalites:municipality_7102148, secteurs:sector_145451, villes:city_n1564481999
+  4  المرناقية  ->  delegations:delegation_1454, municipalites:municipality_7102148, secteurs:sector_145451, villes:city_n1564481999
+  4  borj el amri  ->  delegations:delegation_1455, municipalites:municipality_7102051, secteurs:sector_145551, villes:city_n2828090546
+  4  برج العامري  ->  delegations:delegation_1455, municipalites:municipality_7102051, secteurs:sector_145551, villes:city_n2828090546
+  4  tebourba  ->  delegations:delegation_1457, municipalites:municipality_7098867, secteurs:sector_145751, villes:city_n1435708256
+  4  طبربة  ->  delegations:delegation_1457, municipalites:municipality_7098867, secteurs:sector_145751, villes:city_n1435708256
+  4  البطان  ->  delegations:delegation_1458, municipalites:municipality_7099175, secteurs:sector_145851, villes:city_n3668370508
+  4  بني خيار  ->  delegations:delegation_1553, municipalites:municipality_7103010, secteurs:sector_155351, villes:city_n1128018620
+  4  hammam el ghezaz  ->  delegations:delegation_1558, municipalites:municipality_7097005, secteurs:sector_155851, villes:city_n2078807462
+  4  حمام الغزاز  ->  delegations:delegation_1558, municipalites:municipality_7097005, secteurs:sector_155851, villes:city_n2078807462
+  4  soliman  ->  delegations:delegation_1561, municipalites:municipality_7100695, secteurs:sector_156154, villes:city_n1124155543
+  4  سليمان  ->  delegations:delegation_1561, municipalites:municipality_7100695, secteurs:sector_156154, villes:city_n1124155543
+  4  bir mcherga  ->  delegations:delegation_1653, municipalites:municipality_7164069, secteurs:sector_165351, villes:city_n1277766900
+  4  el fahs  ->  delegations:delegation_1654, municipalites:municipality_7164287, secteurs:sector_165456, villes:city_n1277956973
+  4  الفحص  ->  delegations:delegation_1654, municipalites:municipality_7164287, secteurs:sector_165456, villes:city_n1277956973
+  4  sejnane  ->  delegations:delegation_1754, municipalites:municipality_7209221, secteurs:sector_175451, villes:city_n1431973885
+  4  سجنان  ->  delegations:delegation_1754, municipalites:municipality_7209221, secteurs:sector_175451, villes:city_n1431973885
+  4  mateur  ->  delegations:delegation_1756, municipalites:municipality_7209224, secteurs:sector_175651, villes:city_n299277153
+  4  ماطر  ->  delegations:delegation_1756, municipalites:municipality_7209224, secteurs:sector_175651, villes:city_n299277153
+  4  tinja  ->  delegations:delegation_1759, municipalites:municipality_7209280, secteurs:sector_175951, villes:city_n1109384824
+  4  تينجة  ->  delegations:delegation_1759, municipalites:municipality_7209280, secteurs:sector_175951, villes:city_n1109384824
+  4  ghar el melh  ->  delegations:delegation_1761, municipalites:municipality_7209276, secteurs:sector_176151, villes:city_n470285468
+  4  غار الملح  ->  delegations:delegation_1761, municipalites:municipality_7209276, secteurs:sector_176151, villes:city_n470285468
+  4  el alia  ->  delegations:delegation_1763, municipalites:municipality_7209279, secteurs:sector_345254, villes:city_n1839362661
+  4  العالية  ->  delegations:delegation_1763, municipalites:municipality_7209279, secteurs:sector_345254, villes:city_n1839362661
+  4  تيبار  ->  delegations:delegation_2156, municipalites:municipality_7209114, secteurs:sector_215651, villes:city_n2832036076
+  4  testour  ->  delegations:delegation_2157, municipalites:municipality_7209117, secteurs:sector_215751, villes:city_n1452253103
+  4  تستور  ->  delegations:delegation_2157, municipalites:municipality_7209117, secteurs:sector_215751, villes:city_n1452253103
+  4  goubellat  ->  delegations:delegation_2158, municipalites:municipality_7209129, secteurs:sector_215851, villes:city_n3151789161
+  4  قبلاط  ->  delegations:delegation_2158, municipalites:municipality_7209129, secteurs:sector_215851, villes:city_n3151789161
+  4  tabarka  ->  delegations:delegation_2254, municipalites:municipality_7173766, secteurs:sector_225451, villes:city_n2043739836
+  4  طبرقة  ->  delegations:delegation_2254, municipalites:municipality_7173766, secteurs:sector_225451, villes:city_n2043739836
+  4  fernana  ->  delegations:delegation_2256, municipalites:municipality_7173849, secteurs:sector_225651, villes:city_n4790853022
+  4  فرنانة  ->  delegations:delegation_2256, municipalites:municipality_7173849, secteurs:sector_225651, villes:city_n4790853022
+  4  ghardimaou  ->  delegations:delegation_2257, municipalites:municipality_7173850, secteurs:sector_225751, villes:city_n299272084
+  4  غار الدماء  ->  delegations:delegation_2257, municipalites:municipality_7173850, secteurs:sector_225751, villes:city_n299272084
+  4  nebeur  ->  delegations:delegation_2353, municipalites:municipality_7202544, secteurs:sector_235351, villes:city_n3430536430
+  4  نبر  ->  delegations:delegation_2353, municipalites:municipality_7202544, secteurs:sector_235351, villes:city_n3430536430
+  4  sakiet sidi youssef  ->  delegations:delegation_2354, municipalites:municipality_7202498, secteurs:sector_235451, villes:city_n462003374
+  4  ساقية سيدي يوسف  ->  delegations:delegation_2354, municipalites:municipality_7202498, secteurs:sector_235451, villes:city_n462003374
+  4  قلعة سنان  ->  delegations:delegation_2356, municipalites:municipality_7202461, secteurs:sector_235651, villes:city_n501803032
+  4  القلعة الخصبة  ->  delegations:delegation_2357, municipalites:municipality_7202462, secteurs:sector_235751, villes:city_n674434208
+  4  dahmani  ->  delegations:delegation_2360, municipalites:municipality_7202458, secteurs:sector_236051, villes:city_n2020536002
+  4  الدهماني  ->  delegations:delegation_2360, municipalites:municipality_7202458, secteurs:sector_236051, villes:city_n2020536002
+  4  touiref  ->  delegations:delegation_2362, municipalites:municipality_7202545, secteurs:sector_235357, villes:city_n675058710
+  4  الطويرف  ->  delegations:delegation_2362, municipalites:municipality_7202545, secteurs:sector_235357, villes:city_n675058710
+  4  بوعرادة  ->  delegations:delegation_2453, municipalites:municipality_7168989, secteurs:sector_245352, villes:city_n1544821258
+  4  الروحية  ->  delegations:delegation_2458, municipalites:municipality_7169044, secteurs:sector_245858, villes:city_n2843047485
+  4  kesra  ->  delegations:delegation_2459, municipalites:municipality_7169042, secteurs:sector_245951, villes:city_n1941836055
+  4  bargou  ->  delegations:delegation_2460, municipalites:municipality_7169441, secteurs:sector_246051, villes:city_n1278517274
+  4  برقو  ->  delegations:delegation_2460, municipalites:municipality_7169441, secteurs:sector_246051, villes:city_n1278517274
+  4  el aroussa  ->  delegations:delegation_2461, municipalites:municipality_7169002, secteurs:sector_246151, villes:city_n1452253016
+  4  العروسة  ->  delegations:delegation_2461, municipalites:municipality_7169002, secteurs:sector_246151, villes:city_n1452253016
+  4  سيدي بو علي  ->  delegations:delegation_3158, municipalites:municipality_7210428, secteurs:sector_315851, villes:city_n1444704293
+  4  hergla  ->  delegations:delegation_3159, municipalites:municipality_7210415, secteurs:sector_315951, villes:city_n1186068159
+  4  هرقلة  ->  delegations:delegation_3159, municipalites:municipality_7210415, secteurs:sector_315951, villes:city_n1186068159
+  4  enfidha  ->  delegations:delegation_3160, municipalites:municipality_7210409, secteurs:sector_316051, villes:city_n1439531928
+  4  النفيضة  ->  delegations:delegation_3160, municipalites:municipality_7210409, secteurs:sector_316051, villes:city_n1439531928
+  4  bouficha  ->  delegations:delegation_3161, municipalites:municipality_7210411, secteurs:sector_316151, villes:city_n1216186607
+  4  بوفيشة  ->  delegations:delegation_3161, municipalites:municipality_7210411, secteurs:sector_316151, villes:city_n1216186607
+  4  kondar  ->  delegations:delegation_3162, municipalites:municipality_7210421, secteurs:sector_316251, villes:city_n1225165285
+  4  كندار  ->  delegations:delegation_3162, municipalites:municipality_7210421, secteurs:sector_316251, villes:city_n1225165285
+  4  bembla  ->  delegations:delegation_3257, municipalites:municipality_7288129, secteurs:sector_325751, villes:city_n1212253279
+  4  بنبلة  ->  delegations:delegation_3257, municipalites:municipality_7288129, secteurs:sector_325751, villes:city_n1212253279
+  4  طبلبة  ->  delegations:delegation_3260, municipalites:municipality_7288394, secteurs:sector_325951, villes:city_n558814817
+  4  ksibet el mediouni  ->  delegations:delegation_3262, municipalites:municipality_7288377, secteurs:sector_326251, villes:city_n558816730
+  4  قصيبة المديوني  ->  delegations:delegation_3262, municipalites:municipality_7288377, secteurs:sector_326251, villes:city_n558816730
+  4  chorbane  ->  delegations:delegation_3354, municipalites:municipality_7304003, secteurs:sector_335451, villes:city_n434547727
+  4  hebira  ->  delegations:delegation_3355, municipalites:municipality_7304001, secteurs:sector_335551, villes:city_n4541839834
+  4  هبيرة  ->  delegations:delegation_3355, municipalites:municipality_7304001, secteurs:sector_335551, villes:city_n4541839834
+  4  السواسي  ->  delegations:delegation_3356, municipalites:municipality_7303856, secteurs:sector_335651, villes:city_n1127120485
+  4  ملولش  ->  delegations:delegation_3359, municipalites:municipality_7303808, secteurs:sector_335951, villes:city_n5974000209
+  4  rejiche  ->  delegations:delegation_3362, municipalites:municipality_7303785, secteurs:sector_335154, villes:city_n2402352381
+  4  رجيش  ->  delegations:delegation_3362, municipalites:municipality_7303785, secteurs:sector_335154, villes:city_n2402352381
+  4  ساقية الدائر  ->  delegations:delegation_3454, municipalites:municipality_7287088, secteurs:sector_345451, villes:city_n479938481
+  4  agareb  ->  delegations:delegation_3457, municipalites:municipality_7110567, secteurs:sector_345751, villes:city_n6637553224
+  4  عقارب  ->  delegations:delegation_3457, municipalites:municipality_7110567, secteurs:sector_345751, villes:city_n6637553224
+  4  جبنيانة  ->  delegations:delegation_3458, municipalites:municipality_7127885, secteurs:sector_345851, villes:city_n5981914543
+  4  el hencha  ->  delegations:delegation_3460, municipalites:municipality_7126939, secteurs:sector_346051, villes:city_n1844560411
+  4  الحنشة  ->  delegations:delegation_3460, municipalites:municipality_7126939, secteurs:sector_346051, villes:city_n1844560411
+  4  menzel chaker  ->  delegations:delegation_3461, municipalites:municipality_7125808, secteurs:sector_346151, villes:city_n434547646
+  4  منزل شاكر  ->  delegations:delegation_3461, municipalites:municipality_7125808, secteurs:sector_346151, villes:city_n434547646
+  4  الغريبة  ->  delegations:delegation_3462, municipalites:municipality_7286902, secteurs:sector_346251, villes:city_n2589797448
+  4  bir ali ben khalifa  ->  delegations:delegation_3463, municipalites:municipality_7119543, secteurs:sector_346351, villes:city_n443160013
+  4  بئر علي بن خليفة  ->  delegations:delegation_3463, municipalites:municipality_7119543, secteurs:sector_346351, villes:city_n443160013
+  4  الشبيكة  ->  delegations:delegation_4153, municipalites:municipality_7171865, secteurs:sector_415351, villes:city_n1187534975
+  4  echrarda  ->  delegations:delegation_4160, municipalites:municipality_7169471, secteurs:sector_416051, villes:city_n2893493100
+  4  الشراردة  ->  delegations:delegation_4160, municipalites:municipality_7169471, secteurs:sector_416051, villes:city_n2893493100
+  4  عين جلولة  ->  delegations:delegation_4162, municipalites:municipality_7171852, secteurs:sector_415559, villes:city_n1384169997
+  4  hassi el ferid  ->  delegations:delegation_4254, municipalites:municipality_7167924, secteurs:sector_425451, villes:city_n5314227521
+  4  حاسي الفريد  ->  delegations:delegation_4254, municipalites:municipality_7167924, secteurs:sector_425451, villes:city_n5314227521
+  4  سبيطلة  ->  delegations:delegation_4255, municipalites:municipality_7167940, secteurs:sector_425551, villes:city_n437592157
+  4  sbiba  ->  delegations:delegation_4256, municipalites:municipality_7167936, secteurs:sector_425651, villes:city_n2873759991
+  4  سبيبة  ->  delegations:delegation_4256, municipalites:municipality_7167936, secteurs:sector_425651, villes:city_n2873759991
+  4  حيدرة  ->  delegations:delegation_4260, municipalites:municipality_7167925, secteurs:sector_426051, villes:city_n674434158
+  4  foussana  ->  delegations:delegation_4261, municipalites:municipality_7167945, secteurs:sector_426151, villes:city_n2022259572
+  4  فوسانة  ->  delegations:delegation_4261, municipalites:municipality_7167945, secteurs:sector_426151, villes:city_n2022259572
+  4  feriana  ->  delegations:delegation_4262, municipalites:municipality_7167918, secteurs:sector_426251, villes:city_n1896502664
+  4  فريانة  ->  delegations:delegation_4262, municipalites:municipality_7167918, secteurs:sector_426251, villes:city_n1896502664
+  4  bir el hafey  ->  delegations:delegation_4355, municipalites:municipality_7172859, secteurs:sector_435551, villes:city_n5067512322
+  4  بئر الحفي  ->  delegations:delegation_4355, municipalites:municipality_7172859, secteurs:sector_435551, villes:city_n5067512322
+  4  sidi ali ben aoun  ->  delegations:delegation_4356, municipalites:municipality_7172858, secteurs:sector_435651, villes:city_n3680029605
+  4  سيدي علي بن عون  ->  delegations:delegation_4356, municipalites:municipality_7172858, secteurs:sector_435651, villes:city_n3680029605
+  4  menzel bouzaiane  ->  delegations:delegation_4357, municipalites:municipality_7172881, secteurs:sector_435751, villes:city_n7371710998
+  4  منزل بوزيان  ->  delegations:delegation_4357, municipalites:municipality_7172881, secteurs:sector_435751, villes:city_n7371710998
+  4  souk jedid  ->  delegations:delegation_4359, municipalites:municipality_7172931, secteurs:sector_435951, villes:city_n7726174900
+  4  المزونة  ->  delegations:delegation_4360, municipalites:municipality_7172934, secteurs:sector_436051, villes:city_n2042447480
+  4  ouled haffouz  ->  delegations:delegation_4362, municipalites:municipality_7172948, secteurs:sector_436251, villes:city_n6916227161
+  4  أولاد حفوز  ->  delegations:delegation_4362, municipalites:municipality_7172948, secteurs:sector_436251, villes:city_n6916227161
+  4  menzel el habib  ->  delegations:delegation_5156, municipalites:municipality_7173065, secteurs:sector_515657, villes:city_n2878572712
+  4  منزل الحبيب  ->  delegations:delegation_5156, municipalites:municipality_7173065, secteurs:sector_515657, villes:city_n2878572712
+  4  nouvelle matmata  ->  delegations:delegation_5159, municipalites:municipality_7173087, secteurs:sector_515951, villes:city_n352752197
+  4  مطماطة الجديدة  ->  delegations:delegation_5159, municipalites:municipality_7173087, secteurs:sector_515951, villes:city_n352752197
+  4  mareth  ->  delegations:delegation_5160, municipalites:municipality_7173126, secteurs:sector_516051, villes:city_n352839775
+  4  مارث  ->  delegations:delegation_5160, municipalites:municipality_7173126, secteurs:sector_516051, villes:city_n352839775
+  4  دخيلة توجان  ->  delegations:delegation_5161, municipalites:municipality_7173107, secteurs:sector_516065, villes:city_n1996259768
+  4  بني خداش  ->  delegations:delegation_5253, municipalites:municipality_7286127, secteurs:sector_525351, villes:city_n1657474545
+  4  zarzis  ->  delegations:delegation_5255, municipalites:municipality_7286094, secteurs:sector_525551, villes:city_n287558790
+  4  جرجيس  ->  delegations:delegation_5255, municipalites:municipality_7286094, secteurs:sector_525551, villes:city_n287558790
+  4  sidi makhlouf  ->  delegations:delegation_5259, municipalites:municipality_7286168, secteurs:sector_525951, villes:city_n3143761492
+  4  سيدي مخلوف  ->  delegations:delegation_5259, municipalites:municipality_7286168, secteurs:sector_525951, villes:city_n3143761492
+  4  الصمار  ->  delegations:delegation_5353, municipalites:municipality_7167885, secteurs:sector_535352, villes:city_n1980279372
+  4  ghomrassen  ->  delegations:delegation_5355, municipalites:municipality_7167879, secteurs:sector_535551, villes:city_n1655884872
+  4  غمراسن  ->  delegations:delegation_5355, municipalites:municipality_7167879, secteurs:sector_535551, villes:city_n1655884872
+  4  سيدي عيش  ->  delegations:delegation_6152, municipalites:municipality_7168944, secteurs:sector_615251, villes:city_n3203082588
+  4  القطار  ->  delegations:delegation_6159, municipalites:municipality_7168909, secteurs:sector_415753, villes:city_n2177334841
+  4  belkhir  ->  delegations:delegation_6160, municipalites:municipality_7168897, secteurs:sector_616052, villes:city_n2877642957
+  4  بلخير  ->  delegations:delegation_6160, municipalites:municipality_7168897, secteurs:sector_616052, villes:city_n2877642957
+  4  sidi boubaker  ->  delegations:delegation_6162, municipalites:municipality_7168918, secteurs:sector_615552, villes:city_n8679346371
+  4  سيدي بوبكر  ->  delegations:delegation_6162, municipalites:municipality_7168918, secteurs:sector_615552, villes:city_n8679346371
+  4  زانوش  ->  delegations:delegation_6163, municipalites:municipality_7168950, secteurs:sector_616153, villes:city_n7685164452
+  4  tameghza  ->  delegations:delegation_6253, municipalites:municipality_7167902, secteurs:sector_625351, villes:city_n928627591
+  4  تمغزة  ->  delegations:delegation_6253, municipalites:municipality_7167902, secteurs:sector_625351, villes:city_n928627591
+  4  hazoua  ->  delegations:delegation_6255, municipalites:municipality_7167900, secteurs:sector_625551, villes:city_n1566167629
+  4  حزوة  ->  delegations:delegation_6255, municipalites:municipality_7167900, secteurs:sector_625551, villes:city_n1566167629
+  4  حامة الجريد  ->  delegations:delegation_6256, municipalites:municipality_7167904, secteurs:sector_625256, villes:city_n7318443314
+  4  رجيم معتوق  ->  delegations:delegation_6357, municipalites:municipality_7082337, secteurs:sector_635655, villes:city_n674390308
+  4  القلعة  ->  municipalites:municipality_7107713, secteurs:sector_225762, secteurs:sector_635452, villes:city_n352749779
+  4  el mansoura  ->  municipalites:municipality_7172882, secteurs:sector_145654, secteurs:sector_335953, secteurs:sector_635252
+  4  المنصورة  ->  municipalites:municipality_7172882, secteurs:sector_145654, secteurs:sector_335953, secteurs:sector_635252
+  4  habib thameur  ->  municipalites:municipality_7173064, secteurs:sector_115355, secteurs:sector_316455, secteurs:sector_515762
+  4  الجواودة  ->  municipalites:municipality_7173848, secteurs:sector_335158, secteurs:sector_346059, secteurs:sector_415352
+  4  el marja  ->  municipalites:municipality_7202487, secteurs:sector_225355, secteurs:sector_236156, villes:city_n7069861238
+  4  المرجى  ->  municipalites:municipality_7202487, secteurs:sector_225355, secteurs:sector_236156, villes:city_n7069861238
+  4  ouechtata  ->  municipalites:municipality_7209121, secteurs:sector_215453, secteurs:sector_225756, villes:city_n1432078792
+  4  وشتاتة  ->  municipalites:municipality_7209121, secteurs:sector_215453, secteurs:sector_225756, villes:city_n1432078792
+  4  mongi slim  ->  secteurs:sector_115354, secteurs:sector_125553, secteurs:sector_125656, secteurs:sector_135855
+  4  essaada  ->  secteurs:sector_116062, secteurs:sector_225154, secteurs:sector_336062, secteurs:sector_535162
+  4  sidi mansour  ->  secteurs:sector_116752, secteurs:sector_175759, secteurs:sector_245255, secteurs:sector_345455
+  4  سيدي منصور  ->  secteurs:sector_116752, secteurs:sector_175759, secteurs:sector_245255, secteurs:sector_345455
+  4  سيدي فرج  ->  secteurs:sector_117054, secteurs:sector_136055, secteurs:sector_215251, secteurs:sector_346660
+  4  el aitha  ->  secteurs:sector_165157, secteurs:sector_225158, secteurs:sector_335754, secteurs:sector_335952
+  4  العيثة  ->  secteurs:sector_165157, secteurs:sector_225158, secteurs:sector_335754, secteurs:sector_335952
+  4  el medina  ->  secteurs:sector_175154, secteurs:sector_315152, secteurs:sector_315551, secteurs:sector_325151
+  4  el khadhra  ->  secteurs:sector_225254, secteurs:sector_346452, secteurs:sector_425154, secteurs:sector_425560
+  4  الحميمة  ->  secteurs:sector_235658, secteurs:sector_245859, secteurs:sector_435360, secteurs:sector_525361
+  3  tunis  ->  gouvernorats:gouvernorat_tn_11, municipalites:municipality_7209932, villes:city_n27564968
+  3  تونس  ->  gouvernorats:gouvernorat_tn_11, municipalites:municipality_7209932, villes:city_n27564968
+  3  bizerte  ->  gouvernorats:gouvernorat_tn_23, municipalites:municipality_7209237, villes:city_n287544816
+  3  بنزرت  ->  gouvernorats:gouvernorat_tn_23, municipalites:municipality_7209237, villes:city_n287544816
+  3  جندوبة  ->  gouvernorats:gouvernorat_tn_32, municipalites:municipality_7304406, villes:city_n287625095
+  3  الكاف  ->  gouvernorats:gouvernorat_tn_33, municipalites:municipality_7202502, villes:city_n287622372
+  3  siliana  ->  gouvernorats:gouvernorat_tn_34, municipalites:municipality_7169440, villes:city_n2930586474
+  3  سليانة  ->  gouvernorats:gouvernorat_tn_34, municipalites:municipality_7169440, villes:city_n2930586474
+  3  kairouan  ->  gouvernorats:gouvernorat_tn_41, municipalites:municipality_7169523, villes:city_n287543904
+  3  القيروان  ->  gouvernorats:gouvernorat_tn_41, municipalites:municipality_7169523, villes:city_n287543904
+  3  kasserine  ->  gouvernorats:gouvernorat_tn_42, municipalites:municipality_7167977, villes:city_n287547703
+  3  القصرين  ->  gouvernorats:gouvernorat_tn_42, municipalites:municipality_7167977, villes:city_n287547703
+  3  sidi bouzid  ->  gouvernorats:gouvernorat_tn_43, secteurs:sector_435151, villes:city_n561134924
+  3  سيدي بوزيد  ->  gouvernorats:gouvernorat_tn_43, secteurs:sector_435151, villes:city_n561134924
+  3  sousse  ->  gouvernorats:gouvernorat_tn_51, municipalites:municipality_7210444, villes:city_n287543373
+  3  سوسة  ->  gouvernorats:gouvernorat_tn_51, municipalites:municipality_7210444, villes:city_n287543373
+  3  gafsa  ->  gouvernorats:gouvernorat_tn_71, municipalites:municipality_7168942, villes:city_n287545859
+  3  قفصة  ->  gouvernorats:gouvernorat_tn_71, municipalites:municipality_7168942, villes:city_n287545859
+  3  قبلي  ->  gouvernorats:gouvernorat_tn_73, municipalites:municipality_7108057, villes:city_n298019989
+  3  gabès  ->  gouvernorats:gouvernorat_tn_81, municipalites:municipality_7286640, villes:city_n287544603
+  3  قابس  ->  gouvernorats:gouvernorat_tn_81, municipalites:municipality_7286640, villes:city_n287544603
+  3  medenine  ->  gouvernorats:gouvernorat_tn_82, municipalites:municipality_7286159, villes:city_n287585326
+  3  مدنين  ->  gouvernorats:gouvernorat_tn_82, municipalites:municipality_7286159, villes:city_n287585326
+  3  tataouine  ->  gouvernorats:gouvernorat_tn_83, municipalites:municipality_7167848, villes:city_n264885332
+  3  تطاوين  ->  gouvernorats:gouvernorat_tn_83, municipalites:municipality_7167848, villes:city_n264885332
+  3  carthage  ->  delegations:delegation_1151, municipalites:municipality_7209747, villes:city_n1136727225
+  3  قرطاج  ->  delegations:delegation_1151, municipalites:municipality_7209747, villes:city_n1136727225
+  3  el omrane  ->  delegations:delegation_1155, secteurs:sector_115551, secteurs:sector_435757
+  3  العمران  ->  delegations:delegation_1155, secteurs:sector_115551, secteurs:sector_435757
+  3  le bardo  ->  delegations:delegation_1160, municipalites:municipality_7209744, villes:city_n287558953
+  3  le kram  ->  delegations:delegation_1170, municipalites:municipality_7209746, villes:city_n1136725873
+  3  الكرم  ->  delegations:delegation_1170, municipalites:municipality_7209746, villes:city_n1136725873
+  3  la marsa  ->  delegations:delegation_1171, municipalites:municipality_7209749, villes:city_n287547219
+  3  المرسى  ->  delegations:delegation_1171, municipalites:municipality_7209749, villes:city_n287547219
+  3  ariana ville  ->  delegations:delegation_1251, municipalites:municipality_7209680, secteurs:sector_125153
+  3  أريانة المدينة  ->  delegations:delegation_1251, municipalites:municipality_7209680, secteurs:sector_125153
+  3  قلعة الأندلس  ->  delegations:delegation_1254, municipalites:municipality_7209677, villes:city_n3013469458
+  3  cité ettadhamen  ->  delegations:delegation_1256, municipalites:municipality_7209678, secteurs:sector_125651
+  3  حي التضامن  ->  delegations:delegation_1256, municipalites:municipality_7209678, secteurs:sector_125651
+  3  mnihla  ->  delegations:delegation_1257, municipalites:municipality_7209679, villes:city_n7392217691
+  3  hammam chott  ->  delegations:delegation_1355, municipalites:municipality_7209945, villes:city_n2063816292
+  3  بومهل البساتين  ->  delegations:delegation_1356, municipalites:municipality_7209943, villes:city_n7716925563
+  3  radès  ->  delegations:delegation_1358, municipalites:municipality_7209949, villes:city_n286091511
+  3  رادس  ->  delegations:delegation_1358, municipalites:municipality_7209949, villes:city_n286091511
+  3  مقرين  ->  delegations:delegation_1359, municipalites:municipality_7209950, villes:city_n7716925564
+  3  دوار هيشر  ->  delegations:delegation_1452, municipalites:municipality_7090952, villes:city_n7720714782
+  3  djedaïda  ->  delegations:delegation_1456, municipalites:municipality_7099099, secteurs:sector_145651
+  3  el battane  ->  delegations:delegation_1458, municipalites:municipality_7099175, secteurs:sector_145851
+  3  دار شعبان الفهري  ->  delegations:delegation_1552, municipalites:municipality_7103338, villes:city_n1851671410
+  3  korba  ->  delegations:delegation_1554, municipalites:municipality_7102518, villes:city_n2187459836
+  3  قربة  ->  delegations:delegation_1554, municipalites:municipality_7102518, villes:city_n2187459836
+  3  menzel temime  ->  delegations:delegation_1555, municipalites:municipality_7099966, villes:city_n6039044550
+  3  منزل تميم  ->  delegations:delegation_1555, municipalites:municipality_7099966, villes:city_n6039044550
+  3  قليبية  ->  delegations:delegation_1557, municipalites:municipality_7098176, villes:city_n287625642
+  3  الهوارية  ->  delegations:delegation_1559, municipalites:municipality_7096463, villes:city_n1128664030
+  3  منزل بوزلفة  ->  delegations:delegation_1562, municipalites:municipality_7101604, villes:city_n1124136154
+  3  بني خلاد  ->  delegations:delegation_1563, municipalites:municipality_7102676, villes:city_n1124133881
+  3  grombalia  ->  delegations:delegation_1564, municipalites:municipality_7104937, villes:city_n1124134746
+  3  قرمبالية  ->  delegations:delegation_1564, municipalites:municipality_7104937, villes:city_n1124134746
+  3  bou argoub  ->  delegations:delegation_1565, municipalites:municipality_7103686, villes:city_n1190878345
+  3  hammamet  ->  delegations:delegation_1566, municipalites:municipality_7304261, villes:city_n287583296
+  3  الحمامات  ->  delegations:delegation_1566, municipalites:municipality_7304261, villes:city_n287583296
+  3  zriba  ->  delegations:delegation_1652, municipalites:municipality_7164067, villes:city_n312490313
+  3  الزريبة  ->  delegations:delegation_1652, municipalites:municipality_7164067, secteurs:sector_165255
+  3  بئر مشارقة  ->  delegations:delegation_1653, municipalites:municipality_7164069, secteurs:sector_165351
+  3  saouaf  ->  delegations:delegation_1656, municipalites:municipality_7164286, villes:city_n1419131100
+  3  صواف  ->  delegations:delegation_1656, municipalites:municipality_7164286, villes:city_n1419131100
+  3  joumine  ->  delegations:delegation_1755, municipalites:municipality_7209223, villes:city_n1433130924
+  3  جومين  ->  delegations:delegation_1755, municipalites:municipality_7209223, villes:city_n1433130924
+  3  menzel bourguiba  ->  delegations:delegation_1758, municipalites:municipality_7209241, villes:city_n287618126
+  3  منزل بورقيبة  ->  delegations:delegation_1758, municipalites:municipality_7209241, villes:city_n287618126
+  3  utique  ->  delegations:delegation_1760, municipalites:municipality_7209225, secteurs:sector_176051
+  3  أوتيك  ->  delegations:delegation_1760, municipalites:municipality_7209225, secteurs:sector_176051
+  3  menzel jemil  ->  delegations:delegation_1762, municipalites:municipality_7209256, villes:city_n7364294250
+  3  منزل جميل  ->  delegations:delegation_1762, municipalites:municipality_7209256, villes:city_n7364294250
+  3  ras jebel  ->  delegations:delegation_1764, municipalites:municipality_7209277, villes:city_n469845572
+  3  رأس الجبل  ->  delegations:delegation_1764, municipalites:municipality_7209277, villes:city_n469845572
+  3  amdoun  ->  delegations:delegation_2153, secteurs:sector_215351, villes:city_n4099579144
+  3  عمدون  ->  delegations:delegation_2153, secteurs:sector_215351, villes:city_n4099579144
+  3  nefza  ->  delegations:delegation_2154, municipalites:municipality_7209059, villes:city_n1432078789
+  3  نفزة  ->  delegations:delegation_2154, municipalites:municipality_7209059, villes:city_n1432078789
+  3  تبرسق  ->  delegations:delegation_2155, municipalites:municipality_7209113, villes:city_n1116804955
+  3  tibar  ->  delegations:delegation_2156, municipalites:municipality_7209114, secteurs:sector_215651
+  3  مجاز الباب  ->  delegations:delegation_2159, municipalites:municipality_7209111, villes:city_n299265771
+  3  bou salem  ->  delegations:delegation_2253, secteurs:sector_225351, villes:city_n1837034352
+  3  بوسالم  ->  delegations:delegation_2253, municipalites:municipality_7304410, villes:city_n1837034352
+  3  عين دراهم  ->  delegations:delegation_2255, municipalites:municipality_7173765, villes:city_n548180838
+  3  oued meliz  ->  delegations:delegation_2258, municipalites:municipality_7173955, villes:city_n2840204369
+  3  وادي مليز  ->  delegations:delegation_2258, municipalites:municipality_7173955, villes:city_n2840204369
+  3  tajerouine  ->  delegations:delegation_2355, municipalites:municipality_7202483, villes:city_n1899226322
+  3  تاجروين  ->  delegations:delegation_2355, municipalites:municipality_7202483, villes:city_n1899226322
+  3  kalaat senan  ->  delegations:delegation_2356, municipalites:municipality_7202461, villes:city_n501803032
+  3  kalaat khasba  ->  delegations:delegation_2357, municipalites:municipality_7202462, secteurs:sector_235751
+  3  الجريصة  ->  delegations:delegation_2358, municipalites:municipality_7202460, villes:city_n1899219943
+  3  sers  ->  delegations:delegation_2361, municipalites:municipality_7202488, villes:city_n2017271470
+  3  السرس  ->  delegations:delegation_2361, municipalites:municipality_7202488, villes:city_n2017271470
+  3  bou arada  ->  delegations:delegation_2453, municipalites:municipality_7168989, villes:city_n1544821258
+  3  قعفور  ->  delegations:delegation_2454, municipalites:municipality_7169001, villes:city_n1452253010
+  3  el krib  ->  delegations:delegation_2455, municipalites:municipality_7169008, villes:city_n1452253022
+  3  الكريب  ->  delegations:delegation_2455, municipalites:municipality_7169008, villes:city_n1452253022
+  3  makthar  ->  delegations:delegation_2457, municipalites:municipality_7169041, villes:city_n1088455110
+  3  مكثر  ->  delegations:delegation_2457, municipalites:municipality_7169041, villes:city_n1088455110
+  3  errouhia  ->  delegations:delegation_2458, municipalites:municipality_7169044, secteurs:sector_245858
+  3  كسرى  ->  delegations:delegation_2459, municipalites:municipality_7169042, secteurs:sector_245951
+  3  akouda  ->  delegations:delegation_3156, municipalites:municipality_7210438, villes:city_n1184918055
+  3  أكودة  ->  delegations:delegation_3156, municipalites:municipality_7210438, villes:city_n1184918055
+  3  kalaa kebira  ->  delegations:delegation_3157, municipalites:municipality_7210429, villes:city_n287620228
+  3  القلعة الكبرى  ->  delegations:delegation_3157, municipalites:municipality_7210429, villes:city_n287620228
+  3  sidi bou ali  ->  delegations:delegation_3158, secteurs:sector_315851, villes:city_n1444704293
+  3  sidi el heni  ->  delegations:delegation_3163, municipalites:municipality_7210420, villes:city_n558855437
+  3  سيدي الهاني  ->  delegations:delegation_3163, municipalites:municipality_7210420, villes:city_n558855437
+  3  مساكن  ->  delegations:delegation_3164, municipalites:municipality_7210419, villes:city_n287612727
+  3  kalaa sghira  ->  delegations:delegation_3165, municipalites:municipality_7210441, villes:city_n1495587105
+  3  القلعة الصغرى  ->  delegations:delegation_3165, municipalites:municipality_7210441, villes:city_n1495587105
+  3  الوردانين  ->  delegations:delegation_3252, municipalites:municipality_7288035, villes:city_n1206558973
+  3  زرمدين  ->  delegations:delegation_3254, municipalites:municipality_7288269, villes:city_n1165832678
+  3  beni hassen  ->  delegations:delegation_3255, municipalites:municipality_7288384, villes:city_n1165828355
+  3  بني حسان  ->  delegations:delegation_3255, municipalites:municipality_7288384, villes:city_n1165828355
+  3  moknine  ->  delegations:delegation_3258, municipalites:municipality_7288390, villes:city_n287615073
+  3  المكنين  ->  delegations:delegation_3258, municipalites:municipality_7288390, villes:city_n287615073
+  3  teboulba  ->  delegations:delegation_3260, municipalites:municipality_7288394, villes:city_n558814817
+  3  téboulba  ->  delegations:delegation_3260, secteurs:sector_325951, villes:city_n558814817
+  3  ksar hellal  ->  delegations:delegation_3261, municipalites:municipality_7288553, villes:city_n1212253275
+  3  قصر هلال  ->  delegations:delegation_3261, municipalites:municipality_7288553, villes:city_n1212253275
+  3  bou merdès  ->  delegations:delegation_3352, municipalites:municipality_7303867, villes:city_n558841112
+  3  بومرداس  ->  delegations:delegation_3352, municipalites:municipality_7303867, secteurs:sector_335251
+  3  ouled chamekh  ->  delegations:delegation_3353, municipalites:municipality_7304000, villes:city_n1127119919
+  3  أولاد الشامخ  ->  delegations:delegation_3353, municipalites:municipality_7304000, villes:city_n1127119919
+  3  شربان  ->  delegations:delegation_3354, municipalites:municipality_7304003, secteurs:sector_335451
+  3  essouassi  ->  delegations:delegation_3356, municipalites:municipality_7303856, secteurs:sector_335651
+  3  الجم  ->  delegations:delegation_3357, municipalites:municipality_7303845, villes:city_n299240195
+  3  melloulech  ->  delegations:delegation_3359, municipalites:municipality_7303808, secteurs:sector_335951
+  3  sidi alouane  ->  delegations:delegation_3360, municipalites:municipality_7303803, villes:city_n558962249
+  3  سيدي علوان  ->  delegations:delegation_3360, municipalites:municipality_7303803, villes:city_n558962249
+  3  قصور الساف  ->  delegations:delegation_3361, municipalites:municipality_7303791, villes:city_n558962262
+  3  البرادعة  ->  delegations:delegation_3363, municipalites:municipality_7303802, villes:city_n6617808421
+  3  sakiet eddaier  ->  delegations:delegation_3454, municipalites:municipality_7287088, secteurs:sector_345451
+  3  jebeniana  ->  delegations:delegation_3458, secteurs:sector_345851, villes:city_n5981914543
+  3  skhira  ->  delegations:delegation_3464, municipalites:municipality_7111390, secteurs:sector_346454
+  3  chebika  ->  delegations:delegation_4153, municipalites:municipality_7171865, villes:city_n1187534975
+  3  sbikha  ->  delegations:delegation_4154, municipalites:municipality_7169737, villes:city_n1232459067
+  3  السبيخة  ->  delegations:delegation_4154, municipalites:municipality_7169737, villes:city_n1232459067
+  3  oueslatia  ->  delegations:delegation_4155, municipalites:municipality_7169743, villes:city_n2131332953
+  3  الوسلاتية  ->  delegations:delegation_4155, municipalites:municipality_7169743, villes:city_n2131332953
+  3  haffouz  ->  delegations:delegation_4156, municipalites:municipality_7169773, villes:city_n1187534946
+  3  حفوز  ->  delegations:delegation_4156, municipalites:municipality_7169773, villes:city_n1187534946
+  3  العلاء  ->  delegations:delegation_4157, secteurs:sector_415751, villes:city_n7312461187
+  3  hajeb el ayoun  ->  delegations:delegation_4158, municipalites:municipality_7169465, villes:city_n1187489040
+  3  حاجب العيون  ->  delegations:delegation_4158, municipalites:municipality_7169465, villes:city_n1187489040
+  3  nasrallah  ->  delegations:delegation_4159, municipalites:municipality_7169472, villes:city_n6215539235
+  3  نصر الله  ->  delegations:delegation_4159, municipalites:municipality_7169472, villes:city_n6215539235
+  3  منزل المهيري  ->  delegations:delegation_4163, municipalites:municipality_7169502, villes:city_n6916167254
+  3  sbeitla  ->  delegations:delegation_4255, municipalites:municipality_7167940, villes:city_n437592157
+  3  sbeïtla  ->  delegations:delegation_4255, secteurs:sector_425551, villes:city_n437592157
+  3  thala  ->  delegations:delegation_4259, municipalites:municipality_7167927, villes:city_n1187470251
+  3  تالة  ->  delegations:delegation_4259, municipalites:municipality_7167927, villes:city_n1187470251
+  3  haïdra  ->  delegations:delegation_4260, secteurs:sector_426051, villes:city_n674434158
+  3  jilma  ->  delegations:delegation_4353, municipalites:municipality_7172845, villes:city_n1187489028
+  3  جلمة  ->  delegations:delegation_4353, municipalites:municipality_7172845, villes:city_n1187489028
+  3  meknassy  ->  delegations:delegation_4358, municipalites:municipality_7172880, villes:city_n2876921759
+  3  المكناسي  ->  delegations:delegation_4358, municipalites:municipality_7172880, villes:city_n2876921759
+  3  سوق الجديد  ->  delegations:delegation_4359, municipalites:municipality_7172931, secteurs:sector_435951
+  3  mezzouna  ->  delegations:delegation_4360, municipalites:municipality_7172934, secteurs:sector_436051
+  3  ghannouch  ->  delegations:delegation_5154, municipalites:municipality_7286661, villes:city_n2203045897
+  3  غنوش  ->  delegations:delegation_5154, municipalites:municipality_7286661, villes:city_n2203045897
+  3  المطوية  ->  delegations:delegation_5155, municipalites:municipality_7286673, villes:city_n559400503
+  3  el hamma  ->  delegations:delegation_5157, municipalites:municipality_7173082, villes:city_n298020344
+  3  الحامة  ->  delegations:delegation_5157, municipalites:municipality_7173082, villes:city_n298020344
+  3  matmata  ->  delegations:delegation_5158, municipalites:municipality_7173102, secteurs:sector_515851
+  3  مطماطة  ->  delegations:delegation_5158, municipalites:municipality_7173102, secteurs:sector_515851
+  3  dkhilet toujane  ->  delegations:delegation_5161, municipalites:municipality_7173107, villes:city_n1996259768
+  3  وذرف  ->  delegations:delegation_5162, municipalites:municipality_7173075, villes:city_n1561079549
+  3  beni khedech  ->  delegations:delegation_5253, municipalites:municipality_7286127, secteurs:sector_525351
+  3  ben gardane  ->  delegations:delegation_5254, municipalites:municipality_7286085, villes:city_n287588734
+  3  bir lahmar  ->  delegations:delegation_5354, municipalites:municipality_7167867, villes:city_n5942342265
+  3  بئر الأحمر  ->  delegations:delegation_5354, municipalites:municipality_7167867, villes:city_n5942342265
+  3  dhehiba  ->  delegations:delegation_5356, municipalites:municipality_7167457, villes:city_n1278361178
+  3  الذهيبة  ->  delegations:delegation_5356, municipalites:municipality_7167457, villes:city_n1278361178
+  3  remada  ->  delegations:delegation_5357, municipalites:municipality_7167437, villes:city_n1278361348
+  3  رمادة  ->  delegations:delegation_5357, municipalites:municipality_7167437, villes:city_n1278361348
+  3  moularès  ->  delegations:delegation_6155, municipalites:municipality_7168919, villes:city_n2165194615
+  3  redeyef  ->  delegations:delegation_6156, municipalites:municipality_7168914, villes:city_n1104122473
+  3  الرديف  ->  delegations:delegation_6156, municipalites:municipality_7168914, villes:city_n1104122473
+  3  metlaoui  ->  delegations:delegation_6157, municipalites:municipality_7168913, villes:city_n694068983
+  3  المتلوي  ->  delegations:delegation_6157, municipalites:municipality_7168913, villes:city_n694068983
+  3  mdhila  ->  delegations:delegation_6158, municipalites:municipality_7168910, villes:city_n2177279829
+  3  el guettar  ->  delegations:delegation_6159, secteurs:sector_415753, villes:city_n2177334841
+  3  sened  ->  delegations:delegation_6161, secteurs:sector_535453, villes:city_n2178146164
+  3  دقاش  ->  delegations:delegation_6252, municipalites:municipality_7167905, villes:city_n351582010
+  3  nefta  ->  delegations:delegation_6254, municipalites:municipality_7167899, villes:city_n298018764
+  3  نفطة  ->  delegations:delegation_6254, municipalites:municipality_7167899, villes:city_n298018764
+  3  سوق الأحد  ->  delegations:delegation_6353, municipalites:municipality_7082278, villes:city_n351575544
+  3  el faouar  ->  delegations:delegation_6356, municipalites:municipality_7095634, villes:city_n560792911
+  3  الفوار  ->  delegations:delegation_6356, municipalites:municipality_7095634, villes:city_n560792911
+  3  bchelli  ->  municipalites:municipality_7082678, secteurs:sector_635155, villes:city_n6454492258
+  3  dar allouch  ->  municipalites:municipality_7096630, secteurs:sector_155852, villes:city_n7024204920
+  3  دار علوش  ->  municipalites:municipality_7096630, secteurs:sector_155852, villes:city_n7024204920
+  3  منزل حر  ->  municipalites:municipality_7100416, secteurs:sector_155557, villes:city_n7026035143
+  3  المعمورة  ->  municipalites:municipality_7102856, secteurs:sector_155353, villes:city_n1865629269
+  3  tazarka  ->  municipalites:municipality_7102858, secteurs:sector_155456, villes:city_n4633446424
+  3  تازركة  ->  municipalites:municipality_7102858, secteurs:sector_155456, villes:city_n4633446424
+  3  زاوية الجديدي  ->  municipalites:municipality_7103678, secteurs:sector_156353, villes:city_n2191295542
+  3  el golaa  ->  municipalites:municipality_7107713, secteurs:sector_635452, villes:city_n352749779
+  3  الأعشاش  ->  municipalites:municipality_7126242, secteurs:sector_346160, villes:city_n10018736452
+  3  جبل الوسط  ->  municipalites:municipality_7164070, secteurs:sector_165355, villes:city_n1863372804
+  3  smar  ->  municipalites:municipality_7167885, secteurs:sector_535352, villes:city_n1980279372
+  3  تلابت  ->  municipalites:municipality_7167913, secteurs:sector_426261, villes:city_n1896442620
+  3  errakhmet  ->  municipalites:municipality_7167935, secteurs:sector_425554, villes:city_n5233525276
+  3  الرخمات  ->  municipalites:municipality_7167935, secteurs:sector_425554, villes:city_n5233525276
+  3  bouzguam  ->  municipalites:municipality_7167978, secteurs:sector_425254, villes:city_n1187470257
+  3  بوزقام  ->  municipalites:municipality_7167978, secteurs:sector_425254, villes:city_n1187470257
+  3  sidi aich  ->  municipalites:municipality_7168944, secteurs:sector_615251, villes:city_n3203082588
+  3  lala  ->  municipalites:municipality_7168947, secteurs:sector_615353, villes:city_n7372876041
+  3  لالة  ->  municipalites:municipality_7168947, secteurs:sector_615353, villes:city_n7372876041
+  3  رقادة  ->  municipalites:municipality_7169681, secteurs:sector_415255, villes:city_n2902763628
+  3  el alaa  ->  municipalites:municipality_7169772, secteurs:sector_415751, villes:city_n7312461187
+  3  abida  ->  municipalites:municipality_7171864, secteurs:sector_236055, secteurs:sector_415355
+  3  عبيدة  ->  municipalites:municipality_7171864, secteurs:sector_236055, secteurs:sector_415355
+  3  رحال  ->  municipalites:municipality_7172960, secteurs:sector_435558, villes:city_n12635329133
+  3  الحبيب ثامر  ->  municipalites:municipality_7173064, secteurs:sector_115355, secteurs:sector_515762
+  3  كتانة  ->  municipalites:municipality_7173103, secteurs:sector_516060, villes:city_n2210337832
+  3  بني مطير  ->  municipalites:municipality_7173839, secteurs:sector_225656, villes:city_n4790875980
+  3  menzel salem  ->  municipalites:municipality_7202482, secteurs:sector_235560, villes:city_n7380306576
+  3  منزل سالم  ->  municipalites:municipality_7202482, secteurs:sector_235560, villes:city_n7380306576
+  3  bahra  ->  municipalites:municipality_7202548, secteurs:sector_235359, villes:city_n2610858564
+  3  بهرة  ->  municipalites:municipality_7202548, secteurs:sector_235359, villes:city_n2610858564
+  3  السلوقية  ->  municipalites:municipality_7209112, secteurs:sector_215757, villes:city_n1452253031
+  3  sidi smail  ->  municipalites:municipality_7209116, secteurs:sector_215255, villes:city_n7685117577
+  3  سيدي إسماعيل  ->  municipalites:municipality_7209116, secteurs:sector_215255, villes:city_n7685117577
+  3  el maagoula  ->  municipalites:municipality_7209118, secteurs:sector_215253, villes:city_n9827524488
+  3  المعقولة  ->  municipalites:municipality_7209118, secteurs:sector_215253, villes:city_n9827524488
+  3  الحشاشنة  ->  municipalites:municipality_7209220, secteurs:sector_175454, villes:city_n8039274824
+  3  rafraf  ->  municipalites:municipality_7209275, secteurs:sector_176456, villes:city_n674918398
+  3  رفراف  ->  municipalites:municipality_7209275, secteurs:sector_176456, villes:city_n674918398
+  3  عوسجة  ->  municipalites:municipality_7209278, secteurs:sector_176153, villes:city_n3771494614
+  3  metline  ->  municipalites:municipality_7209285, secteurs:sector_176453, villes:city_n1132950382
+  3  ماتلين  ->  municipalites:municipality_7209285, secteurs:sector_176453, villes:city_n1132950382
+  3  زاوية سوسة  ->  municipalites:municipality_7210445, secteurs:sector_316651, villes:city_n1544651763
+  3  المسعدين  ->  municipalites:municipality_7210453, secteurs:sector_316467, villes:city_n1547749332
+  3  boughrara  ->  municipalites:municipality_7286177, secteurs:sector_525260, villes:city_n2844579781
+  3  بوغرارة  ->  municipalites:municipality_7286177, secteurs:sector_525260, villes:city_n2844579781
+  3  الزارات  ->  municipalites:municipality_7286425, secteurs:sector_516057, villes:city_n2657639395
+  3  bouchemma  ->  municipalites:municipality_7286649, secteurs:sector_515252, villes:city_n2202008629
+  3  بوشمة  ->  municipalites:municipality_7286649, secteurs:sector_515252, villes:city_n2202008629
+  3  el hajeb  ->  municipalites:municipality_7287158, secteurs:sector_345653, villes:city_n316078222
+  3  الحاجب  ->  municipalites:municipality_7287158, secteurs:sector_345653, villes:city_n316078222
+  3  خنيس  ->  municipalites:municipality_7287982, secteurs:sector_325158, villes:city_n558816747
+  3  زاوية قنطش  ->  municipalites:municipality_7288127, secteurs:sector_325655, villes:city_n1533192004
+  3  menzel ennour  ->  municipalites:municipality_7288128, secteurs:sector_325754, villes:city_n1212270304
+  3  منزل النور  ->  municipalites:municipality_7288128, secteurs:sector_325754, villes:city_n1212270304
+  3  menzel hayet  ->  municipalites:municipality_7288268, secteurs:sector_325452, villes:city_n2960139532
+  3  منزل حياة  ->  municipalites:municipality_7288268, secteurs:sector_325452, villes:city_n2960139532
+  3  menzel kamel  ->  municipalites:municipality_7288270, secteurs:sector_325657, villes:city_n558826611
+  3  منزل كامل  ->  municipalites:municipality_7288270, secteurs:sector_325657, villes:city_n558826611
+  3  بوحجر  ->  municipalites:municipality_7288375, secteurs:sector_326354, villes:city_n1212253285
+  3  cherahil  ->  municipalites:municipality_7288382, secteurs:sector_325859, villes:city_n6677938933
+  3  منزل فارسي  ->  municipalites:municipality_7288383, secteurs:sector_325858, villes:city_n1800480748
+  3  عميرة التوازرة  ->  municipalites:municipality_7288386, secteurs:sector_325862, villes:city_n10029607938
+  3  عميرة الفحول  ->  municipalites:municipality_7288387, secteurs:sector_325860, villes:city_n6677934271
+  3  عميرة الحجاج  ->  municipalites:municipality_7288388, secteurs:sector_325861, villes:city_n6677938931
+  3  sidi bennour  ->  municipalites:municipality_7288389, secteurs:sector_325857, villes:city_n558841228
+  3  سيدي بنور  ->  municipalites:municipality_7288389, secteurs:sector_325857, villes:city_n558841228
+  3  lamta  ->  municipalites:municipality_7288395, secteurs:sector_326353, villes:city_n558816737
+  3  لمطة  ->  municipalites:municipality_7288395, secteurs:sector_326353, villes:city_n558816737
+  3  touza  ->  municipalites:municipality_7288408, secteurs:sector_326252, villes:city_n558824767
+  3  طوزة  ->  municipalites:municipality_7288408, secteurs:sector_326252, villes:city_n558824767
+  3  الغنادة  ->  municipalites:municipality_7288551, secteurs:sector_325555, villes:city_n9891463598
+  3  التلالسة  ->  municipalites:municipality_7303846, secteurs:sector_335759, villes:city_n7764587576
+  3  sidi zid  ->  municipalites:municipality_7303860, secteurs:sector_335654, villes:city_n8225361669
+  3  سيدي زيد  ->  municipalites:municipality_7303860, secteurs:sector_335654, villes:city_n8225361669
+  3  kerker  ->  municipalites:municipality_7303866, secteurs:sector_335253, villes:city_n558841086
+  3  كركر  ->  municipalites:municipality_7303866, secteurs:sector_335253, villes:city_n558841086
+  3  سيدي الجديدي  ->  municipalites:municipality_7304260, secteurs:sector_156651, villes:city_n1109177626
+  3  ellouza  ->  secteurs:sector_245959, secteurs:sector_345857, villes:city_n3823151839
+  3  اللوزة  ->  secteurs:sector_245959, secteurs:sector_345857, villes:city_n3823151839
+  3  حي محمد علي  ->  secteurs:sector_115156, secteurs:sector_116555, secteurs:sector_135456
+  3  الطيب المهيري  ->  secteurs:sector_115356, secteurs:sector_135853, secteurs:sector_315451
+  3  hedi chaker  ->  secteurs:sector_115357, secteurs:sector_155156, secteurs:sector_315353
+  3  الهادي شاكر  ->  secteurs:sector_115357, secteurs:sector_155156, secteurs:sector_315353
+  3  الفتح  ->  secteurs:sector_115853, secteurs:sector_116058, secteurs:sector_416157
+  3  el manar  ->  secteurs:sector_115854, secteurs:sector_215155, secteurs:sector_346252
+  3  المنار  ->  secteurs:sector_115854, secteurs:sector_215155, secteurs:sector_346252
+  3  علي بلهوان  ->  secteurs:sector_115955, secteurs:sector_155555, secteurs:sector_315153
+  3  البحيرة  ->  secteurs:sector_115957, secteurs:sector_117053, secteurs:sector_525362
+  3  20 mars  ->  secteurs:sector_116455, secteurs:sector_525154, secteurs:sector_525552
+  3  cite ennour  ->  secteurs:sector_116655, secteurs:sector_236153, secteurs:sector_615458
+  3  حي النور  ->  secteurs:sector_116655, secteurs:sector_236153, secteurs:sector_615458
+  3  taieb mhiri  ->  secteurs:sector_116954, secteurs:sector_155556, secteurs:sector_315451
+  3  erriadh  ->  secteurs:sector_117052, secteurs:sector_315255, secteurs:sector_525659
+  3  الرياض  ->  secteurs:sector_117052, secteurs:sector_145353, secteurs:sector_525659
+  3  errabta  ->  secteurs:sector_135255, secteurs:sector_435652, secteurs:sector_635253
+  3  الرابطة  ->  secteurs:sector_135255, secteurs:sector_435652, secteurs:sector_635253
+  3  حي الرياض  ->  secteurs:sector_145253, secteurs:sector_315255, secteurs:sector_326154
+  3  ennajet  ->  secteurs:sector_145355, secteurs:sector_235556, secteurs:sector_x11001627
+  3  النجاة  ->  secteurs:sector_145355, secteurs:sector_235556, secteurs:sector_x11001627
+  3  20 مارس  ->  secteurs:sector_145452, secteurs:sector_525154, secteurs:sector_525552
+  3  الدخيلة  ->  secteurs:sector_145753, secteurs:sector_415455, secteurs:sector_525353
+  3  hached  ->  secteurs:sector_175754, secteurs:sector_235258, secteurs:sector_315352
+  3  المزارة  ->  secteurs:sector_215152, secteurs:sector_425562, secteurs:sector_435555
+  3  ain el karma  ->  secteurs:sector_215552, secteurs:sector_235456, secteurs:sector_625354
+  3  عين الكرمة  ->  secteurs:sector_215552, secteurs:sector_235456, secteurs:sector_625354
+  3  el menchia  ->  secteurs:sector_215553, secteurs:sector_415157, secteurs:sector_635351
+  3  المنشية  ->  secteurs:sector_215553, secteurs:sector_415157, secteurs:sector_635351
+  3  الحمام  ->  secteurs:sector_225454, secteurs:sector_245952, secteurs:sector_415264
+  3  el fejij  ->  secteurs:sector_415954, secteurs:sector_515652, secteurs:sector_525358
+  3  الفجيج  ->  secteurs:sector_415954, secteurs:sector_515652, secteurs:sector_525358
+  3  سبخة بو جمل  ->  plans_eau:water_w31831861, plans_eau:water_w37293505, plans_eau:water_w378469750

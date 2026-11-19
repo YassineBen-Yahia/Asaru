@@ -65,7 +65,7 @@ Les modules sélectionnables sont `subtitles`, `culture` et `foley`. `prepare`, 
 | Préparation média (ffmpeg : WAV mono 16 kHz, images clés) | **réel** |
 | Transcription (modèle tunisien local `faster_whisper` par défaut, Groq Whisper en repli ; horodatage par segment, découpage > 24 Mo) | **réel** |
 | Correction, découpage en sous-titres (2 × 42 caractères, 1–6 s), traduction française (LLM) | **réel** |
-| Culture : correspondance floue avec le glossaire (rapidfuzz) + notes LLM | **réel**, glossaire de 45 entrées **en brouillon** |
+| Culture : correspondance floue avec le glossaire (rapidfuzz) + notes LLM | **réel**, glossaire de 5 850 entrées **en brouillon** (967 cherchées dans les répliques) |
 | Analyse sonore, propositions de bruitage | **réel hors mode `--fake`** : descriptions de plans par vision, labels AudioSet locaux sur la piste originale, fusion prudente par intervalle, puis propositions de bibliothèque |
 | SME | **réel** : une proposition IA produit un brouillon court, éditable, seulement pour un bruitage absent ; le SME de la fiche du son est ajouté à l'export et reste décochable |
 | Validation et points liés | **réel** |
@@ -123,8 +123,10 @@ Ouvrez http://localhost:3000, créez un compte (aucune vérification d'e-mail), 
 | Pour | Il faut | Comment |
 |---|---|---|
 | Sous-titres, notes culturelles, bruitages (LLM et vision) | une clé Groq | `GROQ_API_KEY` dans `apps/api/.env` |
-| Transcription locale (réglage actuel) | le paquet et le dossier du modèle tunisien | `pip install -e ".[local-asr]"` ; le modèle (non versionné, à demander à l'équipe) va dans `apps/api/Tunisian asr model/`. Sans cela : `asr: groq` dans `settings.yaml` |
-| Reconnaissance audio (bruitages et notes culturelles) | torch et transformers, plusieurs Go ; le modèle AudioSet est téléchargé au premier usage | `pip install -e ".[audio-recognition]"` ; sans carte graphique NVIDIA, `device: cpu` pour `ast` dans `settings.yaml` |
+| Transcription locale (réglage actuel) | le paquet et le dossier du modèle tunisien | `python -m pip install -e ".[local-asr]"` ; le modèle (non versionné, à demander à l'équipe) va dans `apps/api/Tunisian asr model/`. Sans cela : `asr: groq` dans `settings.yaml` |
+| Reconnaissance audio (bruitages et notes culturelles) | torch et transformers, plusieurs Go ; le modèle AudioSet est téléchargé au premier usage | `python -m pip install -e ".[audio-recognition]"` ; sans carte graphique NVIDIA, `device: cpu` pour `ast` dans `settings.yaml` |
+
+Les commandes `pip` se lancent **depuis `apps/api`**, avec le Python du venv (`.venv\Scripts\python` sous Windows, `.venv/bin/python` ailleurs ; pas celui de conda ou du système) : `cd apps/api` puis `.venv\Scripts\python -m pip install -e ".[local-asr]"`.
 
 Avec `privacy.cloud_allowed: false`, les fournisseurs cloud refusent de s'exécuter et l'expliquent.
 
@@ -246,7 +248,7 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 | LLM local | `qwen2.5:7b-instruct` (configurable) | Ollama | Apache 2.0 |
 | Vision | `qwen/qwen3.8-27b` | Groq | voir les conditions du fournisseur |
 | Reconnaissance audio | `MIT/ast-finetuned-audioset-10-10-0.4593` | local (Transformers) | modèle AudioSet, à vérifier avant diffusion commerciale |
-| Glossaire | `apps/api/data/glossary/tn_culture.yaml` | équipe | rédigé par l'équipe, à valider |
+| Glossaire | `apps/api/data/glossary/` (un fichier par thème, manifeste `index.yaml`) | équipe | rédigé par l'équipe, à valider |
 | Sons de l'équipe | `apps/api/data/library/records.yaml` | Freesound (CC0) ou équipe | CC0 uniquement |
 | Sons publiés | base SQLite + `apps/api/storage/library/` | leurs créateurs | licence par projet, perpétuelle et non exclusive, émise à l'export (identifiant dans le passeport) ; garanties du créateur |
 
@@ -254,7 +256,7 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 
 - La détection vision + audio est une aide prudente, pas une vérité : AudioSet reconnaît des classes générales et la vision ne doit pas déduire un lieu, une identité ou une pratique culturelle hors champ. Toute proposition et tout SME restent modifiables et soumis à la décision humaine.
 - L'analyse réelle des images et du son (bruitages, et notes culturelles qui s'en servent) demande l'extra `audio-recognition` ; la transcription locale demande `local-asr` et le dossier du modèle. Voir « Lancer le projet » ; le mode simulé n'a besoin de rien.
-- Le glossaire (45 entrées) est en **brouillon** : aucune entrée n'est encore validée par un membre tunisien de l'équipe.
+- Le glossaire (5 850 entrées) est en **brouillon** : aucune entrée n'est encore validée par un membre tunisien de l'équipe.
 - WER mesuré sur 20 clips LinTO : 0,0403 pour le modèle tunisien local, contre environ 0,38 pour Groq Whisper (`apps/api/validation/`, `docs/ai-modules/model-validation.md`). Un recouvrement avec les données d'entraînement n'est pas exclu et rien n'est mesuré sur des scènes de film : **[à mesurer]**.
 - Les sous-titres sont en lecture seule dans l'interface : la correction ligne par ligne et le bouton « marquer comme relus » n'existent pas encore.
 - Les sons placés sont mixés dans la bande-son du MP4 exporté (au niveau d'origine), alors que le document de référence demande des pistes séparées. Le clip importé, lui, n'est jamais modifié.

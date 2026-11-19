@@ -1,0 +1,418 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: immolation_bouazizi_sidi_bouzid
+  formes:
+  - immolation de Bouazizi
+  - 17 décembre 2010
+  - 17 ديسمبر 2010
+  - إحراق البوعزيزي
+  type: evenement
+  note_courte: '17 déc. 2010 : à Sidi Bouzid, Mohamed Bouazizi s''immole, début du soulèvement.'
+  note_longue: Ce vendeur de fruits et légumes de 26 ans s'est immolé après la confiscation de sa marchandise et des exigences de pots-de-vin. Hospitalisé, il est mort le 4 janvier 2011 selon la plupart des sources. Son geste a déclenché les manifestations dans tout le pays.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : R_volution_Tunisienne_FR_1.pdf ; vérifié et complété par : https://www.britannica.com/event/Jasmine-Revolution, https://www.aljazeera.com/news/2011/1/23/timeline-tunisias-uprising, https://en.wikipedia.org/wiki/Mohamed_Bouazizi'
+
+- id: repression_kasserine_thala
+  formes:
+  - massacres de Thala et Kasserine
+  - répression de Kasserine
+  - مجازر القصرين وتالة
+  type: evenement
+  note_courte: '8-10 janvier 2011 : la répression fait de nombreux morts à Kasserine et Thala.'
+  note_longue: Selon Human Rights Watch, la police a tué 17 habitants de Kasserine et 6 à Thala entre le 8 et le 10 janvier. Les bilans de l'époque varient beaucoup selon les sources, et les chiffres définitifs restent discutés.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://www.hrw.org/news/2011/01/24/tunisian-revolution-thats-more-bloody-jasmine, https://www.aljazeera.com/news/2011/1/23/timeline-tunisias-uprising'
+
+- id: discours_ben_ali_13_janvier
+  formes:
+  - dernier discours de Ben Ali
+  - discours du 13 janvier
+  - خطاب 13 جانفي
+  type: evenement
+  note_courte: Le 13 janvier 2011, Ben Ali promet de ne pas se représenter en 2014.
+  note_longue: Dans son dernier discours télévisé, le président annonce aussi la fin des tirs à balles réelles. Le lendemain, la foule réclame son départ avenue Habib Bourguiba.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://www.britannica.com/event/Jasmine-Revolution, https://www.webmanagercenter.com/2013/12/17/143991/chronologie-des-evenements-en-tunisie-depuis-le-17-decembre-2010/'
+
+- id: 14_janvier_2011_fuite_ben_ali
+  formes:
+  - 14 janvier 2011
+  - 14 جانفي
+  - chute de Ben Ali
+  - fuite de Ben Ali
+  - هروب بن علي
+  type: evenement
+  note_courte: Le 14 janvier 2011, Ben Ali quitte la Tunisie après des manifestations massives.
+  note_longue: Ce jour-là, la foule se rassemble avenue Habib Bourguiba, devant le ministère de l'Intérieur, en criant « dégage ». L'état d'urgence est décrété et le président part pour l'Arabie saoudite. Fouad Mebazaa assure la présidence par intérim dès le 15 janvier. Le départ a eu lieu 28 jours après l'immolation de Bouazizi.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : R_volution_Tunisienne_FR_1.pdf ; vérifié et complété par : https://www.britannica.com/event/Jasmine-Revolution, https://www.aljazeera.com/news/2011/1/23/timeline-tunisias-uprising, https://www.herodote.net/17_decembre_2010_14_janvier_2011-evenement-20110114.php, https://webdo.tn/fr/?p=186843'
+
+- id: caravane_de_la_liberation
+  formes:
+  - caravane de la libération
+  - caravane de la liberté
+  - قافلة التحرير
+  type: evenement
+  note_courte: 'Fin janvier 2011 : des habitants de l''intérieur marchent jusqu''à Tunis.'
+  note_longue: Partis de Menzel Bouzaiane, ils sont arrivés à Tunis le dimanche 23 janvier pour réclamer le départ du gouvernement Ghannouchi, composé en partie d'anciens ministres de Ben Ali.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://www.aljazeera.com/news/2011/1/23/liberation-caravan-reaches-tunis, https://www.aljazeera.com/news/2011/1/23/timeline-tunisias-uprising'
+
+- id: sit_in_kasbah_1
+  formes:
+  - Kasbah 1
+  - premier sit-in de la Kasbah
+  - اعتصام القصبة 1
+  type: evenement
+  note_courte: 'Fin janvier 2011 : 1er sit-in à la Kasbah, qui exige le départ du gouvernement.'
+  note_longue: Les dates exactes varient selon les sources, entre le 23 et le 27 janvier environ. Le mouvement s'est terminé avec le remaniement du gouvernement provisoire.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://www.aljazeera.com/news/2011/1/23/timeline-tunisias-uprising, https://www.webmanagercenter.com/2013/12/17/143991/chronologie-des-evenements-en-tunisie-depuis-le-17-decembre-2010/'
+
+- id: sit_in_kasbah_2
+  formes:
+  - Kasbah 2
+  - deuxième sit-in de la Kasbah
+  - اعتصام القصبة 2
+  type: evenement
+  note_courte: 'Fin février 2011 : un second sit-in à la Kasbah fait tomber le gouvernement.'
+  note_longue: Une manifestation massive a lieu le 25 février, avec notamment la demande de dissolution du RCD. La répression des 25 au 27 février a fait des morts, et le Premier ministre Mohamed Ghannouchi démissionne le 27 février. Béji Caïd Essebsi lui succède.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://www.lalibre.be/international/2011/02/25/tunis-une-maree-humaine-reclame-a-tunis-le-depart-du-gouvernement-TEJYABNWOJAMZNMPCYVQXHWWSY/, https://www.justiceinfo.net/fr/87751-tunisie-general-rachid-ammar-heros-revolution-accuse-homicide.html, https://www.britannica.com/event/Jasmine-Revolution'
+
+- id: dissolution_rcd_9_mars_2011
+  formes:
+  - dissolution du RCD
+  - dissolution du parti de Ben Ali
+  - حل التجمع
+  type: evenement
+  note_courte: Le 9 mars 2011, la justice prononce la dissolution du parti de Ben Ali, le RCD.
+  note_longue: Le RCD, parti au pouvoir sous Ben Ali, avait vu son comité central dissous le 20 janvier. Un tribunal ordonne sa dissolution et la saisie de ses biens le 9 mars, et l'appel est rejeté le 28 mars 2011.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : R_volution_Tunisienne_FR_1.pdf ; vérifié et complété par : https://www.britannica.com/event/Jasmine-Revolution, https://www.aljazeera.com/news/2011/3/28/former-tunisian-ruling-party-loses-appeal'
+
+- id: election_constituante_2011
+  formes:
+  - élections du 23 octobre 2011
+  - élection de l'Assemblée constituante
+  - انتخابات المجلس الوطني التأسيسي
+  - 23 octobre 2011
+  type: evenement
+  note_courte: '23 octobre 2011 : premières élections libres, pour élire une Constituante.'
+  note_longue: L'Assemblée nationale constituante compte 217 sièges. D'après les résultats officiels repris par les sources, Ennahda en obtient 89, le CPR 29 et Ettakatol 20. Ces chiffres sont ceux de la vérification, qui corrige un décompte de 90, 30 et 21 dans le rapport fourni.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : R_volution_Tunisienne_FR_1.pdf ; vérifié et complété par : https://en.wikipedia.org/wiki/Results_of_the_2011_Tunisian_Constituent_Assembly_election'
+
+- id: assassinat_chokri_belaid
+  formes:
+  - assassinat de Chokri Belaïd
+  - 6 février 2013
+  - اغتيال شكري بلعيد
+  - obsèques de Chokri Belaïd
+  type: evenement
+  note_courte: '6 février 2013 : l''opposant Chokri Belaïd est assassiné devant chez lui à Tunis.'
+  note_longue: Cet assassinat ouvre une crise politique majeure. Ses obsèques, le 8 février, rassemblent une foule très nombreuse. Le chef du gouvernement Hamadi Jebali démissionne le 19 février et Ali Larayedh lui succède en mars.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : R_volution_Tunisienne_FR_1.pdf ; vérifié et complété par : https://www.theglobeandmail.com/news/world/pm-jebali-resigns-after-failing-to-form-new-government/article8807425/?cmpid=rss1, https://africanmanager.com/tunisie-une-maree-humaine-a-accompagne-chokri-belaid-a-sa-derniere-demeure/, https://www.webmanagercenter.com/2013/12/31/144494/politique-retrospective-les-principaux-evenements-de-2013-en-tunisie/'
+
+- id: assassinat_mohamed_brahmi
+  formes:
+  - assassinat de Mohamed Brahmi
+  - 25 juillet 2013
+  - اغتيال محمد براهمي
+  - اغتيال البراهمي
+  type: evenement
+  note_courte: '25 juillet 2013 : le député Mohamed Brahmi est assassiné devant son domicile.'
+  note_longue: Député et fondateur du Mouvement du peuple, il est tué le jour de la fête de la République. Selon le ministère de l'Intérieur, l'arme est la même que celle utilisée contre Chokri Belaïd.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : R_volution_Tunisienne_FR_1.pdf ; vérifié et complété par : https://hurriyetdailynews.com/tunisias-brahmi-killed-with-same-gun-as-slain-party-leader-belaid-minister-51444'
+
+- id: embuscade_mont_chaambi_2013
+  formes:
+  - embuscade du mont Chaambi
+  - Chaambi
+  - الشعانبي
+  - 29 juillet 2013
+  type: evenement
+  note_courte: Le 29 juillet 2013, huit soldats sont tués dans une embuscade au mont Chaambi.
+  note_longue: L'attaque, qualifiée d'acte terroriste par le président Moncef Marzouki, a eu lieu quatre jours après l'assassinat de Mohamed Brahmi.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : R_volution_Tunisienne_FR_1.pdf ; vérifié et complété par : https://www.thedailystar.net/news/gunmen-kill-8-tunisian-troops-as-political-tensions-grow, https://www.webmanagercenter.com/2013/12/31/144494/politique-retrospective-les-principaux-evenements-de-2013-en-tunisie/'
+
+- id: sit_in_errahil_bardo_2013
+  formes:
+  - sit-in du Bardo
+  - Errahil
+  - Er-Rahil
+  - الرحيل
+  - اعتصام الرحيل
+  - 6 août 2013
+  type: evenement
+  note_courte: 'Été 2013 : un sit-in au Bardo réclame le « départ » du gouvernement.'
+  note_longue: Après l'assassinat de Mohamed Brahmi, des députés d'opposition se retirent de l'Assemblée constituante, et le sit-in est lancé au Bardo. Le 6 août, le président de l'Assemblée Mustapha Ben Jaafar suspend ses travaux jusqu'au début du dialogue national. Les chiffres de participation avancés varient beaucoup selon les camps.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : R_volution_Tunisienne_FR_1.pdf ; vérifié et complété par : https://lepetitjournal.com/tunis/actualites/bardo-de-liesse-et-de-rage-51732, https://www.webmanagercenter.com/2013/12/31/144494/politique-retrospective-les-principaux-evenements-de-2013-en-tunisie/, https://www.thedailystar.net/news/gunmen-kill-8-tunisian-troops-as-political-tensions-grow'
+
+- id: chaine_humaine_hammamet_2013
+  formes:
+  - chaîne humaine de Hammamet
+  - chaîne humaine pour la paix
+  type: evenement
+  note_courte: Fin août 2013, environ 10 000 touristes forment une chaîne humaine à Hammamet.
+  note_longue: Organisée par les hôtels de la ville, elle visait à porter un message de paix et à soutenir la destination touristique. Elle est distincte de la chaîne humaine politique du Bardo à la Kasbah.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : R_volution_Tunisienne_FR_1.pdf ; vérifié et complété par : https://www.webdo.tn/fr/actualite/national/hammamet-10-000-touristes-participent-a-une-chaine-humaine-de-solidarite-avec-la-tunisie/170634/'
+
+- id: dialogue_national_quartet
+  formes:
+  - dialogue national
+  - Quartet du dialogue national
+  - الحوار الوطني
+  - الرباعي التونسي للحوار الوطني
+  - prix Nobel de la paix 2015
+  type: evenement
+  note_courte: '2013 : le dialogue national de quatre organisations sort le pays de la crise.'
+  note_longue: Le Quartet réunit la centrale syndicale UGTT, le patronat UTICA, la Ligue des droits de l'homme et l'Ordre des avocats. Il propose une feuille de route, les pourparlers s'ouvrent début octobre 2013, et le Quartet reçoit le prix Nobel de la paix en 2015.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://nobelprize.org/prizes/peace/2015/tndq/history, https://en.wikipedia.org/wiki/Tunisian_National_Dialogue_Quartet'
+
+- id: constitution_2014
+  formes:
+  - constitution de 2014
+  - adoption de la constitution
+  - دستور 2014
+  - 26 janvier 2014
+  type: evenement
+  note_courte: Le 26 janvier 2014, l'Assemblée constituante adopte la nouvelle Constitution.
+  note_longue: Le texte est voté par 200 députés contre 12, avec 4 abstentions. Le gouvernement technocrate de Mehdi Jomaa prend ensuite la suite de celui d'Ali Larayedh.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://www.rappler.com/world/africa/48967-tunisia-new-constitution-caretaker-cabinet/, https://nobelprize.org/prizes/peace/2015/tndq/history'
+
+- id: ansar_charia_classement_terroriste
+  formes:
+  - Ansar al-Charia
+  - أنصار الشريعة
+  - classement d'Ansar al-Charia
+  type: evenement
+  note_courte: '27 août 2013 : le gouvernement classe Ansar al-Charia organisation terroriste.'
+  note_longue: Le gouvernement d'Ali Larayedh l'a désignée comme organisation terroriste et lui a attribué plusieurs attaques de 2013. Ces accusations sont celles des autorités de l'époque.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://www.hurriyetdailynews.com/amp/salafist-group-behind-tunisia-political-killings-pm-53338'
+
+- id: revolution_du_jasmin_nom
+  formes:
+  - révolution du jasmin
+  - ثورة الياسمين
+  type: expression
+  note_courte: Nom donné par les médias étrangers à la révolution, peu employé en Tunisie.
+  note_longue: L'expression apparaît dans les médias en janvier 2011. Beaucoup de Tunisiens lui préfèrent d'autres noms, comme « révolution de la dignité ».
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://www.europe1.fr/international/D-ou-vient-la-revolution-du-jasmin-301066, https://www.britannica.com/event/Jasmine-Revolution, https://www.hrw.org/news/2011/01/24/tunisian-revolution-thats-more-bloody-jasmine, https://csmonitor.com/World/Global-Issues/2011/0119/How-5-revolutions-got-their-names'
+
+- id: degage_slogan
+  formes:
+  - dégage
+  - degage
+  - Ben Ali dégage
+  - dégage !
+  type: expression
+  note_courte: Cri de la foule en français contre Ben Ali, devenu le slogan de la révolution.
+  note_longue: 'Ce mot français est repris dans le monde entier et élu mot de l''année 2011 au Festival du mot. Il a un double sens : il chasse quelqu''un, et il appelle à une rupture complète. L''origine du slogan est attribuée à plusieurs personnes selon les sources : mieux vaut ne nommer personne.'
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://kapitalis.com/archive/190-politik/4217-ldegager-slogan-de-la-revolution-tunisienne-elu-mot-de-lannee-2011, https://www.lecourrierdelatlas.com/?p=151083, https://www.merip.org/2011/06/from-people-to-citizens-in-tunisia.md'
+
+- id: echaab_yourid_slogan
+  formes:
+  - الشعب يريد
+  - الشعب يريد إسقاط النظام
+  - ech-chaab yourid
+  - echaab yourid
+  - el chaab yoride
+  type: expression
+  note_courte: '« Le peuple veut la chute du régime » : slogan né en Tunisie, repris ailleurs.'
+  note_longue: Scandé en 2011 en Tunisie, il s'est ensuite répandu en Égypte, au Yémen, en Libye, en Syrie et ailleurs. Il fait écho au poème de Chebbi sur la volonté de vivre, devenu lui aussi populaire en 2011. En français, « peuple » rend mal la notion de communauté citoyenne.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://en.wikipedia.org/wiki/Ash-shab_yurid_isqat_an-nizam, https://www.merip.org/2011/06/from-people-to-citizens-in-tunisia.md, https://en.wikipedia.org/wiki/Aboul-Qacem_Echebbi'
+
+- id: chebbi_si_le_peuple_veut_vivre
+  formes:
+  - إذا الشعب يوما أراد الحياة
+  - إذا الشعب يومًا أراد الحياة
+  - si un jour le peuple veut vivre
+  - إرادة الحياة
+  type: oeuvre
+  note_courte: Premier vers d'un poème d'Abou el-Kacem Chebbi, scandé pendant la révolution.
+  note_longue: Le poète tunisien l'a écrit en 1933 et ses derniers vers figurent dans l'hymne national. Sa première phrase, qui dit que le destin répond quand un peuple veut vivre, est citée dans des articles de 2011 sur le soulèvement.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://diwanalarab.com/%D8%A5%D8%B0%D8%A7-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8-%D9%8A%D9%88%D9%85%D9%8B%D8%A7.html, https://www.noonpost.com/26199/, https://en.wikipedia.org/wiki/Aboul-Qacem_Echebbi'
+
+- id: rais_lebled_el_general
+  formes:
+  - Rais Lebled
+  - Raïs Lebled
+  - Rayis Lebled
+  - رئيس البلاد
+  type: oeuvre
+  note_courte: Chanson du rappeur El Général, devenue l'hymne de la révolution tunisienne.
+  note_longue: Publiée en décembre 2010 sur Internet, elle s'adresse directement au président. Son auteur, Hamada Ben Amor, a été arrêté quelques jours plus tard puis libéré, et sa chanson a aussi été reprise place Tahrir au Caire.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://time.com/archive/6953513/el-general-and-the-rap-anthem-of-the-mideast-revolution/, https://en.wikipedia.org/wiki/El_General_(rapper)'
+
+- id: shoghl_horriya_karama
+  formes:
+  - شغل حرية كرامة وطنية
+  - شغل، حرية، كرامة وطنية
+  - شغل حرّية وكرامة وطنية
+  - chaghl horriya karama watania
+  type: expression
+  note_courte: '« Travail, liberté, dignité nationale » : slogan de la révolution.'
+  note_longue: Dans « karama », le mot arabe, la dignité est à la fois personnelle et collective, ce que « honneur » rend mal. Une forme courte, « travail, liberté, dignité », est aussi attestée dans des manifestations ultérieures.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://www.jadaliyya.com/Details/26384, https://arabicpost.net/archive/2016/01/21/%d8%b4%d8%ba%d9%84-%d8%ad%d8%b1%d9%8a%d8%a9-%d9%83%d8%b1%d8%a7%d9%85%d8%a9-%d9%87%d8%aa%d8%a7%d9%81%d8%a7%d8%aa-%d8%aa%d9%88%d9%86%d8%b3%d9%8a%d9%91%d8%a9-%d8%a3%d8%b7%d9%84%d9%91%d8%aa-%d9%85/ ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: pain_eau_ben_ali_non
+  formes:
+  - خبز وماء وبن علي لا
+  - خبز وماء وزين لا
+  - du pain et de l'eau, mais Ben Ali non
+  type: expression
+  note_courte: '« Du pain et de l''eau, mais Ben Ali non » : chant des manifestants de 2011.'
+  note_longue: Ce chant rejette le président tout en disant que les manifestants se contentent de peu. Il a été rapporté dans la presse sur la révolution.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://diwanalarab.com/%D8%A5%D8%B0%D8%A7-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8-%D9%8A%D9%88%D9%85%D9%8B%D8%A7.html, https://www.merip.org/2011/06/from-people-to-citizens-in-tunisia.md ; forme confirmée par l''équipe ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: mort_lotfi_naguedh
+  formes:
+  - Lotfi Naguedh
+  - mort de Lotfi Naguedh
+  - Tataouine 18 octobre 2012
+  type: evenement
+  note_courte: '18 octobre 2012 : Lotfi Naguedh, responsable de Nidaa Tounes, meurt à Tataouine.'
+  note_longue: 'Les circonstances de sa mort restent disputées : les versions de son parti et du ministère de l''Intérieur divergent.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : R_volution_Tunisienne_FR_1.pdf ; vérifié et complété par : https://www.aljazeera.com/news/2012/10/19/tunisia-clash-leaves-opposition-official-dead ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: chaine_humaine_bardo_kasbah
+  formes:
+  - chaîne humaine du Bardo à la Kasbah
+  - chaîne humaine du 31 août
+  - 31 août 2013
+  type: evenement
+  note_courte: 'Fin août 2013 : des opposants forment une chaîne humaine du Bardo à la Kasbah.'
+  note_longue: 'Le chiffre de participation est incertain : plus de 10 000 personnes selon un site d''information tunisien. Le rapport fourni avançait d''autres chiffres, qu''aucune source n''a confirmés.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : R_volution_Tunisienne_FR_1.pdf ; vérifié et complété par : https://www.webdo.tn/fr/actualite/national/appels-a-la-demission-du-gouvernement-du-bardo-a-la-kasbah-en-se-tenant-simplement-par-la-main/170626/ ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: rcd_parti
+  formes:
+  - RCD
+  - Rassemblement constitutionnel démocratique
+  - التجمع الدستوري الديمقراطي
+  type: evenement
+  note_courte: Parti du pouvoir sous Ben Ali, fondé en 1988 et dissous en 2011.
+  note_longue: Il a été créé le 27 février 1988. Sa dissolution a été prononcée par la justice le 9 mars 2011.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://en.wikipedia.org/wiki/Democratic_Constitutional_Rally, https://www.aljazeera.com/news/2011/3/28/former-tunisian-ruling-party-loses-appeal ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: ugtt_syndicat
+  formes:
+  - UGTT
+  - الاتحاد العام التونسي للشغل
+  - Union générale tunisienne du travail
+  type: evenement
+  note_courte: Principale centrale syndicale, fondée en 1946, acteur majeur de la transition.
+  note_longue: Elle fait partie du Quartet du dialogue national, Nobel de la paix 2015. Houcine Abassi en a été le secrétaire général de 2011 à 2017.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://en.wikipedia.org/wiki/Tunisian_General_Labour_Union, https://nobelprize.org/prizes/peace/2015/tndq/history ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: ennahda_parti
+  formes:
+  - Ennahda
+  - Ennahdha
+  - حركة النهضة
+  type: evenement
+  note_courte: Parti d'inspiration islamiste, légalisé en 2011, en tête aux élections de 2011.
+  note_longue: Il a obtenu 89 des 217 sièges de la Constituante élue en octobre 2011 et a dirigé la coalition gouvernementale jusqu'en 2014.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://en.wikipedia.org/wiki/Ennahda_Movement, https://en.wikipedia.org/wiki/Results_of_the_2011_Tunisian_Constituent_Assembly_election ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: nidaa_tounes_parti
+  formes:
+  - Nidaa Tounes
+  - نداء تونس
+  - حركة نداء تونس
+  type: evenement
+  note_courte: Parti fondé en juin 2012, principal rival d'Ennahda aux élections de 2014.
+  note_longue: Il a été fondé le 16 juin 2012 et a regroupé une partie de l'opposition à la coalition au pouvoir.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://en.wikipedia.org/wiki/Nidaa_Tounes ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: assemblee_nationale_constituante
+  formes:
+  - Assemblée nationale constituante
+  - ANC
+  - Constituante
+  - المجلس الوطني التأسيسي
+  type: evenement
+  note_courte: Assemblée de 217 membres élue en 2011, qui a rédigé la Constitution de 2014.
+  note_longue: Ses travaux ont été suspendus le 6 août 2013 par son président, puis repris après le dialogue national. Elle a adopté la Constitution le 26 janvier 2014.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://en.wikipedia.org/wiki/Results_of_the_2011_Tunisian_Constituent_Assembly_election, https://www.webmanagercenter.com/2013/12/31/144494/politique-retrospective-les-principaux-evenements-de-2013-en-tunisie/, https://www.rappler.com/world/africa/48967-tunisia-new-constitution-caretaker-cabinet/ ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: instance_verite_dignite
+  formes:
+  - Instance Vérité et Dignité
+  - IVD
+  - هيئة الحقيقة والكرامة
+  type: evenement
+  note_courte: 'Instance de justice transitionnelle : enquête sur les violations depuis 1955.'
+  note_longue: Créée par une loi de décembre 2013 et présidée par Sihem Bensedrine, elle a remis son rapport final le 26 mars 2019.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://en.wikipedia.org/wiki/Truth_and_Dignity_Commission_(Tunisia) ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: haute_instance_ben_achour
+  formes:
+  - Haute instance pour la réalisation des objectifs de la révolution
+  - instance Ben Achour
+  - HIROR
+  - الهيئة العليا لتحقيق أهداف الثورة
+  type: evenement
+  note_courte: Instance de transition présidée par Yadh Ben Achour, de mars à octobre 2011.
+  note_longue: Elle a préparé le cadre des premières élections libres, dont la loi électorale et l'instance indépendante chargée des élections, puis a clos ses travaux le 13 octobre 2011, dix jours avant l'élection de la Constituante.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://www.wikipedia.com/wiki/Higher_Authority_for_Realisation_of_the_Objectives_of_the_Revolution,_Political_Reform_and_Democratic_Transition, https://businessnews.com.tn/?p=1100365, https://kapitalis.com/archive/190-politik/4319-yadh-ben-achour-crie-a-linjustice-mediatique'
+

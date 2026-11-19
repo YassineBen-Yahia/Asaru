@@ -1,0 +1,70 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: fete_victoire_1er_juin
+  formes:
+  - عيد النصر
+  - fête de la victoire
+  type: fete
+  note_courte: Ancienne fête du 1er juin (1961–1987), liée au retour d'exil de Habib Bourguiba en 1955.
+  note_longue: Jour férié de 1961 à 1987. Elle rappelait le retour d'exil du leader Habib Bourguiba en 1955. Elle a été supprimée par le décret du 31 décembre 1987.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: anniversaire_bourguiba_3_aout
+  formes:
+  - عيد الزعيم
+  - anniversaire du président bourguiba
+  type: fete
+  note_courte: Ancien jour férié du 3 août (1961–1987), anniversaire du président Habib Bourguiba.
+  note_longue: Il marquait l'anniversaire de Habib Bourguiba, né en 1903. Il a été supprimé par le décret du 31 décembre 1987.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: commemoration_3_septembre_1934
+  formes:
+  - commémoration du 3 septembre 1934
+  - 3 septembre 1934
+  type: fete
+  note_courte: Ancienne commémoration du 3 septembre (1965–1987), fondation du Néo-Destour en 1934.
+  note_longue: Elle rappelait la fondation du Néo-Destour à Ksar Hellal, en 1934. Elle est fériée de 1965 à 1987.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: fete_jeunesse_21_mars
+  formes:
+  - عيد الشباب
+  - fête de la jeunesse
+  type: fete
+  note_courte: Ancienne fête de la Jeunesse du 21 mars, jour férié de 1987 à 2011.
+  note_longue: Instituée par le décret du 31 décembre 1987, elle a été supprimée par le décret du 26 mars 2011.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: commemoration_7_novembre
+  formes:
+  - عيد التحول المبارك
+  - commémoration du 7 novembre 1987
+  - 7 novembre 1987
+  type: fete
+  note_courte: Ancien jour férié du 7 novembre (1990–2011), prise de pouvoir de Ben Ali en 1987.
+  note_longue: Commémoration de la prise de pouvoir du président Zine el-Abidine Ben Ali en 1987, férié de 1990 à 2011. Elle a été supprimée par le décret du 26 mars 2011.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: fete_revolution_jeunesse_14_janvier
+  formes:
+  - عيد الثورة والشباب
+  - fête de la révolution et de la jeunesse
+  type: fete
+  note_courte: Ancien jour férié du 14 janvier (2011–2021), chute de Ben Ali lors de la révolution.
+  note_longue: Il rappelait le renversement du président Zine el-Abidine Ben Ali pendant la révolution de 2011. Il a été remplacé par le 17 décembre en 2021.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Jours fériés en Tunisie » (tableau fourni) ; confirmé par l''équipe (Hind, 19/11/2026)'
+

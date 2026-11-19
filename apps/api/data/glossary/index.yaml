@@ -1,0 +1,56 @@
+# Manifeste du glossaire culturel tunisien d'ASARU.
+#
+# Un fichier par thème, rangé par dossier. Toutes les entrées sont au même format
+# (id, formes, type, note_courte, note_longue, valide_par, statut, source), `statut: brouillon` tant
+# qu'un membre tunisien ne les a pas relues.
+#
+# Deux réglages par fichier :
+#   detection : true  -> les formes sont cherchées dans les répliques (sous-titres, points « sens »,
+#                        note proposée pour un son). Le coût de la recherche croît avec le nombre de formes.
+#   detection : false -> référentiel : l'entrée reste consultable par son identifiant (passeport,
+#                        `glossary_ref` d'un son, export) mais n'est jamais cherchée dans les répliques.
+#   actif     : false -> fichier conservé mais ignoré partout.
+#
+# Pourquoi tous les fichiers ne sont pas en détection : beaucoup de noms de lieux ou de personnes sont aussi
+# des mots courants (voir culture_materielle/geographie/rapport_geographie.md). Les chercher dans chaque
+# réplique produirait de faux points « sens ».
+
+version: 1
+
+fichiers:
+  # --- Paroles du quotidien ------------------------------------------------------------------------
+  - {chemin: paroles_quotidien/expressions.yaml, detection: true}
+  - {chemin: paroles_quotidien/proverbes.yaml, detection: true}
+
+  # --- Temps forts -----------------------------------------------------------------------------------
+  - {chemin: temps_forts/fetes.yaml, detection: true}
+  - {chemin: temps_forts/ramadan.yaml, detection: true}
+  - {chemin: temps_forts/fetes_anciennes.yaml, actif: false, detection: false}  # anciennes versions, écartées de la fusion
+
+  # --- Croyances et superstitions -----------------------------------------------------------------
+  - {chemin: croyances_superstitions/croyances.yaml, detection: true}
+
+  # --- Sujets sensibles ---------------------------------------------------------------------------------
+  - {chemin: sujets_sensibles/revolution.yaml, detection: true}
+
+  # --- Culture matérielle ---------------------------------------------------------------------------
+  - {chemin: culture_materielle/monuments.yaml, detection: true}
+  - {chemin: culture_materielle/plats_boissons.yaml, detection: true}
+  - {chemin: culture_materielle/symboles.yaml, detection: true}
+  - {chemin: culture_materielle/vetements.yaml, detection: true}
+  # Géographie : seuls les grands repères sont cherchés ; le détail administratif sert de référentiel.
+  - {chemin: culture_materielle/geographie/regions.yaml, detection: true}
+  - {chemin: culture_materielle/geographie/gouvernorats.yaml, detection: true}
+  - {chemin: culture_materielle/geographie/villes.yaml, detection: true}
+  - {chemin: culture_materielle/geographie/plans_eau.yaml, detection: true}
+  - {chemin: culture_materielle/geographie/districts.yaml, detection: false}
+  - {chemin: culture_materielle/geographie/delegations.yaml, detection: false}
+  - {chemin: culture_materielle/geographie/municipalites.yaml, detection: false}
+  - {chemin: culture_materielle/geographie/secteurs.yaml, detection: false}
+
+  # --- Culture partagée ---------------------------------------------------------------------------------
+  - {chemin: culture_partagee/cinema_series.yaml, detection: true}
+  - {chemin: culture_partagee/medias.yaml, detection: true}
+  - {chemin: culture_partagee/sons_culturels.yaml, detection: true}  # adhan, youyous : liés aux sons de la bibliothèque
+  # 2 178 personnalités : noms trop souvent confondus avec des mots courants (faux positif mesuré).
+  - {chemin: culture_partagee/celebrites.yaml, detection: false}

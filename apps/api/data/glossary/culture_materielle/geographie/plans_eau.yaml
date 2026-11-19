@@ -1,0 +1,753 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: water_bizerte
+  formes:
+  - lac de bizerte
+  - lake bizerte
+  - بحيرة بنزرت
+  type: lieu
+  note_courte: Lagune, gouvernorat de Bizerte.
+  note_longue: Plan d'eau de type lagune, situé dans le gouvernorat de Bizerte.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_el_bibane
+  formes:
+  - bahiret el bibane
+  - بحيرة البيبان
+  type: lieu
+  note_courte: Lagune, gouvernorat de Médenine.
+  note_longue: Plan d'eau de type lagune, situé dans le gouvernorat de Médenine.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_r10224416
+  formes:
+  - ichkeul
+  - بحيرة إشكل
+  type: lieu
+  note_courte: Lac, gouvernorat de Bizerte.
+  note_longue: Plan d'eau de type lac, situé dans le gouvernorat de Bizerte.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_r10734894
+  formes:
+  - sabkhat ash-shaqa'iq
+  - سبخة الشقائق
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Médenine.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Médenine. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_r1399268
+  formes:
+  - sebkhet cherita
+  - salt lake cherita
+  - سبخة الشريطة
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Mahdia.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Mahdia. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_r1431499
+  formes:
+  - sebkha séjoumi
+  - sabkhat sejoumi
+  - سبخة السيجومي
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Tunis.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Tunis. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_r18438466
+  formes:
+  - lagune de ghar el melh
+  - ghar el melh lagoon
+  - بحيرة غار الملح
+  type: lieu
+  note_courte: Lagune entre Ariana et Bizerte.
+  note_longue: Plan d'eau de type lagune, situé dans les gouvernorats de Ariana et Bizerte.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_r2307563
+  formes:
+  - barrage de sidi salem
+  - sayyidi salim dam
+  - سد سيدي سالم
+  type: lieu
+  note_courte: Lac de barrage, gouvernorat de Béja.
+  note_longue: Plan d'eau de type lac de barrage, situé dans le gouvernorat de Béja.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_r2645437
+  formes:
+  - lac de sejnane
+  - بحيرة سجنان
+  type: lieu
+  note_courte: Lac de barrage, gouvernorat de Bizerte.
+  note_longue: Plan d'eau de type lac de barrage, situé dans le gouvernorat de Bizerte.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_r2895174
+  formes:
+  - sebkhat sidi el hani
+  - salt lake sidi el hani
+  - سبخة سيدي الهاني
+  type: lieu
+  note_courte: Sebkha (dépression salée) entre Kairouan, Sousse et Mahdia.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans les gouvernorats de Kairouan, Sousse et Mahdia. Eau salée. Peut être à sec une partie de l'année.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_r3127248
+  formes:
+  - lac de bir mcherga
+  - بحيرة بئر مشارقة
+  type: lieu
+  note_courte: Lac de barrage, gouvernorat de Zaghouan.
+  note_longue: Plan d'eau de type lac de barrage, situé dans le gouvernorat de Zaghouan.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_r3969167
+  formes:
+  - chott el-jérid
+  - chott el djerid
+  - شط الجريد
+  type: lieu
+  note_courte: Chott (grand lac salé) entre Tozeur et Kébili.
+  note_longue: Plan d'eau de type chott (grand lac salé), situé dans les gouvernorats de Tozeur et Kébili. Eau salée. Peut être à sec une partie de l'année.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_r4499848
+  formes:
+  - sebkhet ain maider
+  - سبخة عين ميدر
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Médenine.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Médenine. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_r5912351
+  formes:
+  - sebkha bin el ouedian
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Médenine.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Médenine. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_r7642725
+  formes:
+  - barrage sidi saad
+  - سد سيدي سعد
+  type: lieu
+  note_courte: Lac de barrage, gouvernorat de Kairouan.
+  note_longue: Plan d'eau de type lac de barrage, situé dans le gouvernorat de Kairouan.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_r8031768
+  formes:
+  - lac de tunis
+  - lake of tunis
+  - بحيرة تونس
+  type: lieu
+  note_courte: Lagune, gouvernorat de Tunis.
+  note_longue: Plan d'eau de type lagune, situé dans le gouvernorat de Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_r8067346
+  formes:
+  - sabkhat mujazzam
+  - سبخة مززم
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Tataouine.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Tataouine. Eau salée. Peut être à sec une partie de l'année.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_r8828598
+  formes:
+  - sabkhat tadir
+  - سبخة ملاحة البريقة
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Médenine.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Médenine. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w101519016
+  formes:
+  - sabkhat al hamra
+  - السبخة الحمراء
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Médenine.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Médenine. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w101519019
+  formes:
+  - sabkhat el-magta
+  - sabkhat al maqta
+  - سبخة المقطع
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Médenine.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Médenine. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w103534038
+  formes:
+  - sebkhet el mèlah
+  - سبخة الملح
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Médenine.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Médenine. Eau salée. Peut être à sec une partie de l'année.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w105618195
+  formes:
+  - barrage de ar-raml
+  - سد الرمل
+  type: lieu
+  note_courte: Lac de barrage, gouvernorat de Zaghouan.
+  note_longue: Plan d'eau de type lac de barrage, situé dans le gouvernorat de Zaghouan.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w1073653456
+  formes:
+  - lac el melah
+  - بحيرة المالح
+  type: lieu
+  note_courte: Lac, gouvernorat de Bizerte.
+  note_longue: Plan d'eau de type lac, situé dans le gouvernorat de Bizerte.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w1117620876
+  formes:
+  - sabkhat al djelidja
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Sfax.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Sfax. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w1117620878
+  formes:
+  - sabkhat al aougued
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Sfax.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Sfax. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w1164099560
+  formes:
+  - barrage el harka
+  type: lieu
+  note_courte: Lac de barrage, gouvernorat de Bizerte.
+  note_longue: Plan d'eau de type lac de barrage, situé dans le gouvernorat de Bizerte.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w121771324
+  formes:
+  - sebkhat assa juriba
+  - salt lake assa juriba
+  - سبخة عسة جوريبة
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Sousse.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Sousse. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w121771325
+  formes:
+  - sebkhat sidi khaled
+  - سبخة سيدي خالد
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Sousse.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Sousse. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w128202897
+  formes:
+  - lac de joumine
+  - بحيرة جومين
+  type: lieu
+  note_courte: Lac de barrage, gouvernorat de Bizerte.
+  note_longue: Plan d'eau de type lac de barrage, situé dans le gouvernorat de Bizerte.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w128504309
+  formes:
+  - barrage el kebir
+  - سد الكبير
+  type: lieu
+  note_courte: Lac de barrage, gouvernorat de Zaghouan.
+  note_longue: Plan d'eau de type lac de barrage, situé dans le gouvernorat de Zaghouan.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w129812159
+  formes:
+  - lac sidi el barrak
+  - بحيرة سيدي البراق
+  type: lieu
+  note_courte: Lac de barrage, gouvernorat de Béja.
+  note_longue: Plan d'eau de type lac de barrage, situé dans le gouvernorat de Béja.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w150215543
+  formes:
+  - lac beni-mtir
+  - beni-mtir lake
+  - بحيرة بني مطير
+  type: lieu
+  note_courte: Lac de barrage, gouvernorat de Jendouba.
+  note_longue: Plan d'eau de type lac de barrage, situé dans le gouvernorat de Jendouba.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w177805975
+  formes:
+  - barrage de barbara
+  - سد بربرة
+  type: lieu
+  note_courte: Lac de barrage, gouvernorat de Jendouba.
+  note_longue: Plan d'eau de type lac de barrage, situé dans le gouvernorat de Jendouba.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w178135177
+  formes:
+  - barrage mellegue
+  - سد ملاق
+  type: lieu
+  note_courte: Lac de barrage, gouvernorat de Le Kef.
+  note_longue: Plan d'eau de type lac de barrage, situé dans le gouvernorat de Le Kef.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w185163033
+  formes:
+  - lac el houareb
+  - al-hawarib lake
+  - بحيرة الهوارب
+  type: lieu
+  note_courte: Lac, gouvernorat de Kairouan.
+  note_longue: Plan d'eau de type lac, situé dans le gouvernorat de Kairouan.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w194070205
+  formes:
+  - lac zayatine
+  - بحيرة زياتين
+  type: lieu
+  note_courte: Lac, gouvernorat de Bizerte.
+  note_longue: Plan d'eau de type lac, situé dans le gouvernorat de Bizerte.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w208433074
+  formes:
+  - essabkha esharqiya
+  - السبخة الشرقية
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Nabeul.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Nabeul. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w210897207
+  formes:
+  - lac de nebhana
+  - بحيرة نبهانة
+  type: lieu
+  note_courte: Lac de barrage, gouvernorat de Kairouan.
+  note_longue: Plan d'eau de type lac de barrage, situé dans le gouvernorat de Kairouan.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w22741868
+  formes:
+  - بحيرة غدير القلة
+  type: lieu
+  note_courte: Lac, gouvernorat de Tunis.
+  note_longue: Plan d'eau de type lac, situé dans le gouvernorat de Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w263233683
+  formes:
+  - sebkha jallabia
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Médenine.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Médenine. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w284143307
+  formes:
+  - sebkhet el hamma
+  - سبخة الحامة
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Gabès.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Gabès. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w284826905
+  formes:
+  - chott el-fejaj
+  - chott el fejej
+  - شط الفجاج
+  type: lieu
+  note_courte: Chott (grand lac salé) entre Kébili et Gabès.
+  note_longue: Plan d'eau de type chott (grand lac salé), situé dans les gouvernorats de Kébili et Gabès. Eau salée. Peut être à sec une partie de l'année.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w31014304
+  formes:
+  - lac bouhertma
+  - بحيرة بوهرتمة
+  type: lieu
+  note_courte: Lac de barrage, gouvernorat de Jendouba.
+  note_longue: Plan d'eau de type lac de barrage, situé dans le gouvernorat de Jendouba.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w31014375
+  formes:
+  - lac de kasseb
+  - بحيرة كساب
+  type: lieu
+  note_courte: Lac de barrage entre Béja et Jendouba.
+  note_longue: Plan d'eau de type lac de barrage, situé dans les gouvernorats de Béja et Jendouba.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w31821996
+  formes:
+  - barrage siliana
+  - سد سليانة
+  type: lieu
+  note_courte: Lac de barrage, gouvernorat de Siliana.
+  note_longue: Plan d'eau de type lac de barrage, situé dans le gouvernorat de Siliana.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w31831809
+  formes:
+  - sabkhet mecheguia
+  - سبخة مشاقية
+  type: lieu
+  note_courte: Sebkha (dépression salée) entre Sidi Bouzid et Sfax.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans les gouvernorats de Sidi Bouzid et Sfax. Eau salée. Peut être à sec une partie de l'année.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w31831820
+  formes:
+  - sebkhet el gharra
+  - سبخة الغرة
+  type: lieu
+  note_courte: Sebkha (dépression salée) entre Mahdia et Sfax.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans les gouvernorats de Mahdia et Sfax. Eau salée. Peut être à sec une partie de l'année.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w31831861
+  formes:
+  - sebkhet boujmel
+  - سبخة بو جمل
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Sfax.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Sfax. Eau salée. Peut être à sec une partie de l'année.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w31831896
+  formes:
+  - sebkhet en noual
+  - salt lake
+  - سبخة النوال
+  type: lieu
+  note_courte: Sebkha (dépression salée) entre Sidi Bouzid et Sfax.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans les gouvernorats de Sidi Bouzid et Sfax. Eau salée. Peut être à sec une partie de l'année.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w31832215
+  formes:
+  - sebkhet et moknine
+  - salt lake et moknine
+  - سبخة المكنين
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Monastir.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Monastir. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w32201801
+  formes:
+  - sabkhet el jem
+  - سبخة الجم
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Sfax.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Sfax. Eau salée. Peut être à sec une partie de l'année.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w323053761
+  formes:
+  - sebkhet mhabeul
+  - سبخة مهابول
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Médenine.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Médenine. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w37293505
+  formes:
+  - sebkhet boujmel
+  - salt lake bou jemel
+  - سبخة بو جمل
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Sfax.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Sfax. Eau salée. Peut être à sec une partie de l'année.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w378469750
+  formes:
+  - sebkhet bou jemel
+  - سبخة بو جمل
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Médenine.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Médenine. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w49730150
+  formes:
+  - sebkhet ariana
+  - سبخة أريانة
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Ariana.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat d'Ariana. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w499550887
+  formes:
+  - lac de gamgoum
+  - بحيرة قمقوم
+  type: lieu
+  note_courte: Lac de barrage, gouvernorat de Bizerte.
+  note_longue: Plan d'eau de type lac de barrage, situé dans le gouvernorat de Bizerte.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w53309022
+  formes:
+  - sebkha el guettar
+  - سبخة القطار
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Gafsa.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Gafsa. Eau salée. Peut être à sec une partie de l'année.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w53382990
+  formes:
+  - sebkhet el kourzia
+  - سبخة الكورزية
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Zaghouan.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Zaghouan. Eau salée. Peut être à sec une partie de l'année.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w53383003
+  formes:
+  - lac lebna
+  - بحيرة لبنة
+  type: lieu
+  note_courte: Lac, gouvernorat de Nabeul.
+  note_longue: Plan d'eau de type lac, situé dans le gouvernorat de Nabeul.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w551247241
+  formes:
+  - chott el-gharsa
+  - chott el rharsa
+  - شط الغرسة
+  type: lieu
+  note_courte: Chott (grand lac salé), gouvernorat de Tozeur.
+  note_longue: Plan d'eau de type chott (grand lac salé), situé dans le gouvernorat de Tozeur. Eau salée. Peut être à sec une partie de l'année.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w569425627
+  formes:
+  - lac oued el harka
+  - بحيرة واد الحركة
+  type: lieu
+  note_courte: Lac de barrage, gouvernorat de Bizerte.
+  note_longue: Plan d'eau de type lac de barrage, situé dans le gouvernorat de Bizerte.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w774947682
+  formes:
+  - sebkhet chemila
+  - سبخة شميلة
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Tataouine.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Tataouine. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w775225282
+  formes:
+  - sabkhat umm al-khayalat
+  - سبخة أم الخيالات
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Tataouine.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Tataouine. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w777017574
+  formes:
+  - sebkhet areg el makhzene
+  - سبخة عرق المخزن
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Tataouine.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Tataouine. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w878142907
+  formes:
+  - sabkhet halk el menjel
+  - سبخة حلق المنجل
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Sousse.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Sousse. Eau salée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w93265507
+  formes:
+  - lac sud de tunis
+  - south tunis lake
+  - بحيرة تونس الجنوبية
+  type: lieu
+  note_courte: Lagune entre Tunis et Ben Arous.
+  note_longue: Plan d'eau de type lagune, situé dans les gouvernorats de Tunis et Ben Arous.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: water_w99327451
+  formes:
+  - sebkhet khedma el kebira
+  - sebkha el kalbia
+  - سبخة الكلبية
+  type: lieu
+  note_courte: Sebkha (dépression salée), gouvernorat de Sousse.
+  note_longue: Plan d'eau de type sebkha (dépression salée), situé dans le gouvernorat de Sousse. Eau salée. Peut être à sec une partie de l'année.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : water.csv (données administratives ; codes INS, OpenStreetMap)'
+

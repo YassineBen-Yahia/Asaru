@@ -608,7 +608,7 @@ def list_points(project_id: str, repo: RepoDep, account: AccountDep) -> list[Poi
 
 def _references(settings: Settings):
     library = load_library(settings)
-    glossary = {g.id: g for g in load_glossary(settings.resolve(settings.paths.glossary))}
+    glossary = {g.id: g for g in load_glossary(settings.resolve(settings.paths.glossary), tout=True)}
     return library, glossary
 
 

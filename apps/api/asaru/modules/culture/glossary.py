@@ -17,11 +17,62 @@ _ARABIC_MAP = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى
 _LATIN_DIGIT_MAP = str.maketrans({"3": "a", "5": "kh", "7": "h", "9": "q"})
 
 
-def load_glossary(path: Path) -> list[GlossaryEntry]:
-    if not Path(path).exists():
-        return []
-    data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or []
+INDEX_NAME = "index.yaml"
+_YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)  # le glossaire pèse plusieurs Mo
+_cache: dict[tuple, list[GlossaryEntry]] = {}
+
+
+def _read_entries(file: Path) -> list[GlossaryEntry]:
+    data = yaml.load(file.read_text(encoding="utf-8"), Loader=_YAML_LOADER) or []
     return [GlossaryEntry.model_validate(d) for d in data]
+
+
+def _directory_files(directory: Path) -> list[tuple[Path, bool]]:
+    """Fichiers actifs du dossier avec leur drapeau `detection`, dans l'ordre du manifeste `index.yaml`.
+
+    Sans manifeste, tous les fichiers .yaml sont chargés et cherchés dans les répliques."""
+    index = directory / INDEX_NAME
+    if not index.exists():
+        return [(f, True) for f in sorted(directory.rglob("*.yaml"))]
+    manifest = yaml.safe_load(index.read_text(encoding="utf-8")) or {}
+    files = []
+    for item in manifest.get("fichiers", []):
+        if not item.get("actif", True):
+            continue
+        file = directory / item["chemin"]
+        if not file.exists():
+            raise FileNotFoundError(f"Glossaire : fichier du manifeste introuvable : {item['chemin']}")
+        files.append((file, bool(item.get("detection", True))))
+    return files
+
+
+def load_glossary(path: Path, tout: bool = False) -> list[GlossaryEntry]:
+    """Entrées du glossaire.
+
+    `path` est un fichier .yaml (une liste d'entrées) ou un dossier décrit par son `index.yaml`.
+    Par défaut seules les entrées à chercher dans les répliques sont renvoyées ; `tout=True` ajoute celles
+    du référentiel (retrouver une entrée par son identifiant : passeport, export, `glossary_ref`).
+    Le résultat est gardé en mémoire tant que les fichiers ne changent pas."""
+    path = Path(path)
+    if not path.exists():
+        return []
+    files = _directory_files(path) if path.is_dir() else [(path, True)]
+    files = [(f, detection) for f, detection in files if tout or detection]
+    key = (tuple((str(f), f.stat().st_mtime_ns, f.stat().st_size) for f, _ in files),)
+    if key not in _cache:
+        entries: list[GlossaryEntry] = []
+        seen: dict[str, Path] = {}
+        for file, _ in files:
+            for entry in _read_entries(file):
+                if entry.id in seen:
+                    raise ValueError(f"Glossaire : identifiant « {entry.id} » en double ({seen[entry.id].name} "
+                                     f"et {file.name}).")
+                seen[entry.id] = file
+                entries.append(entry)
+        if len(_cache) >= 4:  # quelques variantes seulement (détection / tout, fichiers modifiés)
+            _cache.clear()
+        _cache[key] = entries
+    return list(_cache[key])
 
 
 def normalize(text: str) -> str:

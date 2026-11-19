@@ -99,7 +99,7 @@ def build_kit(project_id: str, settings: Settings, repo: ProjectRepository, out_
     out = out_dir
     out.mkdir(parents=True, exist_ok=True)
     library = load_library(settings)
-    glossary = {g.id: g for g in load_glossary(settings.resolve(settings.paths.glossary))}
+    glossary = {g.id: g for g in load_glossary(settings.resolve(settings.paths.glossary), tout=True)}
     warnings: list[str] = []
     kept = [p for p in points if p.status in KEPT]
     pending = [p for p in points if p.status == Status.a_valider]
