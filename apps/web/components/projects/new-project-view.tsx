@@ -308,6 +308,8 @@ function CostSummary({
 }) {
   const total = quote?.total ?? confirm?.total ?? null
   const short = total !== null && solde !== null && solde < total
+  const remaining = total !== null && solde !== null ? solde - total : null
+  const share = total !== null && solde && solde > 0 ? (100 * total) / solde : null
 
   return (
     <section aria-label="Coût de l'analyse" className="flex flex-col gap-2 rounded-lg border bg-card p-4 text-sm">
@@ -346,10 +348,14 @@ function CostSummary({
         <p className="text-muted-foreground">Choisissez au moins une analyse pour voir son coût.</p>
       )}
       {solde !== null && (
-        <p className="text-xs text-muted-foreground">
-          Votre solde : <span className="tabular">{formatCredits(solde)}</span>. Les crédits sont débités au
-          lancement, et rendus si l&apos;analyse échoue.
-        </p>
+        <div className="text-xs text-muted-foreground">
+          <p>
+            Votre solde : <span className="tabular">{formatCredits(solde)}</span>. Après cette analyse : {" "}
+            <span className="tabular">{formatCredits(remaining ?? solde)}</span>
+            {share !== null && ` (${share.toFixed(1)} % de votre solde actuel)`}.
+          </p>
+          <p>Le montant est accepté avant lancement et remboursé si l&apos;analyse échoue.</p>
+        </div>
       )}
       {short && (
         <p className="text-sm text-destructive">

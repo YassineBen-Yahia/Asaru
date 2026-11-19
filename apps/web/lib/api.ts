@@ -48,6 +48,8 @@ export interface Project {
   statut_avant_analyse: ProjectStatus | null
   debit_analyse: number | null
   export_duration_s: number | null
+  /** Per-module energy attribution. `non_mesure` is intentional when hardware/provider telemetry is unavailable. */
+  energy: { version_methode: string; modules: Array<{ module: string; wh: number | null; status: string; duration_s: number }> }
   owner_id: string | null
 }
 
@@ -236,6 +238,8 @@ export interface AnalysisQuoteOut {
   quote: AnalysisQuote
   solde: number
   suffisant: boolean
+  solde_apres: number
+  part_du_solde_pct: number | null
 }
 
 export interface QuoteSound {

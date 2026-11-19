@@ -11,6 +11,7 @@ from asaru.core.asr import make_asr
 from asaru.core.audio import make_audio
 from asaru.core.cache import DiskCache
 from asaru.core.config import Settings
+from asaru.core.energy import GpuEnergyTracker
 from asaru.core.llm import make_llm
 from asaru.core.schemas import Job, ModuleAddition, Point, Project, utcnow
 from asaru.core.storage import ProjectRepository
@@ -203,6 +204,8 @@ def analyse_project(project_id: str, settings: Settings, repo: ProjectRepository
         job.status, job.started_at = "en_cours", utcnow()
         repo.save_project(project)
         t0 = time.perf_counter()
+        energy = GpuEnergyTracker()
+        energy.start()
         try:
             new_points = module.run(ctx)
         except Exception as exc:
@@ -224,6 +227,13 @@ def analyse_project(project_id: str, settings: Settings, repo: ProjectRepository
             _record_providers(project, ctx)
             repo.save_project(project)
             raise
+        finally:
+            measurement = energy.stop()
+            measurement["module"] = job.module
+            measurement["duration_s"] = round(time.perf_counter() - t0, 3)
+            project.energy.setdefault("modules", []).append(measurement)
+            # Persist the measurement too when the module itself failed.
+            repo.save_project(project)
         job.duration_s = round(time.perf_counter() - t0, 3)
         job.status, job.finished_at, job.n_points = "termine", utcnow(), len(new_points)
         if job.module not in project.modules_resolved:  # a module added after the import

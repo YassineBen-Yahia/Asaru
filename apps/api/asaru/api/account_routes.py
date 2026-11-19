@@ -59,7 +59,13 @@ def analysis_quote(account: Account, duration_s: float, modules_resolved: list[s
     quote = analysis_cost(duration_s, modules_resolved, settings.billing)
     with database_for(settings).connect() as con:
         solde = balance(con, account.id)
-    return AnalysisQuoteOut(quote=quote, solde=solde, suffisant=solde >= quote.total)
+    return AnalysisQuoteOut(
+        quote=quote,
+        solde=solde,
+        suffisant=solde >= quote.total,
+        solde_apres=solde - quote.total,
+        part_du_solde_pct=round(100 * quote.total / solde, 1) if solde else None,
+    )
 
 
 def accept_analysis_cost(cout_accepte: int, account: Account, duration_s: float, modules_resolved: list[str],

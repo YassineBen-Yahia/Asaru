@@ -122,6 +122,8 @@ class Project(BaseModel):
     # Débit (écriture du registre) de cette analyse tardive : lui seul est remboursé si elle échoue.
     debit_analyse: int | None = None
     export_duration_s: float | None = None
+    # Per-module local energy measurements or explicit non-measurement states.
+    energy: dict = Field(default_factory=lambda: {"version_methode": "1.0", "modules": []})
     owner_id: str | None = None  # compte propriétaire (nul : données d'avant les comptes)
 
 

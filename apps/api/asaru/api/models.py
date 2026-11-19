@@ -53,6 +53,8 @@ class AnalysisQuoteOut(BaseModel):
     quote: AnalysisQuote
     solde: int
     suffisant: bool
+    solde_apres: int
+    part_du_solde_pct: float | None
 
 
 class PackOut(BaseModel):

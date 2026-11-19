@@ -59,4 +59,4 @@ ASARU prépare une œuvre pour des publics étrangers **sans la modifier**. L'IA
 - Le cache disque évite les appels répétés.
 - Il n'y a ni GPU obligatoire, ni conteneurs, ni services permanents, ni base vectorielle.
 - L'audio est réduit à du mono 16 kHz avant transcription, ce qui allège les envois.
-- La consommation énergétique et carbone n'est pas encore mesurée : **[à mesurer]** (piste : CodeCarbon pour la partie locale, estimation par appel pour la partie cloud).
+- La politique complète d'énergie et de crédits par vidéo est documentée dans [`energy-and-credit-accounting.md`](energy-and-credit-accounting.md) : chaque module conserve désormais sa durée et, si `nvidia-smi` est disponible, ses Wh GPU locaux au-dessus du repos. CPU, RAM et cloud restent explicitement partiels ou non mesurés ; le devis est accepté avant analyse et la calibration reste obligatoire avant toute tarification énergétique.

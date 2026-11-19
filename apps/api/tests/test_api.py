@@ -104,6 +104,7 @@ def test_analysis_quote_route(client):
     # culture no longer brings subtitles in: only what was chosen is billed
     assert out["quote"] == {"minutes": 1, "detail": {"culture": 2, "foley": 2}, "total": 4}
     assert out["solde"] == 50 and out["suffisant"] is True
+    assert out["solde_apres"] == 46 and out["part_du_solde_pct"] == 8.0
     assert client.get("/api/billing/devis-analyse", params={"duree_s": 5, "modules": ["sme"]}).status_code == 422
 
 
