@@ -9,6 +9,7 @@ import httpx
 
 from asaru.core.cache import DiskCache, hash_inputs
 from asaru.core.config import Settings
+from asaru.core.gpu import requested_device, resolve_asr_runtime
 from asaru.core.http import request_with_retry
 from asaru.core.llm import groq_key, require_cloud
 
@@ -102,13 +103,25 @@ class FasterWhisperASR(ASRClient):
                 "faster-whisper n'est pas installé. Exécutez `pip install -e '.[local-asr]'` dans apps/api."
             ) from exc
         options = self.settings.models[self.provider]
-        model = WhisperModel(
-            self.model,
-            device=options.get("device", "auto"),
-            compute_type=options.get("compute_type", "float16"),
-        )
+        device, compute_type = resolve_asr_runtime(options)
+        log.info("Transcription locale sur %s (%s).", "la carte NVIDIA" if device == "cuda" else "le processeur",
+                 compute_type)
+        try:
+            result = self._run(WhisperModel, wav, language, device, compute_type)
+        except RuntimeError as exc:
+            # En « auto », une carte qui échoue (mémoire insuffisante, bibliothèque cassée) ne bloque pas l'analyse.
+            if device != "cuda" or requested_device(options) != "auto":
+                raise
+            log.warning("La carte NVIDIA n'a pas pu servir (%s) : reprise sur le processeur (int8).", exc)
+            result = self._run(WhisperModel, wav, language, "cpu", "int8")
+        self.cache.set(key, "asr", result)
+        return result
+
+    def _run(self, whisper_model, wav: Path, language: str, device: str, compute_type: str) -> list[dict]:
+        model = whisper_model(self.model, device=device, compute_type=compute_type)
         segments, _ = model.transcribe(str(wav), language=language, task="transcribe", beam_size=5)
-        result = [
+        # `segments` est paresseux : c'est ici, pas dans `transcribe`, que les erreurs CUDA remontent.
+        return [
             {
                 "start": float(segment.start),
                 "end": float(segment.end),
@@ -118,8 +131,6 @@ class FasterWhisperASR(ASRClient):
             }
             for segment in segments
         ]
-        self.cache.set(key, "asr", result)
-        return result
 
 
 class VoskLintoASR(ASRClient):

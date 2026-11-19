@@ -26,7 +26,11 @@ def system_info(settings: SettingsDep) -> SystemInfo:
         version=__version__,
         fake_mode=settings.fake_mode,
         cloud_allowed=settings.privacy.cloud_allowed,
-        providers={"asr": settings.providers.asr, "llm": settings.providers.llm},
+        providers={
+            "asr": settings.providers.asr,
+            "llm": settings.providers.llm,
+            "vision": settings.providers.vision,
+        },
         modules=modules,
         billing=BillingInfo(
             commission=settings.billing.commission,

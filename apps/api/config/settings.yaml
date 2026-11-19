@@ -20,10 +20,13 @@ models:
     vision: llava:7b
   faster_whisper:
     asr: Tunisian asr model
-    # This Windows CTranslate2 installation has no usable CUDA execution path.
-    # int8 CPU is slower than Groq but produces a reliable local evaluation.
-    device: cpu
-    compute_type: int8
+    # device : auto (carte NVIDIA si elle sert vraiment, sinon processeur) | cuda | cpu.
+    # compute_type : float16 = le plus précis (carte de 6 Go ou plus) ; int8_float16 si la carte
+    # a 4 Go ; sur processeur, tout float16 devient int8. Pour changer chez soi sans toucher à
+    # ce fichier : ASARU_ASR_DEVICE et ASARU_ASR_COMPUTE_TYPE dans apps/api/.env.
+    # La carte demande `pip install -e ".[gpu]"` (README, « Lancer le projet »).
+    device: auto
+    compute_type: float16
   ast:
     audio: MIT/ast-finetuned-audioset-10-10-0.4593
     device: cuda

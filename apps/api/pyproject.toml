@@ -24,8 +24,15 @@ dependencies = [
 [project.optional-dependencies]
 eval = ["jiwer>=3.0"]
 dev = ["pytest>=8.0", "ruff>=0.4", "jiwer>=3.0"]
-local-asr = ["faster-whisper>=1.2.1"]
-audio-recognition = ["transformers>=4.48", "torch>=2.5", "soundfile>=0.12"]
+# av<17: faster-whisper 1.2.1 calls av.open(metadata_errors=...), an option PyAV 19 no longer accepts.
+local-asr = ["faster-whisper>=1.2.1", "av>=11,<17"]
+# Bibliothèques CUDA 12 pour faire tourner la transcription locale sur une carte NVIDIA (Windows et Linux x86-64,
+# ~1,2 Go). Sans elles, ou sans carte, la transcription tourne sur processeur.
+gpu = [
+  "nvidia-cublas-cu12>=12; sys_platform != 'darwin' and (platform_machine == 'AMD64' or platform_machine == 'x86_64')",
+  "nvidia-cudnn-cu12>=9,<10; sys_platform != 'darwin' and (platform_machine == 'AMD64' or platform_machine == 'x86_64')",
+]
+audio-recognition =["transformers>=4.48", "torch>=2.5", "soundfile>=0.12"]
 
 [tool.setuptools.packages.find]
 include = ["asaru*"]

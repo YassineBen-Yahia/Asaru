@@ -123,6 +123,8 @@ def test_visual_foley_fallback_does_not_invent_sound_without_a_scene_cue():
 
 
 def test_faster_whisper_adapter_returns_timestamped_local_segments(monkeypatch, tmp_path):
+    monkeypatch.delenv("ASARU_ASR_DEVICE", raising=False)
+    monkeypatch.delenv("ASARU_ASR_COMPUTE_TYPE", raising=False)
     calls = {}
 
     class WhisperModel:
@@ -148,6 +150,82 @@ def test_faster_whisper_adapter_returns_timestamped_local_segments(monkeypatch, 
     assert result == [{"start": 0.0, "end": 1.5, "text": "مرحبا", "avg_logprob": -0.2, "no_speech_prob": 0.01}]
     assert calls == {"model": "montachouig/whisperX-tunisian", "device": "cuda", "compute_type": "bfloat16",
                      "path": str(wav), "language": "ar", "task": "transcribe", "beam_size": 5}
+
+
+@pytest.fixture
+def no_asr_env(monkeypatch):
+    monkeypatch.delenv("ASARU_ASR_DEVICE", raising=False)
+    monkeypatch.delenv("ASARU_ASR_COMPUTE_TYPE", raising=False)
+    return monkeypatch
+
+
+def test_asr_runtime_auto_takes_the_gpu_when_usable_with_float16_by_default(no_asr_env):
+    from asaru.core import gpu
+
+    no_asr_env.setattr(gpu, "cuda_usable", lambda: True)
+    assert gpu.resolve_asr_runtime({"device": "auto", "compute_type": "float16"}) == ("cuda", "float16")
+    assert gpu.resolve_asr_runtime({}) == ("cuda", "float16")  # defaults: auto + float16
+
+
+def test_asr_runtime_auto_falls_back_to_cpu_int8_without_a_usable_gpu(no_asr_env):
+    from asaru.core import gpu
+
+    no_asr_env.setattr(gpu, "cuda_usable", lambda: False)
+    assert gpu.resolve_asr_runtime({"device": "auto", "compute_type": "float16"}) == ("cpu", "int8")
+    assert gpu.resolve_asr_runtime({"device": "cpu", "compute_type": "int8_float16"}) == ("cpu", "int8")
+    assert gpu.resolve_asr_runtime({"device": "cpu", "compute_type": "float32"}) == ("cpu", "float32")
+
+
+def test_asr_runtime_env_overrides_settings_for_a_4gb_card(no_asr_env):
+    from asaru.core import gpu
+
+    no_asr_env.setattr(gpu, "cuda_usable", lambda: True)
+    no_asr_env.setenv("ASARU_ASR_COMPUTE_TYPE", "int8_float16")
+    assert gpu.resolve_asr_runtime({"device": "auto", "compute_type": "float16"}) == ("cuda", "int8_float16")
+    no_asr_env.setenv("ASARU_ASR_DEVICE", "cpu")
+    assert gpu.resolve_asr_runtime({"device": "auto"}) == ("cpu", "int8")
+    no_asr_env.setenv("ASARU_ASR_DEVICE", "tpu")
+    with pytest.raises(ValueError, match="inconnu"):
+        gpu.resolve_asr_runtime({})
+
+
+def _whisper_that_fails_on_cuda(calls):
+    class WhisperModel:
+        def __init__(self, model, device, compute_type):
+            calls.append((device, compute_type))
+            self.device = device
+
+        def transcribe(self, path, **kwargs):
+            if self.device == "cuda":
+                raise RuntimeError("CUDA failed with error out of memory")
+            return iter([SimpleNamespace(start=0.0, end=1.0, text="سلام")]), None
+
+    module = ModuleType("faster_whisper")
+    module.WhisperModel = WhisperModel
+    return module
+
+
+@pytest.mark.parametrize("device, falls_back", [("auto", True), ("cuda", False)])
+def test_faster_whisper_gpu_failure_retries_on_cpu_only_in_auto(no_asr_env, tmp_path, device, falls_back):
+    from asaru.core import gpu
+
+    calls = []
+    no_asr_env.setitem(sys.modules, "faster_whisper", _whisper_that_fails_on_cuda(calls))
+    no_asr_env.setattr(gpu, "cuda_usable", lambda: True)
+    wav = tmp_path / "clip.wav"
+    wav.write_bytes(b"audio")
+    s = load_settings()
+    s.providers.asr = "faster_whisper"
+    s.models["faster_whisper"] = {"asr": "m", "device": device, "compute_type": "float16"}
+
+    asr = make_asr(s)
+    if falls_back:
+        assert asr.transcribe(wav, "ar")[0]["text"] == "سلام"
+        assert calls == [("cuda", "float16"), ("cpu", "int8")]
+    else:
+        with pytest.raises(RuntimeError, match="out of memory"):
+            asr.transcribe(wav, "ar")
+        assert calls == [("cuda", "float16")]
 
 
 def test_transcription_hides_low_confidence_segments_and_keeps_medium_for_review(monkeypatch, tmp_path):

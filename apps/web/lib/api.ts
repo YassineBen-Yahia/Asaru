@@ -14,7 +14,7 @@ export interface SystemInfo {
   version: string
   fake_mode: boolean
   cloud_allowed: boolean
-  providers: { asr: string; llm: string }
+  providers: { asr: string; llm: string; vision: string }
   modules: { id: ModuleId; requires: ModuleId[] }[]
   /** Provisional rates, to preview a price before publishing. */
   billing: { commission: number; commission_consentement: number; prix_max_son: number; devise: string }

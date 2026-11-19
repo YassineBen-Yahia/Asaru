@@ -123,10 +123,24 @@ Ouvrez http://localhost:3000, créez un compte (aucune vérification d'e-mail), 
 | Pour | Il faut | Comment |
 |---|---|---|
 | Sous-titres, notes culturelles, bruitages (LLM et vision) | une clé Groq | `GROQ_API_KEY` dans `apps/api/.env` |
-| Transcription locale (réglage actuel) | le paquet et le dossier du modèle tunisien | `python -m pip install -e ".[local-asr]"` ; le modèle (non versionné, à demander à l'équipe) va dans `apps/api/Tunisian asr model/`. Sans cela : `asr: groq` dans `settings.yaml` |
+| Transcription locale (réglage actuel) | le paquet, le dossier du modèle tunisien et, pour une carte NVIDIA, les bibliothèques CUDA | deux commandes depuis `apps/api`, voir « Transcription locale » ci-dessous. Sans cela : `asr: groq` dans `settings.yaml` |
 | Reconnaissance audio (bruitages et notes culturelles) | torch et transformers, plusieurs Go ; le modèle AudioSet est téléchargé au premier usage | `python -m pip install -e ".[audio-recognition]"` ; sans carte graphique NVIDIA, `device: cpu` pour `ast` dans `settings.yaml` |
 
 Les commandes `pip` se lancent **depuis `apps/api`**, avec le Python du venv (`.venv\Scripts\python` sous Windows, `.venv/bin/python` ailleurs ; pas celui de conda ou du système) : `cd apps/api` puis `.venv\Scripts\python -m pip install -e ".[local-asr]"`.
+
+**Transcription locale (modèle tunisien).** Depuis `apps/api`, avec le Python du venv (Windows ; sous Linux `.venv/bin/python` et `.venv/bin/hf`) :
+
+```powershell
+.venv\Scripts\python -m pip install -e ".[local-asr,gpu]"
+.venv\Scripts\hf download montachouig/whisperX-tunisian --local-dir "Tunisian asr model"
+```
+
+La première commande installe le moteur local et les bibliothèques CUDA 12 (≈ 1,2 Go) ; la seconde télécharge le modèle (3,1 Go, non versionné) dans `apps/api/Tunisian asr model/`. **Sans carte NVIDIA**, remplacez `.[local-asr,gpu]` par `.[local-asr]`. Rien d'autre à régler :
+
+- **Carte ou processeur** : par défaut (`device: auto`), la carte NVIDIA est prise si elle sert vraiment (carte détectée et bibliothèques CUDA chargeables), sinon le processeur, en `int8`. Si la carte échoue en cours de route (mémoire pleine par exemple), l'analyse reprend sur le processeur. Le journal de l'API dit lequel est utilisé (« Transcription locale sur la carte NVIDIA (float16) »).
+- **Précision et mémoire** : par défaut `compute_type: float16`, le plus précis, pour une carte de 6 Go ou plus. Avec une carte de **4 Go**, ajoutez `ASARU_ASR_COMPUTE_TYPE=int8_float16` dans `apps/api/.env` : plus léger et plus rapide (mesuré sur une carte de 4 Go : 14 s contre 34 s pour le `float16`, sur 10 s d'audio de bruit, chargement du modèle compris ; pas encore comparé sur de la parole réelle). `ASARU_ASR_DEVICE=cpu` dans le même fichier force le processeur. Ces deux variables ne changent que votre machine ; les valeurs communes restent dans `config/settings.yaml`.
+- Si l'analyse échoue avec « expected an input with shape (1, 128, 3000), but got (1, 80, 3000) », il manque `preprocessor_config.json` dans `Tunisian asr model/` : le modèle large-v3 attend 128 bandes mel, et sans ce fichier le moteur en suppose 80.
+- Le chargement des bibliothèques CUDA (`core/gpu.py`) est vérifié sous Windows ; le préchargement prévu pour Linux n'a pas été testé.
 
 Avec `privacy.cloud_allowed: false`, les fournisseurs cloud refusent de s'exécuter et l'expliquent.
 

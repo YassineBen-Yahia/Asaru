@@ -26,6 +26,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { ApiError, createProject, type AnalysisQuote, type ModuleId, type SystemInfo } from "@/lib/api"
 import { formatCredits, MODULE_LABELS } from "@/lib/labels"
+import { dataFlow } from "@/lib/privacy"
 import { keys, useAnalysisQuote, useSystem } from "@/lib/queries"
 
 // Fallback when the server can't be reached yet: the same (lack of) dependencies the API reports.
@@ -269,7 +270,7 @@ export function NewProjectView() {
               </div>
             ) : (
               <div className="flex items-center justify-between gap-4">
-                <ProcessingNote system={system.data} analysing={selected.size > 0} />
+                <ProcessingNote system={system.data} modules={[...selected]} />
                 <Button type="submit" className="shrink-0" disabled={short}>
                   {selected.size === 0
                     ? "Importer"
@@ -363,9 +364,9 @@ function CostSummary({
 }
 
 /** Says where the clip's audio will go before anything is sent: the user decides knowing it. */
-function ProcessingNote({ system, analysing }: { system?: SystemInfo; analysing: boolean }) {
+function ProcessingNote({ system, modules }: { system?: SystemInfo; modules: ModuleId[] }) {
   if (!system) return <span />
-  if (!analysing) {
+  if (modules.length === 0) {
     return (
       <p className="flex items-start gap-2 text-xs text-muted-foreground">
         <HardDriveIcon className="mt-px size-3.5 shrink-0" aria-hidden />
@@ -373,11 +374,10 @@ function ProcessingNote({ system, analysing }: { system?: SystemInfo; analysing:
       </p>
     )
   }
-  const [Icon, text] = system.fake_mode
-    ? [FlaskConicalIcon, "Mode simulé : les propositions sont des exemples préparés, aucune IA n'est appelée."]
-    : system.cloud_allowed && [system.providers.asr, system.providers.llm].includes("groq")
-      ? [CloudIcon, "Pour l'analyse, le son du clip et sa transcription sont envoyés à notre prestataire d'IA, Groq."]
-      : [HardDriveIcon, "L'analyse se fait entièrement sur nos serveurs."]
+  const flow = system.fake_mode ? null : dataFlow(system, modules)
+  const [Icon, text] = flow
+    ? [flow.cloud ? CloudIcon : HardDriveIcon, flow.text]
+    : [FlaskConicalIcon, "Mode simulé : les propositions sont des exemples préparés, aucune IA n'est appelée."]
   return (
     <p className="flex items-start gap-2 text-xs text-muted-foreground">
       <Icon className="mt-px size-3.5 shrink-0" aria-hidden />
