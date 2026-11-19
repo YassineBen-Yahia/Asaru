@@ -101,6 +101,14 @@ def test_normalize_lines_respects_limits():
     assert len(out) >= 3
 
 
+def test_normalize_lines_marks_subtitles_from_medium_confidence_as_needing_review():
+    raw = [LLMLine(segment_id=1, start=0.0, end=2.0, darija="x", fr="A verifier")]
+
+    out = normalize_lines(raw, SubtitlesCfg(), 2.0, confidence_by_segment={1: "medium"})
+
+    assert out[0].verification_required is True
+
+
 def test_glossary_hints_give_translator_the_cultural_meaning(settings):
     hints = glossary_hints(
         [{"id": 7, "text": "ya3tik essaha, khouya"}],

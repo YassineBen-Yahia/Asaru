@@ -61,9 +61,13 @@ audio:
 asr:
   language: ar
   chunk_max_mb: 24
-  # Seuils de faible confiance (verbose_json de Whisper)
-  low_confidence_avg_logprob: -0.8
-  low_confidence_no_speech_prob: 0.6
+  # Scores natifs par segment de Whisper. Sous discard, aucun texte n'est proposé ;
+  # sous review, le sous-titre est conservé avec un avertissement pour le créateur.
+  # À recalibrer sur une validation plus large et indépendante.
+  discard_avg_logprob: -1.5
+  review_avg_logprob: -0.8
+  discard_no_speech_prob: 0.6
+  review_no_speech_prob: 0.3
 
 subtitles:
   max_chars_per_line: 42

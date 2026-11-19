@@ -197,6 +197,8 @@ class TranscriptSegment(BaseModel):
     text: str  # darija, Arabic script
     avg_logprob: float | None = None
     no_speech_prob: float | None = None
+    # "medium" is retained for a human check; low-confidence segments are omitted altogether.
+    confidence: Literal["high", "medium"] = "high"
     low_confidence: bool = False
 
 
@@ -207,6 +209,8 @@ class SubtitleLine(BaseModel):
     darija: str
     fr: str  # may contain one "\n" (max 2 lines)
     segment_id: int | None = None
+    # A retained ASR segment was uncertain enough that the creator should listen and verify it.
+    verification_required: bool = False
     # "humain" once the user rewrote or added the line; the passport counts them.
     nature: Literal["ia", "humain"] = "ia"
 

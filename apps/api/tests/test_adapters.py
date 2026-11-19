@@ -21,6 +21,7 @@ from asaru.modules.sound.module import (
     keyframe_windows,
     market_foley_fallback,
 )
+from asaru.modules.transcription.module import TranscriptionModule
 
 
 def resp(code, headers=None):
@@ -147,6 +148,36 @@ def test_faster_whisper_adapter_returns_timestamped_local_segments(monkeypatch, 
     assert result == [{"start": 0.0, "end": 1.5, "text": "مرحبا", "avg_logprob": -0.2, "no_speech_prob": 0.01}]
     assert calls == {"model": "montachouig/whisperX-tunisian", "device": "cuda", "compute_type": "bfloat16",
                      "path": str(wav), "language": "ar", "task": "transcribe", "beam_size": 5}
+
+
+def test_transcription_hides_low_confidence_segments_and_keeps_medium_for_review(monkeypatch, tmp_path):
+    """Low-confidence ASR text must not reach downstream modules or the editor."""
+    class ASR:
+        provider = "test"
+        model = "test"
+
+        def transcribe(self, wav, language):
+            return [
+                {"start": 0, "end": 1, "text": "fiable", "avg_logprob": -0.2, "no_speech_prob": 0.02},
+                {"start": 1, "end": 2, "text": "a verifier", "avg_logprob": -1.0, "no_speech_prob": 0.10},
+                {"start": 2, "end": 3, "text": "a cacher", "avg_logprob": -1.8, "no_speech_prob": 0.10},
+            ]
+
+    wav = tmp_path / "audio.wav"
+    wav.write_bytes(b"audio")
+    monkeypatch.setattr("asaru.modules.transcription.module.media.split_audio", lambda *_: [(wav, 0.0)])
+    settings = load_settings()
+    ctx = Context(project=Project(id="confidence", source_video="v.mp4", duration_s=3),
+                  paths=SimpleNamespace(audio=wav, work=tmp_path), settings=settings,
+                  logger=logging.getLogger("test"), llm_factory=lambda: None, asr_factory=ASR)
+
+    TranscriptionModule().run(ctx)
+
+    transcript = ctx.outputs["transcription"]
+    assert [(segment["text"], segment["confidence"]) for segment in transcript["segments"]] == [
+        ("fiable", "high"), ("a verifier", "medium"),
+    ]
+    assert transcript["omitted_low_confidence"] == [{"start": 2.0, "end": 3.0}]
 
 
 def test_sound_analysis_uses_vision_and_structured_llm_events(tmp_path):

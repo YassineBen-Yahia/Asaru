@@ -119,6 +119,8 @@ export interface SubtitleLine {
   darija: string
   fr: string
   segment_id: number | null
+  /** Shown when the native ASR score says this line needs a creator's review. */
+  verification_required: boolean
   /** "humain" once the user rewrote or added the line. */
   nature: "ia" | "humain"
 }

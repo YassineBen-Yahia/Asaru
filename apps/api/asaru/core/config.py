@@ -55,8 +55,12 @@ class AudioCfg(BaseModel):
 class AsrCfg(BaseModel):
     language: str = "ar"
     chunk_max_mb: float = 24
-    low_confidence_avg_logprob: float = -0.8
-    low_confidence_no_speech_prob: float = 0.6
+    # Whisper's native segment scores. Below discard_* no text is emitted; below review_* it is retained
+    # but visibly marked for the creator. These defaults must be calibrated again on a larger held-out set.
+    discard_avg_logprob: float = -1.5
+    review_avg_logprob: float = -0.8
+    discard_no_speech_prob: float = 0.6
+    review_no_speech_prob: float = 0.3
 
 
 class SubtitlesCfg(BaseModel):
