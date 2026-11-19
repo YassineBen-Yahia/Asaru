@@ -1,0 +1,3174 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: city_n10018736452
+  formes:
+  - laachech
+  - الأعشاش
+  type: lieu
+  note_courte: Village du gouvernorat de Sfax.
+  note_longue: Située dans la délégation de Menzel Chaker, gouvernorat de Sfax (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n10029607938
+  formes:
+  - amira touazra
+  - عميرة التوازرة
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Moknine, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1088455110
+  formes:
+  - makthar
+  - maktar
+  - مكثر
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Siliana.
+  note_longue: Située dans la délégation de Makthar, gouvernorat de Siliana (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1104122473
+  formes:
+  - redeyef
+  - الرديف
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Gafsa.
+  note_longue: Située dans la délégation de Redeyef, gouvernorat de Gafsa (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1109177626
+  formes:
+  - sidi jadidi
+  - سيدي الجديدي
+  type: lieu
+  note_courte: Village du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Hammamet, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1109384824
+  formes:
+  - tinja
+  - تينجة
+  type: lieu
+  note_courte: Village du gouvernorat de Bizerte.
+  note_longue: Située dans la délégation de Tinja, gouvernorat de Bizerte (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1116804955
+  formes:
+  - téboursouk
+  - تبرسق
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Béja.
+  note_longue: Située dans la délégation de Teboursouk, gouvernorat de Béja (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1124133881
+  formes:
+  - beni khalled
+  - بني خلاد
+  type: lieu
+  note_courte: Village du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Beni Khalled, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1124134746
+  formes:
+  - grombalia
+  - قرمبالية
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Grombalia, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1124136154
+  formes:
+  - menzel bou zelfa
+  - منزل بوزلفة
+  type: lieu
+  note_courte: Village du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Menzel Bouzelfa, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1124155543
+  formes:
+  - soliman
+  - سليمان
+  type: lieu
+  note_courte: Village du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Soliman, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1127119919
+  formes:
+  - ouled chamekh
+  - أولاد الشامخ
+  type: lieu
+  note_courte: Village du gouvernorat de Mahdia.
+  note_longue: Située dans la délégation d'Ouled Chamekh, gouvernorat de Mahdia (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1127120485
+  formes:
+  - souassi
+  - السواسي
+  type: lieu
+  note_courte: Village du gouvernorat de Mahdia.
+  note_longue: Située dans la délégation d'Essouassi, gouvernorat de Mahdia (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1128016495
+  formes:
+  - somâa
+  - الصمعة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Beni Khiar, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1128018620
+  formes:
+  - béni khiar
+  - بني خيار
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Beni Khiar, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1128664030
+  formes:
+  - el haouaria
+  - الهوارية
+  type: lieu
+  note_courte: Village du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation d'El Haouaria, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1128665422
+  formes:
+  - korbous
+  - قربص
+  type: lieu
+  note_courte: Village du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Soliman, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1132950382
+  formes:
+  - metline
+  - al matlin
+  - ماتلين
+  type: lieu
+  note_courte: Village du gouvernorat de Bizerte.
+  note_longue: Située dans la délégation de Ras Jebel, gouvernorat de Bizerte (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1136725873
+  formes:
+  - le kram
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Tunis.
+  note_longue: Située dans la délégation de Le Kram, gouvernorat de Tunis (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1136727225
+  formes:
+  - carthage
+  - قرطاج
+  type: lieu
+  note_courte: Ville du gouvernorat de Tunis.
+  note_longue: Située dans la délégation de Carthage, gouvernorat de Tunis (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1156944210
+  formes:
+  - raoued
+  - رواد
+  type: lieu
+  note_courte: Village du gouvernorat d'Ariana.
+  note_longue: Située dans la délégation de Raoued, gouvernorat d'Ariana (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1157744669
+  formes:
+  - mornag
+  - مرناق
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Ben Arous.
+  note_longue: Située dans la délégation de Mornag, gouvernorat de Ben Arous (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1165828355
+  formes:
+  - beni hassen
+  - بني حسان
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Beni Hassen, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1165828361
+  formes:
+  - jemmel
+  - jemmal
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Jammel, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1165832678
+  formes:
+  - zéramdine
+  - زرمدين
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Zeramdine, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1184918055
+  formes:
+  - akouda
+  - أكودة
+  type: lieu
+  note_courte: Village du gouvernorat de Sousse.
+  note_longue: Située dans la délégation d'Akouda, gouvernorat de Sousse (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1186068159
+  formes:
+  - hergla
+  - هرقلة
+  type: lieu
+  note_courte: Village du gouvernorat de Sousse.
+  note_longue: Située dans la délégation de Hergla, gouvernorat de Sousse (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1187470251
+  formes:
+  - thala
+  - تالة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Kasserine.
+  note_longue: Située dans la délégation de Thala, gouvernorat de Kasserine (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1187470257
+  formes:
+  - bouzgam
+  - bouzguam
+  - بوزقام
+  type: lieu
+  note_courte: Quartier périphérique du gouvernorat de Kasserine.
+  note_longue: Située dans la délégation de Kasserine Sud, gouvernorat de Kasserine (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1187489028
+  formes:
+  - jelma
+  - jilma
+  - جلمة
+  type: lieu
+  note_courte: Village du gouvernorat de Sidi Bouzid.
+  note_longue: Située dans la délégation de Jelma, gouvernorat de Sidi Bouzid (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1187489040
+  formes:
+  - hajeb el ayoun
+  - حاجب العيون
+  type: lieu
+  note_courte: Village du gouvernorat de Kairouan.
+  note_longue: Située dans la délégation de Hajeb El Ayoun, gouvernorat de Kairouan (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1187534946
+  formes:
+  - haffouz
+  - حفوز
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Kairouan.
+  note_longue: Située dans la délégation de Haffouz, gouvernorat de Kairouan (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1187534975
+  formes:
+  - chebika
+  - الشبيكة
+  type: lieu
+  note_courte: Village du gouvernorat de Kairouan.
+  note_longue: Située dans la délégation de Chebika, gouvernorat de Kairouan (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1190878345
+  formes:
+  - bou argoub
+  - بوعرقوب
+  type: lieu
+  note_courte: Village du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Bou Argoub, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1204588103
+  formes:
+  - ezzahra
+  - الزهراء
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Ben Arous.
+  note_longue: Située dans la délégation d'Ezzahra, gouvernorat de Ben Arous (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1206447367
+  formes:
+  - sidi ameur
+  - سيدي عامر
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Sahline, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1206558973
+  formes:
+  - ouardanine
+  - الوردانين
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation d'El Ouerdanine, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1206559008
+  formes:
+  - sahline
+  - الساحلين
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Sahline, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1212253275
+  formes:
+  - ksar hellal
+  - قصر هلال
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Ksar Hellal, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1212253279
+  formes:
+  - bembla
+  - بنبلة
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Bembla, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1212253285
+  formes:
+  - bouhjar
+  - بوحجر
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Sayada-Lamta-Bou Hjar, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1212270304
+  formes:
+  - menzel nour
+  - menzel ennour
+  - منزل النور
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Bembla, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1216174459
+  formes:
+  - zaghouan
+  - زغوان
+  type: lieu
+  note_courte: 'Zaghouan : chef-lieu du gouvernorat de Zaghouan.'
+  note_longue: Située dans la délégation de Zaghouan, gouvernorat de Zaghouan (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1216186607
+  formes:
+  - bouficha
+  - بوفيشة
+  type: lieu
+  note_courte: Village du gouvernorat de Sousse.
+  note_longue: Située dans la délégation de Bouficha, gouvernorat de Sousse (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1225165285
+  formes:
+  - kondar
+  - كندار
+  type: lieu
+  note_courte: Village du gouvernorat de Sousse.
+  note_longue: Située dans la délégation de Kondar, gouvernorat de Sousse (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1232459067
+  formes:
+  - sbikha
+  - السبيخة
+  type: lieu
+  note_courte: Village du gouvernorat de Kairouan.
+  note_longue: Située dans la délégation de Sbikha, gouvernorat de Kairouan (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n12635329133
+  formes:
+  - رحال
+  type: lieu
+  note_courte: Village du gouvernorat de Sidi Bouzid.
+  note_longue: Située dans la délégation de Bir El Hafey, gouvernorat de Sidi Bouzid (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1277766900
+  formes:
+  - bir mcherga
+  - بئر مشارڤة
+  type: lieu
+  note_courte: Village du gouvernorat de Zaghouan.
+  note_longue: Située dans la délégation de Bir Mcherga, gouvernorat de Zaghouan (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1277956973
+  formes:
+  - el fahs
+  - الفحص
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Zaghouan.
+  note_longue: Située dans la délégation d'El Fahs, gouvernorat de Zaghouan (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1278361178
+  formes:
+  - dhehiba
+  - الذهيبة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Tataouine.
+  note_longue: Située dans la délégation de Dhehiba, gouvernorat de Tataouine (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1278361348
+  formes:
+  - remada
+  - رمادة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Tataouine.
+  note_longue: Située dans la délégation de Remada, gouvernorat de Tataouine (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1278517274
+  formes:
+  - bargou
+  - برقو
+  type: lieu
+  note_courte: Village du gouvernorat de Siliana.
+  note_longue: Située dans la délégation de Bargou, gouvernorat de Siliana (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1310557105
+  formes:
+  - ghezala
+  type: lieu
+  note_courte: Village du gouvernorat de Bizerte.
+  note_longue: Située dans la délégation de Ghezala, gouvernorat de Bizerte (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1384169997
+  formes:
+  - ain jelloula
+  - عين جلولة
+  type: lieu
+  note_courte: Village du gouvernorat de Kairouan.
+  note_longue: Située dans la délégation d'Aïn Djeloula, gouvernorat de Kairouan (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1419131100
+  formes:
+  - saouaf
+  - sawwaf
+  - صواف
+  type: lieu
+  note_courte: Village du gouvernorat de Zaghouan.
+  note_longue: Située dans la délégation de Saouaf, gouvernorat de Zaghouan (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1419136771
+  formes:
+  - ennadhour
+  - الناظور
+  type: lieu
+  note_courte: Village du gouvernorat de Zaghouan.
+  note_longue: Située dans la délégation d'Ennadhour, gouvernorat de Zaghouan (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1431973885
+  formes:
+  - sejnane
+  - sajanan
+  - سجنان
+  type: lieu
+  note_courte: Village du gouvernorat de Bizerte.
+  note_longue: Située dans la délégation de Sejnane, gouvernorat de Bizerte (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1432078789
+  formes:
+  - nefza
+  - نفزة
+  type: lieu
+  note_courte: Village du gouvernorat de Béja.
+  note_longue: Située dans la délégation de Nefza, gouvernorat de Béja (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1432078792
+  formes:
+  - ouechtata
+  - وشتاتة
+  type: lieu
+  note_courte: Village du gouvernorat de Béja.
+  note_longue: Située dans la délégation de Nefza, gouvernorat de Béja (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1433130924
+  formes:
+  - joumine
+  - جومين
+  type: lieu
+  note_courte: Village du gouvernorat de Bizerte.
+  note_longue: Située dans la délégation de Joumine, gouvernorat de Bizerte (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1435708256
+  formes:
+  - tebourba
+  - طبربة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de La Manouba.
+  note_longue: Située dans la délégation de Tebourba, gouvernorat de La Manouba (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1439531928
+  formes:
+  - enfidha
+  - النفيضة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Sousse.
+  note_longue: Située dans la délégation d'Enfidha, gouvernorat de Sousse (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1444704293
+  formes:
+  - sidi bou ali
+  - سيدي بو علي
+  type: lieu
+  note_courte: Village du gouvernorat de Sousse.
+  note_longue: Située dans la délégation de Sidi Bou Ali, gouvernorat de Sousse (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1452253010
+  formes:
+  - gaâfour
+  - قعفور
+  type: lieu
+  note_courte: Village du gouvernorat de Siliana.
+  note_longue: Située dans la délégation de Gaafour, gouvernorat de Siliana (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1452253016
+  formes:
+  - el aroussa
+  - العروسة
+  type: lieu
+  note_courte: Village du gouvernorat de Siliana.
+  note_longue: Située dans la délégation d'Aroussa, gouvernorat de Siliana (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1452253022
+  formes:
+  - el krib
+  - al krib
+  - الكريب
+  type: lieu
+  note_courte: Village du gouvernorat de Siliana.
+  note_longue: Située dans la délégation d'El Krib, gouvernorat de Siliana (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1452253031
+  formes:
+  - slouguia
+  - السلوقية
+  type: lieu
+  note_courte: Village du gouvernorat de Béja.
+  note_longue: Située dans la délégation de Testour, gouvernorat de Béja (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1452253103
+  formes:
+  - testour
+  - تستور
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Béja.
+  note_longue: Située dans la délégation de Testour, gouvernorat de Béja (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1495587105
+  formes:
+  - kalaa sghira
+  - القلعة الصغرى
+  type: lieu
+  note_courte: Village du gouvernorat de Sousse.
+  note_longue: Située dans la délégation de Kalaa Sghira, gouvernorat de Sousse (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1533192004
+  formes:
+  - zaouit kontech
+  - زاوية قنطش
+  type: lieu
+  note_courte: Quartier périphérique du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Jammel, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1544651763
+  formes:
+  - zawia sousse
+  - زاوية سوسة
+  type: lieu
+  note_courte: Quartier périphérique du gouvernorat de Sousse.
+  note_longue: Située dans la délégation de Zaouia Ksibet Thrayet, gouvernorat de Sousse (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1544821258
+  formes:
+  - bou arada
+  - بوعرادة
+  type: lieu
+  note_courte: Village du gouvernorat de Siliana.
+  note_longue: Située dans la délégation de Bou Arada, gouvernorat de Siliana (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1547749332
+  formes:
+  - messadine
+  - المسعدين
+  type: lieu
+  note_courte: Village du gouvernorat de Sousse.
+  note_longue: Située dans la délégation de Msaken, gouvernorat de Sousse (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1561079549
+  formes:
+  - oudhref
+  - وذرف
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Gabès.
+  note_longue: Située dans la délégation d'Oudhref, gouvernorat de Gabès (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1564481999
+  formes:
+  - mornaguia
+  - المرناقية
+  type: lieu
+  note_courte: Village du gouvernorat de La Manouba.
+  note_longue: Située dans la délégation de Mornaguia, gouvernorat de La Manouba (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1566167629
+  formes:
+  - hazoua
+  - hazwa
+  - حزوة
+  type: lieu
+  note_courte: Village du gouvernorat de Tozeur.
+  note_longue: Située dans la délégation de Hazoua, gouvernorat de Tozeur (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1655884872
+  formes:
+  - ghomrassen
+  - غمراسن
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Tataouine.
+  note_longue: Située dans la délégation de Ghomrassen, gouvernorat de Tataouine (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1657474545
+  formes:
+  - beni khedache
+  - بني خداش
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Médenine.
+  note_longue: Située dans la délégation de Beni Khedech, gouvernorat de Médenine (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1800480748
+  formes:
+  - menzel fersi
+  - منزل فارسي
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Moknine, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1837034352
+  formes:
+  - bou salem
+  - بوسالم
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Jendouba.
+  note_longue: Située dans la délégation de Bousalem, gouvernorat de Jendouba (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1839362661
+  formes:
+  - el alia
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Bizerte.
+  note_longue: Située dans la délégation d'El Alia, gouvernorat de Bizerte (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1844560411
+  formes:
+  - el hencha
+  - الحنشة
+  type: lieu
+  note_courte: Village du gouvernorat de Sfax.
+  note_longue: Située dans la délégation d'El Hencha, gouvernorat de Sfax (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1851671410
+  formes:
+  - dar chaâbane
+  - dar chaabane
+  - دار شعبان الفهري
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Dar Chaabane El Fehri, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1863372804
+  formes:
+  - djebel oust
+  - جبل الوسط
+  type: lieu
+  note_courte: Village du gouvernorat de Zaghouan.
+  note_longue: Située dans la délégation de Bir Mcherga, gouvernorat de Zaghouan (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1865629269
+  formes:
+  - maâmoura
+  - المعمورة
+  type: lieu
+  note_courte: Village du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Beni Khiar, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1896442620
+  formes:
+  - thélepte
+  - thelepte
+  - تلابت
+  type: lieu
+  note_courte: Village du gouvernorat de Kasserine.
+  note_longue: Située dans la délégation de Feriana, gouvernorat de Kasserine (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1896502664
+  formes:
+  - fériana
+  - feriana
+  - فريانة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Kasserine.
+  note_longue: Située dans la délégation de Feriana, gouvernorat de Kasserine (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1899219943
+  formes:
+  - jérissa
+  - الجريصة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Le Kef.
+  note_longue: Située dans la délégation de Djérissa, gouvernorat de Le Kef (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1899226322
+  formes:
+  - tajerouine
+  - تاجروين
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Le Kef.
+  note_longue: Située dans la délégation de Tajerouine, gouvernorat de Le Kef (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1941836055
+  formes:
+  - kesra supérieure
+  - kesra
+  - كسرى العليا
+  type: lieu
+  note_courte: Village du gouvernorat de Siliana.
+  note_longue: Située dans la délégation de Kesra, gouvernorat de Siliana (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1980279372
+  formes:
+  - smar
+  - الصمار
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Tataouine.
+  note_longue: Située dans la délégation de Smâr, gouvernorat de Tataouine (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n1996259768
+  formes:
+  - dkhilet toujane
+  - دخيلة توجان
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Gabès.
+  note_longue: Située dans la délégation de Dkhilet Toujane, gouvernorat de Gabès (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2017271470
+  formes:
+  - le sers
+  - sers
+  - السرس
+  type: lieu
+  note_courte: Village du gouvernorat de Le Kef.
+  note_longue: Située dans la délégation de Sers, gouvernorat de Le Kef (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2020536002
+  formes:
+  - dahmani
+  - الدهماني
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Le Kef.
+  note_longue: Située dans la délégation de Dahmani, gouvernorat de Le Kef (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2022259572
+  formes:
+  - foussana
+  - فوسانة
+  type: lieu
+  note_courte: Village du gouvernorat de Kasserine.
+  note_longue: Située dans la délégation de Foussana, gouvernorat de Kasserine (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2042447480
+  formes:
+  - el mezzouna
+  - المزونة
+  type: lieu
+  note_courte: Village du gouvernorat de Sidi Bouzid.
+  note_longue: Située dans la délégation de Mezzouna, gouvernorat de Sidi Bouzid (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2043739836
+  formes:
+  - tabarka
+  - طبرقة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Jendouba.
+  note_longue: Située dans la délégation de Tabarka, gouvernorat de Jendouba (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2063816292
+  formes:
+  - hammam chott
+  - حمام الشط
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Ben Arous.
+  note_longue: Située dans la délégation de Hammam Chott, gouvernorat de Ben Arous (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2078807462
+  formes:
+  - hammam el ghezaz
+  - hammam al ghezaz
+  - حمام الغزاز
+  type: lieu
+  note_courte: Village du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Hammam El Ghezaz, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2080476679
+  formes:
+  - el mida
+  - al mida
+  - الميدة
+  type: lieu
+  note_courte: Village du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation d'El Mida, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2131332953
+  formes:
+  - oueslatia
+  - weslatia
+  - الوسلاتية
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Kairouan.
+  note_longue: Située dans la délégation d'El Ouslatia, gouvernorat de Kairouan (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2165194615
+  formes:
+  - moularès
+  - أم العرائس
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Gafsa.
+  note_longue: Située dans la délégation d'Oum El Araies, gouvernorat de Gafsa (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2175125786
+  formes:
+  - majel bel abbès
+  - magel bel abbes
+  - ماجل بلعباس
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Kasserine.
+  note_longue: Située dans la délégation de Majel Bel Abbès, gouvernorat de Kasserine (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2177279829
+  formes:
+  - mdhilla
+  - mdhila
+  - المظيلة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Gafsa.
+  note_longue: Située dans la délégation de Mdhila, gouvernorat de Gafsa (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2177334841
+  formes:
+  - el guettar
+  - القطار
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Gafsa.
+  note_longue: Située dans la délégation d'El Guetar, gouvernorat de Gafsa (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2178146164
+  formes:
+  - sened
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Gafsa.
+  note_longue: Située dans la délégation de Sened, gouvernorat de Gafsa (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2187459836
+  formes:
+  - korba
+  - قربة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Korba, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2191295542
+  formes:
+  - zaouiet jedidi
+  - zaouiet djedidi
+  - زاوية الجديدي
+  type: lieu
+  note_courte: Village du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Beni Khalled, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2202008629
+  formes:
+  - bouchemma
+  - bouchamma
+  - بوشمة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Gabès.
+  note_longue: Située dans la délégation de Gabès Ouest, gouvernorat de Gabès (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2203045897
+  formes:
+  - ghannouch
+  - غنوش
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Gabès.
+  note_longue: Située dans la délégation de Ghanouch, gouvernorat de Gabès (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2210337832
+  formes:
+  - kettena
+  - كتانة
+  type: lieu
+  note_courte: Village du gouvernorat de Gabès.
+  note_longue: Située dans la délégation de Mareth, gouvernorat de Gabès (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2402352381
+  formes:
+  - rejiche
+  - رجيش
+  type: lieu
+  note_courte: Village du gouvernorat de Mahdia.
+  note_longue: Située dans la délégation de Rejiche, gouvernorat de Mahdia (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2589797448
+  formes:
+  - ghraiba
+  - الغريبة
+  type: lieu
+  note_courte: Village du gouvernorat de Sfax.
+  note_longue: Située dans la délégation d'El Ghraiba, gouvernorat de Sfax (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2610858564
+  formes:
+  - bahra
+  - بهرة
+  type: lieu
+  note_courte: Village du gouvernorat de Le Kef.
+  note_longue: Située dans la délégation de Nebeur, gouvernorat de Le Kef (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n264881676
+  formes:
+  - douz
+  - دوز
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Kébili.
+  note_longue: Située dans la délégation de Douz Nord, gouvernorat de Kébili (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n264885332
+  formes:
+  - tataouine
+  - تطاوين
+  type: lieu
+  note_courte: 'Tataouine : chef-lieu du gouvernorat de Tataouine.'
+  note_longue: Située dans la délégation de Tataouine Sud, gouvernorat de Tataouine (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2657639395
+  formes:
+  - zarat
+  - الزارات
+  type: lieu
+  note_courte: Village du gouvernorat de Gabès.
+  note_longue: Située dans la délégation de Mareth, gouvernorat de Gabès (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2735157275
+  formes:
+  - el amaiem
+  - العمايم
+  type: lieu
+  note_courte: Village du gouvernorat de Zaghouan.
+  note_longue: Située dans la délégation d'El Fahs, gouvernorat de Zaghouan (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n27564968
+  formes:
+  - tunis
+  - تونس
+  type: lieu
+  note_courte: Capitale de la Tunisie.
+  note_longue: Située dans la délégation de Bab Bhar, gouvernorat de Tunis (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2828090546
+  formes:
+  - borj el amri
+  - برج العامري
+  type: lieu
+  note_courte: Village du gouvernorat de La Manouba.
+  note_longue: Située dans la délégation de Borj El Amri, gouvernorat de La Manouba (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2832036076
+  formes:
+  - thibar
+  - تيبار
+  type: lieu
+  note_courte: Village du gouvernorat de Béja.
+  note_longue: Située dans la délégation de Tibar, gouvernorat de Béja (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n283645091
+  formes:
+  - la goulette
+  - حلق الوادي
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Tunis.
+  note_longue: Située dans la délégation de La Goulette, gouvernorat de Tunis (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2840204369
+  formes:
+  - oued meliz
+  - oued melliz
+  - وادي مليز
+  type: lieu
+  note_courte: Village du gouvernorat de Jendouba.
+  note_longue: Située dans la délégation d'Oued Meliz, gouvernorat de Jendouba (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2841662850
+  formes:
+  - el ksour
+  - القصور
+  type: lieu
+  note_courte: Village du gouvernorat de Le Kef.
+  note_longue: Située dans la délégation d'El Ksour, gouvernorat de Le Kef (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2843047485
+  formes:
+  - rouhia
+  - الروحية
+  type: lieu
+  note_courte: Village du gouvernorat de Siliana.
+  note_longue: Située dans la délégation d'Errouhia, gouvernorat de Siliana (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2844579781
+  formes:
+  - boughrara
+  - بوغرارة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Médenine.
+  note_longue: Située dans la délégation de Medenine Sud, gouvernorat de Médenine (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n286091511
+  formes:
+  - radès
+  - رادس
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Ben Arous.
+  note_longue: Située dans la délégation de Radès, gouvernorat de Ben Arous (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n286354073
+  formes:
+  - fouchana
+  - فوشانة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Ben Arous.
+  note_longue: Située dans la délégation de Fouchana, gouvernorat de Ben Arous (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287001619
+  formes:
+  - sfax
+  - صفاقس
+  type: lieu
+  note_courte: 'Sfax : chef-lieu du gouvernorat de Sfax.'
+  note_longue: Située dans la délégation de Sfax Ville, gouvernorat de Sfax (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2873759991
+  formes:
+  - sbiba
+  - سبيبة
+  type: lieu
+  note_courte: Village du gouvernorat de Kasserine.
+  note_longue: Située dans la délégation de Sbiba, gouvernorat de Kasserine (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2874828908
+  formes:
+  - ain el khmaisia
+  - عين الخمايسية
+  type: lieu
+  note_courte: Village du gouvernorat de Kasserine.
+  note_longue: Située dans la délégation de Sbiba, gouvernorat de Kasserine (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287534172
+  formes:
+  - nabeul
+  - نابل
+  type: lieu
+  note_courte: 'Nabeul : chef-lieu du gouvernorat de Nabeul.'
+  note_longue: Située dans la délégation de Nabeul, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287543373
+  formes:
+  - sousse
+  - سوسة
+  type: lieu
+  note_courte: 'Sousse : chef-lieu du gouvernorat de Sousse.'
+  note_longue: Située dans la délégation de Sousse Medina, gouvernorat de Sousse (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287543904
+  formes:
+  - kairouan
+  - القيروان
+  type: lieu
+  note_courte: 'Kairouan : chef-lieu du gouvernorat de Kairouan.'
+  note_longue: Située dans la délégation de Kairouan Sud, gouvernorat de Kairouan (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287544603
+  formes:
+  - gabès
+  - gabes
+  - قابس
+  type: lieu
+  note_courte: 'Gabès : chef-lieu du gouvernorat de Gabès.'
+  note_longue: Située dans la délégation de Gabès Ville, gouvernorat de Gabès (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287544816
+  formes:
+  - bizerte
+  - بنزرت
+  type: lieu
+  note_courte: 'Bizerte : chef-lieu du gouvernorat de Bizerte.'
+  note_longue: Située dans la délégation de Bizerte Nord, gouvernorat de Bizerte (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287545859
+  formes:
+  - gafsa
+  - قفصة
+  type: lieu
+  note_courte: 'Gafsa : chef-lieu du gouvernorat de Gafsa.'
+  note_longue: Située dans la délégation de Gafsa Sud, gouvernorat de Gafsa (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287547219
+  formes:
+  - la marsa
+  - المرسى
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Tunis.
+  note_longue: Située dans la délégation de La Marsa, gouvernorat de Tunis (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287547703
+  formes:
+  - kasserine
+  - القصرين
+  type: lieu
+  note_courte: 'Kasserine : chef-lieu du gouvernorat de Kasserine.'
+  note_longue: Située dans la délégation de Kasserine Nord, gouvernorat de Kasserine (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287550909
+  formes:
+  - ben arous
+  - بن عروس
+  type: lieu
+  note_courte: 'Ben Arous : chef-lieu du gouvernorat de Ben Arous.'
+  note_longue: Située dans la délégation de Ben Arous, gouvernorat de Ben Arous (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287553320
+  formes:
+  - monastir
+  - المنستير
+  type: lieu
+  note_courte: 'Monastir : chef-lieu du gouvernorat de Monastir.'
+  note_longue: Située dans la délégation de Monastir, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287554239
+  formes:
+  - ariana
+  - أريانة
+  type: lieu
+  note_courte: 'Ariana : chef-lieu du gouvernorat d''Ariana.'
+  note_longue: Située dans la délégation d'Ariana Ville, gouvernorat d'Ariana (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287558790
+  formes:
+  - zarzis
+  - جرجيس
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Médenine.
+  note_longue: Située dans la délégation de Zarzis, gouvernorat de Médenine (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287558953
+  formes:
+  - le bardo
+  - باردو
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Tunis.
+  note_longue: Située dans la délégation de Le Bardo, gouvernorat de Tunis (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287559510
+  formes:
+  - houmet souk
+  - houmt souk
+  - حومة السوق
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Médenine.
+  note_longue: Située dans la délégation de Djerba Houmet Souk, gouvernorat de Médenine (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287583296
+  formes:
+  - hammamet
+  - الحمامات
+  type: lieu
+  note_courte: Ville du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Hammamet, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287585326
+  formes:
+  - médenine
+  - medenine
+  - مدنين
+  type: lieu
+  note_courte: 'Médenine : chef-lieu du gouvernorat de Médenine.'
+  note_longue: Située dans la délégation de Medenine Sud, gouvernorat de Médenine (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287588734
+  formes:
+  - ben gardane
+  - بن قردان
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Médenine.
+  note_longue: Située dans la délégation de Ben Gardane, gouvernorat de Médenine (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287590041
+  formes:
+  - béja
+  - باجة
+  type: lieu
+  note_courte: 'Béja : chef-lieu du gouvernorat de Béja.'
+  note_longue: Située dans la délégation de Béja Nord, gouvernorat de Béja (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287612727
+  formes:
+  - m'saken
+  - مساكن
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Sousse.
+  note_longue: Située dans la délégation de Msaken, gouvernorat de Sousse (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287613682
+  formes:
+  - midoun
+  - ميدون
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Médenine.
+  note_longue: Située dans la délégation de Djerba Midoun, gouvernorat de Médenine (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287615073
+  formes:
+  - moknine
+  - المكنين
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Moknine, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287618126
+  formes:
+  - menzel bourguiba
+  - manzil bourguiba
+  - منزل بورقيبة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Bizerte.
+  note_longue: Située dans la délégation de Menzel Bourguiba, gouvernorat de Bizerte (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287619187
+  formes:
+  - oued ellil
+  - وادي الليل
+  type: lieu
+  note_courte: Petite ville du gouvernorat de La Manouba.
+  note_longue: Située dans la délégation d'Oued Ellil, gouvernorat de La Manouba (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287620228
+  formes:
+  - kalaa kebira
+  - القلعة الكبرى
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Sousse.
+  note_longue: Située dans la délégation de Kalaa Kebira, gouvernorat de Sousse (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287621836
+  formes:
+  - mahdia
+  - المهدية
+  type: lieu
+  note_courte: 'Mahdia : chef-lieu du gouvernorat de Mahdia.'
+  note_longue: Située dans la délégation de Mahdia, gouvernorat de Mahdia (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287622372
+  formes:
+  - le kef
+  - al-kaf
+  - الكاف
+  type: lieu
+  note_courte: 'Le Kef : chef-lieu du gouvernorat de Le Kef.'
+  note_longue: Située dans la délégation de Kef Est, gouvernorat de Le Kef (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287625095
+  formes:
+  - jendouba
+  - جندوبة
+  type: lieu
+  note_courte: 'Jendouba : chef-lieu du gouvernorat de Jendouba.'
+  note_longue: Située dans la délégation de Jendouba Sud, gouvernorat de Jendouba (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n287625642
+  formes:
+  - kélibia
+  - kelibia
+  - قليبية
+  type: lieu
+  note_courte: Ville du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Kélibia, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2876921759
+  formes:
+  - meknassy
+  - المكناسي
+  type: lieu
+  note_courte: Village du gouvernorat de Sidi Bouzid.
+  note_longue: Située dans la délégation de Meknassy, gouvernorat de Sidi Bouzid (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2877642957
+  formes:
+  - belkhir
+  - بلخير
+  type: lieu
+  note_courte: Village du gouvernorat de Gafsa.
+  note_longue: Située dans la délégation de Belkhir, gouvernorat de Gafsa (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2878572712
+  formes:
+  - menzel el habib
+  - منزل الحبيب
+  type: lieu
+  note_courte: Village du gouvernorat de Gabès.
+  note_longue: Située dans la délégation de Menzel El Habib, gouvernorat de Gabès (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n288137819
+  formes:
+  - sidi bou saïd
+  - sidi boussaid
+  - سيدي بوسعيد
+  type: lieu
+  note_courte: Village du gouvernorat de Tunis.
+  note_longue: Située dans la délégation de Carthage, gouvernorat de Tunis (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2893493100
+  formes:
+  - echrarda
+  - الشراردة
+  type: lieu
+  note_courte: Village du gouvernorat de Kairouan.
+  note_longue: Située dans la délégation d'Echrarda, gouvernorat de Kairouan (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2902763628
+  formes:
+  - rakkada
+  - رقادة
+  type: lieu
+  note_courte: Village du gouvernorat de Kairouan.
+  note_longue: Située dans la délégation de Kairouan Sud, gouvernorat de Kairouan (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2930586474
+  formes:
+  - siliana
+  - سليانة
+  type: lieu
+  note_courte: 'Siliana : chef-lieu du gouvernorat de Siliana.'
+  note_longue: Située dans la délégation de Siliana Nord, gouvernorat de Siliana (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2960139532
+  formes:
+  - menzel hayet
+  - منزل حياة
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Zeramdine, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n297764755
+  formes:
+  - adjim
+  - ajim
+  - أجيم
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Médenine.
+  note_longue: Située dans la délégation de Djerba Ajim, gouvernorat de Médenine (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n298018764
+  formes:
+  - nefta
+  - نفطة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Tozeur.
+  note_longue: Située dans la délégation de Nefta, gouvernorat de Tozeur (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n298018887
+  formes:
+  - tozeur
+  - توزر
+  type: lieu
+  note_courte: 'Tozeur : chef-lieu du gouvernorat de Tozeur.'
+  note_longue: Située dans la délégation de Tozeur, gouvernorat de Tozeur (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n298019989
+  formes:
+  - kebili
+  - قبلي
+  type: lieu
+  note_courte: 'Kebili : chef-lieu du gouvernorat de Kébili.'
+  note_longue: Située dans la délégation de Kébili Sud, gouvernorat de Kébili (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n298020344
+  formes:
+  - el hamma
+  - الحامة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Gabès.
+  note_longue: Située dans la délégation d'El Hamma, gouvernorat de Gabès (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2988370656
+  formes:
+  - mohamedia
+  - المحمدية
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Ben Arous.
+  note_longue: Située dans la délégation de Mohamedia, gouvernorat de Ben Arous (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n2988385577
+  formes:
+  - la manouba
+  - manouba
+  - منوبة
+  type: lieu
+  note_courte: 'La Manouba : chef-lieu du gouvernorat de La Manouba.'
+  note_longue: Située dans la délégation de Manouba, gouvernorat de La Manouba (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n299240195
+  formes:
+  - el jem
+  - الجم
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Mahdia.
+  note_longue: Située dans la délégation d'El Jem, gouvernorat de Mahdia (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n299265771
+  formes:
+  - medjez el-bab
+  - مجاز الباب
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Béja.
+  note_longue: Située dans la délégation de Medjez El Bab, gouvernorat de Béja (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n299272084
+  formes:
+  - ghardimaou
+  - غار الدماء
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Jendouba.
+  note_longue: Située dans la délégation de Ghardimaou, gouvernorat de Jendouba (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n299277153
+  formes:
+  - mateur
+  - matir
+  - ماطر
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Bizerte.
+  note_longue: Située dans la délégation de Mateur, gouvernorat de Bizerte (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n3013469458
+  formes:
+  - kalâat el-andalous
+  - قلعة الأندلس
+  type: lieu
+  note_courte: Petite ville du gouvernorat d'Ariana.
+  note_longue: Située dans la délégation de Kalaat El Andalous, gouvernorat d'Ariana (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n312490313
+  formes:
+  - hammam zriba
+  - zriba
+  - حمام الزريبة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Zaghouan.
+  note_longue: Située dans la délégation de Zriba, gouvernorat de Zaghouan (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n3143761492
+  formes:
+  - sidi makhlouf
+  - سيدي مخلوف
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Médenine.
+  note_longue: Située dans la délégation de Sidi Makhlouf, gouvernorat de Médenine (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n3145829326
+  formes:
+  - sidi hassine
+  - سيدي حسين
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Tunis.
+  note_longue: Située dans la délégation de Sidi Hassine, gouvernorat de Tunis (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n3151789161
+  formes:
+  - goubellat
+  - قبلاط
+  type: lieu
+  note_courte: Village du gouvernorat de Béja.
+  note_longue: Située dans la délégation de Goubellat, gouvernorat de Béja (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n316078222
+  formes:
+  - el hajeb
+  - الحاجب
+  type: lieu
+  note_courte: Village du gouvernorat de Sfax.
+  note_longue: Située dans la délégation de Thyna, gouvernorat de Sfax (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n3203082588
+  formes:
+  - sidi aïch
+  - sidi aich
+  - سيدي عيش
+  type: lieu
+  note_courte: Village du gouvernorat de Gafsa.
+  note_longue: Située dans la délégation de Sidi Aïch, gouvernorat de Gafsa (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n3430536430
+  formes:
+  - nebeur
+  - nibbar
+  - نبر
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Le Kef.
+  note_longue: Située dans la délégation de Nebeur, gouvernorat de Le Kef (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n351575544
+  formes:
+  - souk lahad
+  - سوق الأحد
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Kébili.
+  note_longue: Située dans la délégation de Souk El Ahad, gouvernorat de Kébili (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n351582010
+  formes:
+  - degache
+  - دقاش
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Tozeur.
+  note_longue: Située dans la délégation de Degache, gouvernorat de Tozeur (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n352749778
+  formes:
+  - jemna
+  - djemna
+  - جمنة
+  type: lieu
+  note_courte: Village du gouvernorat de Kébili.
+  note_longue: Située dans la délégation de Kébili Sud, gouvernorat de Kébili (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n352749779
+  formes:
+  - el golaa
+  - القلعة
+  type: lieu
+  note_courte: Village du gouvernorat de Kébili.
+  note_longue: Située dans la délégation de Douz Nord, gouvernorat de Kébili (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n352752197
+  formes:
+  - nouvelle matmata
+  - new matmata
+  - مطماطة الجديدة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Gabès.
+  note_longue: Située dans la délégation de Nouvelle Matmata, gouvernorat de Gabès (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n352839775
+  formes:
+  - mareth
+  - مارث
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Gabès.
+  note_longue: Située dans la délégation de Mareth, gouvernorat de Gabès (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n3668370508
+  formes:
+  - el battan
+  - البطان
+  type: lieu
+  note_courte: Petite ville du gouvernorat de La Manouba.
+  note_longue: Située dans la délégation d'El Battane, gouvernorat de La Manouba (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n3680029605
+  formes:
+  - sidi ali ben aoun
+  - سيدي علي بن عون
+  type: lieu
+  note_courte: Village du gouvernorat de Sidi Bouzid.
+  note_longue: Située dans la délégation de Sidi Ali Ben Aoûn, gouvernorat de Sidi Bouzid (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n3771494614
+  formes:
+  - aousja
+  - عوسجة
+  type: lieu
+  note_courte: Village du gouvernorat de Bizerte.
+  note_longue: Située dans la délégation de Ghar El Melh, gouvernorat de Bizerte (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n3823151839
+  formes:
+  - ellouza
+  - al luza
+  - اللوزة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Sfax.
+  note_longue: Située dans la délégation de Jebeniana, gouvernorat de Sfax (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n4099579144
+  formes:
+  - amdoun
+  - zahret medien
+  - عمدون
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Béja.
+  note_longue: Située dans la délégation d'Amdoun, gouvernorat de Béja (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n434547646
+  formes:
+  - menzel chaker
+  - منزل شاكر
+  type: lieu
+  note_courte: Village du gouvernorat de Sfax.
+  note_longue: Située dans la délégation de Menzel Chaker, gouvernorat de Sfax (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n434547727
+  formes:
+  - chorbane
+  - شُربان
+  type: lieu
+  note_courte: Village du gouvernorat de Mahdia.
+  note_longue: Située dans la délégation de Chorbane, gouvernorat de Mahdia (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n437592157
+  formes:
+  - sbeïtla
+  - sbeitla
+  - سبيطلة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Kasserine.
+  note_longue: Située dans la délégation de Sbeitla, gouvernorat de Kasserine (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n4394953973
+  formes:
+  - hammam-lif
+  - حمام الأتف
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Ben Arous.
+  note_longue: Située dans la délégation de Hammam Lif, gouvernorat de Ben Arous (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n443160013
+  formes:
+  - bir ali ben khalifa
+  - بئر علي بن خليفة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Sfax.
+  note_longue: Située dans la délégation de Bir Ali Ben Khalifa, gouvernorat de Sfax (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n4541839834
+  formes:
+  - hebira
+  - هبيرة
+  type: lieu
+  note_courte: Village du gouvernorat de Mahdia.
+  note_longue: Située dans la délégation de Hebira, gouvernorat de Mahdia (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n462003374
+  formes:
+  - sakiet sidi youssef
+  - sakiet sidi youcef
+  - ساقية سيدي يوسف
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Le Kef.
+  note_longue: Située dans la délégation de Sakiet Sidi Youssef, gouvernorat de Le Kef (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n4633446424
+  formes:
+  - tazarka
+  - tazerka
+  - تازركة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Korba, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n469845572
+  formes:
+  - ras jebel
+  - رأس الجبل
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Bizerte.
+  note_longue: Située dans la délégation de Ras Jebel, gouvernorat de Bizerte (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n470285468
+  formes:
+  - ghar el melh
+  - غار الملح
+  type: lieu
+  note_courte: Village du gouvernorat de Bizerte.
+  note_longue: Située dans la délégation de Ghar El Melh, gouvernorat de Bizerte (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n471061641
+  formes:
+  - menzel abderrahmane
+  - منزل عبد الرحمان
+  type: lieu
+  note_courte: Village du gouvernorat de Bizerte.
+  note_longue: Située dans la délégation de Menzel Jemil, gouvernorat de Bizerte (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n4790853022
+  formes:
+  - fernana
+  - firnana
+  - فرنانة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Jendouba.
+  note_longue: Située dans la délégation de Fernana, gouvernorat de Jendouba (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n4790875980
+  formes:
+  - beni m'tir
+  - bani matir
+  - بني مطير
+  type: lieu
+  note_courte: Village du gouvernorat de Jendouba.
+  note_longue: Située dans la délégation de Fernana, gouvernorat de Jendouba (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n479938481
+  formes:
+  - sakiet eddaïer
+  - ساقية الدائر
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Sfax.
+  note_longue: Située dans la délégation de Sakiet Eddaier, gouvernorat de Sfax (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n501803032
+  formes:
+  - kalaat senan
+  - kalaat es senam
+  - قلعة سنان
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Le Kef.
+  note_longue: Située dans la délégation de Kalaat Senan, gouvernorat de Le Kef (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n5067512322
+  formes:
+  - bir el hafey
+  - بئر الحفي
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Sidi Bouzid.
+  note_longue: Située dans la délégation de Bir El Hafey, gouvernorat de Sidi Bouzid (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n5233525276
+  formes:
+  - errakhmet
+  - الرخمات
+  type: lieu
+  note_courte: Village du gouvernorat de Kasserine.
+  note_longue: Située dans la délégation de Sbeitla, gouvernorat de Kasserine (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n5314227521
+  formes:
+  - hassi el ferid
+  - حاسي الفريد
+  type: lieu
+  note_courte: Village du gouvernorat de Kasserine.
+  note_longue: Située dans la délégation de Hassi Ferid, gouvernorat de Kasserine (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n5316229408
+  formes:
+  - el ayoun
+  - العيون
+  type: lieu
+  note_courte: Village du gouvernorat de Kasserine.
+  note_longue: Située dans la délégation d'El Ayoun, gouvernorat de Kasserine (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n548180838
+  formes:
+  - aïn draham
+  - عين دراهم
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Jendouba.
+  note_longue: Située dans la délégation d'Aïn Draham, gouvernorat de Jendouba (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n558814817
+  formes:
+  - teboulba
+  - téboulba
+  - طبلبة
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Teboulba, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n558816730
+  formes:
+  - ksibet el medouini
+  - ksibet el mediouni
+  - قصيبة المديوني
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Ksibet El Mediouni, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n558816737
+  formes:
+  - lamta
+  - لمطة
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Sayada-Lamta-Bou Hjar, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n558816747
+  formes:
+  - khniss
+  - خنيس
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Monastir, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n558816759
+  formes:
+  - sayada
+  - صيادة
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Sayada-Lamta-Bou Hjar, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n558824767
+  formes:
+  - touza
+  - طوزة
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Ksibet El Mediouni, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n558826611
+  formes:
+  - menzel kamel
+  - منزل كامل
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Jammel, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n558841086
+  formes:
+  - kerker
+  - كركر
+  type: lieu
+  note_courte: Village du gouvernorat de Mahdia.
+  note_longue: Située dans la délégation de Bou Merdès, gouvernorat de Mahdia (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n558841112
+  formes:
+  - bou merdès
+  - بو مرداس
+  type: lieu
+  note_courte: Village du gouvernorat de Mahdia.
+  note_longue: Située dans la délégation de Bou Merdès, gouvernorat de Mahdia (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n558841228
+  formes:
+  - sidi bennour
+  - سيدي بنور
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Moknine, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n558855437
+  formes:
+  - sidi el heni
+  - سيدي الهاني
+  type: lieu
+  note_courte: Village du gouvernorat de Sousse.
+  note_longue: Située dans la délégation de Sidi El Heni, gouvernorat de Sousse (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n558962249
+  formes:
+  - sidi alouane
+  - سيدي علوان
+  type: lieu
+  note_courte: Village du gouvernorat de Mahdia.
+  note_longue: Située dans la délégation de Sidi Alouane, gouvernorat de Mahdia (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n558962262
+  formes:
+  - ksour essef
+  - قصور الساف
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Mahdia.
+  note_longue: Située dans la délégation de Ksour Essef, gouvernorat de Mahdia (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n559394563
+  formes:
+  - shkira
+  - الصخيرة
+  type: lieu
+  note_courte: Village du gouvernorat de Sfax.
+  note_longue: Située dans la délégation de Skhira, gouvernorat de Sfax (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n559400503
+  formes:
+  - métouia
+  - المطوية
+  type: lieu
+  note_courte: Village du gouvernorat de Gabès.
+  note_longue: Située dans la délégation d'El Metouia, gouvernorat de Gabès (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n560792911
+  formes:
+  - el faouar
+  - الفوار
+  type: lieu
+  note_courte: Village du gouvernorat de Kébili.
+  note_longue: Située dans la délégation d'El Faouar, gouvernorat de Kébili (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n561134924
+  formes:
+  - sidi bouzid
+  - سيدي بوزيد
+  type: lieu
+  note_courte: 'Sidi Bouzid : chef-lieu du gouvernorat de Sidi Bouzid.'
+  note_longue: Située dans la délégation de Sidi Bouzid Ouest, gouvernorat de Sidi Bouzid (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n5942342265
+  formes:
+  - bir lahmar
+  - بئر الأحمر
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Tataouine.
+  note_longue: Située dans la délégation de Bir Lahmar, gouvernorat de Tataouine (région Sud-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n5974000209
+  formes:
+  - melloulèche
+  - ملولش
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Mahdia.
+  note_longue: Située dans la délégation de Melloulech, gouvernorat de Mahdia (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n5981914543
+  formes:
+  - jebeniana
+  - jebiniana
+  - جبنيانة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Sfax.
+  note_longue: Située dans la délégation de Jebeniana, gouvernorat de Sfax (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n6039044550
+  formes:
+  - menzel temime
+  - منزل تميم
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Menzel Temime, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n6215539235
+  formes:
+  - nasrallah
+  - nasr allah
+  - نصر الله
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Kairouan.
+  note_longue: Située dans la délégation de Nasrallah, gouvernorat de Kairouan (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n6454492258
+  formes:
+  - bchelli
+  - بشلي
+  type: lieu
+  note_courte: Village du gouvernorat de Kébili.
+  note_longue: Située dans la délégation de Kébili Sud, gouvernorat de Kébili (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n6522309697
+  formes:
+  - el amra
+  - al amra
+  - العامرة
+  type: lieu
+  note_courte: Village du gouvernorat de Sfax.
+  note_longue: Située dans la délégation d'El Amra, gouvernorat de Sfax (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n660826515
+  formes:
+  - sidi thabet
+  - سيدي ثابت
+  type: lieu
+  note_courte: Petite ville du gouvernorat d'Ariana.
+  note_longue: Située dans la délégation de Sidi Thabet, gouvernorat d'Ariana (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n6617808421
+  formes:
+  - el bredaa
+  - البرادعة
+  type: lieu
+  note_courte: Village du gouvernorat de Mahdia.
+  note_longue: Située dans la délégation d'El Bradâa, gouvernorat de Mahdia (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n6637553224
+  formes:
+  - agareb
+  - عقارب
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Sfax.
+  note_longue: Située dans la délégation d'Agareb, gouvernorat de Sfax (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n6672532618
+  formes:
+  - zelba
+  - زالبة
+  type: lieu
+  note_courte: Village du gouvernorat de Mahdia.
+  note_longue: Située dans la délégation de Sidi Alouane, gouvernorat de Mahdia (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n6677934271
+  formes:
+  - amirat fehoul
+  - عميرة الفحول
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Moknine, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n6677938931
+  formes:
+  - amirat hojjaj
+  - عميرة الحجاج
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Moknine, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n6677938933
+  formes:
+  - cherahil
+  - شراحيل
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Moknine, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n674390308
+  formes:
+  - rjim maâtoug
+  - rjim maatoug
+  - رجيم معتوق
+  type: lieu
+  note_courte: Village du gouvernorat de Kébili.
+  note_longue: Située dans la délégation de Rjim Maatoug, gouvernorat de Kébili (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n674434158
+  formes:
+  - haïdra
+  - حيدرة
+  type: lieu
+  note_courte: Village du gouvernorat de Kasserine.
+  note_longue: Située dans la délégation de Hidra, gouvernorat de Kasserine (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n674434208
+  formes:
+  - kalâat khasba
+  - القلعة الخصبة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Le Kef.
+  note_longue: Située dans la délégation de Kalaat Khasba, gouvernorat de Le Kef (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n674918398
+  formes:
+  - rafraf
+  - رفراف
+  type: lieu
+  note_courte: Village du gouvernorat de Bizerte.
+  note_longue: Située dans la délégation de Ras Jebel, gouvernorat de Bizerte (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n675058710
+  formes:
+  - touiref
+  - الطويرف
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Le Kef.
+  note_longue: Située dans la délégation de Touiref, gouvernorat de Le Kef (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n6916167254
+  formes:
+  - menzel el mhiri
+  - منزل المهيري
+  type: lieu
+  note_courte: Village du gouvernorat de Kairouan.
+  note_longue: Située dans la délégation de Menzel Mehiri, gouvernorat de Kairouan (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n6916227161
+  formes:
+  - ouled haffouz
+  - أولاد حفوز
+  type: lieu
+  note_courte: Village du gouvernorat de Sidi Bouzid.
+  note_longue: Située dans la délégation d'Ouled Haffouz, gouvernorat de Sidi Bouzid (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n694068983
+  formes:
+  - métlaoui
+  - metlaoui
+  - المتلوي
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Gafsa.
+  note_longue: Située dans la délégation de Metlaoui, gouvernorat de Gafsa (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7023542479
+  formes:
+  - tazoghrane
+  - تزغران
+  type: lieu
+  note_courte: Village du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation d'El Haouaria, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7024204920
+  formes:
+  - dar allouch
+  - دار علوش
+  type: lieu
+  note_courte: Village du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Hammam El Ghezaz, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7026035143
+  formes:
+  - menzel horr
+  - منزل حر
+  type: lieu
+  note_courte: Village du gouvernorat de Nabeul.
+  note_longue: Située dans la délégation de Menzel Temime, gouvernorat de Nabeul (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7069861238
+  formes:
+  - el marja
+  - المرجى
+  type: lieu
+  note_courte: Village du gouvernorat de Le Kef.
+  note_longue: Située dans la délégation de Sers, gouvernorat de Le Kef (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7312461187
+  formes:
+  - el alaa
+  - العلاء
+  type: lieu
+  note_courte: Village du gouvernorat de Kairouan.
+  note_longue: Située dans la délégation d'El Alâa, gouvernorat de Kairouan (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7318443314
+  formes:
+  - el hamma du jérid
+  - حامة الجريد
+  type: lieu
+  note_courte: Village du gouvernorat de Tozeur.
+  note_longue: Située dans la délégation d'El Hamma du Jérid, gouvernorat de Tozeur (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7359785747
+  formes:
+  - djedeida
+  - الجديدة
+  type: lieu
+  note_courte: Petite ville du gouvernorat de La Manouba.
+  note_longue: Située dans la délégation de Djedaïda, gouvernorat de La Manouba (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7364294250
+  formes:
+  - menzel jemil
+  - منزل جميل
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Bizerte.
+  note_longue: Située dans la délégation de Menzel Jemil, gouvernorat de Bizerte (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7371710998
+  formes:
+  - menzel bouzaiane
+  - منزل بوزيان
+  type: lieu
+  note_courte: Village du gouvernorat de Sidi Bouzid.
+  note_longue: Située dans la délégation de Menzel Bouzaïane, gouvernorat de Sidi Bouzid (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7372876041
+  formes:
+  - lala
+  - لالة
+  type: lieu
+  note_courte: Quartier du gouvernorat de Gafsa.
+  note_longue: Située dans la délégation d'El Ksar, gouvernorat de Gafsa (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7372876054
+  formes:
+  - el ksar
+  type: lieu
+  note_courte: Village du gouvernorat de Gafsa.
+  note_longue: Située dans la délégation d'El Ksar, gouvernorat de Gafsa (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7380306576
+  formes:
+  - menzel salem
+  - منزل سالم
+  type: lieu
+  note_courte: Village du gouvernorat de Le Kef.
+  note_longue: Située dans la délégation de Tajerouine, gouvernorat de Le Kef (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7390818324
+  formes:
+  - la soukra
+  - سكرة
+  type: lieu
+  note_courte: Village du gouvernorat d'Ariana.
+  note_longue: Située dans la délégation de Soukra, gouvernorat d'Ariana (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7392217691
+  formes:
+  - mnihla
+  - المنيهلة
+  type: lieu
+  note_courte: Village du gouvernorat d'Ariana.
+  note_longue: Située dans la délégation de Mnihla, gouvernorat d'Ariana (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7685117577
+  formes:
+  - sidi smail
+  - سيدي إسماعيل
+  type: lieu
+  note_courte: Village du gouvernorat de Béja.
+  note_longue: Située dans la délégation de Béja Sud, gouvernorat de Béja (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7685164452
+  formes:
+  - zannouch
+  - زانوش
+  type: lieu
+  note_courte: Village du gouvernorat de Gafsa.
+  note_longue: Située dans la délégation de Zannouch, gouvernorat de Gafsa (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7716925563
+  formes:
+  - bou mhel el-bassatine
+  - بومهل البساتين
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Ben Arous.
+  note_longue: Située dans la délégation de Bou Mhel El Bassatine, gouvernorat de Ben Arous (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7716925564
+  formes:
+  - mégrine
+  - مقرين
+  type: lieu
+  note_courte: Petite ville du gouvernorat de Ben Arous.
+  note_longue: Située dans la délégation de Megrine, gouvernorat de Ben Arous (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7720714782
+  formes:
+  - douar hicher
+  - دوار هيشر
+  type: lieu
+  note_courte: Petite ville du gouvernorat de La Manouba.
+  note_longue: Située dans la délégation de Douar Hicher, gouvernorat de La Manouba (région Grand Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7726174900
+  formes:
+  - souk jedid
+  - السوق الجديد
+  type: lieu
+  note_courte: Village du gouvernorat de Sidi Bouzid.
+  note_longue: Située dans la délégation de Souk Jedid, gouvernorat de Sidi Bouzid (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n7764587576
+  formes:
+  - telelsa
+  - التلالسة
+  type: lieu
+  note_courte: Village du gouvernorat de Mahdia.
+  note_longue: Située dans la délégation d'El Jem, gouvernorat de Mahdia (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n8039274824
+  formes:
+  - el hachechna
+  - الحشاشنة
+  type: lieu
+  note_courte: Village du gouvernorat de Bizerte.
+  note_longue: Située dans la délégation de Sejnane, gouvernorat de Bizerte (région Nord-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n8225361669
+  formes:
+  - sidi zid
+  - سيدي زيد
+  type: lieu
+  note_courte: Village du gouvernorat de Mahdia.
+  note_longue: Située dans la délégation d'Essouassi, gouvernorat de Mahdia (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n8679346371
+  formes:
+  - sidi boubaker
+  - سيدي بوبكر
+  type: lieu
+  note_courte: Village du gouvernorat de Gafsa.
+  note_longue: Située dans la délégation de Sidi Boubaker, gouvernorat de Gafsa (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n8719488025
+  formes:
+  - jehina
+  - جهينة
+  type: lieu
+  note_courte: Village du gouvernorat de Kairouan.
+  note_longue: Située dans la délégation de Bouhajla, gouvernorat de Kairouan (région Centre-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n928627591
+  formes:
+  - tameghza
+  - tamerza
+  - تمغزة
+  type: lieu
+  note_courte: Village du gouvernorat de Tozeur.
+  note_longue: Située dans la délégation de Tameghza, gouvernorat de Tozeur (région Sud-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n9827524488
+  formes:
+  - el maagoula
+  - المعقولة
+  type: lieu
+  note_courte: Quartier périphérique du gouvernorat de Béja.
+  note_longue: Située dans la délégation de Béja Sud, gouvernorat de Béja (région Nord-Ouest).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: city_n9891463598
+  formes:
+  - ghenada
+  - الغنادة
+  type: lieu
+  note_courte: Village du gouvernorat de Monastir.
+  note_longue: Située dans la délégation de Beni Hassen, gouvernorat de Monastir (région Centre-Est).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : cities.csv (données administratives ; codes INS, OpenStreetMap)'
+

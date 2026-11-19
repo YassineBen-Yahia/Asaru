@@ -1,0 +1,254 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: amphitheatre_el_jem
+  formes:
+  - amphithéâtre d'el jem
+  - amphitheatre d'el jem
+  - colisée d'el jem
+  - el jem
+  - قصر الجم
+  - المسرح الأثري بالجم
+  - الجم
+  type: monument
+  note_courte: Amphithéâtre romain d'El Jem, le plus grand d'Afrique du Nord.
+  note_longue: Ruines impressionnantes d'un immense amphithéâtre romain dans la petite ville d'El Jem, au centre du pays ; il pouvait accueillir 35 000 spectateurs. Il est présenté comme le deuxième plus grand amphithéâtre romain au monde, après le Colisée de Rome.
+  valide_par: null
+  statut: brouillon
+  source: 'Sources fournies : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes ») ; capture « Les monuments célèbres »'
+
+- id: grande_mosquee_kairouan
+  formes:
+  - grande mosquée de kairouan
+  - mosquée de kairouan
+  - mosquée okba
+  - جامع عقبة بن نافع
+  - جامع عقبة
+  - الجامع الكبير بالقيروان
+  type: monument
+  note_courte: Grande Mosquée de Kairouan, le plus ancien grand sanctuaire du Maghreb.
+  note_longue: Le plus ancien et le plus prestigieux édifice religieux islamique de l'Occident musulman, dans la ville de Kairouan. La capture la présente comme la quatrième mosquée la plus sacrée de l'islam.
+  valide_par: null
+  statut: brouillon
+  source: 'Sources fournies : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes ») ; capture « Les monuments célèbres »'
+
+- id: ribat_monastir
+  formes:
+  - ribat de monastir
+  - ribat monastir
+  - رباط المنستير
+  type: monument
+  note_courte: Forteresse au bord de la Méditerranée.
+  note_longue: Imposante forteresse au bord de la mer, dans la ville de Monastir, célèbre pour sa tour de guet. Selon la capture, elle a servi de décor au film « Le Patient anglais ».
+  valide_par: null
+  statut: brouillon
+  source: 'Sources fournies : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes ») ; capture « Les monuments célèbres »'
+
+- id: musee_bardo
+  formes:
+  - musée du bardo
+  - musee du bardo
+  - musée national du bardo
+  - le bardo
+  - متحف باردو
+  - المتحف الوطني بباردو
+  type: monument
+  note_courte: Musée national du Bardo, à Tunis.
+  note_longue: Musée national de Tunis, situé dans la banlieue du Bardo. Il figure parmi les monuments les plus appréciés des touristes.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes »)'
+
+- id: dougga
+  formes:
+  - dougga
+  - site de dougga
+  - دقة
+  type: monument
+  note_courte: Site archéologique du nord-ouest de la Tunisie.
+  note_longue: Site archéologique situé dans la délégation de Téboursouk, au nord-ouest du pays. Il figure parmi les sites les plus appréciés des touristes.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes »)'
+
+- id: chenini
+  formes:
+  - chenini
+  - chenini tataouine
+  - شنني
+  type: monument
+  note_courte: Village berbère troglodyte perché près de Tataouine.
+  note_longue: Village troglodytique berbérophone du sud tunisien, perché sur une crête à 18 km à l'ouest de Tataouine. C'est l'un des sites les plus visités de la région.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes »)'
+
+- id: mausolee_bourguiba
+  formes:
+  - mausolée bourguiba
+  - mausolée de bourguiba
+  - mausolee bourguiba
+  - ضريح بورقيبة
+  type: monument
+  note_courte: Mausolée de l'ancien président Habib Bourguiba, à Monastir.
+  note_longue: Monument funéraire au centre de Monastir qui abrite la dépouille d'Habib Bourguiba, natif de la ville et père de l'indépendance tunisienne.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes »)'
+
+- id: site_carthage
+  formes:
+  - carthage
+  - site archéologique de carthage
+  - قرطاج
+  type: monument
+  note_courte: Site antique classé au patrimoine mondial de l'UNESCO.
+  note_longue: Site archéologique dispersé dans la ville actuelle de Carthage, inscrit au patrimoine mondial de l'UNESCO en 1979. Berceau de plusieurs civilisations, c'est sans doute le site historique le plus célèbre du pays, voire du Maghreb.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes »)'
+
+- id: mosquee_zitouna
+  formes:
+  - mosquée zitouna
+  - mosquee zitouna
+  - la zitouna
+  - ezzitouna
+  - جامع الزيتونة
+  - الزيتونة
+  type: monument
+  note_courte: Principale mosquée de la médina de Tunis.
+  note_longue: Le plus ancien et le plus vaste sanctuaire de la capitale, au cœur de la médina. La ville de Tunis s'est développée autour d'elle.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes »)'
+
+- id: ribat_sousse
+  formes:
+  - ribat de sousse
+  - ribat sousse
+  - رباط سوسة
+  type: monument
+  note_courte: Forteresse de la fin du VIIIe siècle.
+  note_longue: L'un des ribats les plus beaux et les mieux conservés, construit à la fin du VIIIe siècle. Son architecture s'inspire du style byzantin et réemploie des matériaux antiques.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes »)'
+
+- id: medina_tunis
+  formes:
+  - médina de tunis
+  - medina de tunis
+  - مدينة تونس العتيقة
+  - المدينة العتيقة بتونس
+  type: monument
+  note_courte: Cœur historique de la capitale, classé à l'UNESCO.
+  note_longue: 'L''une des villes arabo-musulmanes les mieux conservées, inscrite au patrimoine mondial en 1979. Elle compte quelque 700 monuments : palais, mosquées, mausolées, médersas et fontaines.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes »)'
+
+- id: cathedrale_saint_vincent_de_paul
+  formes:
+  - cathédrale saint-vincent-de-paul
+  - cathédrale de tunis
+  - cathedrale de tunis
+  - كاتدرائية تونس
+  type: monument
+  note_courte: Cathédrale catholique de Tunis, avenue Habib-Bourguiba.
+  note_longue: Construite entre 1893 et 1897 dans un style romano-byzantin, au centre-ville de Tunis. Elle accueille de nombreux touristes, fidèles et visiteurs.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes »)'
+
+- id: decor_star_wars_tozeur
+  formes:
+  - décor star wars
+  - decor star wars
+  - star wars tozeur
+  - tatooine
+  - ديكور حرب النجوم
+  type: monument
+  note_courte: Décors de Star Wars restés dans le désert, près de Nefta et de Tozeur.
+  note_longue: George Lucas y a construit une petite ville de la planète Tatooine, à 14 km de Nefta et à 38 km de Tozeur. Les décors, entretenus et gardés par l'office du tourisme, attirent les amateurs de science-fiction.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes »)'
+
+- id: medina_mahdia
+  formes:
+  - médina de mahdia
+  - medina de mahdia
+  - skifa el kahla
+  - مدينة المهدية العتيقة
+  - السقيفة الكحلة
+  type: monument
+  note_courte: Médina de Mahdia, entre la Skifa el Kahla et la grande mosquée.
+  note_longue: L'une des médinas les plus intéressantes du pays. Son axe va de la porte Skifa el Kahla à la place de la grande mosquée, avec cafés, ateliers d'artisans, hammam et mosquée.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes »)'
+
+- id: dar_sebastian
+  formes:
+  - dar sebastian
+  - dar sébastian
+  - dar george sebastian
+  - دار سيباستيان
+  type: monument
+  note_courte: Villa du milliardaire George Sebastian à Hammamet.
+  note_longue: Ancienne résidence du milliardaire George Sebastian, du temps où Hammamet était l'un des lieux de villégiature les plus exclusifs et glamour du monde.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes »)'
+
+- id: grande_mosquee_sousse
+  formes:
+  - grande mosquée de sousse
+  - grande mosquee de sousse
+  - الجامع الكبير بسوسة
+  type: monument
+  note_courte: Grande Mosquée de Sousse, à l'entrée de la médina.
+  note_longue: Principale mosquée de Sousse, érigée par le souverain aghlabide Aboul Abbas Ier, une trentaine d'années après le ribat de la ville.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes »)'
+
+- id: synagogue_ghriba
+  formes:
+  - la ghriba
+  - synagogue de la ghriba
+  - ghriba
+  - الغريبة
+  - كنيس الغريبة
+  type: monument
+  note_courte: Synagogue historique de l'île de Djerba.
+  note_longue: L'un des principaux repères identitaires des Juifs de Djerba, l'une des dernières communautés juives vivantes du monde arabe. C'est aussi l'une des principales attractions de l'île.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes »)'
+
+- id: bab_el_bhar
+  formes:
+  - bab el bhar
+  - bab bhar
+  - باب البحر
+  type: monument
+  note_courte: Porte entre la médina et la ville nouvelle de Tunis.
+  note_longue: Porte de la médina dressée au centre de la place des Victoires ; elle marque la séparation entre la vieille ville et la ville nouvelle. Elle est formée d'un arc surbaissé surmonté d'un parapet à créneaux.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes »)'
+
+- id: kasbah_hammamet
+  formes:
+  - kasbah de hammamet
+  - kasbah hammamet
+  - قصبة الحمامات
+  type: monument
+  note_courte: Forteresse aghlabide au bord de la mer.
+  note_longue: Fondée au IXe siècle par les Aghlabides, elle domine la médina et la mer. Elle a été remaniée plusieurs fois au Moyen Âge pour résister aux attaques de pirates.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : monuments.pdf (« Les monuments tunisiens les plus appréciés par les touristes »)'
+

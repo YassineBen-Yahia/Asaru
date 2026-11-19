@@ -1,0 +1,54 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: drapeau_tunisien
+  formes:
+  - drapeau tunisien
+  - العلم التونسي
+  - علم تونس
+  type: objet
+  note_courte: Drapeau rouge à disque blanc portant un croissant et une étoile rouges.
+  note_longue: Créé le 20 octobre 1827 sous Hussein II Bey pour la marine, puis adopté officiellement en 1831. Son anniversaire est célébré chaque 20 octobre.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://webdo.tn/fr/actualite/national/le-drapeau-tunisien-fete-ses-199-ans-retour-sur-lhistoire-dun-symbole-national/405782, https://www.tunisienumerique.com/?p=1043600'
+
+- id: hymne_humat_al_hima
+  formes:
+  - Humat al-Hima
+  - Houmat el Hima
+  - حماة الحمى
+  - hymne national tunisien
+  type: oeuvre
+  note_courte: Hymne national tunisien, « Défenseurs de la patrie ».
+  note_longue: Ses derniers vers sont du poète Abou el-Kacem Chebbi. Adopté en 1957, remplacé en 1958, il est redevenu l'hymne national en 1987.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://en.wikipedia.org/wiki/Humat_al-Hima'
+
+- id: machmoum
+  formes:
+  - machmoum
+  - mechmoum
+  - مشموم
+  type: objet
+  note_courte: Petit bouquet de jasmin ou de fell, symbole de l'été tunisien.
+  note_longue: Vendu le soir en été, il se glisse derrière l'oreille ou parfume la maison. Il accompagne aussi les mariages, avec un modèle pour la mariée et un pour le marié.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://wiki.riteme.site/wiki/Machmoum, https://www.lapresse.tn/?p=4345801, https://www.lapresse.tn/?p=4349699'
+
+- id: horloge_place_14_janvier
+  formes:
+  - horloge de l'avenue Bourguiba
+  - place du 14 janvier
+  - place du 14-Janvier
+  - ساحة 14 جانفي
+  - place du 7 novembre
+  type: monument
+  note_courte: Tour-horloge de Tunis, au bout de l'avenue Habib Bourguiba.
+  note_longue: Une première horloge, surnommée le « réveil-matin », y remplace en 1988 la statue de Bourguiba ; l'actuelle date de 2001. La place, dite « du 7 novembre » sous Ben Ali, a été rebaptisée « place du 14 janvier 2011 » après la révolution.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://www.techno-science.net/fr/definitions/avenue-habib-bourguiba, https://www.lapresse.tn/?p=4353729, https://kapitalis.com/archive/196-afkar/3165-tunisie-place-du-14-janvier-2011-ou-du-17-decembre-2010'
+

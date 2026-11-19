@@ -1,0 +1,1893 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: tp045_eli_ybi3ek_bel_foul_bi3ou_bel_9chour
+  formes:
+  - eli ybi3ek bel foul bi3ou bel 9chour
+  - elli ybi3ek bel foul bi3ou bel 9chour
+  - اللي يبيعك بالفول بيعو بالقشور
+  - الّي يبيعك بالفول بيعو بالقشور
+  type: proverbe
+  note_courte: Qui te brade pour peu mérite d'être traité avec encore moins d'égards.
+  note_longue: 'Littéralement « celui qui te vend pour des fèves, vends-le pour leurs cosses ». Se dit quand quelqu''un vous sous-estime ou vous lâche facilement : on lui rend la même indifférence.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les proverbes tunisiens » (explications française et tunisienne)'
+
+- id: tp046_adh7ak_ledenia_9bal_ma_tadh7ak_3lik
+  formes:
+  - adh7ak lédénia 9bal ma tadh7ak 3lik
+  - adh7ak lel denya 9bal ma tadh7ak 3lik
+  - اضحك للدنيا قبل ما تضحك عليك
+  type: proverbe
+  note_courte: Ris de la vie avant qu'elle ne se moque de toi.
+  note_longue: Invitation à ne pas tout prendre au sérieux et à profiter du moment présent. La source le rapproche de la maxime « Ne prenez pas la vie trop au sérieux ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les proverbes tunisiens » (explications française et tunisienne)'
+
+- id: tp047_ka7alti_batel_sawakti_batel_la_jiti_3al_bel_la_3al_khat
+  formes:
+  - ka7alti batél, sawakti batél, la jiti 3al bèl la 3al khater
+  - كحلتي باطل سوكتي باطل لا جيتي على البال لا على الخاطر
+  type: proverbe
+  note_courte: Personne n'a pensé à toi.
+  note_longue: Littéralement « khôl pour rien, souak pour rien, tu n'es venue ni à l'esprit ni au cœur ». Le khôl et le souak (écorce pour blanchir les dents) évoquent la toilette traditionnelle ; se dit d'efforts qui passent inaperçus.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les proverbes tunisiens » (explications française et tunisienne)'
+
+- id: tp048_azouza_chadet_sere9
+  formes:
+  - azouza chadet sere9
+  - 3zouza chaddet sarek
+  - عزوزة شدت سارق
+  type: proverbe
+  note_courte: Faire toute une histoire d'une chose sans importance.
+  note_longue: Littéralement « une vieille femme a attrapé un voleur ». Désigne quelqu'un qui insiste et exagère sur un détail, comme s'il avait accompli un exploit.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les proverbes tunisiens » (explications française et tunisienne)'
+
+- id: tp049_klem_ellil_madhoune_bezebda
+  formes:
+  - klém ellil madhoune bezebda
+  - kleem el lil madhoun bezebda
+  - كلام الليل مدهون بالزبدة
+  - كلام الليل مدهون بالزبدة كي يطلع النهار يذوب
+  type: proverbe
+  note_courte: Gare aux beaux parleurs.
+  note_longue: Littéralement « les paroles de la nuit sont enduites de beurre ». La source y voit le portrait d'un beau parleur ; le livre de Khrif ajoute « quand le jour se lève, elles fondent » et l'applique aux promesses non tenues.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les proverbes tunisiens » ; confirmé par Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003'
+
+- id: tp050_foula_ou_t9asmet_ala_thnine
+  formes:
+  - foula ou t9asmét ala thnine
+  - foula w t9asmet 3la thnin
+  - فولة وتقسمت على ثنين
+  type: proverbe
+  note_courte: Deux personnes qui se ressemblent comme deux gouttes d'eau.
+  note_longue: 'Littéralement « une fève coupée en deux » : les deux moitiés sont identiques. Équivalent du français « se ressembler comme deux gouttes d''eau ».'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les proverbes tunisiens » (explications française et tunisienne)'
+
+- id: tp051_zazzar_y3adhem_ala_mregzi
+  formes:
+  - zazzar y3adhem ala mrégzi
+  - jazzar y3adhem 3la mergazi
+  - جزار يعظم على مرقازي
+  - جزار يعظم على مراقزي
+  type: proverbe
+  note_courte: C'est l'hôpital qui se moque de la charité.
+  note_longue: Littéralement « le boucher qui fait le fier devant le vendeur de merguez ». Désigne quelqu'un qui critique un autre alors qu'il fait pire que lui.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les proverbes tunisiens » (explications française et tunisienne)'
+
+- id: tp052_tadhreb_3asfourine_b7ajra
+  formes:
+  - tadhreb 3asfourine b7ajra
+  - تضرب عصفورين بحجرة
+  - ضرب عصفورين بحجرة
+  type: proverbe
+  note_courte: Faire d'une pierre deux coups.
+  note_longue: 'Littéralement « frapper deux oiseaux avec une pierre » : obtenir deux résultats en une seule action. Même image qu''en français ; Khrif le cite aussi.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les proverbes tunisiens » ; confirmé par Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003'
+
+- id: tp053_techta7_3ala_tar_boufels
+  formes:
+  - techta7 3ala tar boufels
+  - تشطح على طار بوفلس
+  type: proverbe
+  note_courte: Passer du coq à l'âne.
+  note_longue: Littéralement « tu danses sur un tambourin ». Se dit de quelqu'un qui saute d'un sujet à l'autre sans suite logique.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les proverbes tunisiens » (explications française et tunisienne)'
+
+- id: tp054_elli_ybet_m3a_el_jrane_yesba7_ygarguer
+  formes:
+  - elli ybèt m3a el jrane, yesba7 ygarguer
+  - اللي يبات مع الجران يصبح يقرقر
+  - بات ليلة مع الجران صبح يقرقر
+  type: proverbe
+  note_courte: On finit par prendre les manières de ceux qu'on fréquente.
+  note_longue: Littéralement « qui passe la nuit avec les grenouilles se réveille en croassant ». La source y voit une personne qui s'adapte en permanence aux autres.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les proverbes tunisiens » (explications française et tunisienne)'
+
+- id: tp055_dha7koulou_tmadd_3la_toulou
+  formes:
+  - dha7koulou tmadd 3la toulou
+  - ضحكولو تمد على طولو
+  - ضحكولو اتمد على طولوا
+  - ضحكوا له اتمد على طوله
+  type: proverbe
+  note_courte: On lui donne un doigt, il prend le bras.
+  note_longue: Littéralement « on lui a souri, il s'est étendu de tout son long ». Selon Khrif, se dit de celui qu'un sourire pousse à en demander toujours plus.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp056_elli_ta3mlou_fi_denya_tal9ah_fil_a5ra
+  formes:
+  - elli ta3mlou fi denya tal9ah fil a5ra
+  - elli ta3mlou tal9ah
+  - اللي تعملو في الدنيا تلقاه في الآخرة
+  - اللي تعملوا في الدنيا تلقاه في الاخرة
+  - اللي تعملو تلقاه
+  type: proverbe
+  note_courte: Chacun retrouve un jour le fruit de ses actes.
+  note_longue: La version citée parle de l'au-delà ; la forme courte, « ce que tu fais, tu le retrouves », vaut aussi pour cette vie. Khrif la rapproche de l'idée que chacun répond de ce qu'il a fait.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp057_el_bagra_ki_tti7_tekther_skakinha
+  formes:
+  - el bagra ki tti7 tekther skakinha
+  - البقرة كي تطيح تكثر سكاكينها
+  - البقرة كيف اتطيح تكثر اسكاكينها
+  - إذا طاحت البقرة تكثر سكاكينها
+  type: proverbe
+  note_courte: Quand quelqu'un tombe, tout le monde s'acharne sur lui.
+  note_longue: 'Littéralement « quand la vache tombe, les couteaux se multiplient ». Khrif l''explique par la faiblesse de la bête à terre : on s''attaque à qui ne peut plus se défendre.'
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp058_ken_ma_bilek_rabbi_bechfe_ya3erdhek_etbib_fi_thnia
+  formes:
+  - ken ma bilek rabbi bechfe ya3erdhek etbib fi thnia
+  - كان ما بيلك ربي بالشفاء يعرضك الطبيب في الثنية
+  - كان مابيلك ربي بالشفاء يعرضك الطبيب في الثنية
+  - إذا قدر لك ربي الشفا يجيك الطبيب لباب الدار
+  type: proverbe
+  note_courte: Quand le moment est venu, la solution vient à toi sans effort.
+  note_longue: Littéralement « si Dieu veut ta guérison, le médecin vient à ta rencontre sur le chemin ». Selon Khrif, se dit quand une affaire se règle sans peine ; la formule a une tonalité religieuse.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp059_denya_ma_tdoum_la7ad
+  formes:
+  - denya ma tdoum la7ad
+  - الدنيا ما تدوم لحد
+  - الدنيا ما اتدوم لاحد
+  - الدنيا ما دامت لحد
+  type: proverbe
+  note_courte: La vie et ses biens passent vite.
+  note_longue: Rappelle la fragilité des situations, des richesses et du pouvoir. Khrif y voit une image de la vitesse à laquelle le monde s'en va.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp060_elli_ghab_ach_jeb
+  formes:
+  - elli ghab ach jeb
+  - اللي غاب آش جاب
+  - اللي غاب اش جاب
+  - غاب وجاب
+  type: proverbe
+  note_courte: Celui qui revient d'absence est censé rapporter quelque chose.
+  note_longue: Littéralement « celui qui s'est absenté, qu'a-t-il rapporté ? ». Khrif le classe parmi les formules adressées à l'absent à son retour.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp061_ejjmal_dh7ak_marra_tchagg_char9ou
+  formes:
+  - ejjmal dh7ak marra tchagg char9ou
+  - الجمل ضحك مرة تشق شاربو
+  - الجمل ضحك مرة اتشق شاربو
+  - الجمل ضحك ضحكة انشق شاربه
+  type: proverbe
+  note_courte: Il finit par coûter cher.
+  note_longue: Littéralement « le chameau a ri une fois, sa lèvre s'est fendue », image qui explique en riant la lèvre fendue du chameau. Khrif le cite pour mettre en garde contre l'excès de rire.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp062_sam_sam_w_ftar_3la_bsla
+  formes:
+  - sam sam w ftar 3la bsla
+  - sam sam w ftar 3la jrada
+  - صام صام وفطر على بصلة
+  - صام صام وافطر على جرادة
+  - صام سنة وفطر على جرادة
+  type: proverbe
+  note_courte: Après une longue patience, se contenter d'un résultat médiocre.
+  note_longue: Littéralement « il a jeûné longtemps et rompu le jeûne sur un oignon » (ou « sur une sauterelle »). Khrif le dit de celui qui patiente longtemps puis se satisfait de peu.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp063_elli_5allef_ma_mat
+  formes:
+  - elli 5allef ma mat
+  - اللي خلف النبات ما مات
+  - اللي خلف البنات ما مات
+  - اللي خلف ما مات
+  type: proverbe
+  note_courte: Qui laisse des enfants de valeur ne meurt pas tout à fait.
+  note_longue: Selon Khrif, celui qui laisse des enfants vertueux garde une mémoire vivante après lui. La descendance prolonge le nom et le souvenir des parents.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp064_ejjmal_hezez_el_7mel_w_el_gred_ynin
+  formes:
+  - ejjmal hezez el 7mel w el gred ynin
+  - الجمل هازز الحمل والقراد ينين
+  - الجمل هازز الحمل والقراد اينين
+  - الجمل هازز الحمل و الڨراد ينين
+  type: proverbe
+  note_courte: Celui qui ne porte rien est celui qui se plaint le plus.
+  note_longue: Littéralement « le chameau porte la charge et la tique gémit ». Khrif le dit de celui qui se plaint à la place de ceux qui travaillent vraiment.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp065_ken_t7eb_t3allem_weldek_el_kleem_5admou_9ahwaji_walla_7
+  formes:
+  - ken t7eb t3allem weldek el kleem 5admou 9ahwaji walla 7jem
+  - إذا تحب تعلم ولدك الكلام خدمو قهواجي ولا حجام
+  - اذا تحب تعلم ولدك الكلام خدموا قهواجي والاحجام
+  - إذا تحب تعلم ولدك الكلام حطو صانع حجام
+  type: proverbe
+  note_courte: Pour apprendre à parler, rien de tel qu'un métier au contact du public.
+  note_longue: Littéralement « pour que ton fils apprenne à parler, fais-le travailler au café ou chez le barbier ». Khrif explique que la boutique du barbier était la meilleure école de conversation.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp066_moula_ettej_y7tej
+  formes:
+  - moula ettej y7tej
+  - مولى التاج يحتاج
+  - صاحب التاج يحتاج
+  type: proverbe
+  note_courte: Même le roi a besoin des autres.
+  note_longue: Littéralement « celui qui porte la couronne a, lui aussi, des besoins » ; Khrif précise qu'il s'agit du roi. Invite à l'humilité et à l'entraide.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp067_5oudh_w_hat_w_charek_ennes_fi_amwelha
+  formes:
+  - 5oudh w hat w charek ennes fi amwelha
+  - خوذ وهات وشارك الناس في أموالها
+  - خذ ورد وشارك الناس في أموالها
+  type: proverbe
+  note_courte: C'est l'échange qui fait vivre ensemble.
+  note_longue: Littéralement « prends, donne, et partage avec les gens leurs biens ». Khrif y voit un encouragement à l'échange et aux bons rapports dans les affaires.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp068_dar_bla_kbir_kassenya_bla_bir
+  formes:
+  - dar bla kbir kassenya bla bir
+  - دار بلا كبير كالسانية بلا بير
+  - دار بلا كبير كما سانية بلا بير
+  - الدار بلا كبير كي السانية بلا بير
+  type: proverbe
+  note_courte: Une maison sans aîné est comme un jardin sans puits.
+  note_longue: La sénia, jardin irrigué, dépérit sans son puits. Khrif l'explique par la bénédiction et l'expérience qu'apporte l'aîné à la famille.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp069_yet3allem_el_7jama_fi_rous_el_ytema
+  formes:
+  - yet3allem el 7jama fi rous el ytema
+  - يتعلم الحجامة في روس اليتامى
+  - يتعلم في الحجامة في روس اليتامى
+  type: proverbe
+  note_courte: S'exercer aux dépens des plus faibles.
+  note_longue: Littéralement « il apprend la saignée sur la tête des orphelins », qui n'ont personne pour les défendre. Khrif l'emploie aussi pour celui qui ne réussira jamais dans son métier.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp070_a3gedha_bidik_w_7ellha_bsnounek
+  formes:
+  - a3gedha bidik w 7ellha bsnounek
+  - اعقدها بيديك وحلها بسنونك
+  - اعقدها بايديك وحلها بسنونك
+  - لا تربطها بيدك لا تحلها بسنانك
+  type: proverbe
+  note_courte: Qui complique les choses lui-même peinera à les défaire.
+  note_longue: Littéralement « noue-la de tes mains, dénoue-la avec tes dents ». Khrif cite une variante qui met en garde contre ce qu'on fait sans pouvoir le défaire.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp071_5edmet_ennhar_ma_fiha_3ar
+  formes:
+  - 5edmet ennhar ma fiha 3ar
+  - خدمة النهار ما فيها عار
+  type: proverbe
+  note_courte: Aucun travail honnête n'est déshonorant.
+  note_longue: Littéralement « le travail de jour n'a rien de honteux ». Khrif le cite pour dire qu'aucun travail n'est une honte.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp072_elli_t5admou_tay3ou_w_elli_tjelbou_bi3ou
+  formes:
+  - elli t5admou tay3ou w elli tjelbou bi3ou
+  - اللي تخدمو طيعو واللي تجلبو بيعو
+  - اللي تخدموا طيعوا واللي تجلبوا بيعوا
+  - اللي تخدمو طيعو واللي ترهنو بيعو
+  type: proverbe
+  note_courte: Obéis à qui t'emploie, et vends ce qui est fait pour être vendu.
+  note_longue: Règle de conduite pratique pour le travail et le commerce. Khrif en cite une version (« ce que tu as mis en gage, vends-le ») qui pousse à l'obéissance et au règlement des affaires.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp073_as2el_mjarreb_w_ma_tes2alch_tbib
+  formes:
+  - as2el mjarreb w ma tes2alch tbib
+  - اسأل مجرب ولا تسأل طبيب
+  - اسال مجرب وماتسالش طبيب
+  type: proverbe
+  note_courte: L'expérience vécue vaut mieux que le savoir des livres.
+  note_longue: Littéralement « demande à celui qui a vécu la chose plutôt qu'au médecin ». Khrif définit le « mjarreb » comme celui qui connaît et a de l'expérience.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp074_ma_yendeblek_ken_dhfrek_w_ma_ydam3lek_ken_chfrek
+  formes:
+  - ma yendeblek ken dhfrek w ma ydam3lek ken chfrek
+  - ما يندبلك كان ظفرك وما يدمعلك كان شفرك
+  - ما يبكيك كان شفرك وما يندب لك كان ظفرك
+  type: proverbe
+  note_courte: On ne peut vraiment compter que sur soi-même.
+  note_longue: Littéralement « seul ton ongle se lamente pour toi, seule ta paupière pleure pour toi ». Selon Khrif, rien ne te sert vraiment sinon toi-même.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp075_san3et_bouk_la_y3ayrouk
+  formes:
+  - san3et bouk la y3ayrouk
+  - صنعة بوك لا يعايروك
+  type: proverbe
+  note_courte: Personne ne peut te reprocher le métier de ton père.
+  note_longue: Littéralement « le métier de ton père, on ne te le reprochera pas ». Khrif explique « y3ayrouk » par « t'attribuer de mauvaises actions » ; le proverbe valorise la transmission des métiers.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp076_e5dem_bbara_w_7aseb_el_battal
+  formes:
+  - e5dem bbara w 7aseb el battal
+  - اخدم ببارة وحاسب البطال
+  - اخدم بقفصي وحاسب البطال
+  type: proverbe
+  note_courte: Mieux vaut travailler pour presque rien que rester oisif.
+  note_longue: Littéralement « travaille pour une bara et compare-toi à celui qui ne fait rien ». Selon Khrif, la « bara » était la plus petite pièce de monnaie.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp077_e5dem_ya_ta3es_3la_erraged_enna3es
+  formes:
+  - e5dem ya ta3es 3la erraged enna3es
+  - اخدم يا تاعس على الراقد الناعس
+  - اخدم وتاعس على الراقد الناعس
+  type: proverbe
+  note_courte: Le malchanceux travaille pendant que le chanceux dort.
+  note_longue: 'Exprime l''injustice du sort : les uns peinent, les autres profitent. Khrif définit le « ta3es » comme le malheureux.'
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp078_koul_ma_7dhar_w_elbes_ma_star
+  formes:
+  - koul ma 7dhar w elbes ma star
+  - كول ما حضر والبس ما ستر وأقل المساكن اسكن
+  - كول ما حضر والبس ما ستر واقل المساكن يسكن
+  type: proverbe
+  note_courte: Manger, se vêtir et se loger simplement.
+  note_longue: Littéralement « mange ce qui est servi, porte ce qui couvre, habite le logis le plus modeste ». Khrif le cite comme un appel au contentement.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp079_a7fadh_w_otrok
+  formes:
+  - a7fadh w otrok
+  - احفظ واترك
+  type: proverbe
+  note_courte: Apprends par cœur, encore et encore.
+  note_longue: Selon Khrif, conseil à l'élève de s'astreindre à mémoriser. La formule vient de l'apprentissage traditionnel par cœur.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp080_el_fomm_el_maghlou9_ma_td5lou_dhebbena
+  formes:
+  - el fomm el maghlou9 ma td5lou dhebbena
+  - الفم المغلوق ما تدخلو ذبانة
+  - الفم المسكر ما تدخلوش الذبانة
+  type: proverbe
+  note_courte: Le silence évite bien des ennuis.
+  note_longue: Littéralement « dans une bouche fermée, aucune mouche n'entre ». Khrif précise que le silence n'attire aucun tort à celui qui le garde.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp081_essa5ta_3amma_w_erra7ma_5assa
+  formes:
+  - essa5ta 3amma w erra7ma 5assa
+  - السخطة عامة والرحمة خاصة
+  - الرحمة خاصة والسخطة عامة
+  type: proverbe
+  note_courte: Le malheur frappe tout le monde, la grâce ne touche que certains.
+  note_longue: Se dit souvent lors d'une épreuve collective. Khrif explique que Dieu réserve sa miséricorde à ceux qu'il choisit ; la formule a une tonalité religieuse.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp082_weld_echchib_yrabbih_el_yetm
+  formes:
+  - weld echchib yrabbih el yetm
+  - ولد الشيب يربيه اليتم
+  - أولاد الشيب يربيهم اليتم
+  type: proverbe
+  note_courte: L'enfant né de parents âgés grandit souvent orphelin.
+  note_longue: Khrif le cite pour encourager à se marier tôt. Les enfants nés tard perdent plus vite leurs parents.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp083_3eryen_yeslob_fi_mayyet
+  formes:
+  - 3eryen yeslob fi mayyet
+  - عريان يسلب في ميت
+  type: proverbe
+  note_courte: Le pauvre qui dépouille plus pauvre que lui.
+  note_longue: 'Littéralement « un homme nu qui dépouille un mort » ; Khrif précise : qui lui retire son linceul. Se dit quand on cherche à tirer profit de qui n''a rien.'
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp084_ja_yerba7_sadou_bou_rbi7
+  formes:
+  - ja yerba7 sadou bou rbi7
+  - جا يربح صادو بو ربيح
+  - جا يربح صاده بوربيح
+  type: proverbe
+  note_courte: Il voulait gagner, il a tout perdu.
+  note_longue: Littéralement « il est venu gagner, et c'est Bou Rbi7 qui l'a attrapé ». Selon Khrif, « Bou Rbi7 » est une façon ironique de nommer la perte.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp085_e9leb_el_borma_3la_fommha_totla3_el_bnia_l_ommha
+  formes:
+  - e9leb el borma 3la fommha totla3 el bnia l ommha
+  - اقلب البرمة على فمها تطلع البنية لأمها
+  - إقلب البرمة على فمها تطلع البنية ل أمها
+  - كب القدرة على فمها تطلع البنت لأمها
+  type: proverbe
+  note_courte: Telle mère, telle fille.
+  note_longue: Littéralement « retourne la marmite sur son ouverture, la fille sortira comme sa mère ». Khrif le cite pour la grande ressemblance entre mère et fille.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp086_5oudh_el_3ilm_men_rous_el_fakaren
+  formes:
+  - 5oudh el 3ilm men rous el fakaren
+  - خوذ العلم من روس الفكارن
+  - خذ العلم من روس الفكارن
+  type: proverbe
+  note_courte: Apprendre auprès de gens qui n'en savent pas plus que soi.
+  note_longue: Littéralement « prends le savoir sur la tête des tortues ». Selon Khrif, se dit, avec ironie, de celui qui s'instruit auprès d'ignorants.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp087_ma_ykbar_ras_ken_ma_ychib_ras
+  formes:
+  - ma ykbar ras ken ma ychib ras
+  - ما يكبر راس كان ما يشيب راس
+  - ما يكبر راس كان يشيب راس
+  type: proverbe
+  note_courte: Élever un enfant fait blanchir les cheveux des parents.
+  note_longue: Littéralement « une tête ne grandit que si une autre blanchit ». Khrif l'applique à l'éducation des enfants et à la peine des parents.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp088_ken_el_kleem_men_fodha_esskout_men_dheb
+  formes:
+  - ken el kleem men fodha, esskout men dheb
+  - كان الكلام من فضة السكوت من ذهب
+  - إذا كان الكلام فضة يكون السكوت ذهب
+  type: proverbe
+  note_courte: La parole est d'argent, le silence est d'or.
+  note_longue: Même sens qu'en français. Khrif ajoute que se taire vaut mieux que parler.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp089_kid_ennsa_kidin
+  formes:
+  - kid ennsa kidin
+  - كيد النساء كيدين ومن كيدهم يا حزوني
+  - كيد النسا كيدين
+  type: proverbe
+  note_courte: C'est un stéréotype.
+  note_longue: Littéralement « la ruse des femmes vaut deux ruses ». Khrif le classe parmi les proverbes sur les hommes et les femmes ; il véhicule un stéréotype sexiste, à présenter avec recul.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp090_ken_bentek_dbet_w_7bet_es2el_ommha_ach_5abbet
+  formes:
+  - ken bentek dbet w 7bet, es2el ommha ach 5abbet
+  - إذا بنتك ذبات وحبات اسأل أمها آش خبات
+  - إذا البنية دبات وحبات اسألوا أمها آش خبات
+  type: proverbe
+  note_courte: Dès que la fille grandit, on demande à la mère ce qu'elle lui a mis de côté.
+  note_longue: Littéralement « quand ta fille rampe et marche, demande à sa mère ce qu'elle a mis de côté ». Selon Khrif, il s'agit de préparer très tôt le trousseau de la fille.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp091_ya_tbib_el_3amyen_dawi_3inek_el_3awra
+  formes:
+  - ya tbib el 3amyen dawi 3inek el 3awra
+  - يا طبيب العميان داوي عينك العورة
+  - يا طبيب العميان داو عينك العورا
+  type: proverbe
+  note_courte: Médecin, guéris-toi toi-même.
+  note_longue: Littéralement « médecin des aveugles, soigne d'abord ton œil borgne ». Khrif le dit de celui qui s'occupe des autres en se négligeant lui-même.
+  valide_par: null
+  statut: brouillon
+  source: Listes fournies (captures, Autres_Proverbes.docx) ; sens d'après Mohieddine Khrif, Al-amthal ach-cha3biya at-tounsiya, Dar al-Ma3arif, Sousse, 2003
+
+- id: tp092_weld_el_far_yetla3_7affar
+  formes:
+  - weld el far yetla3 7affar
+  - ولد الفار يطلع حفار ولد الغراب يطلع نقار
+  - ولد الفار يطلع حفار ولد الغراب يطلع نقمار
+  - ولد الفأر يطلع حفار
+  type: proverbe
+  note_courte: Tel père, tel fils.
+  note_longue: Littéralement « le petit du rat devient creuseur, le petit du corbeau devient piqueur ». Se dit en bien comme en mal pour souligner une ressemblance de caractère.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe, Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp093_el_7dith_el_waja3_howa_ennaffa3
+  formes:
+  - el 7dith el waja3 howa ennaffa3
+  - الحديث الوجاع هو النفاع
+  type: proverbe
+  note_courte: Les vérités qui font mal sont souvent les plus utiles.
+  note_longue: Littéralement « la parole qui blesse est celle qui sert ». Justifie une critique franche, faite pour le bien de l'autre.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp095_elli_touklou_el_ma3za_jdari_yetla3_3la_jeldha_dbegh
+  formes:
+  - elli touklou el ma3za jdari yetla3 3la jeldha dbegh
+  - اللي توكلو المعزة جداري يطلع على جلدها دباغ
+  - اللي توكلو المعزة جداري يطلع على جلدها ادباغ
+  - اللي كلاته العنز جداري يطلع على ظهرها دباغ
+  type: proverbe
+  note_courte: Ce qu'on a consommé ou pris finit toujours par se voir.
+  note_longue: Littéralement « ce que la chèvre mange en plantes à tanner ressort en tannage sur sa peau ». Khrif ne donne que le sens du mot « jdari », plante utilisée pour tanner ; le sens général est rédigé par Claude.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp096_3ach_yetmanna_fi_3enba_met_jebboulou_3orjoun
+  formes:
+  - 3ach yetmanna fi 3enba met jebboulou 3orjoun
+  - عاش يتمنى في عنبة مات جابولو عرجون
+  - عاش يتمني في عنبة مات جابولو عرجون
+  type: proverbe
+  note_courte: Ce qu'on a tant cherché arrive quand on n'en a plus besoin.
+  note_longue: Littéralement « il a vécu en rêvant d'un grain de raisin ; mort, on lui a apporté une grappe ». Se dit quand une chose longtemps désirée arrive trop tard, et souvent en mieux, alors qu'on n'en a plus besoin.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; sens corrigé par l''équipe ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp097_el_3cha_el_fey7_t3arthek_ri7tou_fi_thnia
+  formes:
+  - el 3cha el fey7 t3arthek ri7tou fi thnia
+  - العشاء الفايح تعرضك ريحتو في الثنية
+  - العشاء الفاوح تعرضك ريحتو في الثنية
+  type: proverbe
+  note_courte: Une bonne chose s'annonce avant même d'arriver.
+  note_longue: Littéralement « un bon dîner, son odeur vient à ta rencontre sur le chemin ». Se dit quand les premiers signes laissent présager une bonne issue.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp098_kather_mel_3sal_ymsat
+  formes:
+  - kather mel 3sal ymsat
+  - كثر من العسل يمساط
+  type: proverbe
+  note_courte: Même ce qui est bon lasse quand on en abuse.
+  note_longue: Littéralement « trop de miel devient fade ». Invite à la mesure, y compris dans les plaisirs et les compliments.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp099_kather_el_hamm_ydha77ek
+  formes:
+  - kather el hamm ydha77ek
+  - كثر الهم يضحك
+  - كثر الهم ايضحك
+  type: proverbe
+  note_courte: À force de soucis, on finit par en rire.
+  note_longue: Se dit quand les malheurs s'accumulent au point de devenir absurdes. Le rire devient une façon de tenir le coup.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp100_alf_5atwa_wala_tnagiza
+  formes:
+  - alf 5atwa wala tnagiza
+  - ألف خطوة ولا تنقيزة
+  - الف خطوة ولا تنقيزة
+  type: proverbe
+  note_courte: Mieux vaut mille pas prudents qu'un seul saut risqué.
+  note_longue: Éloge de la prudence et de la patience. Proche de « qui va lentement va sûrement ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp103_sba7_el_5ir_ya_jari_enti_fi_darek_w_ana_fi_dari
+  formes:
+  - sba7 el 5ir ya jari, enti fi darek w ana fi dari
+  - صباح الخير يا جاري إنت في دارك وأنا في داري
+  - عسلامة يا جاري إنت في دارك وأنا في داري
+  type: proverbe
+  note_courte: Bons rapports avec ses voisins, mais chacun chez soi.
+  note_longue: Prône la courtoisie entre voisins sans ingérence dans leurs affaires. Se dit aussi pour couper court à une relation envahissante.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe, Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp104_5anha_dhra3ha_galet_mas7oura
+  formes:
+  - 5anha dhra3ha galet mas7oura
+  - خانها ذراعها قالت مسحورة
+  type: proverbe
+  note_courte: Rejeter sur les autres ou sur le sort la cause de son propre échec.
+  note_longue: Littéralement « son bras l'a trahie, elle a dit qu'on l'avait ensorcelée ». Se dit de quelqu'un qui accuse une personne ou une cause extérieure quand il n'arrive pas à réussir.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe, Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; sens corrigé par l''équipe ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp105_bech_mchit_bech_jit
+  formes:
+  - bech mchit bech jit
+  - باش مشيت باش جيت
+  - باش امشيت باش جيت
+  type: proverbe
+  note_courte: Revenir comme on est parti, sans rien avoir gagné.
+  note_longue: Littéralement « tu es revenu avec ce que tu avais en partant ». Se dit d'une démarche ou d'un voyage inutile.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp106_7mel_ejjma3a_rich
+  formes:
+  - 7mel ejjma3a rich
+  - حمل الجماعة ريش
+  type: proverbe
+  note_courte: Un fardeau partagé devient léger comme une plume.
+  note_longue: Éloge de l'entraide et du travail collectif. Équivalent de « l'union fait la force ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp107_dazez_3al_jbal_bgadouma
+  formes:
+  - dazez 3al jbal bgadouma
+  - دازز على الجبل بقادومة
+  - داخل على جبل بقدومة
+  type: proverbe
+  note_courte: Effort démesuré.
+  note_longue: Littéralement « pousser une montagne avec une petite hachette ». Khrif ne donne que le sens de « gadouma », petit outil pour casser ; le sens général est rédigé par Claude.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp109_edhheb_3omrou_ma_ysaddad
+  formes:
+  - edhheb 3omrou ma ysaddad
+  - الذهب عمرو ما يصدد
+  - الذهب عمروا ما يصدد
+  type: proverbe
+  note_courte: Ce qui a de la valeur ne s'abîme pas avec le temps.
+  note_longue: Littéralement « l'or ne rouille jamais ». Se dit d'une personne de qualité ou d'une amitié solide.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp110_ezzgharit_akther_mel_kosksi
+  formes:
+  - ezzgharit akther mel kosksi
+  - الزغاريت أكثر من الكسكسي
+  - الزغاريت اكثر من الكسكسي
+  - التزغريد أكثر مل كسكسي
+  type: proverbe
+  note_courte: Beaucoup de bruit pour peu de chose.
+  note_longue: 'Littéralement « plus de youyous que de couscous » : la fête fait du bruit, mais le repas manque. Se dit quand les annonces dépassent de loin le contenu réel.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe, Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp111_ech_changa_m3a_ejjma3a_5la3a
+  formes:
+  - ech-changa m3a ejjma3a 5la3a
+  - الشنقة مع الجماعة خلاعة
+  type: proverbe
+  note_courte: Un malheur partagé paraît plus léger.
+  note_longue: 'Littéralement « être pendu avec les autres, c''est une partie de plaisir ». Formule ironique : on supporte mieux une épreuve quand d''autres la vivent aussi.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp112_el_kathra_w_gellet_el_baraka
+  formes:
+  - el kathra w gellet el baraka
+  - الكثرة وقلة البركة
+  type: proverbe
+  note_courte: L'abondance sans bénédiction ne profite pas.
+  note_longue: Se dit quand on a beaucoup sans que cela suffise ou rende heureux. La « baraka », la bénédiction, compte plus que la quantité.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp113_el_mtsalfa_mardouda
+  formes:
+  - el mtsalfa mardouda
+  - المتسلفة مردودة
+  type: proverbe
+  note_courte: On finit toujours par rendre la pareille.
+  note_longue: 'Littéralement « ce qui est prêté est rendu ». Évoque la revanche : le tort qu''on a subi finit par être rendu à son auteur.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; sens corrigé par l''équipe ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp115_ma_a5ybek_ya_san3ti_3and_ghiri
+  formes:
+  - ma a5ybek ya san3ti 3and ghiri
+  - ما أخيبك يا صنعتي عند غيري
+  - ما اخيبك يا صنعتي عند غيري
+  type: proverbe
+  note_courte: Quand je le fais, c'est bien ; quand un autre le fait, c'est mal.
+  note_longue: Littéralement « que tu es laide, mon ouvrage, chez un autre ». Se moque de celui qui trouve son propre travail excellent et critique la même chose faite par quelqu'un d'autre.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; sens corrigé par l''équipe ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp116_ba3d_ma_el_fes_wga3_fi_rras
+  formes:
+  - ba3d ma el fes wga3 fi rras
+  - بعد ما الفاس وقع في الراس
+  - بعد ما الفاس وقع في الرأس
+  type: proverbe
+  note_courte: Le mal est déjà fait.
+  note_longue: Littéralement « après que la hache est tombée sur la tête ». Se dit des regrets ou des précautions qui arrivent trop tard.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp117_ja_y3awen_fih_3la_gbar_bouh_harblou_bel_fes
+  formes:
+  - ja y3awen fih 3la gbar bouh harblou bel fes
+  - جا يعاون فيه على قبر بوه هربلو بالفاس
+  - جاء يعاون فيه على قبر امه هربلو بالفاس
+  - جا يعاون فيه على قبر بوه هربلو بالفأس
+  type: proverbe
+  note_courte: Venir aider et ne faire qu'aggraver les choses.
+  note_longue: Littéralement « il est venu l'aider à creuser la tombe de son père et s'est enfui avec la pioche ». Se dit d'une aide qui, au lieu de soulager, rend la situation pire.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe, Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; sens corrigé par l''équipe ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp121_el_bab_m7loul_w_errezg_3la_allah
+  formes:
+  - el bab m7loul w errezg 3la allah
+  - الباب محلول والرزق على الله
+  - الباب محلوح والرزق على الله
+  type: proverbe
+  note_courte: On fait sa part, le reste dépend de Dieu.
+  note_longue: 'Formule de commerçant : la boutique est ouverte, la clientèle viendra si Dieu le veut. Allie effort et confiance.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp122_enti_3lik_bel_7arka_w_a7na_3lina_bel_baraka
+  formes:
+  - enti 3lik bel 7arka w a7na 3lina bel baraka
+  - إنت عليك بالحركة ونحن علينا بالبركة
+  - انت عليك بالحركة ونحن علينا بالبركة
+  type: proverbe
+  note_courte: À toi l'effort, à nous la bénédiction.
+  note_longue: Encourage quelqu'un à agir en lui promettant soutien et prières. Proche de « aide-toi, le ciel t'aidera ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp123_moula_mya_na9a_yesta79_l_moula_bhim
+  formes:
+  - moula mya na9a yesta79 l moula bhim
+  - مولى مية ناقة يحتاج لمولى بهيم
+  - مولى ماية ناقة يستحق لمولى بهيم
+  type: proverbe
+  note_courte: Le plus riche a parfois besoin du plus modeste.
+  note_longue: Littéralement « celui qui possède cent chamelles a besoin de celui qui n'a qu'un âne ». Rappelle que chacun dépend des autres.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp124_el_fares_3la_errekba_el_oula
+  formes:
+  - el fares 3la errekba el oula
+  - الفارس على الركبة الأولى
+  - الفارس على الركبة الاولى
+  type: proverbe
+  note_courte: On reconnaît le bon cavalier dès la première monte.
+  note_longue: Les compétences se révèlent dès les premiers gestes. Se dit d'une personne qui fait ses preuves d'emblée.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp126_3in_el_7soud_fiha_3oud
+  formes:
+  - 3in el 7soud fiha 3oud
+  - عين الحسود فيها عود
+  type: proverbe
+  note_courte: 'Formule contre le mauvais œil : « qu''un bâton pique l''œil de l''envieux ».'
+  note_longue: Se prononce pour se protéger de l'envie après un compliment ou une bonne nouvelle. Elle relève de la croyance au mauvais œil, « el 3in ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp127_koll_elli_tjar7ou_y3adik_ella_el_ardh_tjar7ha_ta3tik
+  formes:
+  - koll elli tjar7ou y3adik ella el ardh tjar7ha ta3tik
+  - كل اللي تجرحو يعاديك إلا الأرض تجرحها تعطيك
+  - كل اللّي تجرحوا ايعاديك الا الارض تجرحها تعطيك
+  type: proverbe
+  note_courte: Blesser ne rapporte que des ennemis, sauf la terre qu'on laboure.
+  note_longue: 'Littéralement « tout ce que tu blesses devient ton ennemi, sauf la terre : blesse-la, elle te nourrit ». Éloge du travail de la terre.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp128_mtar_mars_dheb_5ales
+  formes:
+  - mtar mars dheb 5ales
+  - مطر مارس ذهب خالص
+  type: proverbe
+  note_courte: La pluie de mars vaut de l'or pour les récoltes.
+  note_longue: 'Dicton agricole : les pluies de printemps décident de la saison. Se dit aussi d''une aide qui arrive au bon moment.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp129_elli_tab_zar3ou_ye7sed
+  formes:
+  - elli tab zar3ou ye7sed
+  - اللي طاب زرعو يحصد
+  type: proverbe
+  note_courte: Quand c'est mûr, c'est le moment de récolter.
+  note_longue: Littéralement « celui dont la récolte est mûre moissonne ». Se dit de quelqu'un qui recueille enfin les fruits de ses efforts.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp130_mya_bannay_yghalbhom_haddem_wa7ed
+  formes:
+  - mya bannay yghalbhom haddem wa7ed
+  - مية بناي يغلبهم هدام واحد
+  - مياة بناي يغلبهم هردام واحد
+  type: proverbe
+  note_courte: Détruire est plus facile que construire.
+  note_longue: Littéralement « cent maçons sont vaincus par un seul démolisseur ». Se dit d'un projet collectif saboté par une seule personne.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp131_wa7let_el_manjel_fil_golla
+  formes:
+  - wa7let el manjel fil golla
+  - وحلة المنجل في القلة
+  type: proverbe
+  note_courte: Être coincé dans une situation sans issue.
+  note_longue: 'Littéralement « la faucille coincée dans la jarre » : impossible de la retirer sans casser la jarre. Décrit un dilemme.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp132_allah_ybarek_fi_ettijara_w_ennjara
+  formes:
+  - allah ybarek fi ettijara w ennjara
+  - الله يبارك في التجارة والنجارة
+  type: proverbe
+  note_courte: Commerce et artisanat sont des métiers bénis.
+  note_longue: Formule qui valorise le commerce et le travail manuel. Se dit pour encourager un artisan ou un commerçant.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp134_adhreb_el_7did_w_howa_s5oun
+  formes:
+  - adhreb el 7did w howa s5oun
+  - اضرب الحديد وهو سخون
+  type: proverbe
+  note_courte: Il faut agir vite, tant que l'occasion est là.
+  note_longue: Littéralement « bats le fer tant qu'il est chaud ». Invite à agir rapidement, sans laisser passer le bon moment.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures en arabe ; sens rédigé par Claude, à valider ; sens corrigé par l''équipe ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp136_je_yet3allem_ezzle9_fi_dar_essaboun
+  formes:
+  - jé yet3allem ezzle9 fi dar essaboun
+  - جاي يتعلم الزلق في دار الصابون
+  - جا يتعلم الزلق في دار الصابون
+  type: proverbe
+  note_courte: Faire ses débuts là où l'erreur est la plus facile.
+  note_longue: Littéralement « il est venu apprendre à glisser dans la fabrique de savon ». Khrif le cite, mais son explication est illisible dans le scan ; le sens est rédigé par Claude.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (texte) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp137_el_3amcha_fi_dar_el_3amyen
+  formes:
+  - el 3amcha fi dar el 3amyen
+  - العمشة في دار العميان يقولولها كحلة الأنظار
+  - عمشا في دار العميان
+  type: proverbe
+  note_courte: Au royaume des aveugles, les borgnes sont rois.
+  note_longue: Littéralement « chez les aveugles, la myope passe pour avoir de beaux yeux ». La médiocrité brille là où personne ne peut comparer.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (texte), Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp139_el_bey_bey_7atta_fi_chkara
+  formes:
+  - el bey bey 7atta fi chkara
+  - الباي باي حتى في شكارة
+  type: proverbe
+  note_courte: Le rang et la dignité restent, même dans la misère.
+  note_longue: Littéralement « le bey reste bey, même dans un sac ». Le bey était le souverain de la Tunisie jusqu'en 1957.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (texte) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp140_l7am_ken_ntin_malih_ken_malih
+  formes:
+  - l7am ken ntin malih ken malih
+  - اللحم إلا نتن ماليه كان ماليه
+  - اللحم الا نتن ماليه كان الماليه
+  type: proverbe
+  note_courte: Les fautes d'un proche, c'est sa famille qui les assume.
+  note_longue: Littéralement « la viande, même avariée, reste à ses propriétaires ». Souligne la solidarité familiale, même dans la honte.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (texte) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp141_ennaf5a_w_el_mbet_fi_sab5a
+  formes:
+  - ennaf5a w el mbet fi sab5a
+  - النفخة والمبات في السبخة
+  - النفخة و المبات في السبخة
+  type: proverbe
+  note_courte: Beaucoup d'orgueil pour une situation misérable.
+  note_longue: Littéralement « de grands airs, et l'on dort dans la sebkha », le marais salé. Se moque de ceux qui se vantent sans en avoir les moyens.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (texte) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp143_elli_ya9sed_ya9sed_bab_rabbi
+  formes:
+  - elli ya9sed ya9sed bab rabbi
+  - اللي يقصد يقصد باب ربي
+  type: proverbe
+  note_courte: S'il faut demander, mieux vaut s'adresser à Dieu qu'aux hommes.
+  note_longue: 'Invite à la dignité : ne pas quémander auprès des gens. Khrif le cite sans explication ; la formule a une tonalité religieuse.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (texte) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp144_7atta_el_far_b_naftou
+  formes:
+  - 7atta el far b naftou
+  - حتى الفار بنفتو
+  - حتى الفار بنفّتو
+  type: proverbe
+  note_courte: Même le plus petit a sa fierté.
+  note_longue: Littéralement « même la souris a son orgueil ». Invite à respecter la dignité de chacun.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (texte) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp145_elli_yesta2nes_b_3chek_win_yrak_yjou3
+  formes:
+  - elli yesta2nes b 3chek win yrak yjou3
+  - اللي يستانس بعشاك وين يراك يجوع
+  type: proverbe
+  note_courte: Qui s'habitue à tes bienfaits les réclame dès qu'il te voit.
+  note_longue: Littéralement « celui qui s'est habitué à ton dîner a faim dès qu'il te voit ». Met en garde contre la dépendance créée par une générosité répétée.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (texte) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp146_edhebbena_ma_to9tolch_ama_tdarra3_el_5watr
+  formes:
+  - edhebbena ma to9tolch ama tdarra3 el 5watr
+  - الذبانة ما تقتلش أما تدرع الخواطر
+  - الذبانة ما تقتلش اما اتدرع الخواطر
+  type: proverbe
+  note_courte: Une petite gêne ne tue pas, mais elle met mal à l'aise.
+  note_longue: Littéralement « la mouche ne tue pas, mais elle soulève le cœur ». Se dit des petites remarques qui blessent.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (texte) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp147_7elfou_3lih_yet3acha_rbat_bhimou_w_bet
+  formes:
+  - 7elfou 3lih yet3acha rbat bhimou w bet
+  - حلفو عليه يتعشى ربط بهيمو وبات
+  - حلفو عليه يتعشى ربط بهيمو و بات
+  type: proverbe
+  note_courte: Abuser de l'hospitalité offerte par politesse.
+  note_longue: Littéralement « on a insisté pour qu'il dîne, il a attaché son âne et passé la nuit ». Se moque de l'invité qui en profite.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (texte) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp148_galou_lel_a3ma_ach_tetmanna_galhom_9offa_3inin
+  formes:
+  - galou lel a3ma ach tetmanna, galhom 9offa 3inin
+  - قالو للأعمى آش تتمنى قال قفة عينين
+  - قالو الاعمى اش تتمنى قاللهم قفة عينين
+  type: proverbe
+  note_courte: Une question dont la réponse est évidente.
+  note_longue: 'Littéralement « on a demandé à l''aveugle ce qu''il souhaitait : un couffin d''yeux ». On désire ce qui nous manque le plus.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (texte) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp149_fartasa_tetfazza3_b_9ossit_mart_5ouha
+  formes:
+  - fartasa tetfazza3 b 9ossit mart 5ouha
+  - فرطاسة تتفزعك بقصة مرت خوها
+  type: proverbe
+  note_courte: Se vanter de ce qui appartient aux autres.
+  note_longue: Littéralement « une chauve qui se pavane avec la frange de sa belle-sœur ». Se moque de qui se pare des atouts d'autrui.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (texte) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp150_3rousa_w_nafsa_w_lilet_3id
+  formes:
+  - 3rousa w nafsa w lilet 3id
+  - عروسة ونافسة وليلة عيد
+  - عروسة و نافسة و ليلة عيد
+  type: proverbe
+  note_courte: Trop d'événements et de dépenses en même temps.
+  note_longue: Littéralement « une mariée, une accouchée et une veille de fête ». Khrif cite une formule proche pour l'accumulation des tâches à la maison ; le texte exact n'a pas pu être vérifié dans le scan.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (texte) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp153_galou_ta3rafchi_el_3ilm_galhom_nzid_fih
+  formes:
+  - galou ta3rafchi el 3ilm, galhom nzid fih
+  - قالو تعرفشي العلم قالو نزيد فيه
+  - قالو تعرفش العلم قالو نزيد فيه
+  type: proverbe
+  note_courte: Prétendre tout savoir, et même davantage.
+  note_longue: Littéralement « on lui a demandé s'il connaissait la science, il a répondu qu'il y ajoutait ». Se moque des vantards.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (texte), Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp154_sobb_eddwe_fil_3in_el_3awra
+  formes:
+  - sobb eddwe fil 3in el 3awra
+  - صب الدواء في العين العورة
+  - تصب الدواء في عين عورة
+  type: proverbe
+  note_courte: Dépenser ses efforts là où ils ne servent plus à rien.
+  note_longue: Littéralement « verser le collyre dans l'œil borgne ». Se dit d'un remède ou d'une aide inutile.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (texte), Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp157_ak7el_w_fa7m_w_esmou_sa5at_allah
+  formes:
+  - ak7el w fa7m w esmou sa5at allah
+  - أكحل وفحم واسمو سخط الله
+  - أكحل وفحام واسمه سخط الله
+  type: proverbe
+  note_courte: Une accumulation de défauts ou de malchances.
+  note_longue: 'Littéralement « noir, charbon, et en plus nommé colère de Dieu ». Khrif le cite sans explication. Attention : il peut viser la couleur de peau et porter un préjugé raciste ; à ne pas utiliser sans vérification.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (texte) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp158_galou_ya_baba_b9addech_el_3kaz
+  formes:
+  - galou ya baba b9addech el 3kaz
+  - قالو يا بابا بقداش العكاز قالو تكبر وتاخذو بلاش
+  - قالو يا بابا بقداش العكاز قالو تكبر و تاخذو بلاش
+  type: proverbe
+  note_courte: La vieillesse arrive pour tout le monde.
+  note_longue: Littéralement « papa, combien coûte la canne ? Tu vieilliras et tu l'auras gratuitement ». Réponse amusée à ceux qui se moquent des personnes âgées.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (texte) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp161_3iyta_w_chhoud_3la_dhbi7et_9anfoud
+  formes:
+  - 3iyta w chhoud 3la dhbi7et 9anfoud
+  - عيطة وشهود على ذبيحة قنفود
+  - عيطة و شهود على ذبيحة قنفود
+  type: proverbe
+  note_courte: Beaucoup de bruit pour rien.
+  note_longue: Littéralement « des cris et des témoins pour l'égorgement d'un hérisson ». Khrif cite une formule voisine (« grand vacarme pour un chien mort »).
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp162_9allou_win_wdhnek_9allou_ahi
+  formes:
+  - 9allou win wdhnek, 9allou ahi
+  - قلو وين وذنك قلو أهي
+  type: proverbe
+  note_courte: Faire un détour inutile pour dire une chose simple.
+  note_longue: Littéralement « on lui a demandé où était son oreille, et il l'a montrée ». Le geste attendu passe par le bras tendu au-dessus de la tête ; se moque de ceux qui compliquent une réponse simple.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp163_ma_5ass_el_machnou9_ken_mekelt_el_7alwa
+  formes:
+  - ma 5ass el machnou9 ken mekelt el 7alwa
+  - ما خص المشنوق كان ماكلة الحلوى
+  - ما خص المشنوق كان ماكلت الحلوى
+  type: proverbe
+  note_courte: Réclamer un détail absurde dans une situation grave.
+  note_longue: Littéralement « il ne manquait au pendu que des pâtisseries ». Khrif le cite sans explication ; se dit d'une exigence déplacée.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp164_ken_5simek_el_9adhi_l_chkoun_bech_tachki
+  formes:
+  - ken 5simek el 9adhi l chkoun bech tachki
+  - إذا كان خصيمك القاضي لشكون باش تشكي
+  - إذا كان خصيمك القاضي لاشكون بش تشكي
+  type: proverbe
+  note_courte: Inutile de se plaindre quand l'adversaire est aussi le juge.
+  note_longue: Décrit une situation d'injustice sans recours. Image proche de « être juge et partie ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp165_el_fhim_men_ghamza_w_el_bhim_men_hamza
+  formes:
+  - el fhim men ghamza w el bhim men hamza
+  - الفهيم من غمزة والبهيم من همزة
+  - الفهيم من غمزه والبهيم من همزه
+  type: proverbe
+  note_courte: Un clin d'œil suffit au malin, l'idiot a besoin d'un coup de coude.
+  note_longue: Oppose la finesse de celui qui comprend à demi-mot à la lourdeur de celui qu'il faut bousculer.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp166_mahboula_w_zaghratoulha_fi_wdhenha
+  formes:
+  - mahboula w zaghratoulha fi wdhenha
+  - مهبولة وزغرطولها في وذنها
+  - مهبولة و زغرطولها في وذنها
+  type: proverbe
+  note_courte: Encourager quelqu'un dans ses travers.
+  note_longue: Littéralement « elle est folle, et on lui a poussé des youyous dans l'oreille ». Se dit quand on aggrave une situation en flattant quelqu'un.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp167_el_bab_elli_yjik_mennou_erri7_seddou_w_estri7
+  formes:
+  - el bab elli yjik mennou erri7 seddou w estri7
+  - الباب اللي يجيك منو الريح سدو واستريح
+  - الباب إلي يجيك منو الريح سدو و استريح
+  type: proverbe
+  note_courte: Éloigne-toi de ce qui t'apporte des ennuis.
+  note_longue: Littéralement « la porte par où vient le vent, ferme-la et repose-toi ». Conseil pour couper court aux sources de problèmes.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp168_elli_mch_msta2nes_bel_b5our_7ra9_7wayjou
+  formes:
+  - elli mch msta2nes bel b5our 7ra9 7wayjou
+  - إلى مش مستانس بالبخور حرق حوايجو
+  - إلى مش مستانس بالبخور حرق حوايجوو
+  type: proverbe
+  note_courte: Qui n'a pas l'habitude du luxe en fait mauvais usage.
+  note_longue: Littéralement « qui n'est pas habitué à l'encens brûle ses vêtements ». Se dit de quelqu'un qui découvre un confort ou un pouvoir nouveau.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp169_el_loum_ba3d_el_9dha_bed3a
+  formes:
+  - el loum ba3d el 9dha bed3a
+  - اللوم بعد القضاء بدعة
+  type: proverbe
+  note_courte: Inutile de reprocher ce qui est déjà arrivé.
+  note_longue: Littéralement « blâmer après le destin est une hérésie ». Invite à accepter ce qui est fait ; tonalité religieuse.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp170_kif_el_mel7_ma_ygheb_3la_ta3am
+  formes:
+  - kif el mel7 ma ygheb 3la ta3am
+  - فلان كيف الملح ما يغيب على طعام
+  type: proverbe
+  note_courte: Quelqu'un qui est de toutes les occasions.
+  note_longue: Littéralement « comme le sel, il ne manque à aucun plat ». Se dit, avec affection ou ironie, d'une personne présente partout.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp171_a3mel_el_5ir_w_ensah
+  formes:
+  - a3mel el 5ir w ensah
+  - أعمل الخير وأنساه
+  - أعمل الخير و أنساه
+  type: proverbe
+  note_courte: Fais le bien sans attendre de retour.
+  note_longue: Conseil de générosité désintéressée. Équivalent de « fais du bien et jette-le à la mer ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp172_koll_nhar_w_9esmou
+  formes:
+  - koll nhar w 9esmou
+  - كل نهار وقسمو
+  - كل نهار و قسمو
+  type: proverbe
+  note_courte: À chaque jour sa part.
+  note_longue: 'Invite à ne pas s''inquiéter du lendemain : chaque journée apporte ce qui lui revient.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp173_ma_ydoum_fil_wed_ken_7jarou
+  formes:
+  - ma ydoum fil wed ken 7jarou
+  - ما يدوم في الواد كان حجرو
+  type: proverbe
+  note_courte: Seuls les vrais amis et la famille restent.
+  note_longue: Littéralement « il ne reste dans l'oued que ses pierres ». Quand tout passe comme l'eau, seuls les proches sincères, amis et famille, demeurent.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; sens corrigé par l''équipe ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp174_ken_fetek_el_kleem_9oul_sma3t
+  formes:
+  - ken fetek el kleem 9oul sma3t
+  - كان فاتك الكلام قول سمعت وكان فاتك الطعام قول شبعت
+  type: proverbe
+  note_courte: Ne montre ni ton ignorance ni ta faim.
+  note_longue: Littéralement « si tu as manqué la conversation, dis que tu as entendu ; si tu as manqué le repas, dis que tu es rassasié ». Éloge de la retenue.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp175_kelma_3liha_mlek_w_kelma_3liha_chitan
+  formes:
+  - kelma 3liha mlek w kelma 3liha chitan
+  - كلمة عليها ملك وكلمة عليها شيطان
+  type: proverbe
+  note_courte: Une parole peut faire le bien comme le mal.
+  note_longue: Littéralement « une parole porte un ange, une autre un démon ». Invite à peser ses mots.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp176_rkbet_3la_dhar_sid_w_galet_3youn_el_3da_yaklouni
+  formes:
+  - rkbet 3la dhar sid w galet 3youn el 3da yaklouni
+  - ركبت على ظهر صيد وقالت عيون العدى ياكلوني
+  - ركبت على ظهر صيد و قالت عيون لحدى ياكلوني
+  type: proverbe
+  note_courte: Se dire menacé alors qu'on est bien protégé.
+  note_longue: 'Littéralement « elle est montée sur le dos d''un lion et a dit : les yeux des ennemis vont me dévorer ». Se moque des craintes exagérées.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp178_dazzou_5ouh_ta7_fi_chorba
+  formes:
+  - dazzou 5ouh ta7 fi chorba
+  - دزو خوه طاح في الشربة
+  type: proverbe
+  note_courte: Le mal est fait, il est trop tard.
+  note_longue: Littéralement « son frère l'a poussé, il est tombé dans la soupe ». Se dit quand le dommage est déjà fait et qu'on ne peut plus revenir en arrière.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; sens corrigé par l''équipe ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp179_kalb_yenba7_3la_tayyara
+  formes:
+  - kalb yenba7 3la tayyara
+  - كلب ينبح على طيارة
+  type: proverbe
+  note_courte: Critiquer en vain ce qui vous dépasse.
+  note_longue: Littéralement « un chien qui aboie après un avion ». Proche de « les chiens aboient, la caravane passe ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp180_sakkarha_w_jeb_mfati7ha
+  formes:
+  - sakkarha w jeb mfati7ha
+  - سكرها وجاب مفاتيحها
+  - سكرها و جاب مفاتيحها
+  type: proverbe
+  note_courte: Clore définitivement une affaire.
+  note_longue: Littéralement « il l'a fermée et a emporté les clés ». Se dit de quelqu'un qui tranche une discussion sans retour possible.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp181_je_men_tali_w_y9oul_ya_mali
+  formes:
+  - jé men tali w y9oul ya mali
+  - جاي من تالي ويقول يا مالي
+  - جاي من تالي و يقول يا مالي
+  type: proverbe
+  note_courte: Le dernier arrivé qui se conduit en propriétaire.
+  note_longue: 'Littéralement « arrivé le dernier, il dit : c''est à moi ». Se moque de qui revendique ce qu''il n''a pas construit.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp182_ja_kari_w_wella_mlek
+  formes:
+  - ja kari w wella mlek
+  - جا كاري ولا ملاك
+  type: proverbe
+  note_courte: Arrivé comme locataire, il se comporte en propriétaire.
+  note_longue: Littéralement « venu louer, il est devenu propriétaire ». Se dit de quelqu'un qui s'impose peu à peu là où il était invité.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp183_el_3in_bsira_w_el_yed_9sira
+  formes:
+  - el 3in bsira w el yed 9sira
+  - العين بصيرة واليد قصيرة
+  - العين بصيرة و اليد قصيرة
+  type: proverbe
+  note_courte: On voit ce qu'on voudrait, mais on n'en a pas les moyens.
+  note_longue: Littéralement « l'œil voit, mais la main est courte ». Formule courante pour exprimer un manque de moyens.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp185_syam_men_ghir_sla_kel_kalb_m3alla9_fi_selsla
+  formes:
+  - syam men ghir sla kel kalb m3alla9 fi selsla
+  - صيام من غير صلاة كالكلب معلق في سلسلة
+  type: proverbe
+  note_courte: Une pratique religieuse incomplète perd son sens.
+  note_longue: 'Formule religieuse sévère qui compare le jeûne sans prière à un chien enchaîné. À manier avec prudence : elle porte un jugement sur la pratique d''autrui.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp186_el_mtfarrej_fares
+  formes:
+  - el mtfarrej fares
+  - المتفرج فارس
+  type: proverbe
+  note_courte: Il est facile de juger quand on ne fait que regarder.
+  note_longue: Littéralement « le spectateur est un grand cavalier ». Se moque des critiques qui ne passent jamais à l'action.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp187_ma_y7ess_bel_jamra_ken_elli_y3affes_3liha
+  formes:
+  - ma y7ess bel jamra ken elli y3affes 3liha
+  - ما يحس بالجمرة كان اللي يعفس عليها
+  - ما يحس بالجمرة كان إلي يعفيص عليها
+  type: proverbe
+  note_courte: Seul celui qui vit une souffrance la ressent vraiment.
+  note_longue: Littéralement « seul celui qui marche sur la braise en sent la brûlure ». Invite à ne pas juger la douleur des autres.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp188_chwaya_mel_7enna_w_chwaya_men_rtabet_el_yddin
+  formes:
+  - chwaya mel 7enna w chwaya men rtabet el yddin
+  - شوية من الحنة وشوية من رطابة اليدين
+  - شوية من الحنة و شوية من رطابة اليدين
+  type: proverbe
+  note_courte: Un peu la faute des autres, un peu la sienne.
+  note_longue: 'Littéralement « un peu à cause du henné, un peu à cause de la douceur des mains ». Se dit pour avouer à demi-mot sa part de responsabilité : « l''examen était difficile, mais je n''avais pas assez révisé ».'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; sens corrigé par l''équipe ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp190_ma5zen_msakker_wala_kerya_machouma
+  formes:
+  - ma5zen msakker wala kerya machouma
+  - مخزن مسكر ولا كرية مشومة
+  - مخزن مسكر ولا كرية مشؤومة
+  type: proverbe
+  note_courte: Mieux vaut rien qu'une mauvaise affaire.
+  note_longue: Littéralement « un local fermé plutôt qu'une location de malheur ». Un mauvais locataire coûte plus qu'un local vide.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp191_wkala_men_ghir_bawweb
+  formes:
+  - wkala men ghir bawweb
+  - وكالة من غير بواب
+  type: proverbe
+  note_courte: Un lieu sans règles, où chacun entre et sort à sa guise.
+  note_longue: La « wkala » était un entrepôt ou un caravansérail gardé ; sans gardien, c'est le désordre.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tp192_rabbi_ya3ti_el_foul_lelli_ma_3andouch_dhrous
+  formes:
+  - rabbi ya3ti el foul lelli ma 3andouch dhrous
+  - ربي يعطي الفول للي ما عندوش ضروس
+  - ربي يعطي الفول للي ماعندوش ضروس
+  type: proverbe
+  note_courte: La chance tombe souvent sur ceux qui ne peuvent pas en profiter.
+  note_longue: Littéralement « Dieu donne les fèves à celui qui n'a pas de dents ». Exprime l'ironie du sort.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_Proverbes.docx (images) ; sens rédigé par Claude, à valider ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+# --- Entrées de l'ancien glossaire (tn_culture.yaml), fusionnées le 19/11/2026 ---
+
+- id: tp001_min_kthret_er_ryes_teghreq_es_sfina
+  formes:
+  - min kthret er-ryes teghreq es-sfina
+  - من كثرة الرياس تغرق السفينة
+  type: proverbe
+  note_courte: Trop de personnes qui dirigent un même projet le font échouer.
+  note_longue: Se dit lorsqu’un groupe ne parvient plus à décider parce que chacun veut imposer sa direction. La barque et
+    son capitaine renvoient à la navigation méditerranéenne ; une embarcation ne peut suivre plusieurs gouvernails.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://studiidegramaticacontrastiva.info/wp-content/uploads/2016/03/SGC.-24-2015-1.pdf'
+- id: tp002_kol_qerd_fi_3in_ommou_ghzel
+  formes:
+  - kol qerd fi 3in ommou ghzel
+  - كل قرد في عين أمه غزال
+  type: proverbe
+  note_courte: L’amour d’une mère lui fait voir son enfant comme exceptionnel, même avec ses…
+  note_longue: Il peut être tendre, mais aussi légèrement ironique quand un parent surestime visiblement son enfant. La gazelle
+    est l’image classique de la beauté et de la grâce dans l’imaginaire arabe ; le contraste avec le singe crée l’humour.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://fr.wiktionary.org/wiki/Annexe:Liste_de_proverbes_tunisiens'
+- id: tp003_kaskeslou_yarja3_l_aslou
+  formes:
+  - kaskeslou yarja3 l-aslou
+  - كسكسلو يرجع لأصله
+  type: proverbe
+  note_courte: On finit souvent par retrouver ses habitudes profondes et son milieu d’origine.
+  note_longue: L’expression sert à dire qu’un comportement de fond réapparaît malgré les changements de surface. Le couscous
+    est un repas d’attachement, de famille et de retour au foyer dans le Maghreb ; il symbolise ici les racines.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://www.langmedia.fivecolleges.edu/resources/north-africa/arts-entertainment/tunisian-proverbs'
+- id: tp004_lsenek_hsānek__in_ṣontou_sānek_w_in_khantou_khānek
+  formes:
+  - lsenek hsānek, in ṣontou sānek w in khantou khānek
+  - لسانك حصانك إن صنته صانك وإن خنته خانك
+  type: proverbe
+  note_courte: Tes paroles peuvent te protéger ou te nuire ; parle avec prudence.
+  note_longue: 'Conseil de retenue : une parole déplacée peut abîmer une réputation ou une relation. Le cheval représente
+    un bien précieux et un compagnon de route ; la métaphore présente la parole comme une force à maîtriser.'
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://proverbetunisien.wordpress.com/, https://fr.wiktionary.org/wiki/Annexe:Liste_de_proverbes_tunisiens'
+- id: tp005_el_harka_baraka_w_el_batala_hlaka
+  formes:
+  - el-harka baraka w el-batala hlaka
+  - الحركة بركة والبطالة هلكة
+  type: proverbe
+  note_courte: Agir et travailler apportent du bien ; ne rien faire finit par nuire.
+  note_longue: Encourage l’initiative, l’effort et l’activité quotidienne. La rime harka/baraka et batala/hlaka en fait une
+    formule facile à mémoriser et à transmettre.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://proverbetunisien.wordpress.com/'
+- id: tp009_ech_chatra_taghzel_3la_3oud__w_el_3ajza_tqoul_meghzli_m3awwej
+  formes:
+  - ech-chatra taghzel 3la 3oud, w el-3ajza tqoul meghzli m3awwej
+  - الشاطرة تغزل على عود والعاجزة تقول مغزلي معوج
+  type: proverbe
+  note_courte: La personne compétente trouve une solution ; celle qui ne veut pas agir…
+  note_longue: Oppose la débrouillardise à l’excuse permanente. Le filage était une activité domestique connue ; le fuseau
+    est ici le symbole concret du savoir-faire manuel.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://tunisie.co/article/19497/art-et-litterature/culture/proverbe-304316'
+- id: tp010_ma_thammach_qattous_yṣid_l_rabbi
+  formes:
+  - ma thammach qattous yṣid l-rabbi
+  - ما ثماش قطوس يصطاد لربي
+  type: proverbe
+  note_courte: Personne ne fait un effort sans y trouver un intérêt, même discret.
+  note_longue: Souligne avec réalisme qu’un service apparemment gratuit peut cacher une motivation. Le chat chasseur est une
+    observation domestique familière ; l’invocation de Dieu accentue ironiquement l’idée d’absence de gratuité.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://proverbetunisien.wordpress.com/'
+- id: tp011_el_ma_el_mechi_es_sedra_ez_zitouna_awla_bih
+  formes:
+  - el-ma el-mechi es-sedra ez-zitouna awla bih
+  - الماء الماشي للسدرة الزيتونة أولى بيه
+  type: proverbe
+  note_courte: Les ressources devraient d’abord servir ce qui est utile, proche ou prioritaire.
+  note_longue: Se dit quand on donne son temps ou son argent loin de ses responsabilités essentielles. L’olivier est central
+    dans l’agriculture tunisienne et associé à une ressource durable ; le choix de l’arbre n’est donc pas neutre.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://proverbetunisien.wordpress.com/'
+- id: tp012_el_hout_yekel_el_hout_w_qlil_el_johd_ymout
+  formes:
+  - el-hout yekel el-hout w qlil el-johd ymout
+  - الحوت ياكل الحوت وقليل الجهد يموت
+  type: proverbe
+  note_courte: Dans une compétition dure, les plus faibles risquent d’être écrasés.
+  note_longue: Décrit un rapport de force, économique ou social, sans le présenter comme juste. L’image vient d’un univers
+    maritime familier à un pays bordé par la Méditerranée.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://proverbetunisien.wordpress.com/'
+- id: tp013_dhrabni_w_bka__sbaqni_w_chka
+  formes:
+  - dhrabni w bka, sbaqni w chka
+  - ضربني وبكى سبقني وشكى
+  type: proverbe
+  note_courte: La personne fautive se fait passer pour la victime avant que l’autre ne puisse…
+  note_longue: 'Dénonce l’inversion des rôles : l’agresseur accuse sa victime pour se protéger. La concision et la rime bka/chka
+    donnent au proverbe une efficacité orale, souvent utilisée dans les disputes familiales.'
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://proverbetunisien.wordpress.com/'
+- id: tp014_el_3zouza_hezha_el_wed_w_hiyya_tqoul_el_3am_sba
+  formes:
+  - el-3zouza hezha el-wed w hiyya tqoul el-3am sba
+  - العزوزة هازها الواد وهي تقول العام صابة
+  type: proverbe
+  note_courte: Une personne interprète même un danger évident d’une manière irréaliste ou…
+  note_longue: Ironise sur le déni d’une situation qui se dégrade. El-wed désigne le cours d’eau qui peut devenir violent
+    après les pluies ; sba évoque une année de bonnes récoltes.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://proverbetunisien.wordpress.com/'
+- id: tp015_ba3d_ma_cheb_weddouh_lel_ktab
+  formes:
+  - ba3d ma cheb weddouh lel-ktab
+  - بعد ما شاب ودوه للكتاب
+  type: proverbe
+  note_courte: On commence trop tard ce qui aurait dû être fait plus tôt.
+  note_longue: Critique avec humour le retard dans l’éducation, l’apprentissage ou une décision importante. Le ktab est l’école
+    coranique traditionnelle où les enfants apprennent notamment à lire le Coran ; cheb signifie avoir les cheveux blancs.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://proverbetunisien.wordpress.com/'
+- id: tp016_eth_thour_en_nattah_ma_ymout_ken_mantouh
+  formes:
+  - eth-thour en-nattah ma ymout ken mantouh
+  - الثور النطاح لا يموت إلا منطوح
+  type: proverbe
+  note_courte: Celui qui fait subir un mal finit souvent par le subir lui-même.
+  note_longue: 'Exprime une justice de retour : l’agressivité entraîne l’agressivité. Le taureau est une figure de force et
+    d’affrontement dans les représentations rurales.'
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://proverbetunisien.wordpress.com/'
+- id: tp017_idha_el_bka_bet_talba_la_yerhem_men_met
+  formes:
+  - idha el-bka bet-talba la yerhem men met
+  - إذا البكا بالطلبة لا يرحم من مات
+  type: proverbe
+  note_courte: Les émotions sincères ne se forcent pas par ordre ou par obligation.
+  note_longue: 'Se dit lorsqu’on exige une tristesse, une affection ou une réaction qui ne peut être authentique. Le deuil
+    est le cadre le plus fort de l’image : pleurer un mort a une valeur sociale, mais la formule insiste sur la sincérité.'
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://proverbetunisien.wordpress.com/'
+- id: tp018_3amelni_k_akhik_w_hasebni_k_3douwek
+  formes:
+  - 3amelni k-akhik w hasebni k-3douwek
+  - عاملني كأخيك وحاسبني كعدوك
+  type: proverbe
+  note_courte: Sois chaleureux dans la relation, mais clair et rigoureux dans les affaires.
+  note_longue: 'Préconise de ne pas confondre affection et absence de règles, surtout avec les proches. L’opposition frère/ennemi
+    condense une sagesse commerciale : la proximité n’annule pas la responsabilité.'
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://proverbetunisien.wordpress.com/'
+- id: tp019_min_yalbes_adbech_en_nes_3eryen
+  formes:
+  - min yalbes adbech en-nes 3eryen
+  - من يلبس أدباش الناس عريان
+  type: proverbe
+  note_courte: Dépendre entièrement des autres ne donne pas une vraie autonomie.
+  note_longue: Peut viser celui qui vit des apparences, de l’aide d’autrui ou d’une identité empruntée. Le vêtement représente
+    la dignité visible ; porter celui des autres ne garantit ni propriété ni indépendance.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://proverbetunisien.wordpress.com/'
+- id: tp020_ma_ysbaq_es_souq_ken_el_khoddar
+  formes:
+  - ma ysbaq es-souq ken el-khoddar
+  - ما يسبق للسوق كان الخضار
+  type: proverbe
+  note_courte: Il faut arriver tôt et se préparer en avance pour saisir les bonnes occasions.
+  note_longue: Conseil pratique de ponctualité et d’anticipation. Le marchand de légumes doit arriver avant les clients et
+    les concurrents au souk ; l’image renvoie à la vie de marché.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://proverbetunisien.wordpress.com/'
+- id: tp027_ghatti_3in_ech_chems_bel_ghorbel
+  formes:
+  - ghatti 3in ech-chems bel-ghorbel
+  - غطّي عين الشمس بالغربال
+  type: proverbe
+  note_courte: On ne peut pas dissimuler une vérité évidente.
+  note_longue: S’emploie face à une évidence que quelqu’un essaie vainement de nier ou de maquiller. Le ghorbel est un grand
+    tamis, notamment utilisé dans la préparation de céréales et du couscous ; ses trous rendent la tentative absurde.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://www.langmedia.fivecolleges.edu/resources/north-africa/arts-entertainment/tunisian-proverbs'
+- id: tp028_elli_yhebb_haja_yhott_ha_fi_3chah
+  formes:
+  - elli yhebb haja yhott-ha fi 3chah
+  - اللي يحب حاجة يحطها في عشاه
+  type: proverbe
+  note_courte: Chacun est libre de choisir pour lui-même ; ne force pas quelqu’un à vouloir…
+  note_longue: 'Rappelle la limite entre conseiller une personne et décider à sa place. Le repas du soir est un espace personnel
+    : mettre quelque chose dans son plat figure le choix intime.'
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://www.langmedia.fivecolleges.edu/resources/north-africa/arts-entertainment/tunisian-proverbs'
+- id: tp029_lqa_el_blasa_fergha_w_addhen_fiha
+  formes:
+  - lqa el-blasa fergha w addhen fiha
+  - لقى البلاصة فارغة وأذّن فيها
+  type: proverbe
+  note_courte: En l’absence d’autorité ou de limites, il s’est permis de faire tout ce qu’il…
+  note_longue: Se dit d’une personne qui profite de l’absence de contrôle pour dépasser les bornes. L’appel à la prière est
+    normalement public et codifié ; le faire dans un lieu vide amplifie l’idée de liberté excessive.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://www.langmedia.fivecolleges.edu/resources/north-africa/arts-entertainment/tunisian-proverbs'
+- id: tp030_adhrebou_tajin_w_hlou
+  formes:
+  - adhrebou tajin w hlou
+  - أضربه طاجين وحلو
+  type: proverbe
+  note_courte: Mêle une critique à une parole agréable pour qu’elle soit mieux acceptée.
+  note_longue: 'Décrit une méthode de communication : reprocher quelque chose puis réconforter ou complimenter. Le tajine
+    et le hlou composent une image de repas ; le salé et le sucré symbolisent le mélange de dureté et de douceur.'
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://www.langmedia.fivecolleges.edu/resources/north-africa/arts-entertainment/tunisian-proverbs'
+- id: tp031_idha_kbrat_er_ryes_teghreq_el_flouka
+  formes:
+  - idha kbrat er-ryes teghreq el-flouka
+  - إذا كبرت الرياس تغرق الفلوكة
+  type: proverbe
+  note_courte: Un excès de décideurs sans coordination mène à l’échec.
+  note_longue: Variante plus formelle de TP001, à conserver pour la diversité des formulations attestées. Flouka désigne une
+    petite embarcation traditionnelle ; l’image insiste sur sa vulnérabilité.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://studiidegramaticacontrastiva.info/wp-content/uploads/2016/03/SGC.-24-2015-1.pdf'
+- id: tp032_qatra_qatra_ya3mel_el_wed
+  formes:
+  - qatra qatra ya3mel el-wed
+  - قطرة قطرة يعمل الواد
+  type: proverbe
+  note_courte: Les petits efforts répétés créent un résultat important.
+  note_longue: Encourage l’épargne, la patience et le progrès régulier plutôt que l’attente d’un coup de chance. Le cours
+    d’eau saisonnier, el-wed, devient puissant après l’accumulation de petites pluies.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://studiidegramaticacontrastiva.info/wp-content/uploads/2016/03/SGC.-24-2015-1.pdf'
+- id: tp033_khobzti_w_khobztek_w_bouqalet_el_ma_binetna
+  formes:
+  - khobzti w khobztek w bouqalet el-ma binetna
+  - خبزتي وخبزتك وبوقالة الماء بيناتنا
+  type: proverbe
+  note_courte: Chacun garde clairement sa part ; ce qui est commun est limité et défini.
+  note_longue: Exprime une séparation des intérêts, souvent dans une relation où l’on veut éviter les malentendus. Le pain
+    et l’eau sont les biens essentiels du repas ; la bouqala est un petit récipient traditionnel en terre cuite.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://tunisie.co/article/19497/art-et-litterature/culture/proverbe-304316'
+- id: tp034_youfa_mel_el_jeddin_w_ma_yabqa_ken_san3et_el_yddin
+  formes:
+  - youfa mel el-jeddin w ma yabqa ken san3et el-yddin
+  - يوفى مال الجدين وما تبقى كان صنعة اليدين
+  type: proverbe
+  note_courte: L’héritage se dépense, mais une compétence reste et permet de vivre.
+  note_longue: 'Valorise le métier, l’apprentissage et la capacité de travailler par soi-même. La transmission familiale et
+    l’artisanat sont mis en parallèle : le bien matériel est temporaire, la maîtrise d’un geste est durable.'
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://tunisie.co/article/19497/art-et-litterature/culture/proverbe-304316'
+- id: tp035_el_flous_thottha_3la_fom_el_mayyit_yadhhak
+  formes:
+  - el-flous thottha 3la fom el-mayyit yadhhak
+  - الفلوس تحطها على فم الميت يضحك
+  type: proverbe
+  note_courte: L’argent peut rendre même une situation ou une personne très difficile plus…
+  note_longue: Constat cynique du pouvoir persuasif de l’argent ; il ne faut pas le lire comme une approbation morale. L’hyperbole
+    du mort qui sourit donne une force comique et sombre à l’idée.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://tunisie.co/article/19497/art-et-litterature/culture/proverbe-304316'
+- id: tp036_ma_koll_ma_yelma3_dhhab
+  formes:
+  - ma koll ma yelma3 dhhab
+  - ما كل ما يلمع ذهب
+  type: proverbe
+  note_courte: Une belle apparence ne garantit pas la valeur ou la sincérité.
+  note_longue: 'Avertit contre les apparences séduisantes : un produit, une promesse ou une personne peut décevoir après examen.
+    Proverbe largement partagé dans le monde arabe et au-delà ; il reste très vivant dans la conversation tunisienne.'
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://fr.wiktionary.org/wiki/Annexe:Liste_de_proverbes_tunisiens'
+- id: tp037_el_jar_qbal_ed_dar
+  formes:
+  - el-jar qbal ed-dar
+  - الجار قبل الدار
+  type: proverbe
+  note_courte: Avant de choisir où vivre, regarde les personnes qui t’entoureront.
+  note_longue: Insiste sur l’importance de la vie de voisinage, de l’entraide et de la paix quotidienne. Dans les quartiers
+    et villages où les liens de proximité structurent l’entraide, le voisin est un acteur essentiel de la sécurité et de la
+    sociabilité.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://fr.wiktionary.org/wiki/Annexe:Liste_de_proverbes_tunisiens'
+- id: tp038_ed_dhif_dhif_w_law_qa3ad_es_sif_w_ech_chta
+  formes:
+  - ed-dhif dhif w law qa3ad es-sif w ech-chta
+  - الضيف ضيف ولو قعد الصيف والشتا
+  type: proverbe
+  note_courte: Il faut conserver le respect et l’hospitalité envers la personne accueillie,…
+  note_longue: Met en valeur le devoir d’accueil, mais peut aussi être dit ironiquement à propos d’un invité qui s’installe
+    longtemps. L’hospitalité est une valeur forte des sociétés maghrébines ; la formule couvre symboliquement un cycle annuel
+    complet.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://fr.wiktionary.org/wiki/Annexe:Liste_de_proverbes_tunisiens'
+- id: tp039_yed_wahda_ma_tsafqech
+  formes:
+  - yed wahda ma tsafqech
+  - يد وحدة ما تصفقش
+  type: proverbe
+  note_courte: On a besoin de coopération pour accomplir certaines choses.
+  note_longue: Rappelle qu’un effort collectif est parfois indispensable. L’applaudissement est un geste universel, mais l’expression
+    est très fréquente dans l’oral maghrébin.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://fr.wiktionary.org/wiki/Annexe:Liste_de_proverbes_tunisiens'
+- id: tp040_elli_fetek_b_lila_fetek_b_hila
+  formes:
+  - elli fetek b-lila fetek b-hila
+  - اللي فاتك بليلة فاتك بحيلة
+  type: proverbe
+  note_courte: L’expérience et l’avance donnent souvent un avantage que la théorie ne…
+  note_longue: Conseil d’humilité envers celui qui connaît un domaine depuis plus longtemps. La nuit représente ici une petite
+    avance de temps, suffisante pour acquérir une astuce pratique.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://fr.wiktionary.org/wiki/Annexe:Liste_de_proverbes_tunisiens'
+- id: tp041_elli_ma_ya3rfek_yajhlek
+  formes:
+  - elli ma ya3rfek yajhlek
+  - اللي ما يعرفك يجهلك
+  type: proverbe
+  note_courte: Les jugements négatifs viennent souvent d’un manque de connaissance réelle.
+  note_longue: Réponse apaisante à une critique injuste ou hâtive. Le mot yajahlek contient l’idée d’ignorance, non nécessairement
+    de mépris volontaire.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://fr.wiktionary.org/wiki/Annexe:Liste_de_proverbes_tunisiens'
+- id: tp042_elli_estahaw_metou
+  formes:
+  - elli estahaw metou
+  - اللي استحوا ماتوا
+  type: proverbe
+  note_courte: Certaines personnes n’ont plus aucune gêne et abusent sans scrupule.
+  note_longue: Formule sarcastique employée devant une conduite considérée comme indécente ou effrontée. L’exagération — les
+    gens pudiques auraient tous disparu — exprime une réprobation sociale forte.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://fr.wiktionary.org/wiki/Annexe:Liste_de_proverbes_tunisiens'
+- id: tp043_elli_ma_3andou_qdim_ma_3andou_jdid
+  formes:
+  - elli ma 3andou qdim ma 3andou jdid
+  - اللي ما عندو قديم ما عندو جديد
+  type: proverbe
+  note_courte: Qui ne respecte pas son passé, ses liens ou ses engagements ne construit pas…
+  note_longue: Invite à la fidélité, à la mémoire et au respect des relations établies. Qdim et jdid opposent l’ancien et
+    le nouveau dans une formule rythmée, souvent appliquée à l’amitié ou aux objets.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://fr.wiktionary.org/wiki/Annexe:Liste_de_proverbes_tunisiens'
+- id: tp044_elli_ma_ytoul_el_3neb_yqoul_hamedh
+  formes:
+  - elli ma ytoul el-3neb yqoul hamedh
+  - اللي ما يطول العنب يقول حامض
+  type: proverbe
+  note_courte: On dévalorise parfois ce qu’on ne peut pas obtenir.
+  note_longue: 'Dénonce une rationalisation : transformer une frustration en mépris. Image populaire du raisin hors de portée,
+    partagée dans l’aire méditerranéenne et liée à la fable du renard.'
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://fr.wiktionary.org/wiki/Annexe:Liste_de_proverbes_tunisiens'

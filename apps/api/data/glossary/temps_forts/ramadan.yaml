@@ -1,0 +1,184 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: boutbila
+  formes:
+  - بوطبيلة
+  - أبو طبيلة
+  - بو طبيلة
+  - boutbila
+  - bou tbila
+  - abou tbila
+  type: rite
+  note_courte: Le tambour qui réveille les jeûneurs, la nuit, pour le repas d'avant l'aube.
+  note_longue: Il parcourt les quartiers la nuit en battant son tambour et appelle les dormeurs à se lever pour le sohour, avec un cri comme « levez-vous, jeûneurs ». La tradition s'efface et ne subsiste que dans certaines villes et villages. À partir du 27e soir, il ajoute une tournée avant le coucher du soleil, et les habitants lui donnent de l'argent ou des gâteaux de l'Aïd.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Ramadan_jargon.docx ; vérifié et complété par : https://arabicpost.net/opinions/2022/04/01/%d8%a7%d9%84%d9%85%d8%b3%d8%ad%d8%b1%d8%a7%d8%aa%d9%8a/, https://www.noonpost.com/23337/, https://al-ain.com/article/tunisia-ramadan-tradition-habits'
+
+- id: dbara
+  formes:
+  - دبارة
+  - dbara
+  - debbara
+  - chnia dbara
+  - شنيا دبارة
+  type: expression
+  note_courte: 'Casse-tête du jour : que préparer pour le repas de rupture du jeûne ?'
+  note_longue: 'Le mot signifie idée, trouvaille, solution, choix. Pendant le Ramadan, il désigne le plat ou le menu à préparer chaque jour, un casse-tête quotidien pour varier la trilogie couscous, pâtes et ragoûts. On demande par exemple : « quelle est la dbara aujourd''hui ? ».'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Ramadan_jargon.docx ; vérifié et complété par : https://www.webdo.tn/fr/actualite/chroniques/les-mots-de-ramadan-7-le-casse-tete-quotidien-de-la-dbara/204373/'
+
+- id: sahha_shribtek
+  formes:
+  - صحة شريبتك
+  - sahha chribtek
+  - saha chribtek
+  - sa7a chribtek
+  type: expression
+  note_courte: 'Vœu de Ramadan dit après l''iftar : « bonne santé à ta soupe ».'
+  note_longue: 'Salutation qu''on s''adresse en se retrouvant après la rupture du jeûne. Le second mot est une forme raccourcie : il renvoie soit à la gorgée d''eau qui ouvre le repas, soit à la soupe qui ne manque pas à la table du Ramadan. Traduit mot à mot, le vœu perd son sens.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Ramadan_jargon.docx ; vérifié et complété par : https://www.noonpost.com/109/'
+
+- id: chahiya_tayba_ramadan
+  formes:
+  - شاهية طيبة
+  - chahiya tayba
+  - chahia tayba
+  - shahiya tayba
+  type: expression
+  note_courte: Souhait de bon appétit dit avant l'iftar, avant de se quitter.
+  note_longue: En Ramadan, au moment de se séparer avant la rupture du jeûne, les Tunisiens se disent « bon appétit ». On répond « à toi aussi ». Cette formule remplace la salutation habituelle pendant le mois.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://www.noonpost.com/109/'
+
+- id: leylet_ennos
+  formes:
+  - ليلة النص
+  - ليلة النصف
+  - ليلة النصف من رمضان
+  - leylet ennos
+  - nuit du milieu du ramadan
+  type: rite
+  note_courte: 'Nuit du milieu du Ramadan : couscous, fiançailles, circoncisions et visites.'
+  note_longue: On y prépare un couscous soigné, comme pour les fêtes de famille. On marque aussi la fin de la lecture du Coran, puis on en commence une seconde jusqu'à la veille de l'Aïd. Beaucoup de familles organisent des fiançailles et circoncisent les garçons pour qu'ils guérissent avant l'Aïd. On offre à la fiancée un bijou ou un élément de trousseau.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Ramadan_jargon.docx ; vérifié et complété par : https://www.alaraby.co.uk/entertainment_media/%D8%A7%D9%84%D9%83%D8%B3%D9%83%D8%B3%D9%8A-%D8%B3%D9%8A%D9%91%D8%AF-%D9%85%D9%88%D8%A7%D8%A6%D8%AF-%D8%A7%D9%84%D8%AA%D9%88%D9%86%D8%B3%D9%8A%D9%8A%D9%86-%D9%81%D9%8A-%D9%84%D9%8A%D9%84%D8%A9-%D9%86%D8%B5%D9%81-%D8%B1%D9%85%D8%B6%D8%A7%D9%86'
+
+- id: leylet_27_ramadan
+  formes:
+  - ليلة القدر
+  - ليلة السابع والعشرين
+  - ليلة 27
+  - leylet el qadr
+  - laylat al qadr
+  - nuit du destin
+  type: rite
+  note_courte: 'Nuit du destin, le 27e soir : fiançailles, circoncisions et couscous en famille.'
+  note_longue: Dans l'imaginaire populaire tunisien, la nuit du destin est celle du 27e soir de Ramadan. Beaucoup de familles organisent des fiançailles, des circoncisions (parfois collectives, offertes par des associations ou des familles aisées) et préparent un couscous. Dans certaines régions du sud, on égorge des moutons et on distribue la viande aux démunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Ramadan_jargon.docx ; vérifié et complété par : https://www.ajnet.me/women/2019/5/30/خطبة-العروس-ليلة-القدر-تونس-الحظ, https://www.noonpost.com/18526/, https://www.noonpost.com/23337/'
+
+- id: haq_el_melh
+  formes:
+  - حق الملح
+  - haq el melh
+  - hak el melh
+  - 7a9 el melh
+  type: rite
+  note_courte: Cadeau du mari à son épouse, souvent en or, pour la remercier après le Ramadan.
+  note_longue: Le mari offre à sa femme, à la fin du mois ou le matin de l'Aïd, un cadeau souvent en or, pour la remercier de ses efforts en cuisine. Le nom vient de ce que les femmes goûtent le sel des plats, malgré le jeûne. Certains maris vont jusqu'à offrir une voiture, comme un cas devenu viral en 2021.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Ramadan_jargon.docx ; vérifié et complété par : https://www.albayan.ae/ramadan/ritual/35950, https://al3omk.com/538854.html, https://www.noonpost.com/23726/, https://arabicpost.net/%d9%85%d9%86%d9%88%d8%b9%d8%a7%d8%aa/2022/04/25/%d8%ad%d9%82-%d8%a7%d9%84%d9%85%d9%84%d8%ad/'
+
+- id: leylet_chek
+  formes:
+  - ليلة الشك
+  - nuit du doute
+  type: rite
+  note_courte: 'La nuit du doute : on attend l''annonce du mufti sur l''apparition de la lune.'
+  note_longue: À la veille du dernier jour attendu de Ramadan, on observe le croissant de lune. Le mufti de la République annonce ensuite la date de l'Aïd el-Fitr.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://www.leconomistemaghrebin.com/2018/06/14/aid-el-fitr-traditions-tunisiennes/'
+
+- id: ramadanek_mabrouk
+  formes:
+  - رمضانكم مبروك
+  - romdhankom mabrouk
+  - ramdhankom mabrouk
+  - رمضانك مبروك
+  - ramadanek mabrouk
+  type: expression
+  note_courte: 'Vœux pour l''arrivée du mois de Ramadan : « bon Ramadan ».'
+  note_longue: Formule de vœux échangée au début du mois sacré, surtout employée au pluriel quand on s'adresse à plusieurs personnes.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Ramadan_jargon.docx (non confirmé par une source) ; forme confirmée par : https://www.webdo.tn/fr/actualite/culture/a-la-decouverte-des-feuilletons-de-ramadan-2024/212858 ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: sawm_bisaha_el_badan
+  formes:
+  - صوم بصحة البدن
+  type: expression
+  note_courte: Vœu de santé et de force pour celui qui jeûne.
+  note_longue: Souhait de santé adressé à celui qui jeûne. Non confirmé.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Ramadan_jargon.docx (non confirmé par une source) ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: snin_dayma
+  formes:
+  - سنين دايمة
+  - snin dayma
+  type: expression
+  note_courte: Vœu que les bons jours reviennent chaque année.
+  note_longue: Souhait de voir revenir les jours heureux chaque année. Non confirmé.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Ramadan_jargon.docx (non confirmé par une source) ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: sahha_ftorkom
+  formes:
+  - صحة فطوركم
+  - sahha ftorkom
+  type: expression
+  note_courte: Vœu de bon appétit à ceux qui rompent le jeûne.
+  note_longue: Souhait de santé adressé à ceux qui rompent le jeûne. Non confirmé.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Ramadan_jargon.docx (non confirmé par une source) ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: sahha_s7orek
+  formes:
+  - صحة سحورك
+  - sahha s7orek
+  type: expression
+  note_courte: Vœu de santé pour le repas d'avant l'aube.
+  note_longue: Souhait de santé adressé à quelqu'un qui prend le sohour. Non confirmé.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Ramadan_jargon.docx (non confirmé par une source) ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+# --- Entrées de l'ancien glossaire (tn_culture.yaml), fusionnées le 19/11/2026 ---
+
+- id: ftour
+  formes:
+  - ftour
+  - f'tour
+  - فطور
+  - الفطور
+  - ftor
+  type: rite
+  note_courte: 'Ftour : repas qui rompt le jeûne au coucher du soleil pendant le Ramadan.'
+  note_longue: Pendant le mois de Ramadan, le ftour est le repas pris au coucher du soleil, au moment de l'appel à la prière
+    du maghreb. C'est un moment familial et social important, souvent ouvert par des dattes et du lait ou une soupe (chorba).
+  valide_par: null
+  statut: brouillon
+  source: connaissance de l'équipe

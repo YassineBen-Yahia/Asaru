@@ -1,0 +1,325 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: jebba
+  formes:
+  - jebba
+  - djebba
+  - jobba
+  - جبة
+  - الجبة
+  type: objet
+  note_courte: Grande tunique traditionnelle, portée par les hommes comme par les femmes.
+  note_longue: Vêtement de dessus ample, sans manches, brodé autour de l'encolure, porté dans tout le pays avec des variantes régionales. Il en existe de nombreuses sortes selon le tissu ; la jebba féminine se porte souvent avec un serwal ou une fouta, notamment comme costume de mariée.
+  valide_par: null
+  statut: brouillon
+  source: 'Sources fournies : capture « Les vêtements traditionnels » ; PDF « اللباس التقليدي التونسي » (Le costume traditionnel tunisien) ; « Les costumes traditionnels féminins de Tunisie », Centre des Arts et Traditions Populaires, Maison tunisienne de l''Édition (lexique et planches)'
+
+- id: sefsari
+  formes:
+  - sefsari
+  - safsari
+  - sefsèri
+  - سفساري
+  - السفساري
+  type: objet
+  note_courte: Grand voile drapé dont la femme couvre tout son corps.
+  note_longue: Grand voile, traditionnellement de soie blanche, dans lequel la femme s'enveloppe pour sortir. Il existe des versions en laine et coton (Nabeul), en laine noire bordée de rouge pour l'hiver (Cap Bon) ou en laine ivoire (sefsari jbad, Tunis).
+  valide_par: null
+  statut: brouillon
+  source: 'Sources fournies : capture « Les vêtements traditionnels » ; PDF « اللباس التقليدي التونسي » (Le costume traditionnel tunisien) ; « Les costumes traditionnels féminins de Tunisie », Centre des Arts et Traditions Populaires, Maison tunisienne de l''Édition (lexique et planches)'
+
+- id: melya
+  formes:
+  - melya
+  - mlia
+  - hram
+  - hrem
+  - ملية
+  - الملية
+  - حرام
+  - الحرام
+  type: objet
+  note_courte: Drapé féminin retenu par des fibules, porté selon les occasions.
+  note_longue: Grand drapé que la femme fixe avec deux fibules (khlal) et une ceinture ; la melya rouge se porte aux mariages et aux circoncisions. La capture la situe surtout dans le nord du pays ; le livre décrit de nombreuses variantes régionales du hram, voile de sortie ou drapé-robe.
+  valide_par: null
+  statut: brouillon
+  source: 'Sources fournies : capture « Les vêtements traditionnels » ; PDF « اللباس التقليدي التونسي » (Le costume traditionnel tunisien) ; « Les costumes traditionnels féminins de Tunisie », Centre des Arts et Traditions Populaires, Maison tunisienne de l''Édition (lexique et planches)'
+
+- id: burnous
+  formes:
+  - burnous
+  - bernous
+  - barnous
+  - برنس
+  - البرنس
+  - برنوس
+  type: objet
+  note_courte: Manteau de laine à capuche, porté en hiver ou pour les grandes occasions.
+  note_longue: Cape en laine posée sur les épaules, portée par les hommes et les femmes, surtout en hiver et lors d'occasions spéciales. Le document arabe lui donne une origine berbère.
+  valide_par: null
+  statut: brouillon
+  source: 'Sources fournies : capture « Les vêtements traditionnels » ; PDF « اللباس التقليدي التونسي » (Le costume traditionnel tunisien)'
+
+- id: kachabia
+  formes:
+  - kachabia
+  - qachabiya
+  - قشابية
+  - القشابية
+  type: objet
+  note_courte: Vêtement d'hiver en laine, tissé comme le burnous, avec une capuche.
+  note_longue: Vêtement d'hiver tissé à la manière du burnous et muni d'un capuchon. Le document arabe lui attribue une origine berbère.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : PDF « اللباس التقليدي التونسي » (Le costume traditionnel tunisien)'
+
+- id: balgha
+  formes:
+  - balgha
+  - belgha
+  - blagha
+  - بلغة
+  - البلغة
+  type: objet
+  note_courte: Babouche traditionnelle sans talon.
+  note_longue: Chaussure qui ressemble à un soulier mais sans contrefort à l'arrière du pied. Il en existe une version d'été et une version d'hiver.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : PDF « اللباس التقليدي التونسي » (Le costume traditionnel tunisien)'
+
+- id: serwal
+  formes:
+  - serwal
+  - sarouel
+  - سروال
+  - السروال
+  type: objet
+  note_courte: Pantalon traditionnel, d'homme ou de femme.
+  note_longue: Nom général du pantalon d'homme et de femme ; chez les femmes, il désigne aussi le pantalon de lingerie. Le livre décrit de nombreuses formes régionales, comme le serwal kabbes el-3areg de Tunis ou le serwal ka3bawi de Sfax.
+  valide_par: null
+  statut: brouillon
+  source: 'Sources fournies : PDF « اللباس التقليدي التونسي » (Le costume traditionnel tunisien) ; « Les costumes traditionnels féminins de Tunisie », Centre des Arts et Traditions Populaires, Maison tunisienne de l''Édition (lexique et planches)'
+
+- id: mariyoul_fadhila
+  formes:
+  - mariyoul fadhila
+  - maryoul fadhila
+  - مريول فضيلة
+  type: objet
+  note_courte: Chemise rayée en coton.
+  note_longue: Chemise rayée taillée dans une toile de coton, citée parmi les vêtements traditionnels tunisiens.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : PDF « اللباس التقليدي التونسي » (Le costume traditionnel tunisien)'
+
+- id: keswa
+  formes:
+  - keswa
+  - kiswa
+  - keswa kbira
+  - كسوة
+  - الكسوة
+  - الكسوة الكبيرة
+  type: objet
+  note_courte: Grand costume de mariée brodé.
+  note_longue: Grand costume de cérémonie de la mariée, comme la keswa kabbes el-3areg de Tunis ou la keswa el kbira de Hammamet, portée le jour de la jelwa. Le document arabe lui attribue une origine turque.
+  valide_par: null
+  statut: brouillon
+  source: 'Sources fournies : PDF « اللباس التقليدي التونسي » (Le costume traditionnel tunisien) ; « Les costumes traditionnels féminins de Tunisie », Centre des Arts et Traditions Populaires, Maison tunisienne de l''Édition (lexique et planches)'
+
+- id: farmla
+  formes:
+  - farmla
+  - fermla
+  - فرملة
+  - الفرملة
+  type: objet
+  note_courte: Gilet court brodé, bordé de boutons de passementerie dorés.
+  note_longue: Gilet traditionnel orné de boutons de passementerie dorés, porté notamment dans les costumes de mariage, comme à Rafraf ou à Menzel Temime.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : « Les costumes traditionnels féminins de Tunisie », Centre des Arts et Traditions Populaires, Maison tunisienne de l''Édition (lexique et planches)'
+
+- id: kadroun
+  formes:
+  - kadroun
+  - kardoun
+  - قدرون
+  type: objet
+  note_courte: Vêtement de Hammamet, simple au quotidien, brodé pour les fêtes.
+  note_longue: À Hammamet, le kadroun simple est un costume de tous les jours ; le kadroun brodé (matrouz) est un vêtement d'apparat en laine noire, richement brodé de fil d'argent doré.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : « Les costumes traditionnels féminins de Tunisie », Centre des Arts et Traditions Populaires, Maison tunisienne de l''Édition (lexique et planches)'
+
+- id: qmejja
+  formes:
+  - qmejja
+  - qmija
+  - قمجة
+  - قميجة
+  type: objet
+  note_courte: Chemise-tunique féminine, notamment à Djerba.
+  note_longue: Chemise-tunique féminine portée avec un pantalon de soie fine ; le livre la présente comme le costume de Guellala, à Djerba.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : « Les costumes traditionnels féminins de Tunisie », Centre des Arts et Traditions Populaires, Maison tunisienne de l''Édition (lexique et planches)'
+
+- id: fouta
+  formes:
+  - fouta
+  - fouta jerbi
+  - فوطة
+  - الفوطة
+  type: objet
+  note_courte: Pièce d'étoffe drapée et nouée, portée comme jupe ou drapé-robe.
+  note_longue: Le livre décrit par exemple la fouta jerbi, grand drapé-robe en cotonnade à carreaux à dominante rose, et la fouta bel bourat du costume de mariée de Houmt Souk.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : « Les costumes traditionnels féminins de Tunisie », Centre des Arts et Traditions Populaires, Maison tunisienne de l''Édition (lexique et planches)'
+
+- id: suriya
+  formes:
+  - suriya
+  - souria
+  - سورية
+  - السورية
+  type: objet
+  note_courte: Chemise-tunique féminine.
+  note_longue: Chemise portée dans plusieurs régions, à Rafraf notamment, parfois par-dessus une première chemise appelée dohla à Bizerte.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : « Les costumes traditionnels féminins de Tunisie », Centre des Arts et Traditions Populaires, Maison tunisienne de l''Édition (lexique et planches)'
+
+- id: kaftan
+  formes:
+  - kaftan
+  - caftan
+  - قفطان
+  - القفطان
+  type: objet
+  note_courte: Robe de cérémonie, portée par exemple le 7e jour des noces.
+  note_longue: Le livre présente un caftan du XVIIIe siècle et le caftan porté à Hammamet le 7e jour des noces.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : « Les costumes traditionnels féminins de Tunisie », Centre des Arts et Traditions Populaires, Maison tunisienne de l''Édition (lexique et planches)'
+
+- id: bakhnoug
+  formes:
+  - bakhnoug
+  - bakhnough
+  - bakhnoug margoum
+  - بخنوق
+  - البخنوق
+  type: objet
+  note_courte: Châle féminin de laine du sud tunisien, tissé par les femmes.
+  note_longue: Dans les Matmata et le Nefzaoua, châle de laine tissé par les femmes, orné de motifs en coton noir et blanc ; il est blanc, rouge, noir ou bleu indigo. Le bakhnoug margoum de Saket est aussi brodé par les hommes.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : « Les costumes traditionnels féminins de Tunisie », Centre des Arts et Traditions Populaires, Maison tunisienne de l''Édition (lexique et planches)'
+
+- id: 3asaba
+  formes:
+  - 3asaba
+  - asaba
+  - عصابة
+  - العصابة
+  type: objet
+  note_courte: Bandeau porté sur le front ou sur la tête.
+  note_longue: 'Bandeau de laine noire, parfois rouge, qui peut servir de diadème : on y coud des bijoux pour parer la mariée. On l''appelle 3asaba mahboub au Cap Bon.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : « Les costumes traditionnels féminins de Tunisie », Centre des Arts et Traditions Populaires, Maison tunisienne de l''Édition (lexique et planches)'
+
+- id: 3ajar
+  formes:
+  - 3ajar
+  - ajar
+  - عجار
+  - العجار
+  type: objet
+  note_courte: Voile de visage tissé par les artisans de Tunis.
+  note_longue: Voile qui couvre le visage, tissé à Tunis et marqué d'une double tradition, turque et andalouse.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : « Les costumes traditionnels féminins de Tunisie », Centre des Arts et Traditions Populaires, Maison tunisienne de l''Édition (lexique et planches)'
+
+- id: khlal
+  formes:
+  - khlal
+  - khilal
+  - خلال
+  - الخلال
+  type: objet
+  note_courte: Fibule qui retient la melya sur l'épaule.
+  note_longue: Bijou en forme d'épingle qui sert à attacher le drapé de la melya. Le document arabe le cite parmi les bijoux traditionnels.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : PDF « اللباس التقليدي التونسي » (Le costume traditionnel tunisien)'
+
+- id: khalkhal
+  formes:
+  - khalkhal
+  - خلخال
+  - الخلخال
+  type: objet
+  note_courte: Bracelet de cheville traditionnel.
+  note_longue: Bijou porté à la cheville, cité parmi les parures traditionnelles des femmes tunisiennes.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : PDF « اللباس التقليدي التونسي » (Le costume traditionnel tunisien)'
+
+- id: rihana
+  formes:
+  - rihana
+  - ريحانة
+  - الريحانة
+  type: objet
+  note_courte: Collier fait d'anneaux d'or plats.
+  note_longue: Chaîne composée d'anneaux d'or aplatis, l'un des bijoux traditionnels des Tunisiennes, dont beaucoup de symboles remontent à l'époque punique.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : PDF « اللباس التقليدي التونسي » (Le costume traditionnel tunisien)'
+
+- id: skhab
+  formes:
+  - skhab
+  - سخاب
+  - السخاب
+  type: objet
+  note_courte: Collier traditionnel d'or, d'argent et d'ambre.
+  note_longue: Chaîne mêlant or, argent et ambre, citée parmi les bijoux traditionnels des femmes tunisiennes.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : PDF « اللباس التقليدي التونسي » (Le costume traditionnel tunisien)'
+
+- id: khomsa
+  formes:
+  - khomsa
+  - khamsa
+  - خمسة
+  - الخمسة
+  type: objet
+  note_courte: Bijou en forme de main.
+  note_longue: Bijou traditionnel cité parmi les parures des Tunisiennes, héritées de plusieurs civilisations (puniques, romaines, arabes, turques, andalouses).
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : PDF « اللباس التقليدي التونسي » (Le costume traditionnel tunisien)'
+
+# --- Entrées de l'ancien glossaire (tn_culture.yaml), fusionnées le 19/11/2026 ---
+
+- id: chechia
+  formes:
+  - chechia
+  - chéchia
+  - chachia
+  - شاشية
+  - الشاشية
+  type: objet
+  note_courte: 'Chéchia : bonnet rouge en laine feutrée, artisanat tunisien traditionnel.'
+  note_longue: La chéchia est un bonnet de laine rouge feutrée, fabriqué de façon artisanale (notamment dans les souks de
+    Tunis). Portée surtout par les hommes âgés ou lors d'occasions traditionnelles, elle est un symbole du patrimoine tunisien.
+  valide_par: null
+  statut: brouillon
+  source: connaissance de l'équipe

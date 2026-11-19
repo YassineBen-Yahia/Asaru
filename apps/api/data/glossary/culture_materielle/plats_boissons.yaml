@@ -1,0 +1,482 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: couscous_bel_marka
+  formes:
+  - couscous bel marka
+  - couscous au poisson
+  - كسكسي بالمرقة
+  - كسكسي بالحوت
+  type: plat
+  note_courte: Couscous au poisson de Sfax, servi le dimanche.
+  note_longue: Semoule servie avec de petits poissons cuits dans la sauce et de gros poissons grillés. Plat typiquement sfaxien, préparé le dimanche avec une soupe de poisson et un sorbet au citron en dessert.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : gastronomie_tunisie.pdf (« Voyage à travers la gastronomie africaine : Tunisie », 2020)'
+
+- id: hlalem
+  formes:
+  - hlalem
+  - halelem
+  - ahlelem
+  - douida
+  - hlalem bel kaddid
+  - حلالم
+  - دويدة
+  type: plat
+  note_courte: Soupe de petites pâtes maison, souvent au kaddid.
+  note_longue: Soupe de petites pâtes faites maison (douida) avec pois chiches et fèves. La version au kaddid, viande et merguez séchées, se sert en hiver ; une cheffe sfaxienne en a créé une version aux fruits de mer.
+  valide_par: null
+  statut: brouillon
+  source: 'Sources fournies : gastronomie_tunisie.pdf (« Voyage à travers la gastronomie africaine : Tunisie », 2020) ; Sarah Damak, « Les plats tunisiens », Maison Yamama'
+
+- id: borghol
+  formes:
+  - borghol
+  - bourghol
+  - borghol be zayed
+  - برغل
+  - برغل بالزايد
+  type: plat
+  note_courte: Blé dur concassé, cuisiné avec de l'agneau ou des abats.
+  note_longue: Plat de blé dur germé ou concassé, cuit avec de la viande d'agneau et des pois chiches. Dans la version « be zayed », il se prépare avec les abats du mouton et se sert avec une salade tunisienne et du leben.
+  valide_par: null
+  statut: brouillon
+  source: 'Sources fournies : gastronomie_tunisie.pdf (« Voyage à travers la gastronomie africaine : Tunisie », 2020) ; Sarah Damak, « Les plats tunisiens », Maison Yamama'
+
+- id: mloukhia
+  formes:
+  - mloukhia
+  - mloukhiya
+  - melochia
+  - ملوخية
+  type: plat
+  note_courte: Ragoût de poudre de feuilles de corète et de viande.
+  note_longue: Sauce obtenue en réduisant en poudre des feuilles de corète potagère, cuite avec de la viande d'agneau ou de veau. Elle nappe la viande d'une sauce épaisse et s'accompagne de bricks, de lait caillé et d'agrumes.
+  valide_par: null
+  statut: brouillon
+  source: 'Sources fournies : gastronomie_tunisie.pdf (« Voyage à travers la gastronomie africaine : Tunisie », 2020) ; Sarah Damak, « Les plats tunisiens », Maison Yamama ; J. Véhel, « La Cuisine tunisienne », Saliba'
+
+- id: malthouth_bel_bisbes
+  formes:
+  - malthouth
+  - malthouth bel bisbes
+  - ملثوث
+  - ملثوث بالبسباس
+  type: plat
+  note_courte: Orge au fenouil et à la coriandre, plat familial.
+  note_longue: Orge mélangée aux feuilles de fenouil et à la coriandre, servie épicée avec beaucoup de légumes. On le prépare en grande quantité pour la famille et les voisins, avec du thé à la menthe.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : gastronomie_tunisie.pdf (« Voyage à travers la gastronomie africaine : Tunisie », 2020)'
+
+- id: hsou
+  formes:
+  - hsou
+  - hessou
+  - hassoi
+  - حسو
+  type: plat
+  note_courte: Soupe de semoule épicée, simple et populaire.
+  note_longue: Véhel la décrit comme une soupe claire de semoule à l'ail, au piment et au carvi, très répandue dans les familles modestes. Damak en donne une version avec de petites boulettes de viande hachée à la menthe.
+  valide_par: null
+  statut: brouillon
+  source: 'Sources fournies : Sarah Damak, « Les plats tunisiens », Maison Yamama ; J. Véhel, « La Cuisine tunisienne », Saliba'
+
+- id: sdir
+  formes:
+  - sdir
+  - soupe à la semoule
+  - سدير
+  type: plat
+  note_courte: Soupe de semoule à la merguez, aux câpres et au citron.
+  note_longue: Soupe de semoule relevée, cuite avec des merguez, du céleri, des câpres et un filet de citron. Damak la classe parmi les soupes tunisiennes.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : Sarah Damak, « Les plats tunisiens », Maison Yamama'
+
+- id: chorba_frik
+  formes:
+  - chorba frik
+  - chorba
+  - شربة فريك
+  - شربة
+  type: plat
+  note_courte: Soupe tomatée au blé vert concassé et à la viande.
+  note_longue: Soupe au frik, blé vert concassé, avec de petits dés de viande, des pois chiches, du céleri et du persil. Damak la prépare aussi avec du poisson.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : Sarah Damak, « Les plats tunisiens », Maison Yamama'
+
+- id: kammounia
+  formes:
+  - kammounia
+  - kamounia
+  - cammouniya
+  - كمونية
+  type: plat
+  note_courte: Ragoût de viande ou de foie au cumin.
+  note_longue: Plat en sauce dont le cumin est l'épice principale. Damak le prépare avec du foie et du bœuf ; Véhel en donne une version en tfina au cumin.
+  valide_par: null
+  statut: brouillon
+  source: 'Sources fournies : Sarah Damak, « Les plats tunisiens », Maison Yamama ; J. Véhel, « La Cuisine tunisienne », Saliba'
+
+- id: guenaouia
+  formes:
+  - guenaouia
+  - gnawiya
+  - gnaouia
+  - قناوية
+  type: plat
+  note_courte: Ragoût de viande aux gombos.
+  note_longue: Ragoût de viande et de gombos (okra), cuit avec oignons, ail, concentré de tomate, harissa et coriandre.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : Sarah Damak, « Les plats tunisiens », Maison Yamama'
+
+- id: mderbel
+  formes:
+  - mderbel
+  - مدربل
+  type: plat
+  note_courte: Sauce tunisienne aux aubergines et à la viande.
+  note_longue: Plat en sauce à base d'aubergines et de viande. Damak le classe parmi les sauces classiques de la cuisine familiale.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : Sarah Damak, « Les plats tunisiens », Maison Yamama'
+
+- id: mbatten
+  formes:
+  - mbatten
+  - m'batten
+  - مبطن
+  type: plat
+  note_courte: Beignets de chou-fleur à la viande, servis en sauce.
+  note_longue: Chou-fleur garni de viande hachée au persil, enrobé d'œuf et de farine puis frit, et servi dans une sauce aux pois chiches.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : Sarah Damak, « Les plats tunisiens », Maison Yamama'
+
+- id: madfouna
+  formes:
+  - madfouna
+  - medfouna
+  - tfina
+  - مدفونة
+  - تفينة
+  type: plat
+  note_courte: Plat mijoté aux blettes ou épinards, cuit très longtemps.
+  note_longue: 'Véhel décrit les tfinas ou medfounas comme des plats délicats, souvent laissés toute la nuit sur le feu : blettes ou épinards frits jusqu''à noircir, puis cuits avec haricots, viande et osbane. Damak la prépare avec des blettes et du pied de veau.'
+  valide_par: null
+  statut: brouillon
+  source: 'Sources fournies : Sarah Damak, « Les plats tunisiens », Maison Yamama ; J. Véhel, « La Cuisine tunisienne », Saliba'
+
+- id: merguezia
+  formes:
+  - merguezia
+  - مرقازية
+  type: plat
+  note_courte: Bâtonnets de viande épicée cuits en sauce tomate.
+  note_longue: Viande hachée assaisonnée de poivre, de poivron rouge et de coriandre, façonnée en bâtonnets puis cuite dans une sauce tomate à l'harissa.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : Sarah Damak, « Les plats tunisiens », Maison Yamama'
+
+- id: kabkabou
+  formes:
+  - kabkabou
+  - كبكابو
+  type: plat
+  note_courte: Poisson en sauce tomate aux câpres et aux légumes au vinaigre.
+  note_longue: Tranches de poisson cuites dans une sauce tomate relevée d'harissa, avec des « variantes » (légumes au vinaigre) et des câpres.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : Sarah Damak, « Les plats tunisiens », Maison Yamama'
+
+- id: kefta
+  formes:
+  - kefta
+  - keufta
+  - كفتة
+  type: plat
+  note_courte: Boulettes de viande ou de poisson hachés et épicés.
+  note_longue: Damak les prépare avec de la viande hachée ; Véhel donne ce nom à des boulettes de poisson. On les cuit en sauce ou on les frit.
+  valide_par: null
+  statut: brouillon
+  source: 'Sources fournies : Sarah Damak, « Les plats tunisiens », Maison Yamama ; J. Véhel, « La Cuisine tunisienne », Saliba'
+
+- id: fondouk_el_ghalla
+  formes:
+  - fondouk el ghalla
+  - légumes farcis
+  - فندق الغلة
+  type: plat
+  note_courte: Légumes farcis à la viande hachée.
+  note_longue: Nom tunisien des légumes farcis (poivrons, tomates, etc.) à la viande hachée, cuits en sauce.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : Sarah Damak, « Les plats tunisiens », Maison Yamama'
+
+- id: kaftaji
+  formes:
+  - kaftaji
+  - kafteji
+  - كفتاجي
+  type: plat
+  note_courte: Légumes frits hachés, servis avec des œufs et du foie.
+  note_longue: Pommes de terre, citrouille, courgettes, piments verts et tomates frits, puis hachés et assaisonnés au cumin. On y ajoute des œufs et, selon le goût, du foie.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : Sarah Damak, « Les plats tunisiens », Maison Yamama'
+
+- id: nwasser
+  formes:
+  - nwasser
+  - noicer
+  - نواصر
+  type: plat
+  note_courte: Pâtes cuites à la vapeur, servies avec du poulet.
+  note_longue: 'Damak l''appelle « Noicer (pâtes) au poulet » : des pâtes cuites dans le couscoussier, servies avec un poulet cuit à l''oignon et au curcuma.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : Sarah Damak, « Les plats tunisiens », Maison Yamama'
+
+- id: riz_djerbien
+  formes:
+  - riz djerbien
+  - rouz jerbi
+  - رز جربي
+  - روز جربي
+  type: plat
+  note_courte: Riz mêlé de viande, de foie et d'épinards.
+  note_longue: 'Spécialité de Djerba : le riz est mélangé à la viande, au foie, aux épinards, au persil, aux pois chiches et aux épices (curcuma, harissa), puis cuit.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : Sarah Damak, « Les plats tunisiens », Maison Yamama'
+
+- id: hergma
+  formes:
+  - hergma
+  - hargma
+  - argma
+  - هرقمة
+  type: plat
+  note_courte: Ragoût de pieds de bœuf ou de veau aux pois chiches.
+  note_longue: Véhel décrit des pieds et une queue de bœuf grillés, raclés puis cuits longuement avec cumin et harissa. Damak utilise la hergma dans sa madfouna.
+  valide_par: null
+  statut: brouillon
+  source: 'Sources fournies : Sarah Damak, « Les plats tunisiens », Maison Yamama ; J. Véhel, « La Cuisine tunisienne », Saliba'
+
+- id: maakouda
+  formes:
+  - maakouda
+  - ma9ouda
+  - macquoude
+  - مقودة
+  type: plat
+  note_courte: Omelette épaisse à la viande et aux pommes de terre.
+  note_longue: Véhel décrit une omelette cuite entre deux feux, faite de viande hachée, de pommes de terre bouillies et d'œufs, épicée à la cannelle. Elle se sert froide, en tranches, avec du citron.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : J. Véhel, « La Cuisine tunisienne », Saliba'
+
+- id: ojja
+  formes:
+  - ojja
+  - oujja
+  - عجة
+  type: plat
+  note_courte: 'Ojja : œufs cuits dans une sauce pimentée à l''harissa.'
+  note_longue: 'Véhel la décrit comme une « omelette indigène » : des œufs battus versés dans l''huile relevée d''harissa et de carvi. Elle cuit en très peu de temps.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : J. Véhel, « La Cuisine tunisienne », Saliba'
+
+- id: osbane
+  formes:
+  - osbane
+  - 3osban
+  - eusbane
+  - عصبان
+  type: plat
+  note_courte: Saucisse tunisienne farcie de viande et d'abats.
+  note_longue: Véhel les appelle « saucissons indigènes » ; on y joint du gras-double et du poumon hachés. Elles entrent dans les tfinas.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : J. Véhel, « La Cuisine tunisienne », Saliba'
+
+- id: makroudh
+  formes:
+  - makroudh
+  - makroud
+  - makroude
+  - مقروض
+  type: plat
+  note_courte: Gâteau de semoule fourré à la pâte de dattes.
+  note_longue: Véhel le prépare avec de la semoule grillée arrosée d'huile chaude, garnie d'une pâte de dattes parfumée à l'écorce d'orange et à la cannelle.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : J. Véhel, « La Cuisine tunisienne », Saliba'
+
+- id: mesfouf
+  formes:
+  - mesfouf
+  - masfouf
+  - مسفوف
+  type: plat
+  note_courte: Couscous sucré aux dattes.
+  note_longue: 'Véhel le présente comme le « couscous aux quatre mendiants » : semoule cuite à la vapeur, arrosée d''huile, mêlée de dattes et de beaucoup de sucre.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : J. Véhel, « La Cuisine tunisienne », Saliba'
+
+- id: harissat_el_louz
+  formes:
+  - harissat el louz
+  - harissa el louz
+  - هريسة اللوز
+  type: plat
+  note_courte: Gâteau de semoule aux amandes, coupé en losanges.
+  note_longue: Semoule grillée mêlée d'amandes pilées et de sucre, parfumée à l'eau de rose ou de fleur d'oranger, cuite au four puis coupée en losanges.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : J. Véhel, « La Cuisine tunisienne », Saliba'
+
+- id: ka3k
+  formes:
+  - ka3k
+  - kaak
+  - kaakis
+  - كعك
+  type: plat
+  note_courte: Petits biscuits en couronne, salés ou sucrés.
+  note_longue: Véhel décrit des kaakis au sel faits de semoule, d'œufs, d'huile d'olive, d'anis et de fenouil, façonnés en petits cercles. On les vendait aux terrasses des cafés.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : J. Véhel, « La Cuisine tunisienne », Saliba'
+
+- id: bsissa
+  formes:
+  - bsissa
+  - بسيسة
+  type: plat
+  note_courte: Farine d'orge grillée et de pois chiches, délayée et sucrée.
+  note_longue: Mélange d'orge grillée et de pois chiches pilés avec anis et marjolaine ; la version fine se fait au caroube. On la délaie dans de l'eau sucrée, plus ou moins épaisse.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : J. Véhel, « La Cuisine tunisienne », Saliba'
+
+- id: harissa
+  formes:
+  - harissa
+  - arissa
+  - هريسة
+  type: ingredient
+  note_courte: Purée de piment, présente dans presque tous les plats.
+  note_longue: Condiment pimenté qui entre dans la plupart des recettes des deux livres de cuisine, des soupes aux sauces. Véhel l'écrit « arissa ».
+  valide_par: null
+  statut: brouillon
+  source: 'Sources fournies : Sarah Damak, « Les plats tunisiens », Maison Yamama ; J. Véhel, « La Cuisine tunisienne », Saliba'
+
+- id: hrouss
+  formes:
+  - hrouss
+  - هروس
+  type: ingredient
+  note_courte: Pâte de piment fort des recettes traditionnelles.
+  note_longue: Pâte de piment fort utilisée dans la plupart des recettes traditionnelles tunisiennes.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : gastronomie_tunisie.pdf (« Voyage à travers la gastronomie africaine : Tunisie », 2020)'
+
+- id: tabil
+  formes:
+  - tabil
+  - tabel
+  - tawabel
+  - تابل
+  - توابل
+  type: ingredient
+  note_courte: Mélange d'épices qui assaisonne de nombreux plats.
+  note_longue: Mélange d'épices qui entre dans l'assaisonnement d'un grand nombre de plats tunisiens ; la brochure l'associe à la coriandre.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : gastronomie_tunisie.pdf (« Voyage à travers la gastronomie africaine : Tunisie », 2020)'
+
+- id: ras_el_hanout
+  formes:
+  - ras el hanout
+  - راس الحانوت
+  type: ingredient
+  note_courte: Mélange d'épices, littéralement « tête de l'épicerie ».
+  note_longue: Mélange d'épices (tabil, carvi, cumin, gingembre, paprika) utilisé dans les cuisines du Maghreb.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : gastronomie_tunisie.pdf (« Voyage à travers la gastronomie africaine : Tunisie », 2020)'
+
+- id: brik
+  formes:
+  - بريك
+  - brik
+  - brick
+  type: plat
+  note_courte: Feuilleté frit à l'œuf ou au thon, symbole de la table du Ramadan.
+  note_longue: Triangle de feuille de brik frit, fourré à l'œuf, au thon, à la pomme de terre et au persil. Il est devenu un symbole du Ramadan et un classique de la table de l'iftar.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Ramadan_jargon.docx ; vérifié et complété par : https://gulfnews.com/amp/story/world%2Fmena%2Ftunisian-iftar-influenced-by-culinary-remnants-of-ottoman-past-1.2231262, https://www.tuniscope.com/article/15240/harrer-el-wakt/koujinetna/ramadan-220014, https://www.rashmee.com/tunisia-menu-ramadanesque-and-other-delights/'
+
+- id: zlabia
+  formes:
+  - زلابية
+  - الزلابية
+  - زلابيا
+  - zlabia
+  - zlebia
+  - zalabia
+  type: plat
+  note_courte: Beignet frit trempé dans le sirop, sucrerie du Ramadan.
+  note_longue: Pâtisserie frite et imbibée de sirop, qu'on mange surtout pendant le Ramadan et peu en dehors. Elle accompagne les veillées et le sohour.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://www.noonpost.com/109/, https://www.rashmee.com/tunisia-menu-ramadanesque-and-other-delights/, https://al-ain.com/article/tunisia-ramadan-tradition-habits'
+
+- id: madmouja
+  formes:
+  - مدموجة
+  - madmouja
+  type: plat
+  note_courte: Dessert tunisois de dattes et de fruits secs, servi pendant le Ramadan.
+  note_longue: Dessert typique de Tunis. Une pâte de semoule fine est frite en carrés, émiettée, puis mêlée aux dattes et aux fruits secs, avec un sirop parfumé à l'eau de géranium.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://lepetitjournal.com/vivre-a-tunis/desserts-ramadan-madmouja-53413'
+
+- id: assida_zgougou
+  formes:
+  - عصيدة الزقوقو
+  - عصيدة زقوقو
+  - زقوقو
+  - assida zgougou
+  - assidat zgougou
+  - assida au zgougou
+  type: plat
+  note_courte: Crème de graines de pin d'Alep, dessert emblématique du Mouled.
+  note_longue: Crème épaisse préparée avec les graines de pin d'Alep, garnie de fruits secs et de dragées. Selon les historiens, elle est née au 19e siècle, quand le pin d'Alep a remplacé les céréales rares. Elle est offerte aux voisins et aux invités, et on la mange aussi pendant les soirées de Ramadan.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://kapitalis.com/tunisie/?p=13983357, https://fr.allafrica.com/stories/202603060765.html, https://fr.allafrica.com/stories/202409050321.html, https://www.lapresse.tn/2026/08/24/le-mouled-en-tunisie-lassida-au-coeur-dune-tradition-seculaire/'
+
+- id: couscous_bel_qadid
+  formes:
+  - كسكسي بالقديد
+  - couscous bel qadid
+  - couscous au qadid
+  - couscous aux fèves et au qadid
+  type: plat
+  note_courte: Couscous à la viande séchée, plat traditionnel du nouvel an hégirien.
+  note_longue: Plat rituel de Ras el Am. Le qadid est une viande séchée au soleil puis conservée dans l'huile. On le sert avec le couscous et les fèves, parfois avec des œufs durs, selon les régions. Il succède au couscous à l'osbane de l'Aïd el-Kébir.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://www.webdo.tn/fr/actualite/chroniques/le-couscous-du-nouvel-an-hegirien-entre-coutumes-et-symboles/378278/, https://www.webdo.tn/fr/?p=187216, https://www.webdo.tn/fr/actualite/chroniques/entre-aid-el-idhha-et-ras-el-am/189122/'
+

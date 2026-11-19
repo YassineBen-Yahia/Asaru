@@ -1,0 +1,87 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: region_grand_tunis
+  formes:
+  - grand tunis
+  - greater tunis
+  - تونس الكبرى
+  type: lieu
+  note_courte: 'Grand Tunis : région de Tunisie (4 gouvernorats).'
+  note_longue: Région économique qui regroupe les gouvernorats de Tunis, Ariana, Ben Arous et La Manouba.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : regions.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: region_nord_est
+  formes:
+  - nord-est
+  - north east
+  - الشمال الشرقي
+  type: lieu
+  note_courte: 'Nord-Est : région de Tunisie (3 gouvernorats).'
+  note_longue: Région économique qui regroupe les gouvernorats de Nabeul, Zaghouan et Bizerte.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : regions.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: region_nord_ouest
+  formes:
+  - nord-ouest
+  - north west
+  - الشمال الغربي
+  type: lieu
+  note_courte: 'Nord-Ouest : région de Tunisie (4 gouvernorats).'
+  note_longue: Région économique qui regroupe les gouvernorats de Béja, Jendouba, Le Kef et Siliana.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : regions.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: region_centre_est
+  formes:
+  - centre-est
+  - centre east
+  - الوسط الشرقي
+  type: lieu
+  note_courte: 'Centre-Est : région de Tunisie (4 gouvernorats).'
+  note_longue: Région économique qui regroupe les gouvernorats de Sousse, Monastir, Mahdia et Sfax.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : regions.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: region_centre_ouest
+  formes:
+  - centre-ouest
+  - centre west
+  - الوسط الغربي
+  type: lieu
+  note_courte: 'Centre-Ouest : région de Tunisie (3 gouvernorats).'
+  note_longue: Région économique qui regroupe les gouvernorats de Kairouan, Kasserine et Sidi Bouzid.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : regions.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: region_sud_est
+  formes:
+  - sud-est
+  - south east
+  - الجنوب الشرقي
+  type: lieu
+  note_courte: 'Sud-Est : région de Tunisie (3 gouvernorats).'
+  note_longue: Région économique qui regroupe les gouvernorats de Gabès, Médenine et Tataouine.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : regions.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: region_sud_ouest
+  formes:
+  - sud-ouest
+  - south west
+  - الجنوب الغربي
+  type: lieu
+  note_courte: 'Sud-Ouest : région de Tunisie (3 gouvernorats).'
+  note_longue: Région économique qui regroupe les gouvernorats de Gafsa, Tozeur et Kébili.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : regions.csv (données administratives ; codes INS, OpenStreetMap)'
+

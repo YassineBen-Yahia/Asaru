@@ -1,0 +1,1108 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: zohra
+  formes:
+  - film Zohra
+  type: oeuvre
+  note_courte: Court métrage tunisien de 1922, réalisé par Albert Samama Chikly.
+  note_longue: 'Genre : drame. Premier film de fiction tunisien, projeté à Tunis en décembre 1922. Il a pour interprète principale Haydée Chikly, fille du réalisateur.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://Www.Wikipedia.org/wiki/Cinema_of_Tunisia, https://www.victorian-cinema.net/samama, https://www.webdo.tn/fr/?p=187102'
+
+- id: la_fille_de_carthage
+  formes:
+  - La Fille de Carthage
+  - Aïn el Ghezal
+  - عين الغزال
+  type: oeuvre
+  note_courte: Long métrage tunisien de 1924, réalisé par Albert Samama Chikly.
+  note_longue: 'Genre : drame. Considéré comme le premier long métrage du cinéma tunisien, écrit par Haydée Chikly.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://Www.Wikipedia.org/wiki/Cinema_of_Tunisia, https://www.victorian-cinema.net/samama, https://www.webdo.tn/fr/?p=187102'
+
+- id: l_aube
+  formes:
+  - film L'Aube
+  - Al Fajr
+  - فيلم الفجر
+  type: oeuvre
+  note_courte: Long métrage tunisien de 1966, réalisé par Omar Khlifi.
+  note_longue: 'Genre : drame. Premier long métrage tunisien après l''indépendance, consacré à la lutte contre la colonisation.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://Www.Wikipedia.org/wiki/Cinema_of_Tunisia'
+
+- id: mokhtar
+  formes:
+  - film Mokhtar
+  - فيلم مختار
+  type: oeuvre
+  note_courte: Long métrage tunisien de 1968, réalisé par Sadok Ben Aïcha.
+  note_longue: 'Genre : drame. Récit rural tunisien.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: une_si_simple_histoire
+  formes:
+  - Une si simple histoire
+  - حكاية بسيطة
+  type: oeuvre
+  note_courte: Long métrage tunisien de 1970, réalisé par Abdellatif Ben Ammar.
+  note_longue: 'Genre : drame. Sélection officielle Cannes 1970.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: viva_la_muerte
+  formes:
+  - Viva la muerte
+  type: oeuvre
+  note_courte: Long métrage tunisien de 1971, réalisé par Fernando Arrabal.
+  note_longue: 'Genre : drame. Ouverture Semaine de la Critique, Cannes 1971.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: les_ambassadeurs
+  formes:
+  - Les Ambassadeurs
+  - السفراء
+  type: oeuvre
+  note_courte: Long métrage tunisien de 1975, réalisé par Naceur Ktari.
+  note_longue: 'Genre : drame. Tanit d''or JCC 1976. Destins d''immigrés maghrébins en France.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: l_ombre_de_la_terre
+  formes:
+  - L'Ombre de la terre
+  - Dhil al ardh
+  - ظل الأرض
+  type: oeuvre
+  note_courte: Long métrage tunisien de 1982, réalisé par Taïeb Louhichi.
+  note_longue: 'Genre : drame. Semaine de la Critique, Cannes.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: l_homme_de_cendres
+  formes:
+  - L'Homme de cendres
+  - Rih Essed
+  - ريح السد
+  type: oeuvre
+  note_courte: Long métrage tunisien de 1986, réalisé par Nouri Bouzid.
+  note_longue: 'Genre : drame. Cannes (Quinzaine) 1986.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: arab
+  formes:
+  - film Arab
+  - فيلم عرب
+  type: oeuvre
+  note_courte: Long métrage tunisien de 1988, réalisé par Fadhel Jaibi et  Fadhel Jaziri.
+  note_longue: 'Genre : drame. Semaine de la Critique, Cannes.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: les_sabots_en_or
+  formes:
+  - Les Sabots en or
+  - Safa'ih min dhahab
+  - صفايح من ذهب
+  type: oeuvre
+  note_courte: Long métrage tunisien de 1989, réalisé par Nouri Bouzid.
+  note_longue: 'Genre : drame. Un Certain Regard, Cannes 1989.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: halfaouine_l_enfant_des_terrasses
+  formes:
+  - Halfaouine, l'enfant des terrasses
+  - Asfour Stah
+  - عصفور سطح
+  type: oeuvre
+  note_courte: Long métrage tunisien de 1990, réalisé par Férid Boughedir.
+  note_longue: 'Genre : comédie dramatique. Quinzaine des Réalisateurs, Cannes 1990.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: les_silences_du_palais
+  formes:
+  - Les Silences du palais
+  - Samt el qusur
+  - صمت القصور
+  type: oeuvre
+  note_courte: Long métrage tunisien de 1994, réalisé par Moufida Tlatli.
+  note_longue: 'Genre : drame. Quinzaine Cannes 1994 ; Mention spéciale Caméra d''or.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: tunisiennes
+  formes:
+  - Tunisiennes
+  - Bent Familia
+  - بنت فاميليا
+  type: oeuvre
+  note_courte: Long métrage tunisien de 1997, réalisé par Nouri Bouzid.
+  note_longue: 'Genre : drame. ACID, Cannes.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: fatma
+  formes:
+  - film Fatma
+  - فيلم فاطمة
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2001, réalisé par Khaled Ghorbal.
+  note_longue: 'Genre : drame. Quinzaine, Cannes (année : sources divergentes 2000/2001/2002).'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: hedi
+  formes:
+  - film Hedi
+  - Inhebek Hedi
+  - فيلم الهادي
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2016, réalisé par Mohamed Ben Attia.
+  note_longue: 'Genre : drame. Berlinale 2016 : prix du meilleur premier film et Ours d''argent du meilleur acteur.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://africultures.com/personnes?no=10740, https://www.leconomistemaghrebin.com/?p=144473'
+
+- id: thala_mon_amour
+  formes:
+  - Thala, mon amour
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2016, réalisé par Mehdi Hmili.
+  note_longue: 'Genre : drame.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: fatwa
+  formes:
+  - film Fatwa
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2018, réalisé par Mahmoud Ben Mahmoud.
+  note_longue: 'Genre : drame. Tanit d''or JCC 2018.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: noura_reve
+  formes:
+  - Noura rêve
+  - نورا تحلم
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2019, réalisé par Hinde Boujemaa.
+  note_longue: 'Genre : drame. Tanit d''or JCC 2019.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: une_histoire_d_amour_et_de_desir
+  formes:
+  - Une histoire d'amour et de désir
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2021, réalisé par Leyla Bouzid.
+  note_longue: 'Genre : drame. Semaine de la Critique (clôture), Cannes 2021.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: amel_et_les_fauves
+  formes:
+  - Amel et les fauves
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2022, réalisé par Mehdi Hmili.
+  note_longue: 'Genre : drame.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: ashkal
+  formes:
+  - Ashkal
+  - فيلم أشكال
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2022, réalisé par Youssef Chebbi.
+  note_longue: 'Genre : thriller. Quinzaine des Réalisateurs, Cannes 2022.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: les_filles_d_olfa
+  formes:
+  - Les Filles d'Olfa
+  - بنات ألفة
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2023, réalisé par Kaouther Ben Hania.
+  note_longue: 'Genre : docu-fiction. Œil d''or du documentaire à Cannes 2023 et César du meilleur documentaire ; nommé aux Oscars.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://broadcastprome.com/news/two-arab-films-share-top-documentary-prize-at-cannes-2023, https://www.cnc.fr/cinema/actualites/les-filles-dolfa-remporte-le-prix-alice-guy_2130379'
+
+- id: aicha_2024
+  formes:
+  - film Aïcha
+  - فيلم عايشة
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2024, réalisé par Mehdi Barsaoui.
+  note_longue: 'Genre : drame. Prix du meilleur montage, JCC 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: les_enfants_rouges
+  formes:
+  - Les Enfants rouges
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2024, réalisé par Lotfi Achour.
+  note_longue: 'Genre : drame. Tanit d''or JCC 2024 ; Prix du public ex aequo.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: matilla
+  formes:
+  - Matilla
+  - Matula
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2024, réalisé par Abdallah Yahia.
+  note_longue: 'Genre : drame. Tanit de bronze (première œuvre), JCC 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: barzakh
+  formes:
+  - film Barzakh
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2025, réalisé par Kais Mejri.
+  note_longue: 'Genre : drame.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: exile
+  formes:
+  - film Exile
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2025, réalisé par Mehdi Hmili.
+  note_longue: 'Genre : drame.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: sahbek_rajel
+  formes:
+  - Sahbek Rajel
+  - صاحبك راجل
+  - Sahbek Rajel 2
+  type: oeuvre
+  note_courte: Comédie tunisienne de 2024, réalisé par Kais Chekir.
+  note_longue: 'Genre : comédie. Avec Karim Gharbi, Sofiane Dahech, Yassine Ben Gamra. Film sorti fin 2024, suivi d''une série sur Nessma El Jadida (2025), d''un second film fin 2025 et d''une saison 2 en 2026. Succès record en salles, décliné en série.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.lapresse.tn/?p=212050, https://fr.allafrica.com/stories/202509290228.html, https://www.tuniscope.com/article/425229/harrer-el-wakt/talvza/nessma-083514'
+
+- id: where_the_wind_comes_from
+  formes:
+  - Where the Wind Comes From
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2025, réalisé par Amel Guellaty.
+  note_longue: 'Genre : drame. Prix du public, JCC 2025.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: au_dela_du_soleil
+  formes:
+  - Au-delà du soleil
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2026, réalisé par Aziz Shennawy.
+  note_longue: Sélection JCC 2026 (compétition fiction).
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: le_temps_des_coquelicots
+  formes:
+  - Le temps des coquelicots
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2026, réalisé par Faten Jaziri.
+  note_longue: Sélection JCC 2026 (compétition fiction).
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: les_reves_candides
+  formes:
+  - Les rêves candides
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2026, réalisé par Elyes Baccar.
+  note_longue: Sélection JCC 2026 (Nouvelles Visions).
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: the_h_llow_man
+  formes:
+  - The H@llow Man
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2026, réalisé par Kamel Laaridhi.
+  note_longue: Sélection JCC 2026 (compétition fiction).
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: camera_d_afrique
+  formes:
+  - Caméra d'Afrique
+  - Twenty Years of African Cinema
+  type: oeuvre
+  note_courte: Documentaire tunisien de 1983, réalisé par Férid Boughedir.
+  note_longue: Un Certain Regard, Cannes 1983.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: camera_arabe
+  formes:
+  - Caméra arabe
+  type: oeuvre
+  note_courte: Documentaire tunisien de 1987, réalisé par Férid Boughedir.
+  note_longue: Sélection officielle hors compétition, Cannes 1987.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: vhs_kahloucha
+  formes:
+  - VHS Kahloucha
+  type: oeuvre
+  note_courte: Documentaire tunisien de 2006, réalisé par Nejib Belkadhi.
+  note_longue: Œuvre citée dans la liste du cinéma et de la télévision tunisiens.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: plus_jamais_peur
+  formes:
+  - Plus jamais peur
+  type: oeuvre
+  note_courte: Documentaire tunisien de 2011, réalisé par Mourad Ben Cheikh.
+  note_longue: Séances spéciales, Cannes 2011.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: le_challat_de_tunis
+  formes:
+  - Le Challat de Tunis
+  type: oeuvre
+  note_courte: Documentaire tunisien de 2013, réalisé par Kaouther Ben Hania.
+  note_longue: 'Genre : docu-fiction. ACID, Cannes 2013.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: la_couleur_du_phosphate
+  formes:
+  - La couleur du phosphate
+  type: oeuvre
+  note_courte: Documentaire tunisien de 2024, réalisé par Ridha Tlili.
+  note_longue: Meilleur long métrage documentaire (compétition nationale) JCC 2024.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: notre_semence
+  formes:
+  - film Notre Semence
+  type: oeuvre
+  note_courte: Documentaire tunisien de 2025, réalisé par Anis Lassoued.
+  note_longue: Mention spéciale, JCC 2025.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: on_the_hill
+  formes:
+  - On the Hill
+  type: oeuvre
+  note_courte: Documentaire tunisien de 2025, réalisé par Belhassen Handous.
+  note_longue: Tanit de bronze documentaire, JCC 2025.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: the_voice_of_hind_rajab
+  formes:
+  - The Voice of Hind Rajab
+  type: oeuvre
+  note_courte: Documentaire tunisien de 2025, réalisé par Kaouther Ben Hania.
+  note_longue: 'Genre : docu-fiction. Prix d''honneur du jury, JCC 2025.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: de_l_autre_cote
+  formes:
+  - De l'autre côté
+  type: oeuvre
+  note_courte: Documentaire tunisien de 2026, réalisé par Ridha Tlili.
+  note_longue: Sélection JCC 2026.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: na_dine
+  formes:
+  - NA'DINE
+  type: oeuvre
+  note_courte: Documentaire tunisien de 2026, réalisé par Abdallah Yahya.
+  note_longue: Sélection JCC 2026.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: tunis_berlin
+  formes:
+  - Tunis-Berlin
+  - To Dream Perhaps
+  type: oeuvre
+  note_courte: Documentaire tunisien de 2026, réalisé par Nidhal Guiga.
+  note_longue: Sélection JCC 2026.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: la_laine_sur_le_dos
+  formes:
+  - La Laine sur le dos
+  type: oeuvre
+  note_courte: Court métrage tunisien de 2016, réalisé par Lotfi Achour.
+  note_longue: Sélection officielle courts métrages Cannes 2016.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: tunisia_factory
+  formes:
+  - Tunisia Factory
+  type: oeuvre
+  note_courte: Court métrage tunisien de 2017.
+  note_longue: Quinzaine des Réalisateurs, Cannes 2017 (ouverture).
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: souad
+  formes:
+  - film Souad
+  type: oeuvre
+  note_courte: Court métrage tunisien de 2020, réalisé par Ayten Amin.
+  note_longue: Label Cannes 2020 ; coprod. Égypte-Tunisie.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: bord_a_bord
+  formes:
+  - Bord à bord
+  type: oeuvre
+  note_courte: Court métrage tunisien de 2024, réalisé par Sahar El Euchi.
+  note_longue: Tanit de bronze (compétition nationale) JCC 2024.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: les_derniers_jours_avec_eliane
+  formes:
+  - Les derniers jours avec Eliane
+  type: oeuvre
+  note_courte: Court métrage tunisien de 2024, réalisé par Mehdi Hajri.
+  note_longue: Tanit d'or courts métrages JCC 2024.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: le_fardeau_des_ailes
+  formes:
+  - Le Fardeau des ailes
+  type: oeuvre
+  note_courte: Court métrage tunisien de 2025, réalisé par Rami Jarboui.
+  note_longue: Mention spéciale JCC 2025.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: de_rever_l_homme_s_est_arrete
+  formes:
+  - De rêver l'Homme s'est arrêté
+  type: oeuvre
+  note_courte: Court métrage tunisien de 2026, réalisé par Youssef Sanheji.
+  note_longue: Sélection JCC 2026.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: en_silence
+  formes:
+  - film En Silence
+  type: oeuvre
+  note_courte: Court métrage tunisien de 2026, réalisé par Amine Lakhnech.
+  note_longue: Sélection JCC 2026.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: livret_de_famille
+  formes:
+  - Livret de famille
+  type: oeuvre
+  note_courte: Court métrage tunisien de 2026, réalisé par Youssef Ghariani.
+  note_longue: Carthage Ciné-Promesse JCC 2026.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: sociophobia
+  formes:
+  - SOCIOPHOBIA
+  type: oeuvre
+  note_courte: Court métrage tunisien de 2026, réalisé par Malek Hebiri.
+  note_longue: Sélection JCC 2026.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: a_la_recherche_de_omar_madani
+  formes:
+  - À la recherche de Omar Madani
+  type: oeuvre
+  note_courte: Court métrage tunisien de 2026, réalisé par Youssef Ben Ammar.
+  note_longue: Sélection JCC 2026.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: ca_tourne
+  formes:
+  - Ça tourne
+  - Laundry Stories
+  type: oeuvre
+  note_courte: Court métrage tunisien de 2026, réalisé par Maya Makhlouf.
+  note_longue: Carthage Ciné-Promesse JCC 2026.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: khottab_al_bab
+  formes:
+  - Khottab Al Bab
+  - خطّاب على باب
+  type: oeuvre
+  note_courte: Série tunisienne de 1996, diffusée sur la Télévision tunisienne.
+  note_longue: 'Réalisation : Slaheddine Essid. Genre : social / patrimoine. Feuilleton de 1996-1997, référence de la télévision tunisienne.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://franco.wiki/fr/Fay%C3%A7al_Bezzine.html, https://en.wikipedia.com/wiki/Nejib_Belkadhi'
+
+- id: nsibti_laaziza
+  formes:
+  - Nsibti Laaziza
+  - نسيبتي العزيزة
+  type: oeuvre
+  note_courte: Série tunisienne de 2010, diffusée sur Nessma.
+  note_longue: 'Réalisation : Slaheddine Essid. Genre : sitcom. Plusieurs saisons ; toujours rediffusée.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.tvmaze.com/shows/53621/nsibti-laaziza/seasons, https://artify.tn/en/media/67239c4feb70c234042548a8/nsibti-laaziza'
+
+- id: choufli_hal
+  formes:
+  - Choufli Hal
+  - شوفلي حل
+  type: oeuvre
+  note_courte: Série tunisienne de 2005, diffusée sur la Télévision tunisienne.
+  note_longue: 'Réalisation : Slaheddine Essid. Genre : sitcom. Créée par Hatem Bel Hadj ; six saisons de 2005 à 2009 pendant le Ramadan ; encore rediffusée.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://wiki.krisyotam.com/content/wikipedia_en_all_nopic_2026-03/Choufli_Hal, https://www.tuniscope.com/article/1670/harrer-el-wakt/talvza/choufli-hall-un-good-bye-elegant'
+
+- id: maktoub
+  formes:
+  - série Maktoub
+  - مسلسل مكتوب
+  type: oeuvre
+  note_courte: Série tunisienne de 2008, diffusée sur Tunis 7.
+  note_longue: 'Réalisation : Sami Fehri. Genre : drame. Quatre saisons de 2008 à 2014, les deux dernières sur Ettounsia.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://3rabica.org/%D9%85%D9%83%D8%AA%D9%88%D8%A8_(%D9%85%D8%B3%D9%84%D8%B3%D9%84), https://elcinema.com/en/work/1011470/enrich'
+
+- id: nawarat_lahwa
+  formes:
+  - Nawarat Lahwa
+  type: oeuvre
+  note_courte: Série tunisienne de 2014.
+  note_longue: 'Genre : drame.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: ouled_moufida
+  formes:
+  - Ouled Moufida
+  - Awled Moufida
+  - أولاد مفيدة
+  type: oeuvre
+  note_courte: Série tunisienne de 2015, diffusée sur El Hiwar Ettounsi.
+  note_longue: 'Réalisation : Sami Fehri. Genre : drame social. Records d''audience.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.leconomistemaghrebin.com/2018/05/17/reservent-tv-ramadan/'
+
+- id: el_jassous
+  formes:
+  - série El Jassous
+  - مسلسل الجاسوس
+  type: oeuvre
+  note_courte: Série tunisienne de 2016, diffusée sur Wataniya.
+  note_longue: 'Réalisation : Rabii Takali. Genre : drame.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.lapresse.tn/?p=4313896'
+
+- id: chouereb
+  formes:
+  - série Chouereb
+  - مسلسل شورب
+  type: oeuvre
+  note_courte: Série tunisienne de 2018.
+  note_longue: 'Réalisation : Rabii Takali. Genre : drame.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.lapresse.tn/?p=4313896'
+
+- id: taj_el_hadhera
+  formes:
+  - Taj el Hadhera
+  - تاج الحضرة
+  type: oeuvre
+  note_courte: Série tunisienne de 2018, diffusée sur El Hiwar Ettounsi.
+  note_longue: 'Réalisation : Sami Fehri. Genre : historique.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.leconomistemaghrebin.com/2018/05/17/reservent-tv-ramadan/'
+
+- id: el_foundou
+  formes:
+  - El Foundou
+  type: oeuvre
+  note_courte: Série tunisienne de 2021.
+  note_longue: 'Réalisation : Saoussen Jemni. Genre : drame criminel. Saison 2 en 2022.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://journals.usj.edu.lb/regards/article/download/1416/1081'
+
+- id: el_harka
+  formes:
+  - série El Harka
+  - مسلسل الحرقة
+  type: oeuvre
+  note_courte: Série tunisienne de 2021.
+  note_longue: 'Réalisation : Lassad Oueslati. Genre : drame. Saison 2 en 2022.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://journals.usj.edu.lb/regards/article/download/1416/1081'
+
+- id: nouba
+  formes:
+  - série Nouba
+  - مسلسل نوبة
+  type: oeuvre
+  note_courte: Série tunisienne de 2019, diffusée sur Nessma.
+  note_longue: 'Réalisation : Abdelhamid Bouchnak. Genre : drame criminel. Saison 2 en 2020 sur Attessia TV, sous le titre Ochek Eddenya.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://kapitalis.com/tunisie/?p=295640, https://en.wikipedia.org/wiki/Abdelhamid_Bouchnak'
+
+- id: jbal_lahmar
+  formes:
+  - Jbal Lahmar
+  - جبل الأحمر
+  type: oeuvre
+  note_courte: Série tunisienne de 2023, diffusée sur Wataniya.
+  note_longue: 'Réalisation : Rabii Takali. Genre : drame.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.lapresse.tn/?p=4313896'
+
+- id: bab_errezq
+  formes:
+  - Bab Errezq
+  - Beb Errezq
+  - Bab El Rizq
+  - مسلسل باب الرزق
+  type: oeuvre
+  note_courte: Série tunisienne de 2024, diffusée sur Wataniya 1.
+  note_longue: 'Réalisation : Heifel Ben Youssef. Genre : drame social. Wataniya.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.mosaiquefm.net/mobile/fr/tv-ramadan-tunisie/1249244/, https://www.webmanagercenter.com/2024/03/05/521617/ramadan-2024-beb-errezq-et-ragouj-deux-nouvelles-series-prometteuses-teaser/'
+
+- id: fallouja
+  formes:
+  - série Fallouja
+  - Fellouja
+  - Fallujah
+  - مسلسل فلوجة
+  type: oeuvre
+  note_courte: Série tunisienne de 2023.
+  note_longue: 'Réalisation : Sawsan Jemni. Genre : comédie. Deux saisons, en 2023 et 2024 ; la première a suscité une vive polémique.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.webdo.tn/fr/?p=204791, https://movies.oktaycolakoglu.com/tv/223135'
+
+- id: nhar_ala_ammar
+  formes:
+  - Nhar ala Ammar
+  - نهار على عمار
+  type: oeuvre
+  note_courte: Série tunisienne de 2024, diffusée sur Nessma.
+  note_longue: 'Réalisation : Ziad Litayem. Genre : comédie.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.tuniscope.com/article/376473/conso/consomation/rdn-2024ejdidmise-sur-la-production-et-la-creativite-tunisiennes-pour-sa-programmation-ramadanesque-472912, https://fr.allafrica.com/stories/202504010216.html'
+
+- id: ragouj
+  formes:
+  - Ragouj
+  - Rgoug
+  - Raggouj
+  - Ragouj El Kanz
+  - رڨوج
+  - رقوج
+  type: oeuvre
+  note_courte: Série tunisienne de 2024, diffusée sur Nessma El Jadida.
+  note_longue: 'Réalisation : Abdelhamid Bouchnak. Genre : drame social. Saison 2, « Ragouj El Kanz », en 2025, primée par la Radio tunisienne.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.tuniscope.com/article/376473/conso/consomation/rdn-2024ejdidmise-sur-la-production-et-la-creativite-tunisiennes-pour-sa-programmation-ramadanesque-472912, https://fr.allafrica.com/stories/202504010216.html'
+
+- id: super_tounsi
+  formes:
+  - Super Tounsi
+  - سوبر تونسي
+  type: oeuvre
+  note_courte: Série tunisienne de 2024, diffusée sur Nessma El Jadida.
+  note_longue: 'Réalisation : Kais Chekir. Genre : comédie. Sitcom de Ramadan 2024, déclinée aussi au cinéma.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.tuniscope.com/article/401684/harrer-el-wakt/talvza/nessma-ejdida-215711, https://www.lapresse.tn/?p=212050'
+
+- id: al_fitna
+  formes:
+  - série Al Fitna
+  - مسلسل الفتنة
+  type: oeuvre
+  note_courte: Série tunisienne de 2025, diffusée sur El Hiwar Ettounsi.
+  note_longue: 'Réalisation : Sawsan Jemni. Genre : drame social. Avec Rim Riahi, Najib Belkadhi, Mohamed Ali Ben Jemâa.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: al_rafel
+  formes:
+  - série Al Rafel
+  - Errafel
+  - مسلسل الرافل
+  type: oeuvre
+  note_courte: Série tunisienne de 2025, diffusée sur Wataniya 1.
+  note_longue: 'Réalisation : Rabii Takali. Genre : drame politico-social. Avec Rim Ben Massoud, Abdelmounaâm Chouayet, Meriem Ben Aziza. 15 épisodes.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.webmanagercenter.com/2025/03/01/541812/ramadan-2025-les-series-tunisiennes-a-ne-pas-manquer-et-leurs-chaines-de-diffusion/, https://www.tuniscope.com/article/401684/harrer-el-wakt/talvza/nessma-ejdida-215711'
+
+- id: al_zaim
+  formes:
+  - série Al Zaïm
+  - مسلسل الزعيم
+  type: oeuvre
+  note_courte: Série tunisienne de 2025, diffusée sur Telvza TV.
+  note_longue: 'Réalisation : Hamdi El Jouini. Genre : drame social. Avec Ahmed Landolsi, Houssem Sahli, Fatma Bartakis. 15 épisodes.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.webmanagercenter.com/2025/03/01/541812/ramadan-2025-les-series-tunisiennes-a-ne-pas-manquer-et-leurs-chaines-de-diffusion/, https://www.tuniscope.com/article/401684/harrer-el-wakt/talvza/nessma-ejdida-215711'
+
+- id: bolice
+  formes:
+  - série Bolice
+  - مسلسل بوليس
+  type: oeuvre
+  note_courte: Série tunisienne de 2025, diffusée sur El Hiwar Ettounsi.
+  note_longue: Adaptation du cinéma.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: wadi_el_bay
+  formes:
+  - Wadi El Bay
+  - وادي الباي
+  type: oeuvre
+  note_courte: Série tunisienne de 2025, diffusée sur Wataniya 1.
+  note_longue: 'Réalisation : Raouia Marmouch. Genre : historique. Avec Wahida Jandoubi, Yosra Masmoudi, Younes Ferhi, Souhir Maalej. 15 épisodes ; années 1930.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.webmanagercenter.com/2025/03/01/541812/ramadan-2025-les-series-tunisiennes-a-ne-pas-manquer-et-leurs-chaines-de-diffusion/, https://www.tuniscope.com/article/401684/harrer-el-wakt/talvza/nessma-ejdida-215711'
+
+- id: yasmine_w_fella
+  formes:
+  - Yasmine w Fella
+  type: oeuvre
+  note_courte: Série tunisienne de 2025, diffusée sur Wataniya 1.
+  note_longue: 'Réalisation : Nabil Belsaida. Genre : sitcom. Avec Kaouther El Bardi, Rim Zribi. Deux sœurs que tout oppose.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.webmanagercenter.com/2025/03/01/541812/ramadan-2025-les-series-tunisiennes-a-ne-pas-manquer-et-leurs-chaines-de-diffusion/, https://www.tuniscope.com/article/401684/harrer-el-wakt/talvza/nessma-ejdida-215711'
+
+- id: accident
+  formes:
+  - série Accident
+  type: oeuvre
+  note_courte: Série tunisienne de 2026.
+  note_longue: 'Genre : drame.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.lapresse.tn/?p=4311581, https://www.lapresse.tn/?p=4313896, https://www.tuniscope.com/article/425681/societe/actualites/ramadan-tv545110'
+
+- id: al_haq
+  formes:
+  - série Al Haq
+  - مسلسل الحق
+  type: oeuvre
+  note_courte: Série tunisienne de 2026, diffusée sur Wataniya.
+  note_longue: 'Réalisation : Emna Najar. Genre : drame social. Avec Lassaâd Ben Abdallah, Wahida Dridi, Hamouda Ben Hasine, Zouheir Rais, Amel Alwane. 10 épisodes.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.lapresse.tn/?p=4311581, https://www.lapresse.tn/?p=4313896, https://www.tuniscope.com/article/425681/societe/actualites/ramadan-tv545110'
+
+- id: al_khoutifa
+  formes:
+  - Al Khoutifa
+  - Khatifa
+  - الخطيفة
+  type: oeuvre
+  note_courte: Série tunisienne de 2026, diffusée sur El Hiwar Ettounsi.
+  note_longue: 'Réalisation : Sawsen Jemni. Genre : drame social. Avec Kamel Touati, Rym Riahi, Nordou, Azza Slimani, Mohamed Mrad.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.lapresse.tn/?p=4311581, https://www.lapresse.tn/?p=4313896, https://www.tuniscope.com/article/425681/societe/actualites/ramadan-tv545110'
+
+- id: al_matbaa
+  formes:
+  - Al Matbaâ
+  - L'Imprimerie
+  - المطبعة
+  type: oeuvre
+  note_courte: Série tunisienne de 2026, diffusée sur Wataniya.
+  note_longue: 'Réalisation : Mehdi Hmili. Genre : drame / thriller. Avec Younes Ferhi, Sawsen Maâlej, Abdelhamid Bouchnak. 10 épisodes ; meilleure série au concours de la Radio nationale 2026.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.lapresse.tn/?p=4311581, https://www.lapresse.tn/?p=4313896, https://www.tuniscope.com/article/425681/societe/actualites/ramadan-tv545110, https://www.lapresse.tn/?p=4321392'
+
+- id: arkan_harb
+  formes:
+  - Arkan Harb
+  - أركان حرب
+  type: oeuvre
+  note_courte: Série tunisienne de 2026, diffusée sur Wataniya 1.
+  note_longue: 'Réalisation : Rabii Takali. Genre : historique. Avec Khaled Houissa, Mohamed Rmili, Ahmed Landoulsi, Aziz Bey, Ghanem Zrelli, Baya Zardi. 15 épisodes ; événements de Ben Guerdane.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.lapresse.tn/?p=4311581, https://www.lapresse.tn/?p=4313896, https://www.tuniscope.com/article/425681/societe/actualites/ramadan-tv545110'
+
+- id: arriere_el_koddem
+  formes:
+  - Arrière el koddem
+  type: oeuvre
+  note_courte: Série tunisienne de 2026, diffusée sur El Hiwar Ettounsi.
+  note_longue: 'Genre : comédie.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.lapresse.tn/?p=4311581, https://www.lapresse.tn/?p=4313896, https://www.tuniscope.com/article/425681/societe/actualites/ramadan-tv545110'
+
+- id: ghaybouba
+  formes:
+  - série Ghaybouba
+  - série Coma
+  - مسلسل غيبوبة
+  type: oeuvre
+  note_courte: Série tunisienne de 2026.
+  note_longue: 'Réalisation : Mohamed Khalil Bahri. Genre : drame. Avec Chakra Rammah.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: hayat
+  formes:
+  - série Hayat
+  - مسلسل حياة
+  type: oeuvre
+  note_courte: Série tunisienne de 2026, diffusée sur Wataniya.
+  note_longue: 'Réalisation : Kais Mejri. Genre : drame. Avec Fathi Dhehibi, Fatma Sfar, Abdelkarim Benani, Mohamed Amine Hamzaoui. 10 épisodes ; prix de l''image positive de la femme (Radio Nationale 2026).'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.lapresse.tn/?p=4311581, https://www.lapresse.tn/?p=4313896, https://www.tuniscope.com/article/425681/societe/actualites/ramadan-tv545110'
+
+- id: hedhi_akhertha
+  formes:
+  - Hedhi Akhertha
+  - Hadhi Akhretha
+  type: oeuvre
+  note_courte: Série tunisienne de 2026, diffusée sur El Hiwar Ettounsi.
+  note_longue: 'Réalisation : Sami Fehri. Genre : comédie. Avec Bassem Hamraoui, Najla Ben Abdallah, Lobna Sediri, Seif Omrane. Retour de Sami Fehri derrière la caméra.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.lapresse.tn/?p=4311581, https://www.lapresse.tn/?p=4313896, https://www.tuniscope.com/article/425681/societe/actualites/ramadan-tv545110'
+
+- id: oxydone
+  formes:
+  - Oxydone
+  - Oxidon
+  - أكسيدون
+  type: oeuvre
+  note_courte: Série tunisienne de 2026, diffusée sur Nessma El Jadida.
+  note_longue: 'Réalisation : Motiaâ Dridi. Genre : drame (faits réels). Avec Nidhal Saâdi, Mohamed Ali Ben Jomaâ, Khalil Abdouli.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv (vérification de l''équipe : ✔)'
+
+- id: sabriya_dans_les_annees_70
+  formes:
+  - Sabriya dans les années 70
+  - Bab Bnet
+  - صبريّة في السبعينات
+  type: oeuvre
+  note_courte: Série tunisienne de 2026, diffusée sur Wataniya.
+  note_longue: 'Réalisation : Zied Litayem. Genre : comédie. Avec Mouna Noureddine, Wajiha Jendoubi.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.lapresse.tn/?p=4311581, https://www.lapresse.tn/?p=4313896, https://www.tuniscope.com/article/425681/societe/actualites/ramadan-tv545110'
+
+- id: sahhabro
+  formes:
+  - SahhaBro
+  type: oeuvre
+  note_courte: Série tunisienne de 2026, diffusée sur El Hiwar Ettounsi.
+  note_longue: 'Genre : sitcom.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; vérifié et complété par : https://www.lapresse.tn/?p=4311581, https://www.lapresse.tn/?p=4313896, https://www.tuniscope.com/article/425681/societe/actualites/ramadan-tv545110'
+
+- id: homme_qui_a_vendu_sa_peau
+  formes:
+  - L'Homme qui a vendu sa peau
+  - The Man Who Sold His Skin
+  - الرجل الذي باع ظهره
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2020, réalisé par Kaouther Ben Hania.
+  note_longue: Premier film tunisien nommé à l'Oscar du meilleur film international, en 2021.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://www.webdo.tn/fr/?p=205546, https://wiki.riteme.site/wiki/Kaouther_Ben_Hania'
+
+- id: dachra
+  formes:
+  - Dachra
+  - دشرة
+  type: oeuvre
+  note_courte: Film d'horreur tunisien de 2018, réalisé par Abdelhamid Bouchnak.
+  note_longue: Premier grand succès du cinéma de genre en Tunisie ; son réalisateur a ensuite signé les séries Nouba et Ragouj.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://en.wikipedia.org/wiki/Abdelhamid_Bouchnak'
+
+- id: weldi
+  formes:
+  - Weldi
+  - Mon cher enfant
+  - Dear Son
+  - film Weldi
+  - ولدي
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2018, réalisé par Mohamed Ben Attia.
+  note_longue: Présenté à la Quinzaine des réalisateurs à Cannes en 2018. Un père cherche son fils parti rejoindre le djihad.
+  valide_par: null
+  statut: brouillon
+  source: 'Ajout après vérification : https://en.wikipedia.org/wiki/Mohamed_Ben_Attia, https://en.wikipedia.com/wiki/Mohamed_Ben_Attia'
+
+- id: bastardo
+  formes:
+  - Bastardo
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2013, réalisé par Nejib Belkadhi.
+  note_longue: 'Genre : drame.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: la_belle_et_la_meute
+  formes:
+  - La Belle et la Meute
+  type: oeuvre
+  note_courte: Long métrage tunisien de 2017, réalisé par Kaouther Ben Hania.
+  note_longue: 'Genre : drame. Un Certain Regard, Cannes 2017.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: zaineb_n_aime_pas_la_neige
+  formes:
+  - Zaineb n'aime pas la neige
+  type: oeuvre
+  note_courte: Documentaire tunisien de 2016, réalisé par Kaouther Ben Hania.
+  note_longue: Primé aux JCC selon la presse.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: affaires_administratives
+  formes:
+  - Affaires administratives
+  type: oeuvre
+  note_courte: Série tunisienne de 2026.
+  note_longue: Œuvre citée dans la liste du cinéma et de la télévision tunisiens.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: clash
+  formes:
+  - série Clash
+  type: oeuvre
+  note_courte: Série tunisienne de 2026.
+  note_longue: Œuvre citée dans la liste du cinéma et de la télévision tunisiens.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : cinema_tv_tunisiens_1.csv ; confirmé par l''équipe (Hind, 19/11/2026)'
+

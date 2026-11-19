@@ -1,0 +1,3715 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: municipality_7082169
+  formes:
+  - jemna
+  - جمنة
+  type: lieu
+  note_courte: Municipalité de Jemna, gouvernorat de Kébili.
+  note_longue: Commune (baladiya) du gouvernorat de Kébili, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7082278
+  formes:
+  - souk el ahed
+  - سوق الأحد
+  type: lieu
+  note_courte: Municipalité de Souk El Ahed, gouvernorat de Kébili.
+  note_longue: Commune (baladiya) du gouvernorat de Kébili, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7082337
+  formes:
+  - rejim mâatoug
+  - رجيم معتوق
+  type: lieu
+  note_courte: Municipalité de Rejim Mâatoug, gouvernorat de Kébili.
+  note_longue: Commune (baladiya) du gouvernorat de Kébili, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7082678
+  formes:
+  - bchelli
+  - بشلي جرسن البليدات
+  type: lieu
+  note_courte: Municipalité de Bchelli, gouvernorat de Kébili.
+  note_longue: Commune (baladiya) du gouvernorat de Kébili, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7083656
+  formes:
+  - béchri fatnassa
+  - بشري فطناسة
+  type: lieu
+  note_courte: Municipalité de Béchri Fatnassa, gouvernorat de Kébili.
+  note_longue: Commune (baladiya) du gouvernorat de Kébili, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7090535
+  formes:
+  - manouba
+  - منوبة
+  type: lieu
+  note_courte: Municipalité de Manouba, gouvernorat de La Manouba.
+  note_longue: Commune (baladiya) du gouvernorat de La Manouba, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7090952
+  formes:
+  - douar hicher
+  - دوار هيشر
+  type: lieu
+  note_courte: Municipalité de Douar Hicher, gouvernorat de La Manouba.
+  note_longue: Commune (baladiya) du gouvernorat de La Manouba, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7091762
+  formes:
+  - oued ellil
+  - وادي الليل
+  type: lieu
+  note_courte: Municipalité d'Oued Ellil, gouvernorat de La Manouba.
+  note_longue: Commune (baladiya) du gouvernorat de La Manouba, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7095634
+  formes:
+  - el faouar
+  - الفوار
+  type: lieu
+  note_courte: Municipalité d'El Faouar, gouvernorat de Kébili.
+  note_longue: Commune (baladiya) du gouvernorat de Kébili, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7095907
+  formes:
+  - den - den
+  - الدندان
+  type: lieu
+  note_courte: Municipalité de Den - Den, gouvernorat de La Manouba.
+  note_longue: Commune (baladiya) du gouvernorat de La Manouba, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7096463
+  formes:
+  - el haouaira
+  - الهوارية
+  type: lieu
+  note_courte: Municipalité d'El Haouaira, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7096630
+  formes:
+  - dar allouch
+  - دار علوش
+  type: lieu
+  note_courte: Municipalité de Dar Allouch, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7097005
+  formes:
+  - hammam el ghezaz
+  - حمام الغزاز
+  type: lieu
+  note_courte: Municipalité de Hammam El Ghezaz, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7097980
+  formes:
+  - tazaghrane
+  - تزغران
+  type: lieu
+  note_courte: Municipalité de Tazaghrane, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7098176
+  formes:
+  - kelibia
+  - قليبية
+  type: lieu
+  note_courte: Municipalité de Kelibia, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7098805
+  formes:
+  - azmour
+  - أزمور
+  type: lieu
+  note_courte: Municipalité d'Azmour, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7098867
+  formes:
+  - tebourba
+  - طبربة
+  type: lieu
+  note_courte: Municipalité de Tebourba, gouvernorat de La Manouba.
+  note_longue: Commune (baladiya) du gouvernorat de La Manouba, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7099099
+  formes:
+  - djedaïda
+  - الجديدة
+  type: lieu
+  note_courte: Municipalité de Djedaïda, gouvernorat de La Manouba.
+  note_longue: Commune (baladiya) du gouvernorat de La Manouba, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7099175
+  formes:
+  - el battane
+  - البطان
+  type: lieu
+  note_courte: Municipalité d'El Battane, gouvernorat de La Manouba.
+  note_longue: Commune (baladiya) du gouvernorat de La Manouba, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7099966
+  formes:
+  - menzel temime
+  - منزل تميم
+  type: lieu
+  note_courte: Municipalité de Menzel Temime, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7100362
+  formes:
+  - takelsa
+  - تاكلسة
+  type: lieu
+  note_courte: Municipalité de Takelsa, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7100416
+  formes:
+  - menzel hor
+  - منزل حر
+  type: lieu
+  note_courte: Municipalité de Menzel Hor, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7100601
+  formes:
+  - el mida
+  - الميدة
+  type: lieu
+  note_courte: Municipalité d'El Mida, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7100602
+  formes:
+  - korbous
+  - قربص
+  type: lieu
+  note_courte: Municipalité de Korbous, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7100695
+  formes:
+  - soliman
+  - سليمان
+  type: lieu
+  note_courte: Municipalité de Soliman, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7101604
+  formes:
+  - menzel bouzelfa
+  - منزل بوزلفة
+  type: lieu
+  note_courte: Municipalité de Menzel Bouzelfa, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7102051
+  formes:
+  - borj el amri
+  - برج العامري
+  type: lieu
+  note_courte: Municipalité de Borj El Amri, gouvernorat de La Manouba.
+  note_longue: Commune (baladiya) du gouvernorat de La Manouba, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7102143
+  formes:
+  - el bassatine
+  - البساتين
+  type: lieu
+  note_courte: Municipalité d'El Bassatine, gouvernorat de La Manouba.
+  note_longue: Commune (baladiya) du gouvernorat de La Manouba, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7102148
+  formes:
+  - mornaguia
+  - المرناقية
+  type: lieu
+  note_courte: Municipalité de Mornaguia, gouvernorat de La Manouba.
+  note_longue: Commune (baladiya) du gouvernorat de La Manouba, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7102518
+  formes:
+  - korba
+  - قربة
+  type: lieu
+  note_courte: Municipalité de Korba, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7102536
+  formes:
+  - ech cherifet
+  - الشريفات
+  type: lieu
+  note_courte: Municipalité d'Ech Cherifet, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7102676
+  formes:
+  - ben khalled
+  - بني خلاد
+  type: lieu
+  note_courte: Municipalité de Ben Khalled, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7102856
+  formes:
+  - el maamoura
+  - المعمورة
+  type: lieu
+  note_courte: Municipalité d'El Maamoura, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7102858
+  formes:
+  - tazarka
+  - تازركة
+  type: lieu
+  note_courte: Municipalité de Tazarka, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7103010
+  formes:
+  - ben khiar
+  - بني خيار
+  type: lieu
+  note_courte: Municipalité de Ben Khiar, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7103013
+  formes:
+  - somaa
+  - صمعة
+  type: lieu
+  note_courte: Municipalité de Somaa, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7103333
+  formes:
+  - nabeul
+  - نابل
+  type: lieu
+  note_courte: Municipalité de Nabeul, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7103338
+  formes:
+  - dar chaabane el fehri
+  - دار شعبان الفهري
+  type: lieu
+  note_courte: Municipalité de Dar Chaabane El Fehri, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7103678
+  formes:
+  - zaouiet jdidi
+  - زاوية الجديدي
+  type: lieu
+  note_courte: Municipalité de Zaouiet Jdidi, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7103686
+  formes:
+  - bou argoub
+  - بو عرقوب
+  type: lieu
+  note_courte: Municipalité de Bou Argoub, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7104936
+  formes:
+  - fondouk jedidi
+  - فندق الجديدي
+  type: lieu
+  note_courte: Municipalité de Fondouk Jedidi, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7104937
+  formes:
+  - grombalia
+  - قرمبالية
+  type: lieu
+  note_courte: Municipalité de Grombalia, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7107483
+  formes:
+  - douz
+  - دوز
+  type: lieu
+  note_courte: Municipalité de Douz, gouvernorat de Kébili.
+  note_longue: Commune (baladiya) du gouvernorat de Kébili, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7107713
+  formes:
+  - el golaa
+  - القلعة
+  type: lieu
+  note_courte: Municipalité d'El Golaa, gouvernorat de Kébili.
+  note_longue: Commune (baladiya) du gouvernorat de Kébili, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7108057
+  formes:
+  - kebilli
+  - qibili
+  - قبلي
+  type: lieu
+  note_courte: Municipalité de Kebilli, gouvernorat de Kébili.
+  note_longue: Commune (baladiya) du gouvernorat de Kébili, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7110567
+  formes:
+  - agareb
+  - عقارب
+  type: lieu
+  note_courte: Municipalité d'Agareb, gouvernorat de Sfax.
+  note_longue: Commune (baladiya) du gouvernorat de Sfax, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7111390
+  formes:
+  - skhira
+  - الصخيرة
+  type: lieu
+  note_courte: Municipalité de Skhira, gouvernorat de Sfax.
+  note_longue: Commune (baladiya) du gouvernorat de Sfax, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7119543
+  formes:
+  - bir ali ben khalifa
+  - بئر علي بن خليفة
+  type: lieu
+  note_courte: Municipalité de Bir Ali Ben Khalifa, gouvernorat de Sfax.
+  note_longue: Commune (baladiya) du gouvernorat de Sfax, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7124825
+  formes:
+  - ennadhour sidi ali belabed
+  - الناظور سيدي علي بالعابد
+  type: lieu
+  note_courte: Municipalité d'Ennadhour Sidi Ali Belabed, gouvernorat de Sfax.
+  note_longue: Commune (baladiya) du gouvernorat de Sfax, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7125808
+  formes:
+  - menzel chaker
+  - منزل شاكر
+  type: lieu
+  note_courte: Municipalité de Menzel Chaker, gouvernorat de Sfax.
+  note_longue: Commune (baladiya) du gouvernorat de Sfax, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7126242
+  formes:
+  - el achech
+  - الأعشاش
+  type: lieu
+  note_courte: Municipalité d'El Achech, gouvernorat de Sfax.
+  note_longue: Commune (baladiya) du gouvernorat de Sfax, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7126939
+  formes:
+  - el hencha
+  - الحنشة
+  type: lieu
+  note_courte: Municipalité d'El Hencha, gouvernorat de Sfax.
+  note_longue: Commune (baladiya) du gouvernorat de Sfax, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7127885
+  formes:
+  - djebeniana
+  - جبنيانة
+  type: lieu
+  note_courte: Municipalité de Djebeniana, gouvernorat de Sfax.
+  note_longue: Commune (baladiya) du gouvernorat de Sfax, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7127921
+  formes:
+  - hazeg el louza
+  - حزق اللوزة
+  type: lieu
+  note_courte: Municipalité de Hazeg El Louza, gouvernorat de Sfax.
+  note_longue: Commune (baladiya) du gouvernorat de Sfax, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7164067
+  formes:
+  - zriba
+  - الزريبة
+  type: lieu
+  note_courte: Municipalité de Zriba, gouvernorat de Zaghouan.
+  note_longue: Commune (baladiya) du gouvernorat de Zaghouan, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7164068
+  formes:
+  - zaghouan
+  - زغوان
+  type: lieu
+  note_courte: Municipalité de Zaghouan, gouvernorat de Zaghouan.
+  note_longue: Commune (baladiya) du gouvernorat de Zaghouan, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7164069
+  formes:
+  - bir mcherga
+  - بئر مشارقة
+  type: lieu
+  note_courte: Municipalité de Bir Mcherga, gouvernorat de Zaghouan.
+  note_longue: Commune (baladiya) du gouvernorat de Zaghouan, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7164070
+  formes:
+  - jebel oust
+  - جبل الوسط
+  type: lieu
+  note_courte: Municipalité de Jebel Oust, gouvernorat de Zaghouan.
+  note_longue: Commune (baladiya) du gouvernorat de Zaghouan, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7164286
+  formes:
+  - saouaf
+  - صواف
+  type: lieu
+  note_courte: Municipalité de Saouaf, gouvernorat de Zaghouan.
+  note_longue: Commune (baladiya) du gouvernorat de Zaghouan, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7164287
+  formes:
+  - el fahs
+  - الفحص
+  type: lieu
+  note_courte: Municipalité d'El Fahs, gouvernorat de Zaghouan.
+  note_longue: Commune (baladiya) du gouvernorat de Zaghouan, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7164400
+  formes:
+  - ennadhour
+  - الناظور
+  type: lieu
+  note_courte: Municipalité d'Ennadhour, gouvernorat de Zaghouan.
+  note_longue: Commune (baladiya) du gouvernorat de Zaghouan, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7164401
+  formes:
+  - el amaiem
+  - العمايم
+  type: lieu
+  note_courte: Municipalité d'El Amaiem, gouvernorat de Zaghouan.
+  note_longue: Commune (baladiya) du gouvernorat de Zaghouan, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167437
+  formes:
+  - remada
+  - رمادة
+  type: lieu
+  note_courte: Municipalité de Remada, gouvernorat de Tataouine.
+  note_longue: Commune (baladiya) du gouvernorat de Tataouine, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167457
+  formes:
+  - dhehiba
+  - الذهيبة
+  type: lieu
+  note_courte: Municipalité de Dhehiba, gouvernorat de Tataouine.
+  note_longue: Commune (baladiya) du gouvernorat de Tataouine, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167848
+  formes:
+  - tataouine
+  - تطاوين
+  type: lieu
+  note_courte: Municipalité de Tataouine, gouvernorat de Tataouine.
+  note_longue: Commune (baladiya) du gouvernorat de Tataouine, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167849
+  formes:
+  - chenini douiret
+  - شنني الدويرات
+  type: lieu
+  note_courte: Municipalité de Chenini Douiret, gouvernorat de Tataouine.
+  note_longue: Commune (baladiya) du gouvernorat de Tataouine, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167867
+  formes:
+  - bir lahmar
+  - بئر الأحمر
+  type: lieu
+  note_courte: Municipalité de Bir Lahmar, gouvernorat de Tataouine.
+  note_longue: Commune (baladiya) du gouvernorat de Tataouine, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167879
+  formes:
+  - ghomrassen
+  - غمراسن
+  type: lieu
+  note_courte: Municipalité de Ghomrassen, gouvernorat de Tataouine.
+  note_longue: Commune (baladiya) du gouvernorat de Tataouine, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167885
+  formes:
+  - smar
+  - الصمار
+  type: lieu
+  note_courte: Municipalité de Smar, gouvernorat de Tataouine.
+  note_longue: Commune (baladiya) du gouvernorat de Tataouine, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167899
+  formes:
+  - nefta
+  - نفطة
+  type: lieu
+  note_courte: Municipalité de Nefta, gouvernorat de Tozeur.
+  note_longue: Commune (baladiya) du gouvernorat de Tozeur, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167900
+  formes:
+  - hazoua
+  - حزوة
+  type: lieu
+  note_courte: Municipalité de Hazoua, gouvernorat de Tozeur.
+  note_longue: Commune (baladiya) du gouvernorat de Tozeur, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167902
+  formes:
+  - tameghza
+  - تمغزة
+  type: lieu
+  note_courte: Municipalité de Tameghza, gouvernorat de Tozeur.
+  note_longue: Commune (baladiya) du gouvernorat de Tozeur, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167903
+  formes:
+  - tozeur
+  - توزر
+  type: lieu
+  note_courte: Municipalité de Tozeur, gouvernorat de Tozeur.
+  note_longue: Commune (baladiya) du gouvernorat de Tozeur, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167904
+  formes:
+  - hamet ejrid
+  - حامة الجريد
+  type: lieu
+  note_courte: Municipalité de Hamet Ejrid, gouvernorat de Tozeur.
+  note_longue: Commune (baladiya) du gouvernorat de Tozeur, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167905
+  formes:
+  - degach
+  - دقاش
+  type: lieu
+  note_courte: Municipalité de Degach, gouvernorat de Tozeur.
+  note_longue: Commune (baladiya) du gouvernorat de Tozeur, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167913
+  formes:
+  - thélepte
+  - تلابت
+  type: lieu
+  note_courte: Municipalité de Thélepte, gouvernorat de Kasserine.
+  note_longue: Commune (baladiya) du gouvernorat de Kasserine, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167918
+  formes:
+  - feriana
+  - فريانة
+  type: lieu
+  note_courte: Municipalité de Feriana, gouvernorat de Kasserine.
+  note_longue: Commune (baladiya) du gouvernorat de Kasserine, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167919
+  formes:
+  - majel bel abbes
+  - ماجل بالعباس
+  type: lieu
+  note_courte: Municipalité de Majel Bel Abbes, gouvernorat de Kasserine.
+  note_longue: Commune (baladiya) du gouvernorat de Kasserine, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167924
+  formes:
+  - hassi el ferid
+  - حاسي الفريد
+  type: lieu
+  note_courte: Municipalité de Hassi El Ferid, gouvernorat de Kasserine.
+  note_longue: Commune (baladiya) du gouvernorat de Kasserine, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167925
+  formes:
+  - hidra
+  - حيدرة
+  type: lieu
+  note_courte: Municipalité de Hidra, gouvernorat de Kasserine.
+  note_longue: Commune (baladiya) du gouvernorat de Kasserine, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167927
+  formes:
+  - thala
+  - تالة
+  type: lieu
+  note_courte: Municipalité de Thala, gouvernorat de Kasserine.
+  note_longue: Commune (baladiya) du gouvernorat de Kasserine, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167928
+  formes:
+  - el ayoun
+  - العيون
+  type: lieu
+  note_courte: Municipalité d'El Ayoun, gouvernorat de Kasserine.
+  note_longue: Commune (baladiya) du gouvernorat de Kasserine, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167930
+  formes:
+  - djedeliane
+  - جدليانࢫ
+  type: lieu
+  note_courte: Municipalité de Djedeliane, gouvernorat de Kasserine.
+  note_longue: Commune (baladiya) du gouvernorat de Kasserine, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167931
+  formes:
+  - echrayaa machrek chams
+  - الشرايع مشرق الشمس
+  type: lieu
+  note_courte: Municipalité d'Echrayaa Machrek Chams, gouvernorat de Kasserine.
+  note_longue: Commune (baladiya) du gouvernorat de Kasserine, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167932
+  formes:
+  - ain el khemaissia
+  - عين الخمايسية
+  type: lieu
+  note_courte: Municipalité d'Ain El Khemaissia, gouvernorat de Kasserine.
+  note_longue: Commune (baladiya) du gouvernorat de Kasserine, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167935
+  formes:
+  - errakhmet
+  - الرخمات
+  type: lieu
+  note_courte: Municipalité d'Errakhmet, gouvernorat de Kasserine.
+  note_longue: Commune (baladiya) du gouvernorat de Kasserine, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167936
+  formes:
+  - sbiba
+  - سبيبة
+  type: lieu
+  note_courte: Municipalité de Sbiba, gouvernorat de Kasserine.
+  note_longue: Commune (baladiya) du gouvernorat de Kasserine, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167940
+  formes:
+  - sbeitla
+  - سبيطلة
+  type: lieu
+  note_courte: Municipalité de Sbeitla, gouvernorat de Kasserine.
+  note_longue: Commune (baladiya) du gouvernorat de Kasserine, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167944
+  formes:
+  - khmouda
+  - خمودة
+  type: lieu
+  note_courte: Municipalité de Khmouda, gouvernorat de Kasserine.
+  note_longue: Commune (baladiya) du gouvernorat de Kasserine, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167945
+  formes:
+  - foussana
+  - فوسانة
+  type: lieu
+  note_courte: Municipalité de Foussana, gouvernorat de Kasserine.
+  note_longue: Commune (baladiya) du gouvernorat de Kasserine, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167977
+  formes:
+  - kasserine
+  - القصرين
+  type: lieu
+  note_courte: Municipalité de Kasserine, gouvernorat de Kasserine.
+  note_longue: Commune (baladiya) du gouvernorat de Kasserine, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167978
+  formes:
+  - bouzguam
+  - بوزقام
+  type: lieu
+  note_courte: Municipalité de Bouzguam, gouvernorat de Kasserine.
+  note_longue: Commune (baladiya) du gouvernorat de Kasserine, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7167979
+  formes:
+  - ennour
+  type: lieu
+  note_courte: Municipalité d'Ennour, gouvernorat de Kasserine.
+  note_longue: Commune (baladiya) du gouvernorat de Kasserine, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7168897
+  formes:
+  - belkhir
+  - بلخير
+  type: lieu
+  note_courte: Municipalité de Belkhir, gouvernorat de Gafsa.
+  note_longue: Commune (baladiya) du gouvernorat de Gafsa, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7168909
+  formes:
+  - el guetar
+  - القطار
+  type: lieu
+  note_courte: Municipalité d'El Guetar, gouvernorat de Gafsa.
+  note_longue: Commune (baladiya) du gouvernorat de Gafsa, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7168910
+  formes:
+  - mdhila
+  - المظيلة
+  type: lieu
+  note_courte: Municipalité de Mdhila, gouvernorat de Gafsa.
+  note_longue: Commune (baladiya) du gouvernorat de Gafsa, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7168913
+  formes:
+  - metlaoui
+  - المتلوي
+  type: lieu
+  note_courte: Municipalité de Metlaoui, gouvernorat de Gafsa.
+  note_longue: Commune (baladiya) du gouvernorat de Gafsa, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7168914
+  formes:
+  - redeyef
+  - الرديف
+  type: lieu
+  note_courte: Municipalité de Redeyef, gouvernorat de Gafsa.
+  note_longue: Commune (baladiya) du gouvernorat de Gafsa, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7168918
+  formes:
+  - sidi boubaker
+  - سيدي بوبكر
+  type: lieu
+  note_courte: Municipalité de Sidi Boubaker, gouvernorat de Gafsa.
+  note_longue: Commune (baladiya) du gouvernorat de Gafsa, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7168919
+  formes:
+  - moularès
+  - أم الأعراس
+  type: lieu
+  note_courte: Municipalité de Moularès, gouvernorat de Gafsa.
+  note_longue: Commune (baladiya) du gouvernorat de Gafsa, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7168942
+  formes:
+  - gafsa
+  - قفصة
+  type: lieu
+  note_courte: Municipalité de Gafsa, gouvernorat de Gafsa.
+  note_longue: Commune (baladiya) du gouvernorat de Gafsa, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7168944
+  formes:
+  - sidi aich
+  - سيدي عيش
+  type: lieu
+  note_courte: Municipalité de Sidi Aich, gouvernorat de Gafsa.
+  note_longue: Commune (baladiya) du gouvernorat de Gafsa, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7168946
+  formes:
+  - el ksar
+  type: lieu
+  note_courte: Municipalité d'El Ksar, gouvernorat de Gafsa.
+  note_longue: Commune (baladiya) du gouvernorat de Gafsa, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7168947
+  formes:
+  - lala
+  - لالة
+  type: lieu
+  note_courte: Municipalité de Lala, gouvernorat de Gafsa.
+  note_longue: Commune (baladiya) du gouvernorat de Gafsa, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7168950
+  formes:
+  - sanouche
+  - زانوش
+  type: lieu
+  note_courte: Municipalité de Sanouche, gouvernorat de Gafsa.
+  note_longue: Commune (baladiya) du gouvernorat de Gafsa, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7168963
+  formes:
+  - sned
+  type: lieu
+  note_courte: Municipalité de Sned, gouvernorat de Gafsa.
+  note_longue: Commune (baladiya) du gouvernorat de Gafsa, région Sud-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7168989
+  formes:
+  - bou arada
+  - بوعرادة
+  type: lieu
+  note_courte: Municipalité de Bou Arada, gouvernorat de Siliana.
+  note_longue: Commune (baladiya) du gouvernorat de Siliana, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169001
+  formes:
+  - gaafour
+  - قعفور
+  type: lieu
+  note_courte: Municipalité de Gaafour, gouvernorat de Siliana.
+  note_longue: Commune (baladiya) du gouvernorat de Siliana, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169002
+  formes:
+  - el aroussa
+  - العروسة
+  type: lieu
+  note_courte: Municipalité d'El Aroussa, gouvernorat de Siliana.
+  note_longue: Commune (baladiya) du gouvernorat de Siliana, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169007
+  formes:
+  - bourouis
+  - بورويس
+  type: lieu
+  note_courte: Municipalité de Bourouis, gouvernorat de Siliana.
+  note_longue: Commune (baladiya) du gouvernorat de Siliana, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169008
+  formes:
+  - el krib
+  - الكريب
+  type: lieu
+  note_courte: Municipalité d'El Krib, gouvernorat de Siliana.
+  note_longue: Commune (baladiya) du gouvernorat de Siliana, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169033
+  formes:
+  - sidi morched
+  - سيدي مرشد
+  type: lieu
+  note_courte: Municipalité de Sidi Morched, gouvernorat de Siliana.
+  note_longue: Commune (baladiya) du gouvernorat de Siliana, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169041
+  formes:
+  - makthar
+  - مكثر
+  type: lieu
+  note_courte: Municipalité de Makthar, gouvernorat de Siliana.
+  note_longue: Commune (baladiya) du gouvernorat de Siliana, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169042
+  formes:
+  - kesra
+  - كسرى
+  type: lieu
+  note_courte: Municipalité de Kesra, gouvernorat de Siliana.
+  note_longue: Commune (baladiya) du gouvernorat de Siliana, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169044
+  formes:
+  - errouhia
+  - الروحية
+  type: lieu
+  note_courte: Municipalité d'Errouhia, gouvernorat de Siliana.
+  note_longue: Commune (baladiya) du gouvernorat de Siliana, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169047
+  formes:
+  - el hbabsa
+  - الحبابسة
+  type: lieu
+  note_courte: Municipalité d'El Hbabsa, gouvernorat de Siliana.
+  note_longue: Commune (baladiya) du gouvernorat de Siliana, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169440
+  formes:
+  - siliana
+  - سليانة
+  type: lieu
+  note_courte: Municipalité de Siliana, gouvernorat de Siliana.
+  note_longue: Commune (baladiya) du gouvernorat de Siliana, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169441
+  formes:
+  - bargou
+  - برقو
+  type: lieu
+  note_courte: Municipalité de Bargou, gouvernorat de Siliana.
+  note_longue: Commune (baladiya) du gouvernorat de Siliana, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169465
+  formes:
+  - hajeb el ayoun
+  - حاجب العيون
+  type: lieu
+  note_courte: Municipalité de Hajeb El Ayoun, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169471
+  formes:
+  - echrarda
+  - الشراردة
+  type: lieu
+  note_courte: Municipalité d'Echrarda, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169472
+  formes:
+  - nasrallah
+  - نصر الله
+  type: lieu
+  note_courte: Municipalité de Nasrallah, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169488
+  formes:
+  - cheraitia ksour
+  - الشرايطية القصور
+  type: lieu
+  note_courte: Municipalité de Cheraitia Ksour, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169501
+  formes:
+  - jehina
+  - جهينة
+  type: lieu
+  note_courte: Municipalité de Jehina, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169502
+  formes:
+  - menzel mhiri
+  - منزل المهيري
+  type: lieu
+  note_courte: Municipalité de Menzel Mhiri, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169511
+  formes:
+  - bouhajla
+  - بوحجلة
+  type: lieu
+  note_courte: Municipalité de Bouhajla, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169523
+  formes:
+  - kairouan
+  - القيروان
+  type: lieu
+  note_courte: Municipalité de Kairouan, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169681
+  formes:
+  - rakada
+  - رقادة
+  type: lieu
+  note_courte: Municipalité de Rakada, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169726
+  formes:
+  - sisseb edheriaat
+  - سيسب الدريعات
+  type: lieu
+  note_courte: Municipalité de Sisseb Edheriaat, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169737
+  formes:
+  - sbikha
+  - السبيخة
+  type: lieu
+  note_courte: Municipalité de Sbikha, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169743
+  formes:
+  - oueslatia
+  - الوسلاتية
+  type: lieu
+  note_courte: Municipalité d'Oueslatia, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169772
+  formes:
+  - el alaa
+  - العلا
+  type: lieu
+  note_courte: Municipalité d'El Alaa, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7169773
+  formes:
+  - haffouz
+  - حفوز
+  type: lieu
+  note_courte: Municipalité de Haffouz, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7171852
+  formes:
+  - ain jelloula
+  - عين جلولة
+  type: lieu
+  note_courte: Municipalité d'Ain Jelloula, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7171864
+  formes:
+  - abida
+  - عبيدة
+  type: lieu
+  note_courte: Municipalité d'Abida, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7171865
+  formes:
+  - chebika
+  - الشبيكة
+  type: lieu
+  note_courte: Municipalité de Chebika, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7171868
+  formes:
+  - el ain el beidha
+  - عين البيضاء
+  type: lieu
+  note_courte: Municipalité d'El Ain El Beidha, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7171870
+  formes:
+  - chaouachi
+  - شواشي
+  type: lieu
+  note_courte: Municipalité de Chaouachi, gouvernorat de Kairouan.
+  note_longue: Commune (baladiya) du gouvernorat de Kairouan, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7172845
+  formes:
+  - jilma
+  - جلمة
+  type: lieu
+  note_courte: Municipalité de Jilma, gouvernorat de Sidi Bouzid.
+  note_longue: Commune (baladiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7172846
+  formes:
+  - baten el ghezel
+  - باطن الغزال
+  type: lieu
+  note_courte: Municipalité de Baten El Ghezel, gouvernorat de Sidi Bouzid.
+  note_longue: Commune (baladiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7172849
+  formes:
+  - cebalet ouled asker
+  - سبالة أولاد عسكر
+  type: lieu
+  note_courte: Municipalité de Cebalet Ouled Asker, gouvernorat de Sidi Bouzid.
+  note_longue: Commune (baladiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7172858
+  formes:
+  - sidi ali ben aoun
+  - سيدي علي بن عون
+  type: lieu
+  note_courte: Municipalité de Sidi Ali Ben Aoun, gouvernorat de Sidi Bouzid.
+  note_longue: Commune (baladiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7172859
+  formes:
+  - bir el hafey
+  - بئر الحفي
+  type: lieu
+  note_courte: Municipalité de Bir El Hafey, gouvernorat de Sidi Bouzid.
+  note_longue: Commune (baladiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7172880
+  formes:
+  - meknassy
+  - المكناسي
+  type: lieu
+  note_courte: Municipalité de Meknassy, gouvernorat de Sidi Bouzid.
+  note_longue: Commune (baladiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7172881
+  formes:
+  - menzel bouzaiane
+  - منزل بوزيان
+  type: lieu
+  note_courte: Municipalité de Menzel Bouzaiane, gouvernorat de Sidi Bouzid.
+  note_longue: Commune (baladiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7172882
+  formes:
+  - el mansoura
+  - المنصورة
+  type: lieu
+  note_courte: Municipalité d'El Mansoura, gouvernorat de Sidi Bouzid.
+  note_longue: Commune (baladiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7172931
+  formes:
+  - souk jedid
+  - سوق الجديد
+  type: lieu
+  note_courte: Municipalité de Souk Jedid, gouvernorat de Sidi Bouzid.
+  note_longue: Commune (baladiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7172934
+  formes:
+  - mezzouna
+  - المزونة
+  type: lieu
+  note_courte: Municipalité de Mezzouna, gouvernorat de Sidi Bouzid.
+  note_longue: Commune (baladiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7172947
+  formes:
+  - bennour
+  - بنور
+  type: lieu
+  note_courte: Municipalité de Bennour, gouvernorat de Sidi Bouzid.
+  note_longue: Commune (baladiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7172948
+  formes:
+  - ouled haffouz
+  - أولاد حفوز
+  type: lieu
+  note_courte: Municipalité d'Ouled Haffouz, gouvernorat de Sidi Bouzid.
+  note_longue: Commune (baladiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7172960
+  formes:
+  - rahal
+  type: lieu
+  note_courte: Municipalité de Rahal, gouvernorat de Sidi Bouzid.
+  note_longue: Commune (baladiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7172963
+  formes:
+  - el ahouaz lassouda
+  - الأحواز لسودة
+  type: lieu
+  note_courte: Municipalité d'El Ahouaz Lassouda, gouvernorat de Sidi Bouzid.
+  note_longue: Commune (baladiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173064
+  formes:
+  - habib thameur
+  - الحبيب ثامر
+  type: lieu
+  note_courte: Municipalité de Habib Thameur, gouvernorat de Gabès.
+  note_longue: Commune (baladiya) du gouvernorat de Gabès, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173065
+  formes:
+  - menzel el habib
+  - منزل الحبيب
+  type: lieu
+  note_courte: Municipalité de Menzel El Habib, gouvernorat de Gabès.
+  note_longue: Commune (baladiya) du gouvernorat de Gabès, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173075
+  formes:
+  - oudref
+  - وذرف
+  type: lieu
+  note_courte: Municipalité d'Oudref, gouvernorat de Gabès.
+  note_longue: Commune (baladiya) du gouvernorat de Gabès, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173082
+  formes:
+  - el hamma
+  - الحامة
+  type: lieu
+  note_courte: Municipalité d'El Hamma, gouvernorat de Gabès.
+  note_longue: Commune (baladiya) du gouvernorat de Gabès, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173087
+  formes:
+  - nouvelle matmata
+  - مطماطة الجديدة
+  type: lieu
+  note_courte: Municipalité de Nouvelle Matmata, gouvernorat de Gabès.
+  note_longue: Commune (baladiya) du gouvernorat de Gabès, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173102
+  formes:
+  - matmata
+  - مطماطة
+  type: lieu
+  note_courte: Municipalité de Matmata, gouvernorat de Gabès.
+  note_longue: Commune (baladiya) du gouvernorat de Gabès, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173103
+  formes:
+  - ketana
+  - كتانة
+  type: lieu
+  note_courte: Municipalité de Ketana, gouvernorat de Gabès.
+  note_longue: Commune (baladiya) du gouvernorat de Gabès, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173107
+  formes:
+  - dkhilet toujane
+  - دخيلة توجان
+  type: lieu
+  note_courte: Municipalité de Dkhilet Toujane, gouvernorat de Gabès.
+  note_longue: Commune (baladiya) du gouvernorat de Gabès, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173126
+  formes:
+  - mareth
+  - مارث
+  type: lieu
+  note_courte: Municipalité de Mareth, gouvernorat de Gabès.
+  note_longue: Commune (baladiya) du gouvernorat de Gabès, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173765
+  formes:
+  - ain draham
+  - عين دراهم
+  type: lieu
+  note_courte: Municipalité d'Ain Draham, gouvernorat de Jendouba.
+  note_longue: Commune (baladiya) du gouvernorat de Jendouba, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173766
+  formes:
+  - tabarka
+  - طبرقة
+  type: lieu
+  note_courte: Municipalité de Tabarka, gouvernorat de Jendouba.
+  note_longue: Commune (baladiya) du gouvernorat de Jendouba, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173767
+  formes:
+  - ain essobh nadhour
+  - عين الصبح الناظور
+  type: lieu
+  note_courte: Municipalité d'Ain Essobh Nadhour, gouvernorat de Jendouba.
+  note_longue: Commune (baladiya) du gouvernorat de Jendouba, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173835
+  formes:
+  - balta bouawene
+  - بلطة بوعوان
+  type: lieu
+  note_courte: Municipalité de Balta Bouawene, gouvernorat de Jendouba.
+  note_longue: Commune (baladiya) du gouvernorat de Jendouba, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173838
+  formes:
+  - khmeyria
+  - الخمايرية
+  type: lieu
+  note_courte: Municipalité de Khmeyria, gouvernorat de Jendouba.
+  note_longue: Commune (baladiya) du gouvernorat de Jendouba, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173839
+  formes:
+  - beni m'tir
+  - بني مطير
+  type: lieu
+  note_courte: Municipalité de Beni M'tir, gouvernorat de Jendouba.
+  note_longue: Commune (baladiya) du gouvernorat de Jendouba, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173847
+  formes:
+  - el kalaa el maaden forgassen
+  - القلعة المعدن فرقصان
+  type: lieu
+  note_courte: Municipalité d'El Kalaa El Maaden Forgassen, gouvernorat de Jendouba.
+  note_longue: Commune (baladiya) du gouvernorat de Jendouba, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173848
+  formes:
+  - jouaouda
+  - الجواودة
+  type: lieu
+  note_courte: Municipalité de Jouaouda, gouvernorat de Jendouba.
+  note_longue: Commune (baladiya) du gouvernorat de Jendouba, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173849
+  formes:
+  - fernana
+  - فرنانة
+  type: lieu
+  note_courte: Municipalité de Fernana, gouvernorat de Jendouba.
+  note_longue: Commune (baladiya) du gouvernorat de Jendouba, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173850
+  formes:
+  - ghardimaou
+  - غار الدماء
+  type: lieu
+  note_courte: Municipalité de Ghardimaou, gouvernorat de Jendouba.
+  note_longue: Commune (baladiya) du gouvernorat de Jendouba, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7173955
+  formes:
+  - oued meliz
+  - وادي مليز
+  type: lieu
+  note_courte: Municipalité d'Oued Meliz, gouvernorat de Jendouba.
+  note_longue: Commune (baladiya) du gouvernorat de Jendouba, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7202458
+  formes:
+  - dahmani
+  - الدهماني
+  type: lieu
+  note_courte: Municipalité de Dahmani, gouvernorat de Le Kef.
+  note_longue: Commune (baladiya) du gouvernorat de Le Kef, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7202459
+  formes:
+  - el ksour
+  - القصور
+  type: lieu
+  note_courte: Municipalité d'El Ksour, gouvernorat de Le Kef.
+  note_longue: Commune (baladiya) du gouvernorat de Le Kef, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7202460
+  formes:
+  - djerissa
+  - الجريصة
+  type: lieu
+  note_courte: Municipalité de Djerissa, gouvernorat de Le Kef.
+  note_longue: Commune (baladiya) du gouvernorat de Le Kef, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7202461
+  formes:
+  - kalaat senan
+  - قلعة سنان
+  type: lieu
+  note_courte: Municipalité de Kalaat Senan, gouvernorat de Le Kef.
+  note_longue: Commune (baladiya) du gouvernorat de Le Kef, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7202462
+  formes:
+  - kalaat khasba
+  - القلعة الخصبة
+  type: lieu
+  note_courte: Municipalité de Kalaat Khasba, gouvernorat de Le Kef.
+  note_longue: Commune (baladiya) du gouvernorat de Le Kef, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7202482
+  formes:
+  - menzel salem
+  - منزل سالم
+  type: lieu
+  note_courte: Municipalité de Menzel Salem, gouvernorat de Le Kef.
+  note_longue: Commune (baladiya) du gouvernorat de Le Kef, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7202483
+  formes:
+  - tajerouine
+  - تاجروين
+  type: lieu
+  note_courte: Municipalité de Tajerouine, gouvernorat de Le Kef.
+  note_longue: Commune (baladiya) du gouvernorat de Le Kef, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7202486
+  formes:
+  - zaafrane
+  - الزعفران
+  type: lieu
+  note_courte: Municipalité de Zaafrane, gouvernorat de Le Kef.
+  note_longue: Commune (baladiya) du gouvernorat de Le Kef, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7202487
+  formes:
+  - el marja
+  - المرجى
+  type: lieu
+  note_courte: Municipalité d'El Marja, gouvernorat de Le Kef.
+  note_longue: Commune (baladiya) du gouvernorat de Le Kef, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7202488
+  formes:
+  - sers
+  - السرس
+  type: lieu
+  note_courte: Municipalité de Sers, gouvernorat de Le Kef.
+  note_longue: Commune (baladiya) du gouvernorat de Le Kef, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7202498
+  formes:
+  - sakiet sidi youssef
+  - ساقية سيدي يوسف
+  type: lieu
+  note_courte: Municipalité de Sakiet Sidi Youssef, gouvernorat de Le Kef.
+  note_longue: Commune (baladiya) du gouvernorat de Le Kef, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7202502
+  formes:
+  - kef
+  - الكاف
+  type: lieu
+  note_courte: Municipalité de Kef, gouvernorat de Le Kef.
+  note_longue: Commune (baladiya) du gouvernorat de Le Kef, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7202544
+  formes:
+  - nebeur
+  - نبر
+  type: lieu
+  note_courte: Municipalité de Nebeur, gouvernorat de Le Kef.
+  note_longue: Commune (baladiya) du gouvernorat de Le Kef, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7202545
+  formes:
+  - touiref
+  - الطويرف
+  type: lieu
+  note_courte: Municipalité de Touiref, gouvernorat de Le Kef.
+  note_longue: Commune (baladiya) du gouvernorat de Le Kef, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7202548
+  formes:
+  - bahra
+  - بهرة
+  type: lieu
+  note_courte: Municipalité de Bahra, gouvernorat de Le Kef.
+  note_longue: Commune (baladiya) du gouvernorat de Le Kef, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209059
+  formes:
+  - nefza
+  - نفزة
+  type: lieu
+  note_courte: Municipalité de Nefza, gouvernorat de Béja.
+  note_longue: Commune (baladiya) du gouvernorat de Béja, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209111
+  formes:
+  - medjez el bab
+  - مجاز الباب
+  type: lieu
+  note_courte: Municipalité de Medjez El Bab, gouvernorat de Béja.
+  note_longue: Commune (baladiya) du gouvernorat de Béja, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209112
+  formes:
+  - esslouguia
+  - السلوقية
+  type: lieu
+  note_courte: Municipalité d'Esslouguia, gouvernorat de Béja.
+  note_longue: Commune (baladiya) du gouvernorat de Béja, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209113
+  formes:
+  - teboursouk
+  - تبرسق
+  type: lieu
+  note_courte: Municipalité de Teboursouk, gouvernorat de Béja.
+  note_longue: Commune (baladiya) du gouvernorat de Béja, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209114
+  formes:
+  - tibar
+  - تيبار
+  type: lieu
+  note_courte: Municipalité de Tibar, gouvernorat de Béja.
+  note_longue: Commune (baladiya) du gouvernorat de Béja, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209116
+  formes:
+  - sidi smail
+  - سيدي إسماعيل
+  type: lieu
+  note_courte: Municipalité de Sidi Smail, gouvernorat de Béja.
+  note_longue: Commune (baladiya) du gouvernorat de Béja, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209117
+  formes:
+  - testour
+  - تستور
+  type: lieu
+  note_courte: Municipalité de Testour, gouvernorat de Béja.
+  note_longue: Commune (baladiya) du gouvernorat de Béja, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209118
+  formes:
+  - el maagoula
+  - المعقولة
+  type: lieu
+  note_courte: Municipalité d'El Maagoula, gouvernorat de Béja.
+  note_longue: Commune (baladiya) du gouvernorat de Béja, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209119
+  formes:
+  - zahret medien
+  - زهرة مدين
+  type: lieu
+  note_courte: Municipalité de Zahret Medien, gouvernorat de Béja.
+  note_longue: Commune (baladiya) du gouvernorat de Béja, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209120
+  formes:
+  - béja
+  - باجة
+  type: lieu
+  note_courte: Municipalité de Béja, gouvernorat de Béja.
+  note_longue: Commune (baladiya) du gouvernorat de Béja, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209121
+  formes:
+  - ouechtata
+  - وشتاتة
+  type: lieu
+  note_courte: Municipalité d'Ouechtata, gouvernorat de Béja.
+  note_longue: Commune (baladiya) du gouvernorat de Béja, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209129
+  formes:
+  - goubellat
+  - قبلاط
+  type: lieu
+  note_courte: Municipalité de Goubellat, gouvernorat de Béja.
+  note_longue: Commune (baladiya) du gouvernorat de Béja, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209220
+  formes:
+  - el hchachna
+  - الحشاشنة
+  type: lieu
+  note_courte: Municipalité d'El Hchachna, gouvernorat de Bizerte.
+  note_longue: Commune (baladiya) du gouvernorat de Bizerte, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209221
+  formes:
+  - sejnane
+  - سجنان
+  type: lieu
+  note_courte: Municipalité de Sejnane, gouvernorat de Bizerte.
+  note_longue: Commune (baladiya) du gouvernorat de Bizerte, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209222
+  formes:
+  - ghezala
+  type: lieu
+  note_courte: Municipalité de Ghezala, gouvernorat de Bizerte.
+  note_longue: Commune (baladiya) du gouvernorat de Bizerte, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209223
+  formes:
+  - joumine
+  - جومين
+  type: lieu
+  note_courte: Municipalité de Joumine, gouvernorat de Bizerte.
+  note_longue: Commune (baladiya) du gouvernorat de Bizerte, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209224
+  formes:
+  - mateur
+  - ماطر
+  type: lieu
+  note_courte: Municipalité de Mateur, gouvernorat de Bizerte.
+  note_longue: Commune (baladiya) du gouvernorat de Bizerte, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209225
+  formes:
+  - utique
+  - أوتيك
+  type: lieu
+  note_courte: Municipalité d'Utique, gouvernorat de Bizerte.
+  note_longue: Commune (baladiya) du gouvernorat de Bizerte, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209237
+  formes:
+  - bizerte
+  - بنزرت
+  type: lieu
+  note_courte: Municipalité de Bizerte, gouvernorat de Bizerte.
+  note_longue: Commune (baladiya) du gouvernorat de Bizerte, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209241
+  formes:
+  - menzel bourguiba
+  - منزل بورقيبة
+  type: lieu
+  note_courte: Municipalité de Menzel Bourguiba, gouvernorat de Bizerte.
+  note_longue: Commune (baladiya) du gouvernorat de Bizerte, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209255
+  formes:
+  - menzel abderrahmane
+  - منزل عبد الرحمان
+  type: lieu
+  note_courte: Municipalité de Menzel Abderrahmane, gouvernorat de Bizerte.
+  note_longue: Commune (baladiya) du gouvernorat de Bizerte, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209256
+  formes:
+  - menzel jemil
+  - manzil jamil
+  - منزل جميل
+  type: lieu
+  note_courte: Municipalité de Menzel Jemil, gouvernorat de Bizerte.
+  note_longue: Commune (baladiya) du gouvernorat de Bizerte, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209275
+  formes:
+  - rafraf
+  - رفراف
+  type: lieu
+  note_courte: Municipalité de Rafraf, gouvernorat de Bizerte.
+  note_longue: Commune (baladiya) du gouvernorat de Bizerte, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209276
+  formes:
+  - ghar el melh
+  - غار الملح
+  type: lieu
+  note_courte: Municipalité de Ghar El Melh, gouvernorat de Bizerte.
+  note_longue: Commune (baladiya) du gouvernorat de Bizerte, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209277
+  formes:
+  - ras jebel
+  - رأس الجبل
+  type: lieu
+  note_courte: Municipalité de Ras Jebel, gouvernorat de Bizerte.
+  note_longue: Commune (baladiya) du gouvernorat de Bizerte, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209278
+  formes:
+  - ousja
+  - عوسجة
+  type: lieu
+  note_courte: Municipalité d'Ousja, gouvernorat de Bizerte.
+  note_longue: Commune (baladiya) du gouvernorat de Bizerte, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209279
+  formes:
+  - el alia
+  type: lieu
+  note_courte: Municipalité d'El Alia, gouvernorat de Bizerte.
+  note_longue: Commune (baladiya) du gouvernorat de Bizerte, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209280
+  formes:
+  - tinja
+  - تينجة
+  type: lieu
+  note_courte: Municipalité de Tinja, gouvernorat de Bizerte.
+  note_longue: Commune (baladiya) du gouvernorat de Bizerte, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209285
+  formes:
+  - metline
+  - ماتلين
+  type: lieu
+  note_courte: Municipalité de Metline, gouvernorat de Bizerte.
+  note_longue: Commune (baladiya) du gouvernorat de Bizerte, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209676
+  formes:
+  - sidi thabet
+  - سيدي ثابت
+  type: lieu
+  note_courte: Municipalité de Sidi Thabet, gouvernorat d'Ariana.
+  note_longue: Commune (baladiya) du gouvernorat d'Ariana, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209677
+  formes:
+  - kallat el andalous
+  - قلعة الأندلس
+  type: lieu
+  note_courte: Municipalité de Kallat El Andalous, gouvernorat d'Ariana.
+  note_longue: Commune (baladiya) du gouvernorat d'Ariana, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209678
+  formes:
+  - cité ettadhamen
+  - حي التضامن
+  type: lieu
+  note_courte: Municipalité de Cité Ettadhamen, gouvernorat d'Ariana.
+  note_longue: Commune (baladiya) du gouvernorat d'Ariana, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209679
+  formes:
+  - mnihla
+  - منيهلة
+  type: lieu
+  note_courte: Municipalité de Mnihla, gouvernorat d'Ariana.
+  note_longue: Commune (baladiya) du gouvernorat d'Ariana, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209680
+  formes:
+  - ariana ville
+  - أريانة المدينة
+  type: lieu
+  note_courte: Municipalité d'Ariana Ville, gouvernorat d'Ariana.
+  note_longue: Commune (baladiya) du gouvernorat d'Ariana, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209681
+  formes:
+  - soukra
+  - سكرة
+  type: lieu
+  note_courte: Municipalité de Soukra, gouvernorat d'Ariana.
+  note_longue: Commune (baladiya) du gouvernorat d'Ariana, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209682
+  formes:
+  - raoued
+  - رواد
+  type: lieu
+  note_courte: Municipalité de Raoued, gouvernorat d'Ariana.
+  note_longue: Commune (baladiya) du gouvernorat d'Ariana, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209744
+  formes:
+  - le bardo
+  - باردو
+  type: lieu
+  note_courte: Municipalité de Le Bardo, gouvernorat de Tunis.
+  note_longue: Commune (baladiya) du gouvernorat de Tunis, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209745
+  formes:
+  - la goulette
+  - حلق الوادي
+  type: lieu
+  note_courte: Municipalité de La Goulette, gouvernorat de Tunis.
+  note_longue: Commune (baladiya) du gouvernorat de Tunis, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209746
+  formes:
+  - le kram
+  type: lieu
+  note_courte: Municipalité de Le Kram, gouvernorat de Tunis.
+  note_longue: Commune (baladiya) du gouvernorat de Tunis, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209747
+  formes:
+  - carthage
+  - قرطاج
+  type: lieu
+  note_courte: Municipalité de Carthage, gouvernorat de Tunis.
+  note_longue: Commune (baladiya) du gouvernorat de Tunis, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209748
+  formes:
+  - sidi bou said
+  - سيدي بو سعيد
+  type: lieu
+  note_courte: Municipalité de Sidi Bou Said, gouvernorat de Tunis.
+  note_longue: Commune (baladiya) du gouvernorat de Tunis, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209749
+  formes:
+  - la marsa
+  - al marsa
+  - المرسى
+  type: lieu
+  note_courte: Municipalité de La Marsa, gouvernorat de Tunis.
+  note_longue: Commune (baladiya) du gouvernorat de Tunis, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209931
+  formes:
+  - sidi hassine
+  - سيدي حسين
+  type: lieu
+  note_courte: Municipalité de Sidi Hassine, gouvernorat de Tunis.
+  note_longue: Commune (baladiya) du gouvernorat de Tunis, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209932
+  formes:
+  - tunis
+  - تونس
+  type: lieu
+  note_courte: Municipalité de Tunis, gouvernorat de Tunis.
+  note_longue: Commune (baladiya) du gouvernorat de Tunis, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209934
+  formes:
+  - khelidia
+  - الخليدية
+  type: lieu
+  note_courte: Municipalité de Khelidia, gouvernorat de Ben Arous.
+  note_longue: Commune (baladiya) du gouvernorat de Ben Arous, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209935
+  formes:
+  - mohamedia
+  - المحمدية
+  type: lieu
+  note_courte: Municipalité de Mohamedia, gouvernorat de Ben Arous.
+  note_longue: Commune (baladiya) du gouvernorat de Ben Arous, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209941
+  formes:
+  - ben arous
+  - بن عروس
+  type: lieu
+  note_courte: Municipalité de Ben Arous, gouvernorat de Ben Arous.
+  note_longue: Commune (baladiya) du gouvernorat de Ben Arous, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209942
+  formes:
+  - ezzahra
+  - الزهراء
+  type: lieu
+  note_courte: Municipalité d'Ezzahra, gouvernorat de Ben Arous.
+  note_longue: Commune (baladiya) du gouvernorat de Ben Arous, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209943
+  formes:
+  - bou mhel el bassatine
+  - بومهل البساتين
+  type: lieu
+  note_courte: Municipalité de Bou Mhel El Bassatine, gouvernorat de Ben Arous.
+  note_longue: Commune (baladiya) du gouvernorat de Ben Arous, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209944
+  formes:
+  - hammam lif
+  - حمام الأنف
+  type: lieu
+  note_courte: Municipalité de Hammam Lif, gouvernorat de Ben Arous.
+  note_longue: Commune (baladiya) du gouvernorat de Ben Arous, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209945
+  formes:
+  - hammam chott
+  - حمام الشط
+  type: lieu
+  note_courte: Municipalité de Hammam Chott, gouvernorat de Ben Arous.
+  note_longue: Commune (baladiya) du gouvernorat de Ben Arous, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209946
+  formes:
+  - mornag
+  - مرناق
+  type: lieu
+  note_courte: Municipalité de Mornag, gouvernorat de Ben Arous.
+  note_longue: Commune (baladiya) du gouvernorat de Ben Arous, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209947
+  formes:
+  - fouchana
+  - فوشانة
+  type: lieu
+  note_courte: Municipalité de Fouchana, gouvernorat de Ben Arous.
+  note_longue: Commune (baladiya) du gouvernorat de Ben Arous, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209948
+  formes:
+  - fouchana
+  - فوشانة
+  type: lieu
+  note_courte: Municipalité de Fouchana, gouvernorat de Ben Arous.
+  note_longue: Commune (baladiya) du gouvernorat de Ben Arous, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209949
+  formes:
+  - radès
+  - رادس
+  type: lieu
+  note_courte: Municipalité de Radès, gouvernorat de Ben Arous.
+  note_longue: Commune (baladiya) du gouvernorat de Ben Arous, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209950
+  formes:
+  - megrine
+  - مقرين
+  type: lieu
+  note_courte: Municipalité de Megrine, gouvernorat de Ben Arous.
+  note_longue: Commune (baladiya) du gouvernorat de Ben Arous, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7209951
+  formes:
+  - el mourouj
+  - المروج
+  type: lieu
+  note_courte: Municipalité d'El Mourouj, gouvernorat de Ben Arous.
+  note_longue: Commune (baladiya) du gouvernorat de Ben Arous, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7210409
+  formes:
+  - enfidha
+  - النفيضة
+  type: lieu
+  note_courte: Municipalité d'Enfidha, gouvernorat de Sousse.
+  note_longue: Commune (baladiya) du gouvernorat de Sousse, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7210410
+  formes:
+  - grimet hicher
+  - القريمات هيشر
+  type: lieu
+  note_courte: Municipalité de Grimet Hicher, gouvernorat de Sousse.
+  note_longue: Commune (baladiya) du gouvernorat de Sousse, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7210411
+  formes:
+  - bouficha
+  - بوفيشة
+  type: lieu
+  note_courte: Municipalité de Bouficha, gouvernorat de Sousse.
+  note_longue: Commune (baladiya) du gouvernorat de Sousse, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7210414
+  formes:
+  - hammam sousse
+  - حمام سوسة
+  type: lieu
+  note_courte: Municipalité de Hammam Sousse, gouvernorat de Sousse.
+  note_longue: Commune (baladiya) du gouvernorat de Sousse, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7210415
+  formes:
+  - hergla
+  - هرقلة
+  type: lieu
+  note_courte: Municipalité de Hergla, gouvernorat de Sousse.
+  note_longue: Commune (baladiya) du gouvernorat de Sousse, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7210419
+  formes:
+  - msaken
+  - مساكن
+  type: lieu
+  note_courte: Municipalité de Msaken, gouvernorat de Sousse.
+  note_longue: Commune (baladiya) du gouvernorat de Sousse, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7210420
+  formes:
+  - sidi el heni
+  - سيدي الهاني
+  type: lieu
+  note_courte: Municipalité de Sidi El Heni, gouvernorat de Sousse.
+  note_longue: Commune (baladiya) du gouvernorat de Sousse, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7210421
+  formes:
+  - kondar
+  - كندار
+  type: lieu
+  note_courte: Municipalité de Kondar, gouvernorat de Sousse.
+  note_longue: Commune (baladiya) du gouvernorat de Sousse, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7210428
+  formes:
+  - sidi bouali
+  - سيدي بو علي
+  type: lieu
+  note_courte: Municipalité de Sidi Bouali, gouvernorat de Sousse.
+  note_longue: Commune (baladiya) du gouvernorat de Sousse, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7210429
+  formes:
+  - kalaa kebira
+  - القلعة الكبرى
+  type: lieu
+  note_courte: Municipalité de Kalaa Kebira, gouvernorat de Sousse.
+  note_longue: Commune (baladiya) du gouvernorat de Sousse, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7210432
+  formes:
+  - chott mariem
+  - شط مريم
+  type: lieu
+  note_courte: Municipalité de Chott Mariem, gouvernorat de Sousse.
+  note_longue: Commune (baladiya) du gouvernorat de Sousse, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7210438
+  formes:
+  - akouda
+  - أكودة
+  type: lieu
+  note_courte: Municipalité d'Akouda, gouvernorat de Sousse.
+  note_longue: Commune (baladiya) du gouvernorat de Sousse, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7210441
+  formes:
+  - kalaa sghira
+  - القلعة الصغرى
+  type: lieu
+  note_courte: Municipalité de Kalaa Sghira, gouvernorat de Sousse.
+  note_longue: Commune (baladiya) du gouvernorat de Sousse, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7210444
+  formes:
+  - sousse
+  - سوسة
+  type: lieu
+  note_courte: Municipalité de Sousse, gouvernorat de Sousse.
+  note_longue: Commune (baladiya) du gouvernorat de Sousse, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7210445
+  formes:
+  - zaouiet sousse
+  - زاوية سوسة
+  type: lieu
+  note_courte: Municipalité de Zaouiet Sousse, gouvernorat de Sousse.
+  note_longue: Commune (baladiya) du gouvernorat de Sousse, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7210451
+  formes:
+  - ksibet thrayet
+  - قصيبة الثريات
+  type: lieu
+  note_courte: Municipalité de Ksibet Thrayet, gouvernorat de Sousse.
+  note_longue: Commune (baladiya) du gouvernorat de Sousse, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7210453
+  formes:
+  - el messaadine
+  - المسعدين
+  type: lieu
+  note_courte: Municipalité d'El Messaadine, gouvernorat de Sousse.
+  note_longue: Commune (baladiya) du gouvernorat de Sousse, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7210472
+  formes:
+  - ezzouhour
+  - الزهور
+  type: lieu
+  note_courte: Municipalité d'Ezzouhour, gouvernorat de Sousse.
+  note_longue: Commune (baladiya) du gouvernorat de Sousse, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286071
+  formes:
+  - djerba houmet souk
+  - جربة حومة السوق
+  type: lieu
+  note_courte: Municipalité de Djerba Houmet Souk, gouvernorat de Médenine.
+  note_longue: Commune (baladiya) du gouvernorat de Médenine, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286079
+  formes:
+  - djerba ajim
+  - جربة اجيم
+  type: lieu
+  note_courte: Municipalité de Djerba Ajim, gouvernorat de Médenine.
+  note_longue: Commune (baladiya) du gouvernorat de Médenine, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286080
+  formes:
+  - djerba midoun
+  - جربة ميدون
+  type: lieu
+  note_courte: Municipalité de Djerba Midoun, gouvernorat de Médenine.
+  note_longue: Commune (baladiya) du gouvernorat de Médenine, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286085
+  formes:
+  - ben gardane
+  - بنقردان
+  type: lieu
+  note_courte: Municipalité de Ben Gardane, gouvernorat de Médenine.
+  note_longue: Commune (baladiya) du gouvernorat de Médenine, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286094
+  formes:
+  - zarzis
+  - جرجيس
+  type: lieu
+  note_courte: Municipalité de Zarzis, gouvernorat de Médenine.
+  note_longue: Commune (baladiya) du gouvernorat de Médenine, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286110
+  formes:
+  - zarzis nord
+  - جرجيس الشمالية
+  type: lieu
+  note_courte: Municipalité de Zarzis Nord, gouvernorat de Médenine.
+  note_longue: Commune (baladiya) du gouvernorat de Médenine, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286127
+  formes:
+  - beni khedech
+  - بني خداش
+  type: lieu
+  note_courte: Municipalité de Beni Khedech, gouvernorat de Médenine.
+  note_longue: Commune (baladiya) du gouvernorat de Médenine, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286159
+  formes:
+  - medenine
+  - مدنين
+  type: lieu
+  note_courte: Municipalité de Medenine, gouvernorat de Médenine.
+  note_longue: Commune (baladiya) du gouvernorat de Médenine, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286168
+  formes:
+  - sidi makhlouf
+  - سيدي مخلوف
+  type: lieu
+  note_courte: Municipalité de Sidi Makhlouf, gouvernorat de Médenine.
+  note_longue: Commune (baladiya) du gouvernorat de Médenine, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286177
+  formes:
+  - boughrara
+  - بوغرارة
+  type: lieu
+  note_courte: Municipalité de Boughrara, gouvernorat de Médenine.
+  note_longue: Commune (baladiya) du gouvernorat de Médenine, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286425
+  formes:
+  - ezzarat
+  - الزارات
+  type: lieu
+  note_courte: Municipalité d'Ezzarat, gouvernorat de Gabès.
+  note_longue: Commune (baladiya) du gouvernorat de Gabès, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286613
+  formes:
+  - teboulbou
+  - تبلبو
+  type: lieu
+  note_courte: Municipalité de Teboulbou, gouvernorat de Gabès.
+  note_longue: Commune (baladiya) du gouvernorat de Gabès, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286640
+  formes:
+  - gabès
+  - قابس
+  type: lieu
+  note_courte: Municipalité de Gabès, gouvernorat de Gabès.
+  note_longue: Commune (baladiya) du gouvernorat de Gabès, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286649
+  formes:
+  - bouchemma
+  - بوشمة
+  type: lieu
+  note_courte: Municipalité de Bouchemma, gouvernorat de Gabès.
+  note_longue: Commune (baladiya) du gouvernorat de Gabès, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286661
+  formes:
+  - ghannouch
+  - غنوش
+  type: lieu
+  note_courte: Municipalité de Ghannouch, gouvernorat de Gabès.
+  note_longue: Commune (baladiya) du gouvernorat de Gabès, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286673
+  formes:
+  - el metouia
+  - المطوية
+  type: lieu
+  note_courte: Municipalité d'El Metouia, gouvernorat de Gabès.
+  note_longue: Commune (baladiya) du gouvernorat de Gabès, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286791
+  formes:
+  - chenini nahal
+  - شنني نحال
+  type: lieu
+  note_courte: Municipalité de Chenini Nahal, gouvernorat de Gabès.
+  note_longue: Commune (baladiya) du gouvernorat de Gabès, région Sud-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286824
+  formes:
+  - kerkennah
+  - قرقنة
+  type: lieu
+  note_courte: Municipalité de Kerkennah, gouvernorat de Sfax.
+  note_longue: Commune (baladiya) du gouvernorat de Sfax, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286825
+  formes:
+  - el amra
+  - العامرة
+  type: lieu
+  note_courte: Municipalité d'El Amra, gouvernorat de Sfax.
+  note_longue: Commune (baladiya) du gouvernorat de Sfax, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7286902
+  formes:
+  - ghraiba
+  - الغريبة
+  type: lieu
+  note_courte: Municipalité de Ghraiba, gouvernorat de Sfax.
+  note_longue: Commune (baladiya) du gouvernorat de Sfax, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7287088
+  formes:
+  - sakiet eddaier
+  - ساقية الدائر
+  type: lieu
+  note_courte: Municipalité de Sakiet Eddaier, gouvernorat de Sfax.
+  note_longue: Commune (baladiya) du gouvernorat de Sfax, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7287158
+  formes:
+  - el hajeb
+  - الحاجب
+  type: lieu
+  note_courte: Municipalité d'El Hajeb, gouvernorat de Sfax.
+  note_longue: Commune (baladiya) du gouvernorat de Sfax, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7287170
+  formes:
+  - gremda
+  - قرمدة
+  type: lieu
+  note_courte: Municipalité de Gremda, gouvernorat de Sfax.
+  note_longue: Commune (baladiya) du gouvernorat de Sfax, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7287248
+  formes:
+  - el ain
+  type: lieu
+  note_courte: Municipalité d'El Ain, gouvernorat de Sfax.
+  note_longue: Commune (baladiya) du gouvernorat de Sfax, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7287981
+  formes:
+  - sahline môotmar
+  - الساحلين معتمر
+  type: lieu
+  note_courte: Municipalité de Sahline Môotmar, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7287982
+  formes:
+  - khenis
+  - خنيس
+  type: lieu
+  note_courte: Municipalité de Khenis, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7287983
+  formes:
+  - monastir
+  - المنستير
+  type: lieu
+  note_courte: Municipalité de Monastir, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288035
+  formes:
+  - el ouerdanine
+  - الوردانين
+  type: lieu
+  note_courte: Municipalité d'El Ouerdanine, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288127
+  formes:
+  - zaouiet kontoch
+  - زاوية قنطش
+  type: lieu
+  note_courte: Municipalité de Zaouiet Kontoch, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288128
+  formes:
+  - menzel ennour
+  - منزل النور
+  type: lieu
+  note_courte: Municipalité de Menzel Ennour, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288129
+  formes:
+  - bembla
+  - بنبلة
+  type: lieu
+  note_courte: Municipalité de Bembla, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288130
+  formes:
+  - el masdour menzel harb
+  - المصدور منزل حرب
+  type: lieu
+  note_courte: Municipalité d'El Masdour Menzel Harb, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288268
+  formes:
+  - menzel hayet
+  - منزل حياة
+  type: lieu
+  note_courte: Municipalité de Menzel Hayet, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288269
+  formes:
+  - zeramdine
+  - زرمدين
+  type: lieu
+  note_courte: Municipalité de Zeramdine, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288270
+  formes:
+  - menzel kamel
+  - منزل كامل
+  type: lieu
+  note_courte: Municipalité de Menzel Kamel, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288273
+  formes:
+  - sidi ameur
+  - سيدي عامر
+  type: lieu
+  note_courte: Municipalité de Sidi Ameur, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288375
+  formes:
+  - bou hjar
+  - بوحجر
+  type: lieu
+  note_courte: Municipalité de Bou Hjar, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288376
+  formes:
+  - benen bodher
+  - بنان بوضر
+  type: lieu
+  note_courte: Municipalité de Benen Bodher, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288377
+  formes:
+  - ksibet el mediouni
+  - قصيبة المديوني
+  type: lieu
+  note_courte: Municipalité de Ksibet El Mediouni, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288382
+  formes:
+  - cherahil
+  - الشراحيل
+  type: lieu
+  note_courte: Municipalité de Cherahil, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288383
+  formes:
+  - menzel farsi
+  - منزل فارسي
+  type: lieu
+  note_courte: Municipalité de Menzel Farsi, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288384
+  formes:
+  - beni hassen
+  - بني حسان
+  type: lieu
+  note_courte: Municipalité de Beni Hassen, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288386
+  formes:
+  - amiret touazra
+  - عميرة التوازرة
+  type: lieu
+  note_courte: Municipalité d'Amiret Touazra, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288387
+  formes:
+  - amiret el fehoul
+  - عميرة الفحول
+  type: lieu
+  note_courte: Municipalité d'Amiret El Fehoul, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288388
+  formes:
+  - amiret el hojjaj
+  - عميرة الحجاج
+  type: lieu
+  note_courte: Municipalité d'Amiret El Hojjaj, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288389
+  formes:
+  - sidi bennour
+  - سيدي بنور
+  type: lieu
+  note_courte: Municipalité de Sidi Bennour, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288390
+  formes:
+  - moknine
+  - المكنين
+  type: lieu
+  note_courte: Municipalité de Moknine, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288394
+  formes:
+  - teboulba
+  - طبلبة
+  type: lieu
+  note_courte: Municipalité de Teboulba, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288395
+  formes:
+  - lamta
+  - لمطة
+  type: lieu
+  note_courte: Municipalité de Lamta, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288396
+  formes:
+  - sayada
+  - صيادة
+  type: lieu
+  note_courte: Municipalité de Sayada, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288407
+  formes:
+  - jammel
+  type: lieu
+  note_courte: Municipalité de Jammel, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288408
+  formes:
+  - touza
+  - طوزة
+  type: lieu
+  note_courte: Municipalité de Touza, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288551
+  formes:
+  - ghnada
+  - الغنادة
+  type: lieu
+  note_courte: Municipalité de Ghnada, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7288553
+  formes:
+  - ksar hellal
+  - قصر هلال
+  type: lieu
+  note_courte: Municipalité de Ksar Hellal, gouvernorat de Monastir.
+  note_longue: Commune (baladiya) du gouvernorat de Monastir, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7292801
+  formes:
+  - mahdia
+  - المهدية
+  type: lieu
+  note_courte: Municipalité de Mahdia, gouvernorat de Mahdia.
+  note_longue: Commune (baladiya) du gouvernorat de Mahdia, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7303783
+  formes:
+  - el hekaima
+  - الحكايمة
+  type: lieu
+  note_courte: Municipalité d'El Hekaima, gouvernorat de Mahdia.
+  note_longue: Commune (baladiya) du gouvernorat de Mahdia, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7303785
+  formes:
+  - rejiche
+  - رجيش
+  type: lieu
+  note_courte: Municipalité de Rejiche, gouvernorat de Mahdia.
+  note_longue: Commune (baladiya) du gouvernorat de Mahdia, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7303791
+  formes:
+  - ksour essaf
+  - قصور الساف
+  type: lieu
+  note_courte: Municipalité de Ksour Essaf, gouvernorat de Mahdia.
+  note_longue: Commune (baladiya) du gouvernorat de Mahdia, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7303802
+  formes:
+  - el bradaa
+  - البرادعة
+  type: lieu
+  note_courte: Municipalité d'El Bradaa, gouvernorat de Mahdia.
+  note_longue: Commune (baladiya) du gouvernorat de Mahdia, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7303803
+  formes:
+  - sidi alouane
+  - سيدي علوان
+  type: lieu
+  note_courte: Municipalité de Sidi Alouane, gouvernorat de Mahdia.
+  note_longue: Commune (baladiya) du gouvernorat de Mahdia, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7303805
+  formes:
+  - zalba
+  - زالبة
+  type: lieu
+  note_courte: Municipalité de Zalba, gouvernorat de Mahdia.
+  note_longue: Commune (baladiya) du gouvernorat de Mahdia, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7303808
+  formes:
+  - melloulech
+  - ملولش
+  type: lieu
+  note_courte: Municipalité de Melloulech, gouvernorat de Mahdia.
+  note_longue: Commune (baladiya) du gouvernorat de Mahdia, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7303845
+  formes:
+  - el djem
+  - الجم
+  type: lieu
+  note_courte: Municipalité d'El Djem, gouvernorat de Mahdia.
+  note_longue: Commune (baladiya) du gouvernorat de Mahdia, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7303846
+  formes:
+  - talalsa
+  - التلالسة
+  type: lieu
+  note_courte: Municipalité de Talalsa, gouvernorat de Mahdia.
+  note_longue: Commune (baladiya) du gouvernorat de Mahdia, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7303856
+  formes:
+  - essouassi
+  - السواسي
+  type: lieu
+  note_courte: Municipalité d'Essouassi, gouvernorat de Mahdia.
+  note_longue: Commune (baladiya) du gouvernorat de Mahdia, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7303860
+  formes:
+  - sidi zid
+  - سيدي زيد
+  type: lieu
+  note_courte: Municipalité de Sidi Zid, gouvernorat de Mahdia.
+  note_longue: Commune (baladiya) du gouvernorat de Mahdia, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7303866
+  formes:
+  - kerker
+  - كركر
+  type: lieu
+  note_courte: Municipalité de Kerker, gouvernorat de Mahdia.
+  note_longue: Commune (baladiya) du gouvernorat de Mahdia, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7303867
+  formes:
+  - bou merdès
+  - بومرداس
+  type: lieu
+  note_courte: Municipalité de Bou Merdès, gouvernorat de Mahdia.
+  note_longue: Commune (baladiya) du gouvernorat de Mahdia, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7304000
+  formes:
+  - ouled chamekh
+  - أولاد الشامخ
+  type: lieu
+  note_courte: Municipalité d'Ouled Chamekh, gouvernorat de Mahdia.
+  note_longue: Commune (baladiya) du gouvernorat de Mahdia, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7304001
+  formes:
+  - hebira
+  - هبيرة
+  type: lieu
+  note_courte: Municipalité de Hebira, gouvernorat de Mahdia.
+  note_longue: Commune (baladiya) du gouvernorat de Mahdia, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7304003
+  formes:
+  - chorbane
+  - شربان
+  type: lieu
+  note_courte: Municipalité de Chorbane, gouvernorat de Mahdia.
+  note_longue: Commune (baladiya) du gouvernorat de Mahdia, région Centre-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7304260
+  formes:
+  - sidi jadidi
+  - سيدي الجديدي
+  type: lieu
+  note_courte: Municipalité de Sidi Jadidi, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7304261
+  formes:
+  - hammamet
+  - الحمامات
+  type: lieu
+  note_courte: Municipalité de Hammamet, gouvernorat de Nabeul.
+  note_longue: Commune (baladiya) du gouvernorat de Nabeul, région Nord-Est.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7304405
+  formes:
+  - ettataouer
+  - التطور
+  type: lieu
+  note_courte: Municipalité d'Ettataouer, gouvernorat de Jendouba.
+  note_longue: Commune (baladiya) du gouvernorat de Jendouba, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7304406
+  formes:
+  - jendouba
+  - جندوبة
+  type: lieu
+  note_courte: Municipalité de Jendouba, gouvernorat de Jendouba.
+  note_longue: Commune (baladiya) du gouvernorat de Jendouba, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7304410
+  formes:
+  - bousalem
+  - بوسالم
+  type: lieu
+  note_courte: Municipalité de Bousalem, gouvernorat de Jendouba.
+  note_longue: Commune (baladiya) du gouvernorat de Jendouba, région Nord-Ouest.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: municipality_7304421
+  formes:
+  - ben arous
+  - بن عروس
+  type: lieu
+  note_courte: Municipalité de Ben Arous, gouvernorat de Ben Arous.
+  note_longue: Commune (baladiya) du gouvernorat de Ben Arous, région Grand Tunis.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : municipalities.csv (données administratives ; codes INS, OpenStreetMap)'
+

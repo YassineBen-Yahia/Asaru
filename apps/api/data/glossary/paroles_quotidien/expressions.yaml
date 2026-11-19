@@ -1,0 +1,1339 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: la_n7ebek_la_nosbor_3lik
+  formes:
+  - la n7ebek la nosbor alik
+  - la n7ebek la nosbor 3lik
+  - لا نحبك لا نصبر عليك
+  type: expression
+  note_courte: Je ne t'aime pas, mais je ne supporte pas d'être loin de toi.
+  note_longue: 'Se dit d''une relation ambivalente, par exemple quelqu''un qui rompt puis rappelle sans cesse. « Nosbor » vient de « sabr », la patience : « je ne patiente pas loin de toi ».'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les proverbes tunisiens » (explications française et tunisienne)'
+
+- id: mosmar_fi_7it
+  formes:
+  - mosmar fi 7it
+  - مسمار في حيط
+  type: expression
+  note_courte: Personne qu'on ne peut pas déloger, qui reste toujours en place.
+  note_longue: Littéralement « un clou dans le mur ». Se dit de quelqu'un d'inamovible, à un poste ou dans un lieu.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les proverbes tunisiens » (explications française et tunisienne)'
+
+- id: rassou_7jar
+  formes:
+  - rassou 7jar
+  - راسو حجر
+  type: expression
+  note_courte: Têtu, tête de mule.
+  note_longue: Littéralement « sa tête est une pierre ». Équivalent du français « tête de mule ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les proverbes tunisiens » (explications française et tunisienne)'
+
+- id: 5rajli_min_5achmi
+  formes:
+  - 5rajli min 5achmi
+  - خرجلي من خشمي
+  type: expression
+  note_courte: J'en ai par-dessus la tête ; ça me sort par les trous de nez.
+  note_longue: Littéralement « ça m'est sorti par le nez ». Exprime la saturation et l'agacement face à une personne ou à une situation.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les proverbes tunisiens » (explications française et tunisienne)'
+
+- id: ibander
+  formes:
+  - ibander
+  - ybander
+  - يبندر
+  type: expression
+  note_courte: Faire le lèche-bottes, flatter pour plaire.
+  note_longue: Littéralement « il joue du tambour ». Se dit de quelqu'un qui flatte servilement une personne influente.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les proverbes tunisiens » (explications française et tunisienne)'
+
+- id: cheded_echam3a
+  formes:
+  - cheded echam3a
+  - شد الشمعة
+  type: expression
+  note_courte: 'Tenir la chandelle : être de trop auprès d''un couple.'
+  note_longue: Même image et même sens que l'expression française.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les proverbes tunisiens » (explications française et tunisienne)'
+
+- id: nekellek_9albek
+  formes:
+  - nekellek 9albek
+  - ناكلك قلبك
+  type: expression
+  note_courte: Menace familière, proche de « je vais te démolir ».
+  note_longue: Littéralement « je vais te manger le cœur ». Menace verbale de registre familier, voire grossier ; souvent exagérée ou dite pour plaisanter.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les proverbes tunisiens » (explications française et tunisienne)'
+
+- id: mitrobbi_fil_9ton
+  formes:
+  - mitrobbi fil 9ton
+  - متربي في القطن
+  type: expression
+  note_courte: 'Élevé dans du coton : choyé, protégé de tout.'
+  note_longue: Même image qu'en français. Se dit de quelqu'un qui n'a jamais connu de difficultés.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les proverbes tunisiens » (explications française et tunisienne)'
+
+- id: adra
+  formes:
+  - adra
+  - 3adra
+  type: expression
+  note_courte: 'Exclamation familière : « tu parles ! ».'
+  note_longue: Réaction familière à ce qu'on vient d'entendre. Le sens exact (ironie, surprise, accord) dépend du ton et du contexte.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: ykeb_sa3dek
+  formes:
+  - ykeb sa3dek
+  - ykeb sa3dik
+  - يكب سعدك
+  type: expression
+  note_courte: 'Malédiction : « que le malheur s''abatte sur toi ! ».'
+  note_longue: 'Littéralement « que ta chance soit renversée » : on souhaite du malheur à l''autre. Un simple « sois maudit » ne rend pas l''image de la chance qu''on renverse.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: y9awi_sa3dek
+  formes:
+  - y9awi sa3dek
+  - y9awi sa3dik
+  - يقوي سعدك
+  type: expression
+  note_courte: 'Souhait de chance : « que la chance soit avec toi ! ».'
+  note_longue: 'Littéralement « que ta chance soit renforcée » : on souhaite à l''autre bonne fortune. C''est l''exact inverse de la malédiction qui souhaite que la chance se renverse.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: fi_3inaya
+  formes:
+  - fi 3inaya
+  - في عينايا
+  type: expression
+  note_courte: 'Prendre quelqu''un sous sa protection : « je veille sur toi ».'
+  note_longue: 'Littéralement « dans mes yeux » : on garde quelqu''un sous sa protection attentive. L''expression dit l''attention et le soin, pas un lieu.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: rabbi_yaamel_dlil
+  formes:
+  - rabbi yaamel dlil
+  - rabbi ya3mel dlil
+  - ربي يعمل دليل
+  type: expression
+  note_courte: 'Formule fataliste : « qui vivra verra ».'
+  note_longue: On laisse l'avenir décider. Le sens est celui du français « qui vivra verra » ; le traduire mot à mot ne rend pas l'idée.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: saha_lik
+  formes:
+  - saha lik
+  - sa7a lik
+  - صحة لك
+  type: expression
+  note_courte: 'Félicitation : « tu as de la chance ! ».'
+  note_longue: 'Le premier mot signifie la santé : traduite mot à mot (« santé à toi »), la formule perd sa valeur de félicitation. Il faut la rendre par « tu as de la chance ».'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: haya
+  formes:
+  - haya
+  - hayya
+  - هيا
+  type: expression
+  note_courte: 'Pour presser ou encourager : « allez ! ».'
+  note_longue: Interjection qui invite quelqu'un à se dépêcher ou à y aller. Sa valeur est celle du français « allez ! ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: aib
+  formes:
+  - aib
+  - 3aib
+  - 3ayb
+  - عيب
+  type: expression
+  note_courte: 'Reproche à une conduite choquante : « c''est honteux ! ».'
+  note_longue: 'Reproche adressé à quelqu''un dont le comportement heurte les convenances. Il invoque la honte : c''est un rappel à l''ordre social, plus fort qu''un simple « c''est mal ».'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: ajeub
+  formes:
+  - ajeub
+  - ajeb
+  - 3ajeb
+  - عجيب
+  type: expression
+  note_courte: 'Exclamation d''étonnement : « c''est bizarre ! ».'
+  note_longue: Interjection d'étonnement devant quelque chose d'étrange ou de surprenant.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: zarma
+  formes:
+  - zarma
+  - zerma
+  - زعمة
+  - زرمة
+  type: expression
+  note_courte: '« Soi-disant » : souligne qu''une chose est seulement prétendue.'
+  note_longue: Adverbe qui marque une pointe de doute ou d'ironie sur ce qu'on affirme. Il équivaut au français « soi-disant ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: 3la_sa9in
+  formes:
+  - 3la sa9in
+  - 3la saqin
+  - ع ساقين
+  - على ساقين
+  type: expression
+  note_courte: « À pied », littéralement « sur deux jambes ».
+  note_longue: Aller quelque part à pied. Traduit seulement par « à pied », l'image des jambes disparaît.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: smeh
+  formes:
+  - smeh
+  - smah
+  - سمح
+  type: expression
+  note_courte: 'Pardonner : « je t''accorde mon pardon ».'
+  note_longue: Formule pour pardonner ou excuser quelqu'un.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: ataw_tchouf
+  formes:
+  - ataw tchouf
+  - اتاو تشوف
+  type: expression
+  note_courte: 'Avertissement : « tu vas voir ! ».'
+  note_longue: 'Phrase d''avertissement ou de menace légère : l''autre verra bientôt les conséquences.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: wakahaw
+  formes:
+  - wakahaw
+  - w kahaw
+  - وكاهو
+  - و كاهو
+  type: expression
+  note_courte: 'Pour clore la discussion : « et puis c''est tout ! ».'
+  note_longue: 'Formule de clôture qui coupe court à la discussion : il n''y a rien à ajouter.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: n7otek_fi_mammou_3inaya
+  formes:
+  - n7otek fi mammou 3inaya
+  type: expression
+  note_courte: 'Promesse affectueuse : « je prendrai bien soin de toi ».'
+  note_longue: 'Promesse tendre : on place l''autre dans ce qu''on a de plus précieux. L''image est celle de l''œil, qu''on protège.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: 7ata_kif_matetbasamech
+  formes:
+  - 7ata kif matetbasamech
+  - to93od dima kif lmleyka
+  - حتى كيف ما تتبسمش
+  - تقعد ديما كيف الملايكة
+  type: expression
+  note_courte: 'Compliment : même sans sourire, tu as l''air d''un ange.'
+  note_longue: 'Compliment adressé à quelqu''un de beau ou de doux : même quand il ne sourit pas, il garde l''air d''un ange.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: chachaa
+  formes:
+  - chachaa
+  - chacha
+  type: expression
+  note_courte: 'Exclamation de plaisir : « quel plaisir ! ».'
+  note_longue: Exclamation de plaisir ou de joie, d'un registre très familier.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: chouf
+  formes:
+  - chouf
+  - chof
+  - شوف
+  type: expression
+  note_courte: 'Pour attirer l''attention : « regarde ! ».'
+  note_longue: 'Impératif du verbe « voir » : sert à attirer l''attention de quelqu''un, comme « regarde ! » ou « tiens ! ».'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: darka
+  formes:
+  - darka
+  - quelle darka
+  type: expression
+  note_courte: 'Exclamation familière : « bonne ambiance ! ».'
+  note_longue: Expression familière mêlant français et tunisien, qui salue l'ambiance d'un moment ou d'un lieu.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: drache
+  formes:
+  - drache
+  - c'est le drache
+  type: expression
+  note_courte: 'Exclamation familière : « c''est le drame ! ».'
+  note_longue: Expression familière mêlant français et tunisien pour dramatiser une situation.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: ekek
+  formes:
+  - ekek
+  - ikik
+  type: expression
+  note_courte: 'Exclamation de dépit : « bof ! pas top ! ».'
+  note_longue: Exclamation qui dit qu'on n'est pas convaincu par ce qu'on voit ou entend.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: feuja
+  formes:
+  - feuja
+  - fouja
+  type: expression
+  note_courte: 'Sursaut de peur : « tu m''as fait une grande frayeur ! ».'
+  note_longue: 'Expression familière qui mêle français et tunisien : le mot désigne un sursaut de peur.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: fihala
+  formes:
+  - fihala
+  type: expression
+  note_courte: 'Dire qu''on est dans un état lamentable : « je suis une épave ! ».'
+  note_longue: Expression familière par laquelle on dit de soi qu'on est dans un état lamentable.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: haguigui
+  formes:
+  - h'aguigui
+  - haguigui
+  - 7aguigui
+  type: expression
+  note_courte: 'Exclamation admirative : « élégant ! ».'
+  note_longue: Exclamation qui qualifie quelqu'un ou quelque chose de chic, d'élégant.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: jmeul
+  formes:
+  - jmeul
+  - quel jmeul
+  - jmel
+  type: expression
+  note_courte: 'Injure familière : « quel idiot ! ».'
+  note_longue: Le mot signifie à l'origine « chameau » ; employé pour une personne, il dit qu'on la trouve bête.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: rahmek_allah_taiiche
+  formes:
+  - rahmek allah
+  - taiiche
+  - يرحمك الله
+  type: expression
+  note_courte: 'À quelqu''un qui éternue : « à tes souhaits ! ».'
+  note_longue: 'Formule dite à quelqu''un qui éternue. La première version signifie « que Dieu te fasse miséricorde » : traduite par « à tes souhaits », le vœu religieux disparaît.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: barbour
+  formes:
+  - barbour
+  - un grand barbour
+  type: expression
+  note_courte: 'Un grand seigneur : quelqu''un de généreux.'
+  note_longue: Expression familière qui loue la générosité d'une personne en l'appelant « grand seigneur ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: barouh_achem
+  formes:
+  - barouh achem
+  type: expression
+  note_courte: 'Soulagement ou remerciement : « Dieu merci ! ».'
+  note_longue: Exclamation de soulagement ou de gratitude.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: bendada
+  formes:
+  - bendada
+  - une de ces bendada
+  type: expression
+  note_courte: Pour dire qu'il fait très froid.
+  note_longue: Expression familière mêlant français et tunisien pour parler d'un grand froid.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: benga
+  formes:
+  - benga
+  - quelle benga
+  type: expression
+  note_courte: 'Exclamation familière : « quelle galère ! ».'
+  note_longue: Exclamation familière pour une situation pénible ou compliquée.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: blech
+  formes:
+  - blech
+  - boublech
+  - c'est boublech
+  - بلاش
+  type: expression
+  note_courte: « C'est gratuit ! », « ça ne coûte rien ! ».
+  note_longue: Le mot veut dire « gratuit », « sans rien payer ». Expression familière.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: blechi
+  formes:
+  - blechi
+  - بلاشي
+  type: expression
+  note_courte: 'Résignation : « tant pis ! ».'
+  note_longue: Exclamation de résignation face à une perte ou à un échec.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: chey
+  formes:
+  - chey
+  - chay
+  type: expression
+  note_courte: 'Réponse tranchée : « rien du tout ! ».'
+  note_longue: Réponse qui nie qu'il y ait quoi que ce soit. Le mot signifie à l'origine « chose ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: choua
+  formes:
+  - choua
+  - chouha
+  - quelle choua
+  - شوهة
+  type: expression
+  note_courte: 'Honte ou indignation : « quel scandale ! ».'
+  note_longue: Exclamation devant un fait choquant. Le mot évoque la honte publique.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: cloqt
+  formes:
+  - cloqt
+  - kloqt
+  type: expression
+  note_courte: 'Pour mettre fin à quelque chose : « ça suffit ! ».'
+  note_longue: Exclamation pour couper court et mettre fin à quelque chose.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : captures « Les expressions tunisiennes » (explication française)'
+
+- id: 3aslema
+  formes:
+  - 3aslema
+  - aslema
+  - عالسلامة
+  - عسلامة
+  type: expression
+  note_courte: Salutation familière, équivalent de « salut ».
+  note_longue: 'Formule de salutation décontractée qui remplace la formule classique « que la paix soit sur vous ». Elle ne se traduit pas mot à mot : on la rend par « salut ».'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: lilatkom_zina
+  formes:
+  - lilatkom zina
+  - ليلتكم زينة
+  type: expression
+  note_courte: Souhait de bonne nuit adressé à plusieurs personnes.
+  note_longue: Littéralement « que votre nuit soit belle ». Le tour diffère de l'arabe standard, qui souhaite plutôt « un bon réveil ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: ya3ichek
+  formes:
+  - ya3ichek
+  - y3ichek
+  - يعيشك
+  type: expression
+  note_courte: Remerciement courant (« que tu vives »), parfois « s'il te plaît ».
+  note_longue: Remerciement qui signifie littéralement « que tu vives ». Il peut aussi servir de « s'il te plaît », selon le contexte.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: chnia_a7walek
+  formes:
+  - chnia a7walek
+  - chnowa a7walek
+  - شنيا احوالك
+  type: expression
+  note_courte: 'Pour demander des nouvelles : « comment vas-tu ? ».'
+  note_longue: 'Salutation qui demande des nouvelles de quelqu''un. Mot à mot : « quels sont tes états ? ».'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: tawa
+  formes:
+  - tawa
+  - taw
+  - توا
+  type: expression
+  note_courte: « Maintenant », « à l'instant ».
+  note_longue: Adverbe de temps très courant en tunisien pour dire « maintenant ». L'arabe standard emploie un autre mot.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: barcha
+  formes:
+  - barcha
+  - برشا
+  type: expression
+  note_courte: '« Beaucoup », « très » : adverbe d''intensité très courant.'
+  note_longue: 'Adverbe d''intensité très courant : on dit « je t''aime beaucoup » en l''ajoutant au verbe.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: ghodwa
+  formes:
+  - ghodwa
+  - ghodoua
+  - غدوا
+  type: expression
+  note_courte: « Demain ».
+  note_longue: Mot tunisien pour « demain », différent de l'arabe standard.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: sba5ir
+  formes:
+  - sba5ir
+  - sba7 el 5ir
+  - صباخير
+  type: expression
+  note_courte: 'Salutation du matin : « bonjour ».'
+  note_longue: Version raccourcie de « bon matin » (littéralement « matin de bien »), le « bonjour » du matin.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: sallem_3la_el_familia
+  formes:
+  - sallem 3la el familia
+  - sallem 3la el familia kol men 3andi
+  - سلم على الfamilia الكل من عندي
+  type: expression
+  note_courte: 'Formule de politesse : « salue toute la famille de ma part ».'
+  note_longue: Formule qui demande de transmettre ses salutations aux proches. « Famille » est emprunté au français ; l'expression « de ma part » est tunisienne.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: bit
+  formes:
+  - el bit
+  - bit
+  - البيت
+  type: expression
+  note_courte: La chambre (et non la maison, comme en arabe standard).
+  note_longue: 'En tunisien, ce mot désigne la chambre ; la maison se dit autrement. En arabe standard, بيت veut dire « maison » : c''est un faux ami pour qui connaît l''arabe classique.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: dar
+  formes:
+  - dar
+  - el dar
+  - الدار
+  - دار
+  type: expression
+  note_courte: La maison, le foyer.
+  note_longue: Mot courant pour la maison, le foyer. À ne pas confondre avec la chambre, qui se dit autrement.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: chta3mel
+  formes:
+  - chta3mel
+  - chnowa ta3mel
+  - شتعمل
+  type: expression
+  note_courte: 'Question : « que fais-tu ? ».'
+  note_longue: Question tunisienne pour demander à quelqu'un ce qu'il fait.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: ey
+  formes:
+  - ey
+  - eyh
+  - ايه
+  type: expression
+  note_courte: « Oui », en tunisien familier.
+  note_longue: Mot familier pour « oui », variante tunisienne de la forme de l'arabe standard.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: estanna
+  formes:
+  - estanna
+  - stanna
+  - استنى
+  type: expression
+  note_courte: « Attends », « patiente un instant ».
+  note_longue: Impératif familier qui demande à quelqu'un de patienter un instant.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: ghzor
+  formes:
+  - ghzorli
+  - ghzor
+  - اغزرلي
+  - اغزر
+  type: expression
+  note_courte: « Regarde-moi », notamment « regarde-moi quand je te parle ».
+  note_longue: Impératif tunisien du verbe « regarder ». Il s'emploie pour rappeler à quelqu'un de regarder son interlocuteur quand on lui parle.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: otlobni
+  formes:
+  - otlobni
+  - otlobni ba3d chwaya
+  - اطلبني
+  - اطلبني بعد شوية
+  type: expression
+  note_courte: « Appelle-moi », par exemple « appelle-moi dans un petit moment ».
+  note_longue: En tunisien, le verbe « demander » sert aussi à dire « appeler au téléphone ». L'adverbe qui suit veut dire « un peu ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: jarda
+  formes:
+  - jarda
+  - jnina
+  - الجردة
+  - الجنينة
+  type: expression
+  note_courte: Deux mots tunisiens pour « le jardin ».
+  note_longue: Deux mots tunisiens pour le jardin, différents du mot de l'arabe standard.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: yezzi
+  formes:
+  - yezzi
+  - يزي
+  type: expression
+  note_courte: '« Assez ! », « arrête ! » : demande de cesser.'
+  note_longue: Interjection qui demande de cesser ou exprime l'exaspération.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: rasi_youja3_fiya
+  formes:
+  - rasi youja3 fiya
+  - راسي يوجع فيا
+  type: expression
+  note_courte: 'Dire qu''on a mal à la tête : « j''ai mal à la tête ».'
+  note_longue: Façon tunisienne de dire qu'on a mal à la tête, différente de la tournure de l'arabe standard.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: tallou_3liya
+  formes:
+  - tallou 3liya
+  - طلوا عليا
+  type: expression
+  note_courte: 'Invitation : « venez me rendre visite ».'
+  note_longue: Invitation à passer voir quelqu'un. Le verbe signifie « passer voir », « venir faire un tour ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: aman
+  formes:
+  - aman
+  - امان
+  type: expression
+  note_courte: 'Formule de demande polie : « s''il te plaît ».'
+  note_longue: Formule de politesse pour demander. À ne pas confondre avec le mot de l'arabe standard (أمان), qui signifie la sécurité.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: tayyabt_mekla_bnina
+  formes:
+  - tayyabt mekla bnina
+  - طيبت ماكلا بنينة
+  type: expression
+  note_courte: « J'ai cuisiné un plat délicieux. »
+  note_longue: 'Phrase composée de trois mots tunisiens : le verbe « cuisiner », le « plat » et l''adjectif « délicieux ».'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: thabbel
+  formes:
+  - thabbel
+  - tethabbel
+  - تهبل
+  type: expression
+  note_courte: 'Compliment appuyé : « tu me rends fou ! ».'
+  note_longue: Compliment qui dit que l'autre rend fou d'admiration. Traduit littéralement, le sens flatteur se perd.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: bahi
+  formes:
+  - bahi
+  - باهي
+  type: expression
+  note_courte: « Bien », « d'accord ».
+  note_longue: Mot passe-partout pour approuver, accepter ou dire que c'est bien.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: mli7
+  formes:
+  - mli7
+  - mleh
+  - مليح
+  type: expression
+  note_courte: « Bon », « bien », « agréable ».
+  note_longue: Adjectif qui qualifie ce qui est bon, bien, agréable, et qui marque aussi l'accord.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: maktab
+  formes:
+  - maktab
+  - el maktab
+  - المكتب
+  type: expression
+  note_courte: L'école (et non le bureau, comme en arabe standard).
+  note_longue: Ici, ce mot désigne l'école ; en arabe standard, مكتب veut dire « bureau ». C'est un faux ami à surveiller pour ne pas sous-titrer « bureau » à tort.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: jwab
+  formes:
+  - jwab
+  - jawab
+  - جواب
+  type: expression
+  note_courte: Une lettre, un message ; selon le contexte, aussi une réponse.
+  note_longue: En tunisien, ce mot peut désigner une lettre, alors que l'arabe standard utilise un autre mot et réserve ce terme à la « réponse ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: fisa_fisa
+  formes:
+  - fisa fisa
+  - فيصا فيصا
+  type: expression
+  note_courte: « Vite, vite ! »
+  note_longue: Répétition qui insiste sur la rapidité.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: haka
+  formes:
+  - haka
+  - hakka
+  - هكا
+  type: expression
+  note_courte: « Ainsi », « comme ça ».
+  note_longue: Adverbe tunisien pour « ainsi, de cette façon ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: ichkoun_m3aya
+  formes:
+  - ichkoun m3aya
+  - ايشكون معايا
+  type: expression
+  note_courte: 'Question : « qui est-ce ? », « qui es-tu ? ».'
+  note_longue: Question pour demander qui est son interlocuteur.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: tghachech
+  formes:
+  - tghachech
+  - تغشش
+  type: expression
+  note_courte: « Il se fâche », « il s'irrite ».
+  note_longue: Verbe qui dit que quelqu'un s'irrite.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: ta3eb
+  formes:
+  - ta3eb
+  - تاعب
+  type: expression
+  note_courte: « Fatigué ».
+  note_longue: Adjectif tunisien pour « fatigué ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: aich_famma
+  formes:
+  - aich famma
+  - ach famma
+  - ايش فما
+  type: expression
+  note_courte: 'Question : « qu''y a-t-il ? ».'
+  note_longue: Question pour demander ce qui se passe. Le second mot veut dire « il y a ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: karhba
+  formes:
+  - karhba
+  - kerhba
+  - كرهبة
+  - كهربة
+  - كهربه
+  type: expression
+  note_courte: La voiture (et non l'électricité, comme en arabe standard).
+  note_longue: En arabe standard, كهرباء veut dire « électricité » ; en tunisien, ce mot désigne la voiture. Traduire par « électricité » serait un contresens.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: 7alla
+  formes:
+  - 7alla
+  - 7ella
+  - حلة
+  - حله
+  type: expression
+  note_courte: Une casserole, une marmite.
+  note_longue: Ustensile de cuisine pour cuire les plats.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: 9offa
+  formes:
+  - 9offa
+  - 9ouffa
+  - قفة
+  - قفه
+  type: expression
+  note_courte: Un panier, un couffin.
+  note_longue: Panier pour porter des courses ou des affaires.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: ka3ba
+  formes:
+  - ka3ba
+  type: expression
+  note_courte: Un morceau, une pièce.
+  note_longue: Mot tunisien qui désigne un morceau ou une pièce. À ne pas confondre avec la Kaaba, à La Mecque.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: zouz
+  formes:
+  - zouz
+  - زوز
+  type: expression
+  note_courte: Le chiffre « deux ».
+  note_longue: Le chiffre deux en tunisien.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: bel9eda
+  formes:
+  - bel9eda
+  - بالقدا
+  type: expression
+  note_courte: « Exactement », « tout juste ».
+  note_longue: Adverbe qui confirme qu'on est pile sur la bonne mesure.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: y3ayyet
+  formes:
+  - y3ayyet
+  - ya3ayet
+  - يعيط
+  type: expression
+  note_courte: « Il crie », « il appelle à voix haute ».
+  note_longue: Verbe tunisien pour crier ou appeler à voix haute.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: 3attar
+  formes:
+  - 3attar
+  - عطار
+  type: expression
+  note_courte: L'épicier ; plus largement, le marchand d'herbes et d'épices.
+  note_longue: Ce mot désigne l'épicier, et en arabe le marchand d'herbes et d'épices.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: 7anout
+  formes:
+  - 7anout
+  - حانوت
+  type: expression
+  note_courte: Une boutique, un magasin.
+  note_longue: Mot courant pour boutique ou magasin.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: 9ontra
+  formes:
+  - 9ontra
+  - قنطرة
+  - قنطره
+  type: expression
+  note_courte: Un pont.
+  note_longue: Mot tunisien pour un pont.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: ya3awed
+  formes:
+  - ya3awed
+  - يعاود
+  type: expression
+  note_courte: « Il recommence », « il refait ».
+  note_longue: Verbe tunisien pour refaire ou recommencer.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: kaskrout
+  formes:
+  - kaskrout
+  - kasskrout
+  - كسكروت
+  type: expression
+  note_courte: Un sandwich (de « casse-croûte »).
+  note_longue: Mot tunisien pour un sandwich, issu du français « casse-croûte ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: 9afcha
+  formes:
+  - 9afcha
+  - قفشة
+  - قفشه
+  type: expression
+  note_courte: Une cuillère.
+  note_longue: Ustensile pour manger ou servir.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: 9addech
+  formes:
+  - 9addech
+  - 9adech
+  - قداش
+  type: expression
+  note_courte: 'Question : « combien ? », ou « quelle heure est-il ? » selon le contexte.'
+  note_longue: Mot interrogatif pour « combien ». Associé au mot « temps », il demande l'heure.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: 7wayej
+  formes:
+  - 7wayej
+  - 7waij
+  - حوايج
+  type: expression
+  note_courte: Les vêtements, plus largement les affaires.
+  note_longue: Mot tunisien pour les vêtements, plus largement les affaires de quelqu'un.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: sabbat
+  formes:
+  - sabbat
+  - sbat
+  - سباط
+  type: expression
+  note_courte: Les chaussures.
+  note_longue: Mot tunisien pour les chaussures.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: ghalla
+  formes:
+  - ghalla
+  - غلة
+  type: expression
+  note_courte: Les fruits (et non la récolte, comme en arabe standard).
+  note_longue: 'Ici, ce mot désigne les fruits. En arabe standard, غلة veut dire récolte ou céréales : le sens change.'
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: sib
+  formes:
+  - sib
+  - seyyeb
+  - سيب
+  type: expression
+  note_courte: « Laisse », « laisse tomber ».
+  note_longue: Impératif qui demande de laisser quelque chose ou de renoncer.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: 7out
+  formes:
+  - 7out
+  - hout
+  - حوت
+  type: expression
+  note_courte: Le poisson.
+  note_longue: En tunisien, ce mot désigne le poisson, alors que l'arabe standard dit autrement et que ce terme y désigne plutôt la baleine.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx (arabe standard ↔ tunisien)'
+
+- id: yasser
+  formes:
+  - yasser
+  - ياسر
+  type: expression
+  note_courte: '« Beaucoup », « très » : adverbe d''intensité.'
+  note_longue: Adverbe d'intensité très courant en tunisien, de sens voisin de « beaucoup ». Il se place après un adjectif ou un verbe pour renforcer.
+  valide_par: null
+  statut: brouillon
+  source: Ajout de Claude (connaissance générale), non vérifié par une source ; confirmé par l'équipe (Hind, 19/11/2026)
+
+- id: mrigel
+  formes:
+  - mrigel
+  - mrigl
+  - مريقل
+  type: expression
+  note_courte: 'Pour dire que tout va bien : « ça va », « c''est parfait ».'
+  note_longue: Mot familier pour dire que tout va bien ou que c'est parfait. On l'emploie en réponse à « ça va ? » ou pour valider un arrangement.
+  valide_par: null
+  statut: brouillon
+  source: Ajout de Claude (connaissance générale), non vérifié par une source ; confirmé par l'équipe (Hind, 19/11/2026)
+
+- id: bsaha
+  formes:
+  - bsaha
+  - bsa7a
+  - بالصحة
+  type: expression
+  note_courte: 'Souhait de santé : « bon appétit », « à ta santé ».'
+  note_longue: 'Souhait de santé dit à quelqu''un qui mange, boit ou vient de se soigner. Mot à mot : « avec la santé ».'
+  valide_par: null
+  statut: brouillon
+  source: Ajout de Claude (connaissance générale), non vérifié par une source ; confirmé par l'équipe (Hind, 19/11/2026)
+
+- id: ma3lich
+  formes:
+  - ma3lich
+  - معليش
+  type: expression
+  note_courte: 'Pour relativiser : « ce n''est pas grave ».'
+  note_longue: Formule qui minimise une erreur ou un désagrément. On la dit pour rassurer l'autre ou pour passer à autre chose.
+  valide_par: null
+  statut: brouillon
+  source: Ajout de Claude (connaissance générale), non vérifié par une source ; confirmé par l'équipe (Hind, 19/11/2026)
+
+- id: mouch_mochkla
+  formes:
+  - mouch mochkla
+  - موش مشكلة
+  type: expression
+  note_courte: '« Pas de problème » : pour accepter ou rassurer.'
+  note_longue: Formule courante pour accepter une demande ou rassurer. Elle se compose de la négation et du mot « problème ».
+  valide_par: null
+  statut: brouillon
+  source: Ajout de Claude (connaissance générale), non vérifié par une source ; confirmé par l'équipe (Hind, 19/11/2026)
+
+- id: allah_ghaleb
+  formes:
+  - allah ghaleb
+  - الله غالب
+  type: expression
+  note_courte: 'Résignation : « Dieu est le plus fort ».'
+  note_longue: Formule de résignation devant ce qu'on ne peut pas changer. Elle dit que l'issue appartient à Dieu, ce qui se perd si on traduit seulement par « tant pis ».
+  valide_par: null
+  statut: brouillon
+  source: Ajout de Claude (connaissance générale), non vérifié par une source ; confirmé par l'équipe (Hind, 19/11/2026)
+
+- id: yarham_waldik
+  formes:
+  - yarham waldik
+  - يرحم والديك
+  type: expression
+  note_courte: 'Remerciement appuyé : « que Dieu fasse miséricorde à tes parents ».'
+  note_longue: Remerciement chaleureux adressé à quelqu'un qui a rendu service. La formule bénit les parents de l'autre ; la traduire par « merci » fait disparaître cette bénédiction.
+  valide_par: null
+  statut: brouillon
+  source: Ajout de Claude (connaissance générale), non vérifié par une source ; confirmé par l'équipe (Hind, 19/11/2026)
+
+- id: 3ala_rassi
+  formes:
+  - 3ala rassi
+  - 3la rassi
+  - على راسي
+  type: expression
+  note_courte: 'Réponse polie : « avec plaisir », « à vos ordres ».'
+  note_longue: 'Réponse polie à une demande, pour dire qu''on s''en charge volontiers. Mot à mot : « sur ma tête », c''est-à-dire qu''on prend la demande en charge avec respect.'
+  valide_par: null
+  statut: brouillon
+  source: Ajout de Claude (connaissance générale), non vérifié par une source ; confirmé par l'équipe (Hind, 19/11/2026)
+
+- id: ya_hasra
+  formes:
+  - ya hasra
+  - يا حسرة
+  type: expression
+  note_courte: 'Soupir de nostalgie : « ah, le bon vieux temps ! ».'
+  note_longue: Se dit en évoquant avec nostalgie une époque passée, par exemple en se rappelant ses années d'école. Le sens est proche de « le bon vieux temps ».
+  valide_par: null
+  statut: brouillon
+  source: Ajout de Claude (connaissance générale), non vérifié par une source ; sens corrigé par l'équipe ; confirmé par l'équipe (Hind, 19/11/2026)
+
+- id: sa7it
+  formes:
+  - sa7it
+  - sahit
+  - صحيت
+  type: expression
+  note_courte: 'Félicitation ou remerciement : « bravo », « merci ».'
+  note_longue: 'Mot de félicitation ou de remerciement après un effort. Mot à mot : « tu as eu la santé ».'
+  valide_par: null
+  statut: brouillon
+  source: Ajout de Claude (connaissance générale), non vérifié par une source ; confirmé par l'équipe (Hind, 19/11/2026)
+
+- id: ya_khoya
+  formes:
+  - ya khoya
+  - ya khi
+  - ya kho
+  - يا خويا
+  type: expression
+  note_courte: 'Apostrophe amicale : « mon frère ».'
+  note_longue: Façon familière et amicale d'interpeller un homme, sans lien de parenté. Elle signifie littéralement « mon frère ».
+  valide_par: null
+  statut: brouillon
+  source: Ajout de Claude (connaissance générale), non vérifié par une source ; confirmé par l'équipe (Hind, 19/11/2026)
+
+- id: bechwaya
+  formes:
+  - bechwaya
+  - بشوية
+  type: expression
+  note_courte: « Doucement », « tranquillement ».
+  note_longue: Adverbe qui invite à aller doucement, sans se presser. Il dérive du mot qui veut dire « un peu ».
+  valide_par: null
+  statut: brouillon
+  source: Ajout de Claude (connaissance générale), non vérifié par une source ; confirmé par l'équipe (Hind, 19/11/2026)
+
+- id: kyas
+  formes:
+  - kyas
+  - كياس
+  - الكياس
+  type: expression
+  note_courte: La route goudronnée, la chaussée.
+  note_longue: Mot tunisien pour la route, là où l'arabe standard dit « tariq ».
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: adhma_oeuf
+  formes:
+  - 3adhma
+  - adhma
+  - عظمة
+  - عضمة
+  type: expression
+  note_courte: Un œuf (mot propre au tunisien).
+  note_longue: En tunisien, ce mot désigne l'œuf ; ailleurs dans le monde arabe on dit « bayda ». À ne pas confondre avec « os », qui s'écrit pareil en arabe standard.
+  valide_par: null
+  statut: brouillon
+  source: 'Liste fournie : Autres_expressions.docx ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+# --- Entrées de l'ancien glossaire (tn_culture.yaml), fusionnées le 19/11/2026 ---
+
+- id: yaatik_essaha
+  formes:
+  - ya3tik essaha
+  - yatik saha
+  - ya3tik saha
+  - يعطيك الصحة
+  - يعطيك الصحه
+  type: expression
+  note_courte: '« Que Dieu te donne la santé » : merci pour l''effort fourni.'
+  note_longue: Formule très courante en Tunisie pour remercier quelqu'un de son travail ou de son effort, qu'il soit professionnel
+    ou quotidien. Elle sert aussi de « bravo » ou de salutation à quelqu'un qui travaille. Une traduction littérale par «
+    merci » perd la dimension de reconnaissance de l'effort.
+  valide_par: null
+  statut: brouillon
+  source: connaissance de l'équipe
+- id: bismillah
+  formes:
+  - bismillah
+  - besmellah
+  - bismilleh
+  - بسم الله
+  - بسم اللّه
+  type: expression
+  note_courte: '« Au nom de Dieu » : dit avant de manger ou de commencer quelque chose.'
+  note_longue: Formule religieuse d'usage quotidien, prononcée avant de manger, de se mettre au travail, de partir en voyage
+    ou de commencer toute action. Elle relève souvent de l'habitude autant que de la piété.
+  valide_par: null
+  statut: brouillon
+  source: connaissance de l'équipe
+- id: inchallah
+  formes:
+  - inchallah
+  - inshallah
+  - nchallah
+  - in cha allah
+  - إن شاء الله
+  - ان شاء الله
+  - نشالله
+  type: expression
+  note_courte: '« Si Dieu le veut » : espoir ou promesse, parfois façon polie de différer.'
+  note_longue: Expression qui accompagne toute intention tournée vers l'avenir. Selon le ton et le contexte, elle exprime
+    un espoir sincère, une promesse, ou une manière polie de ne pas s'engager. Le sens exact dépend de la scène.
+  valide_par: null
+  statut: brouillon
+  source: connaissance de l'équipe
+- id: saha
+  formes:
+  - saha
+  - sahha
+  - b'saha
+  - صحة
+  - بالصحة
+  - صحّة
+  type: expression
+  note_courte: '« Saha ! » : « santé », pour un repas, une boisson ou un vêtement neuf.'
+  note_longue: Saha (« santé ») se dit à quelqu'un qui mange ou boit, mais aussi pour féliciter d'un achat, d'un vêtement
+    neuf ou d'une nouvelle coupe de cheveux. On y répond souvent par « Allah ysallmek ».
+  valide_par: null
+  statut: brouillon
+  source: connaissance de l'équipe

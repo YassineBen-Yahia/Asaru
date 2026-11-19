@@ -1,0 +1,3149 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: delegation_1151
+  formes:
+  - carthage
+  - قرطاج
+  type: lieu
+  note_courte: Délégation de Carthage, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 24 216 habitants en 2014, 22 203 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1152
+  formes:
+  - médina
+  - medina
+  - المدينة
+  type: lieu
+  note_courte: Délégation de Médina, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 21 400 habitants en 2014, 17 376 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1153
+  formes:
+  - bab bhar
+  - bab el bhar
+  - باب بحر
+  type: lieu
+  note_courte: Délégation de Bab Bhar, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 36 210 habitants en 2014, 30 322 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1154
+  formes:
+  - bab souika
+  - باب سويقة
+  type: lieu
+  note_courte: Délégation de Bab Souika, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 29 185 habitants en 2014, 25 142 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1155
+  formes:
+  - el omrane
+  - العمران
+  type: lieu
+  note_courte: Délégation d'El Omrane, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 42 208 habitants en 2014, 37 678 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1156
+  formes:
+  - el omrane supérieur
+  - العمران الأعلى
+  type: lieu
+  note_courte: Délégation d'El Omrane Supérieur, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 55 513 habitants en 2014, 57 993 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1157
+  formes:
+  - ettahrir
+  - التحرير
+  type: lieu
+  note_courte: Délégation d'Ettahrir, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 21 709 habitants en 2014, 19 679 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1158
+  formes:
+  - el menzah
+  - المنزه
+  type: lieu
+  note_courte: Délégation d'El Menzah, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 41 830 habitants en 2014, 40 738 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1159
+  formes:
+  - cité el khadra
+  - حي الخضراء
+  type: lieu
+  note_courte: Délégation de Cité El Khadra, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 35 173 habitants en 2014, 30 345 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1160
+  formes:
+  - le bardo
+  - باردو
+  type: lieu
+  note_courte: Délégation de Le Bardo, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 71 961 habitants en 2014, 68 799 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1161
+  formes:
+  - essijoumi
+  - séjoumi
+  - السيجومي
+  type: lieu
+  note_courte: Délégation d'Essijoumi, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 33 870 habitants en 2014, 28 387 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1162
+  formes:
+  - ezzouhour
+  - الزهور
+  type: lieu
+  note_courte: Délégation d'Ezzouhour, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 40 728 habitants en 2014, 35 484 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1163
+  formes:
+  - el hrairia
+  - el hraïria
+  - الحرائرية
+  type: lieu
+  note_courte: Délégation d'El Hrairia, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 110 184 habitants en 2014, 118 229 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1164
+  formes:
+  - sidi hassine
+  - سيدي حسين
+  type: lieu
+  note_courte: Délégation de Sidi Hassine, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 109 672 habitants en 2014, 129 888 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1165
+  formes:
+  - el ouardia
+  - الوردية
+  type: lieu
+  note_courte: Délégation d'El Ouardia, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 32 147 habitants en 2014, 30 143 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1166
+  formes:
+  - el kabaria
+  - الكبارية
+  type: lieu
+  note_courte: Délégation d'El Kabaria, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 86 024 habitants en 2014, 83 856 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1167
+  formes:
+  - sidi el béchir
+  - سيدي البشير
+  type: lieu
+  note_courte: Délégation de Sidi El Béchir, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 27 749 habitants en 2014, 25 044 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1168
+  formes:
+  - djebel jelloud
+  - جبل الجلود
+  type: lieu
+  note_courte: Délégation de Djebel Jelloud, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 23 638 habitants en 2014, 24 183 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1169
+  formes:
+  - la goulette
+  - حلق الوادي
+  type: lieu
+  note_courte: Délégation de La Goulette, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 45 711 habitants en 2014, 48 382 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1170
+  formes:
+  - le kram
+  type: lieu
+  note_courte: Délégation de Le Kram, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 74 132 habitants en 2014, 88 302 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1171
+  formes:
+  - la marsa
+  - al marsa
+  - المرسى
+  type: lieu
+  note_courte: Délégation de La Marsa, gouvernorat de Tunis.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tunis, région Grand Tunis. Population : 92 987 habitants en 2014, 113 133 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1251
+  formes:
+  - ariana ville
+  - أريانة المدينة
+  type: lieu
+  note_courte: Délégation d'Ariana Ville, gouvernorat d'Ariana.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat d''Ariana, région Grand Tunis. Population : 114 486 habitants en 2014, 109 693 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1252
+  formes:
+  - soukra
+  - la soukra
+  - سكرة
+  type: lieu
+  note_courte: Délégation de Soukra, gouvernorat d'Ariana.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat d''Ariana, région Grand Tunis. Population : 129 693 habitants en 2014, 159 862 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1253
+  formes:
+  - raoued
+  - رواد
+  type: lieu
+  note_courte: Délégation de Raoued, gouvernorat d'Ariana.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat d''Ariana, région Grand Tunis. Population : 106 414 habitants en 2014, 141 471 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1254
+  formes:
+  - kalaat el andalous
+  - kalâat el andalous
+  - قلعة الأندلس
+  type: lieu
+  note_courte: Délégation de Kalaat El Andalous, gouvernorat d'Ariana.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat d''Ariana, région Grand Tunis. Population : 26 796 habitants en 2014, 32 520 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1255
+  formes:
+  - sidi thabet
+  - سيدي ثابت
+  type: lieu
+  note_courte: Délégation de Sidi Thabet, gouvernorat d'Ariana.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat d''Ariana, région Grand Tunis. Population : 24 503 habitants en 2014, 29 546 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1256
+  formes:
+  - cité ettadhamen
+  - حي التضامن
+  type: lieu
+  note_courte: Délégation de Cité Ettadhamen, gouvernorat d'Ariana.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat d''Ariana, région Grand Tunis. Population : 84 312 habitants en 2014, 79 133 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1257
+  formes:
+  - mnihla
+  - منيهلة
+  type: lieu
+  note_courte: Délégation de Mnihla, gouvernorat d'Ariana.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat d''Ariana, région Grand Tunis. Population : 89 884 habitants en 2014, 116 327 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1351
+  formes:
+  - ben arous
+  - بن عروس
+  type: lieu
+  note_courte: Délégation de Ben Arous, gouvernorat de Ben Arous.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Ben Arous, région Grand Tunis. Population : 31 128 habitants en 2014, 29 170 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1352
+  formes:
+  - la nouvelle médina
+  - medina jedida
+  - المدينة الجديدة
+  type: lieu
+  note_courte: Délégation de La Nouvelle Médina, gouvernorat de Ben Arous.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Ben Arous, région Grand Tunis. Population : 57 194 habitants en 2014, 60 401 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1353
+  formes:
+  - el mourouj
+  - المروج
+  type: lieu
+  note_courte: Délégation d'El Mourouj, gouvernorat de Ben Arous.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Ben Arous, région Grand Tunis. Population : 104 538 habitants en 2014, 121 712 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1354
+  formes:
+  - hammam lif
+  - حمام الأنف
+  type: lieu
+  note_courte: Délégation de Hammam Lif, gouvernorat de Ben Arous.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Ben Arous, région Grand Tunis. Population : 42 518 habitants en 2014, 41 738 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1355
+  formes:
+  - hammam chott
+  - حمام الشط
+  type: lieu
+  note_courte: Délégation de Hammam Chott, gouvernorat de Ben Arous.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Ben Arous, région Grand Tunis. Population : 31 858 habitants en 2014, 34 341 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1356
+  formes:
+  - bou mhel el bassatine
+  - بومهل البساتين
+  type: lieu
+  note_courte: Délégation de Bou Mhel El Bassatine, gouvernorat de Ben Arous.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Ben Arous, région Grand Tunis. Population : 40 101 habitants en 2014, 50 817 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1357
+  formes:
+  - ezzahra
+  - الزهراء
+  type: lieu
+  note_courte: Délégation d'Ezzahra, gouvernorat de Ben Arous.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Ben Arous, région Grand Tunis. Population : 34 962 habitants en 2014, 35 241 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1358
+  formes:
+  - radès
+  - رادس
+  type: lieu
+  note_courte: Délégation de Radès, gouvernorat de Ben Arous.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Ben Arous, région Grand Tunis. Population : 59 998 habitants en 2014, 63 042 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1359
+  formes:
+  - megrine
+  - mégrine
+  - مقرين
+  type: lieu
+  note_courte: Délégation de Megrine, gouvernorat de Ben Arous.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Ben Arous, région Grand Tunis. Population : 26 720 habitants en 2014, 25 863 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1360
+  formes:
+  - mohamedia
+  - المحمدية
+  type: lieu
+  note_courte: Délégation de Mohamedia, gouvernorat de Ben Arous.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Ben Arous, région Grand Tunis. Population : 66 439 habitants en 2014, 84 465 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1361
+  formes:
+  - fouchana
+  - فوشانة
+  type: lieu
+  note_courte: Délégation de Fouchana, gouvernorat de Ben Arous.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Ben Arous, région Grand Tunis. Population : 74 868 habitants en 2014, 100 868 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1362
+  formes:
+  - mornag
+  - مرناق
+  type: lieu
+  note_courte: Délégation de Mornag, gouvernorat de Ben Arous.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Ben Arous, région Grand Tunis. Population : 61 518 habitants en 2014, 75 170 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1451
+  formes:
+  - manouba
+  - منوبة
+  type: lieu
+  note_courte: Délégation de Manouba, gouvernorat de La Manouba.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de La Manouba, région Grand Tunis. Population : 58 792 habitants en 2014, 62 945 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1452
+  formes:
+  - douar hicher
+  - دوار هيشر
+  type: lieu
+  note_courte: Délégation de Douar Hicher, gouvernorat de La Manouba.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de La Manouba, région Grand Tunis. Population : 84 090 habitants en 2014, 88 335 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1453
+  formes:
+  - oued ellil
+  - وادي الليل
+  type: lieu
+  note_courte: Délégation d'Oued Ellil, gouvernorat de La Manouba.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de La Manouba, région Grand Tunis. Population : 69 317 habitants en 2014, 81 040 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1454
+  formes:
+  - mornaguia
+  - المرناقية
+  type: lieu
+  note_courte: Délégation de Mornaguia, gouvernorat de La Manouba.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de La Manouba, région Grand Tunis. Population : 42 687 habitants en 2014, 44 764 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1455
+  formes:
+  - borj el amri
+  - برج العامري
+  type: lieu
+  note_courte: Délégation de Borj El Amri, gouvernorat de La Manouba.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de La Manouba, région Grand Tunis. Population : 17 408 habitants en 2014, 21 465 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1456
+  formes:
+  - djedaïda
+  - djedeida
+  - الجديدة
+  type: lieu
+  note_courte: Délégation de Djedaïda, gouvernorat de La Manouba.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de La Manouba, région Grand Tunis. Population : 44 748 habitants en 2014, 52 713 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1457
+  formes:
+  - tebourba
+  - طبربة
+  type: lieu
+  note_courte: Délégation de Tebourba, gouvernorat de La Manouba.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de La Manouba, région Grand Tunis. Population : 43 499 habitants en 2014, 46 074 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1458
+  formes:
+  - el battane
+  - el batan
+  - البطان
+  type: lieu
+  note_courte: Délégation d'El Battane, gouvernorat de La Manouba.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de La Manouba, région Grand Tunis. Population : 18 977 habitants en 2014, 21 018 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1551
+  formes:
+  - nabeul
+  - نابل
+  type: lieu
+  note_courte: Délégation de Nabeul, gouvernorat de Nabeul.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Nabeul, région Nord-Est. Population : 73 128 habitants en 2014, 72 776 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1552
+  formes:
+  - dar chaabane el fehri
+  - dar châabane el fehri
+  - دار شعبان الفهري
+  type: lieu
+  note_courte: Délégation de Dar Chaabane El Fehri, gouvernorat de Nabeul.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Nabeul, région Nord-Est. Population : 46 781 habitants en 2014, 51 174 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1553
+  formes:
+  - beni khiar
+  - béni khiar
+  - بني خيار
+  type: lieu
+  note_courte: Délégation de Beni Khiar, gouvernorat de Nabeul.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Nabeul, région Nord-Est. Population : 43 132 habitants en 2014, 47 521 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1554
+  formes:
+  - korba
+  - قربة
+  type: lieu
+  note_courte: Délégation de Korba, gouvernorat de Nabeul.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Nabeul, région Nord-Est. Population : 68 966 habitants en 2014, 74 063 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1555
+  formes:
+  - menzel temime
+  - منزل تميم
+  type: lieu
+  note_courte: Délégation de Menzel Temime, gouvernorat de Nabeul.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Nabeul, région Nord-Est. Population : 65 645 habitants en 2014, 72 104 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1556
+  formes:
+  - el mida
+  - الميدة
+  type: lieu
+  note_courte: Délégation d'El Mida, gouvernorat de Nabeul.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Nabeul, région Nord-Est. Population : 26 995 habitants en 2014, 29 179 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1557
+  formes:
+  - kélibia
+  - قليبية
+  type: lieu
+  note_courte: Délégation de Kélibia, gouvernorat de Nabeul.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Nabeul, région Nord-Est. Population : 58 491 habitants en 2014, 66 919 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1558
+  formes:
+  - hammam el ghezaz
+  - hammam ghezèze
+  - حمام الغزاز
+  type: lieu
+  note_courte: Délégation de Hammam El Ghezaz, gouvernorat de Nabeul.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Nabeul, région Nord-Est. Population : 15 727 habitants en 2014, 17 278 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1559
+  formes:
+  - el haouaria
+  - الهوارية
+  type: lieu
+  note_courte: Délégation d'El Haouaria, gouvernorat de Nabeul.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Nabeul, région Nord-Est. Population : 41 317 habitants en 2014, 46 080 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1560
+  formes:
+  - takelsa
+  - تاكلسة
+  type: lieu
+  note_courte: Délégation de Takelsa, gouvernorat de Nabeul.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Nabeul, région Nord-Est. Population : 22 151 habitants en 2014, 24 805 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1561
+  formes:
+  - soliman
+  - سليمان
+  type: lieu
+  note_courte: Délégation de Soliman, gouvernorat de Nabeul.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Nabeul, région Nord-Est. Population : 53 491 habitants en 2014, 72 220 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1562
+  formes:
+  - menzel bouzelfa
+  - منزل بوزلفة
+  type: lieu
+  note_courte: Délégation de Menzel Bouzelfa, gouvernorat de Nabeul.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Nabeul, région Nord-Est. Population : 37 860 habitants en 2014, 39 839 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1563
+  formes:
+  - beni khalled
+  - béni khalled
+  - بني خلاد
+  type: lieu
+  note_courte: Délégation de Beni Khalled, gouvernorat de Nabeul.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Nabeul, région Nord-Est. Population : 37 964 habitants en 2014, 41 935 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1564
+  formes:
+  - grombalia
+  - قرمبالية
+  type: lieu
+  note_courte: Délégation de Grombalia, gouvernorat de Nabeul.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Nabeul, région Nord-Est. Population : 67 475 habitants en 2014, 75 855 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1565
+  formes:
+  - bou argoub
+  - بو عرقوب
+  type: lieu
+  note_courte: Délégation de Bou Argoub, gouvernorat de Nabeul.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Nabeul, région Nord-Est. Population : 30 942 habitants en 2014, 35 243 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1566
+  formes:
+  - hammamet
+  - الحمامات
+  type: lieu
+  note_courte: Délégation de Hammamet, gouvernorat de Nabeul.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Nabeul, région Nord-Est. Population : 97 855 habitants en 2014, 96 181 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1651
+  formes:
+  - zaghouan
+  - زغوان
+  type: lieu
+  note_courte: Délégation de Zaghouan, gouvernorat de Zaghouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Zaghouan, région Nord-Est. Population : 38 445 habitants en 2014, 43 813 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1652
+  formes:
+  - zriba
+  - الزريبة
+  type: lieu
+  note_courte: Délégation de Zriba, gouvernorat de Zaghouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Zaghouan, région Nord-Est. Population : 24 617 habitants en 2014, 27 849 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1653
+  formes:
+  - bir mcherga
+  - بئر مشارقة
+  type: lieu
+  note_courte: Délégation de Bir Mcherga, gouvernorat de Zaghouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Zaghouan, région Nord-Est. Population : 24 387 habitants en 2014, 27 283 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1654
+  formes:
+  - el fahs
+  - الفحص
+  type: lieu
+  note_courte: Délégation d'El Fahs, gouvernorat de Zaghouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Zaghouan, région Nord-Est. Population : 46 449 habitants en 2014, 51 214 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1655
+  formes:
+  - ennadhour
+  - nadhour
+  - الناظور
+  type: lieu
+  note_courte: Délégation d'Ennadhour, gouvernorat de Zaghouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Zaghouan, région Nord-Est. Population : 30 366 habitants en 2014, 37 130 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1656
+  formes:
+  - saouaf
+  - صواف
+  type: lieu
+  note_courte: Délégation de Saouaf, gouvernorat de Zaghouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Zaghouan, région Nord-Est. Population : 12 681 habitants en 2014, 13 776 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1751
+  formes:
+  - bizerte nord
+  - بنزرت الشمالية
+  type: lieu
+  note_courte: Délégation de Bizerte Nord, gouvernorat de Bizerte.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Bizerte, région Nord-Est. Population : 87 307 habitants en 2014, 85 205 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1752
+  formes:
+  - jarzouna
+  - zarzouna
+  - جرزونة
+  type: lieu
+  note_courte: Délégation de Jarzouna, gouvernorat de Bizerte.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Bizerte, région Nord-Est. Population : 24 793 habitants en 2014, 25 159 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1753
+  formes:
+  - bizerte sud
+  - بنزرت الجنوبية
+  type: lieu
+  note_courte: Délégation de Bizerte Sud, gouvernorat de Bizerte.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Bizerte, région Nord-Est. Population : 55 659 habitants en 2014, 75 669 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1754
+  formes:
+  - sejnane
+  - سجنان
+  type: lieu
+  note_courte: Délégation de Sejnane, gouvernorat de Bizerte.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Bizerte, région Nord-Est. Population : 40 166 habitants en 2014, 41 119 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1755
+  formes:
+  - joumine
+  - جومين
+  type: lieu
+  note_courte: Délégation de Joumine, gouvernorat de Bizerte.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Bizerte, région Nord-Est. Population : 29 029 habitants en 2014, 27 896 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1756
+  formes:
+  - mateur
+  - ماطر
+  type: lieu
+  note_courte: Délégation de Mateur, gouvernorat de Bizerte.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Bizerte, région Nord-Est. Population : 46 975 habitants en 2014, 49 316 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1757
+  formes:
+  - ghezala
+  type: lieu
+  note_courte: Délégation de Ghezala, gouvernorat de Bizerte.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Bizerte, région Nord-Est. Population : 26 977 habitants en 2014, 25 366 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1758
+  formes:
+  - menzel bourguiba
+  - منزل بورقيبة
+  type: lieu
+  note_courte: Délégation de Menzel Bourguiba, gouvernorat de Bizerte.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Bizerte, région Nord-Est. Population : 61 919 habitants en 2014, 60 356 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1759
+  formes:
+  - tinja
+  - تينجة
+  type: lieu
+  note_courte: Délégation de Tinja, gouvernorat de Bizerte.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Bizerte, région Nord-Est. Population : 23 455 habitants en 2014, 21 995 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1760
+  formes:
+  - utique
+  - أوتيك
+  type: lieu
+  note_courte: Délégation d'Utique, gouvernorat de Bizerte.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Bizerte, région Nord-Est. Population : 19 922 habitants en 2014, 22 777 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1761
+  formes:
+  - ghar el melh
+  - غار الملح
+  type: lieu
+  note_courte: Délégation de Ghar El Melh, gouvernorat de Bizerte.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Bizerte, région Nord-Est. Population : 19 477 habitants en 2014, 22 267 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1762
+  formes:
+  - menzel jemil
+  - manzil jamil
+  - منزل جميل
+  type: lieu
+  note_courte: Délégation de Menzel Jemil, gouvernorat de Bizerte.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Bizerte, région Nord-Est. Population : 47 224 habitants en 2014, 57 010 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1763
+  formes:
+  - el alia
+  type: lieu
+  note_courte: Délégation d'El Alia, gouvernorat de Bizerte.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Bizerte, région Nord-Est. Population : 27 075 habitants en 2014, 29 322 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_1764
+  formes:
+  - ras jebel
+  - رأس الجبل
+  type: lieu
+  note_courte: Délégation de Ras Jebel, gouvernorat de Bizerte.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Bizerte, région Nord-Est. Population : 58 241 habitants en 2014, 63 931 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2151
+  formes:
+  - béja nord
+  - باجة الشمالية
+  type: lieu
+  note_courte: Délégation de Béja Nord, gouvernorat de Béja.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Béja, région Nord-Ouest. Population : 71 198 habitants en 2014, 74 642 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2152
+  formes:
+  - béja sud
+  - باجة الجنوبية
+  type: lieu
+  note_courte: Délégation de Béja Sud, gouvernorat de Béja.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Béja, région Nord-Ouest. Population : 38 101 habitants en 2014, 38 700 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2153
+  formes:
+  - amdoun
+  - عمدون
+  type: lieu
+  note_courte: Délégation d'Amdoun, gouvernorat de Béja.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Béja, région Nord-Ouest. Population : 21 187 habitants en 2014, 21 403 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2154
+  formes:
+  - nefza
+  - نفزة
+  type: lieu
+  note_courte: Délégation de Nefza, gouvernorat de Béja.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Béja, région Nord-Ouest. Population : 48 101 habitants en 2014, 47 573 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2155
+  formes:
+  - teboursouk
+  - téboursouk
+  - تبرسق
+  type: lieu
+  note_courte: Délégation de Teboursouk, gouvernorat de Béja.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Béja, région Nord-Ouest. Population : 22 115 habitants en 2014, 21 414 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2156
+  formes:
+  - tibar
+  - thibar
+  - تيبار
+  type: lieu
+  note_courte: Délégation de Tibar, gouvernorat de Béja.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Béja, région Nord-Ouest. Population : 11 206 habitants en 2014, 10 538 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2157
+  formes:
+  - testour
+  - تستور
+  type: lieu
+  note_courte: Délégation de Testour, gouvernorat de Béja.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Béja, région Nord-Ouest. Population : 33 613 habitants en 2014, 35 501 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2158
+  formes:
+  - goubellat
+  - قبلاط
+  type: lieu
+  note_courte: Délégation de Goubellat, gouvernorat de Béja.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Béja, région Nord-Ouest. Population : 15 762 habitants en 2014, 16 767 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2159
+  formes:
+  - medjez el bab
+  - مجاز الباب
+  type: lieu
+  note_courte: Délégation de Medjez El Bab, gouvernorat de Béja.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Béja, région Nord-Ouest. Population : 41 749 habitants en 2014, 44 879 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2251
+  formes:
+  - jendouba sud
+  - jendouba
+  - جندوبة الجنوبية
+  type: lieu
+  note_courte: Délégation de Jendouba Sud, gouvernorat de Jendouba.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Jendouba, région Nord-Ouest. Population : 72 337 habitants en 2014, 77 342 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2252
+  formes:
+  - jendouba nord
+  - جندوبة الشمالية
+  type: lieu
+  note_courte: Délégation de Jendouba Nord, gouvernorat de Jendouba.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Jendouba, région Nord-Ouest. Population : 40 779 habitants en 2014, 44 687 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2253
+  formes:
+  - bousalem
+  - bou salem
+  - بوسالم
+  type: lieu
+  note_courte: Délégation de Bousalem, gouvernorat de Jendouba.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Jendouba, région Nord-Ouest. Population : 35 501 habitants en 2014, 37 100 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2254
+  formes:
+  - tabarka
+  - طبرقة
+  type: lieu
+  note_courte: Délégation de Tabarka, gouvernorat de Jendouba.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Jendouba, région Nord-Ouest. Population : 48 993 habitants en 2014, 48 888 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2255
+  formes:
+  - aïn draham
+  - عين دراهم
+  type: lieu
+  note_courte: Délégation d'Aïn Draham, gouvernorat de Jendouba.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Jendouba, région Nord-Ouest. Population : 35 400 habitants en 2014, 32 306 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2256
+  formes:
+  - fernana
+  - فرنانة
+  type: lieu
+  note_courte: Délégation de Fernana, gouvernorat de Jendouba.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Jendouba, région Nord-Ouest. Population : 47 690 habitants en 2014, 47 917 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2257
+  formes:
+  - ghardimaou
+  - غار الدماء
+  type: lieu
+  note_courte: Délégation de Ghardimaou, gouvernorat de Jendouba.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Jendouba, région Nord-Ouest. Population : 64 170 habitants en 2014, 62 313 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2258
+  formes:
+  - oued meliz
+  - wadi maliz
+  - وادي مليز
+  type: lieu
+  note_courte: Délégation d'Oued Meliz, gouvernorat de Jendouba.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Jendouba, région Nord-Ouest. Population : 17 843 habitants en 2014, 17 334 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2259
+  formes:
+  - balta bouawene
+  - balta - bou aouane
+  - بلطة بوعوان
+  type: lieu
+  note_courte: Délégation de Balta Bouawene, gouvernorat de Jendouba.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Jendouba, région Nord-Ouest. Population : 38 764 habitants en 2014, 36 465 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2351
+  formes:
+  - kef ouest
+  - الكاف الغربية
+  type: lieu
+  note_courte: Délégation de Kef Ouest, gouvernorat de Le Kef.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Le Kef, région Nord-Ouest. Population : 33 418 habitants en 2014, 37 538 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2352
+  formes:
+  - kef est
+  - الكاف الشرقية
+  type: lieu
+  note_courte: Délégation de Kef Est, gouvernorat de Le Kef.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Le Kef, région Nord-Ouest. Population : 40 288 habitants en 2014, 41 561 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2353
+  formes:
+  - nebeur
+  - nibbar
+  - نبر
+  type: lieu
+  note_courte: Délégation de Nebeur, gouvernorat de Le Kef.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Le Kef, région Nord-Ouest. Population : 19 713 habitants en 2014, 18 651 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2354
+  formes:
+  - sakiet sidi youssef
+  - ساقية سيدي يوسف
+  type: lieu
+  note_courte: Délégation de Sakiet Sidi Youssef, gouvernorat de Le Kef.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Le Kef, région Nord-Ouest. Population : 17 500 habitants en 2014, 16 173 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2355
+  formes:
+  - tajerouine
+  - تاجروين
+  type: lieu
+  note_courte: Délégation de Tajerouine, gouvernorat de Le Kef.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Le Kef, région Nord-Ouest. Population : 27 592 habitants en 2014, 27 112 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2356
+  formes:
+  - kalaat senan
+  - قلعة سنان
+  type: lieu
+  note_courte: Délégation de Kalaat Senan, gouvernorat de Le Kef.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Le Kef, région Nord-Ouest. Population : 15 621 habitants en 2014, 13 517 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2357
+  formes:
+  - kalaat khasba
+  - kalâat khasba
+  - القلعة الخصبة
+  type: lieu
+  note_courte: Délégation de Kalaat Khasba, gouvernorat de Le Kef.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Le Kef, région Nord-Ouest. Population : 6 652 habitants en 2014, 5 663 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2358
+  formes:
+  - djérissa
+  - jérissa
+  - الجريصة
+  type: lieu
+  note_courte: Délégation de Djérissa, gouvernorat de Le Kef.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Le Kef, région Nord-Ouest. Population : 9 807 habitants en 2014, 8 613 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2359
+  formes:
+  - el ksour
+  - القصور
+  type: lieu
+  note_courte: Délégation d'El Ksour, gouvernorat de Le Kef.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Le Kef, région Nord-Ouest. Population : 15 215 habitants en 2014, 14 686 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2360
+  formes:
+  - dahmani
+  - الدهماني
+  type: lieu
+  note_courte: Délégation de Dahmani, gouvernorat de Le Kef.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Le Kef, région Nord-Ouest. Population : 27 907 habitants en 2014, 25 285 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2361
+  formes:
+  - sers
+  - السرس
+  type: lieu
+  note_courte: Délégation de Sers, gouvernorat de Le Kef.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Le Kef, région Nord-Ouest. Population : 23 259 habitants en 2014, 23 024 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2362
+  formes:
+  - touiref
+  - الطويرف
+  type: lieu
+  note_courte: Délégation de Touiref, gouvernorat de Le Kef.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Le Kef, région Nord-Ouest. Population : 6 184 habitants en 2014, 5 863 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2451
+  formes:
+  - siliana nord
+  - سليانة الشمالية
+  type: lieu
+  note_courte: Délégation de Siliana Nord, gouvernorat de Siliana.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Siliana, région Nord-Ouest. Population : 28 907 habitants en 2014, 28 801 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2452
+  formes:
+  - siliana sud
+  - سليانة الجنوبية
+  type: lieu
+  note_courte: Délégation de Siliana Sud, gouvernorat de Siliana.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Siliana, région Nord-Ouest. Population : 30 233 habitants en 2014, 29 953 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2453
+  formes:
+  - bou arada
+  - بوعرادة
+  type: lieu
+  note_courte: Délégation de Bou Arada, gouvernorat de Siliana.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Siliana, région Nord-Ouest. Population : 20 444 habitants en 2014, 19 373 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2454
+  formes:
+  - gaafour
+  - gaâfour
+  - قعفور
+  type: lieu
+  note_courte: Délégation de Gaafour, gouvernorat de Siliana.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Siliana, région Nord-Ouest. Population : 16 934 habitants en 2014, 15 801 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2455
+  formes:
+  - el krib
+  - الكريب
+  type: lieu
+  note_courte: Délégation d'El Krib, gouvernorat de Siliana.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Siliana, région Nord-Ouest. Population : 20 155 habitants en 2014, 20 000 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2456
+  formes:
+  - sidi bourouis
+  - sidi bou rouis
+  - سيدي بورويس
+  type: lieu
+  note_courte: Délégation de Sidi Bourouis, gouvernorat de Siliana.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Siliana, région Nord-Ouest. Population : 12 618 habitants en 2014, 11 555 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2457
+  formes:
+  - makthar
+  - مكثر
+  type: lieu
+  note_courte: Délégation de Makthar, gouvernorat de Siliana.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Siliana, région Nord-Ouest. Population : 29 052 habitants en 2014, 28 321 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2458
+  formes:
+  - errouhia
+  - rouhia
+  - الروحية
+  type: lieu
+  note_courte: Délégation d'Errouhia, gouvernorat de Siliana.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Siliana, région Nord-Ouest. Population : 25 951 habitants en 2014, 27 063 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2459
+  formes:
+  - kesra
+  - كسرى
+  type: lieu
+  note_courte: Délégation de Kesra, gouvernorat de Siliana.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Siliana, région Nord-Ouest. Population : 16 404 habitants en 2014, 15 031 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2460
+  formes:
+  - bargou
+  - برقو
+  type: lieu
+  note_courte: Délégation de Bargou, gouvernorat de Siliana.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Siliana, région Nord-Ouest. Population : 12 482 habitants en 2014, 11 505 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_2461
+  formes:
+  - aroussa
+  - el aroussa
+  - العروسة
+  type: lieu
+  note_courte: Délégation d'Aroussa, gouvernorat de Siliana.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Siliana, région Nord-Ouest. Population : 9 907 habitants en 2014, 8 839 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3151
+  formes:
+  - sousse medina
+  - sousse médina
+  - سوسة المدينة
+  type: lieu
+  note_courte: Délégation de Sousse Medina, gouvernorat de Sousse.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sousse, région Centre-Est. Population : 35 288 habitants en 2014, 32 220 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3152
+  formes:
+  - sousse erriadh
+  - sousse riadh
+  - سوسة الرياض
+  type: lieu
+  note_courte: Délégation de Sousse Erriadh, gouvernorat de Sousse.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sousse, région Centre-Est. Population : 64 532 habitants en 2014, 71 464 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3153
+  formes:
+  - sousse jaouhara
+  - sousse jawhara
+  - سوسة جوهرة
+  type: lieu
+  note_courte: Délégation de Sousse Jaouhara, gouvernorat de Sousse.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sousse, région Centre-Est. Population : 86 517 habitants en 2014, 97 535 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3154
+  formes:
+  - sousse sidi abdelhamid
+  - سوسة سيدي عبد الحميد
+  type: lieu
+  note_courte: Délégation de Sousse Sidi Abdelhamid, gouvernorat de Sousse.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sousse, région Centre-Est. Population : 52 787 habitants en 2014, 57 691 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3155
+  formes:
+  - hammam sousse
+  - حمام سوسة
+  type: lieu
+  note_courte: Délégation de Hammam Sousse, gouvernorat de Sousse.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sousse, région Centre-Est. Population : 42 691 habitants en 2014, 48 899 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3156
+  formes:
+  - akouda
+  - أكودة
+  type: lieu
+  note_courte: Délégation d'Akouda, gouvernorat de Sousse.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sousse, région Centre-Est. Population : 34 494 habitants en 2014, 39 174 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3157
+  formes:
+  - kalaa kebira
+  - kalâa kebira
+  - القلعة الكبرى
+  type: lieu
+  note_courte: Délégation de Kalaa Kebira, gouvernorat de Sousse.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sousse, région Centre-Est. Population : 59 132 habitants en 2014, 67 108 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3158
+  formes:
+  - sidi bou ali
+  - سيدي بو علي
+  type: lieu
+  note_courte: Délégation de Sidi Bou Ali, gouvernorat de Sousse.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sousse, région Centre-Est. Population : 19 693 habitants en 2014, 20 647 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3159
+  formes:
+  - hergla
+  - هرقلة
+  type: lieu
+  note_courte: Délégation de Hergla, gouvernorat de Sousse.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sousse, région Centre-Est. Population : 9 343 habitants en 2014, 10 652 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3160
+  formes:
+  - enfidha
+  - enfida
+  - النفيضة
+  type: lieu
+  note_courte: Délégation d'Enfidha, gouvernorat de Sousse.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sousse, région Centre-Est. Population : 49 335 habitants en 2014, 58 613 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3161
+  formes:
+  - bouficha
+  - بوفيشة
+  type: lieu
+  note_courte: Délégation de Bouficha, gouvernorat de Sousse.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sousse, région Centre-Est. Population : 26 763 habitants en 2014, 36 094 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3162
+  formes:
+  - kondar
+  - كندار
+  type: lieu
+  note_courte: Délégation de Kondar, gouvernorat de Sousse.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sousse, région Centre-Est. Population : 13 565 habitants en 2014, 15 491 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3163
+  formes:
+  - sidi el heni
+  - sidi el hani
+  - سيدي الهاني
+  type: lieu
+  note_courte: Délégation de Sidi El Heni, gouvernorat de Sousse.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sousse, région Centre-Est. Population : 13 505 habitants en 2014, 14 508 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3164
+  formes:
+  - msaken
+  - m'saken
+  - مساكن
+  type: lieu
+  note_courte: Délégation de Msaken, gouvernorat de Sousse.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sousse, région Centre-Est. Population : 97 225 habitants en 2014, 97 312 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3165
+  formes:
+  - kalaa sghira
+  - kalâa seghira
+  - القلعة الصغرى
+  type: lieu
+  note_courte: Délégation de Kalaa Sghira, gouvernorat de Sousse.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sousse, région Centre-Est. Population : 37 797 habitants en 2014, 45 743 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3166
+  formes:
+  - zaouia ksibet thrayet
+  - zaouiet - ksibet thrayet
+  - الزاوية قصيبة الثريات
+  type: lieu
+  note_courte: Délégation de Zaouia Ksibet Thrayet, gouvernorat de Sousse.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sousse, région Centre-Est. Population : 32 304 habitants en 2014, 49 130 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3251
+  formes:
+  - monastir
+  - al munastir
+  - المنستير
+  type: lieu
+  note_courte: Délégation de Monastir, gouvernorat de Monastir.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Monastir, région Centre-Est. Population : 104 535 habitants en 2014, 110 084 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3252
+  formes:
+  - el ouerdanine
+  - ouerdanine
+  - الوردانين
+  type: lieu
+  note_courte: Délégation d'El Ouerdanine, gouvernorat de Monastir.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Monastir, région Centre-Est. Population : 21 814 habitants en 2014, 22 690 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3253
+  formes:
+  - sahline
+  - الساحلين
+  type: lieu
+  note_courte: Délégation de Sahline, gouvernorat de Monastir.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Monastir, région Centre-Est. Population : 27 449 habitants en 2014, 32 485 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3254
+  formes:
+  - zeramdine
+  - zéramdine
+  - زرمدين
+  type: lieu
+  note_courte: Délégation de Zeramdine, gouvernorat de Monastir.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Monastir, région Centre-Est. Population : 29 733 habitants en 2014, 30 732 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3255
+  formes:
+  - beni hassen
+  - بني حسان
+  type: lieu
+  note_courte: Délégation de Beni Hassen, gouvernorat de Monastir.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Monastir, région Centre-Est. Population : 13 869 habitants en 2014, 15 230 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3256
+  formes:
+  - jammel
+  - jemmal
+  type: lieu
+  note_courte: Délégation de Jammel, gouvernorat de Monastir.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Monastir, région Centre-Est. Population : 65 420 habitants en 2014, 71 158 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3257
+  formes:
+  - bembla
+  - بنبلة
+  type: lieu
+  note_courte: Délégation de Bembla, gouvernorat de Monastir.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Monastir, région Centre-Est. Population : 32 555 habitants en 2014, 36 076 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3258
+  formes:
+  - moknine
+  - المكنين
+  type: lieu
+  note_courte: Délégation de Moknine, gouvernorat de Monastir.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Monastir, région Centre-Est. Population : 89 277 habitants en 2014, 97 655 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3259
+  formes:
+  - bekalta
+  - البقالطة
+  type: lieu
+  note_courte: Délégation de Bekalta, gouvernorat de Monastir.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Monastir, région Centre-Est. Population : 17 850 habitants en 2014, 19 091 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3260
+  formes:
+  - teboulba
+  - téboulba
+  - طبلبة
+  type: lieu
+  note_courte: Délégation de Teboulba, gouvernorat de Monastir.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Monastir, région Centre-Est. Population : 37 485 habitants en 2014, 41 049 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3261
+  formes:
+  - ksar hellal
+  - قصر هلال
+  type: lieu
+  note_courte: Délégation de Ksar Hellal, gouvernorat de Monastir.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Monastir, région Centre-Est. Population : 49 376 habitants en 2014, 55 505 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3262
+  formes:
+  - ksibet el mediouni
+  - ksibet el médiouni
+  - قصيبة المديوني
+  type: lieu
+  note_courte: Délégation de Ksibet El Mediouni, gouvernorat de Monastir.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Monastir, région Centre-Est. Population : 34 576 habitants en 2014, 41 075 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3263
+  formes:
+  - sayada-lamta-bou hjar
+  - sayada - lamta - bouhjar
+  - صيادة - لمطة - بوحجر
+  type: lieu
+  note_courte: Délégation de Sayada-Lamta-Bou Hjar, gouvernorat de Monastir.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Monastir, région Centre-Est. Population : 24 889 habitants en 2014, 26 939 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3351
+  formes:
+  - mahdia
+  - المهدية
+  type: lieu
+  note_courte: Délégation de Mahdia, gouvernorat de Mahdia.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Mahdia, région Centre-Est. Population : 69 234 habitants en 2014, 74 504 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3352
+  formes:
+  - bou merdès
+  - bou merdes
+  - بومرداس
+  type: lieu
+  note_courte: Délégation de Bou Merdès, gouvernorat de Mahdia.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Mahdia, région Centre-Est. Population : 33 890 habitants en 2014, 37 089 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3353
+  formes:
+  - ouled chamekh
+  - أولاد الشامخ
+  type: lieu
+  note_courte: Délégation d'Ouled Chamekh, gouvernorat de Mahdia.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Mahdia, région Centre-Est. Population : 23 020 habitants en 2014, 23 893 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3354
+  formes:
+  - chorbane
+  - شربان
+  type: lieu
+  note_courte: Délégation de Chorbane, gouvernorat de Mahdia.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Mahdia, région Centre-Est. Population : 25 935 habitants en 2014, 29 059 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3355
+  formes:
+  - hebira
+  - هبيرة
+  type: lieu
+  note_courte: Délégation de Hebira, gouvernorat de Mahdia.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Mahdia, région Centre-Est. Population : 10 654 habitants en 2014, 11 617 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3356
+  formes:
+  - essouassi
+  - السواسي
+  type: lieu
+  note_courte: Délégation d'Essouassi, gouvernorat de Mahdia.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Mahdia, région Centre-Est. Population : 50 424 habitants en 2014, 58 683 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3357
+  formes:
+  - el jem
+  - الجم
+  type: lieu
+  note_courte: Délégation d'El Jem, gouvernorat de Mahdia.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Mahdia, région Centre-Est. Population : 48 611 habitants en 2014, 55 976 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3358
+  formes:
+  - chebba
+  - الشابة
+  type: lieu
+  note_courte: Délégation de Chebba, gouvernorat de Mahdia.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Mahdia, région Centre-Est. Population : 29 282 habitants en 2014, 31 137 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3359
+  formes:
+  - melloulech
+  - melloulèche
+  - ملولش
+  type: lieu
+  note_courte: Délégation de Melloulech, gouvernorat de Mahdia.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Mahdia, région Centre-Est. Population : 22 085 habitants en 2014, 23 890 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3360
+  formes:
+  - sidi alouane
+  - سيدي علوان
+  type: lieu
+  note_courte: Délégation de Sidi Alouane, gouvernorat de Mahdia.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Mahdia, région Centre-Est. Population : 37 767 habitants en 2014, 40 308 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3361
+  formes:
+  - ksour essef
+  - قصور الساف
+  type: lieu
+  note_courte: Délégation de Ksour Essef, gouvernorat de Mahdia.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Mahdia, région Centre-Est. Population : 33 960 habitants en 2014, 38 567 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3362
+  formes:
+  - rejiche
+  - رجيش
+  type: lieu
+  note_courte: Délégation de Rejiche, gouvernorat de Mahdia.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Mahdia, région Centre-Est. Population : 10 311 habitants en 2014, 11 603 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3363
+  formes:
+  - el bradâa
+  - el bradaa
+  - البرادعة
+  type: lieu
+  note_courte: Délégation d'El Bradâa, gouvernorat de Mahdia.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Mahdia, région Centre-Est. Population : 15 639 habitants en 2014, 13 659 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3451
+  formes:
+  - sfax ville
+  - صفاقس المدينة
+  type: lieu
+  note_courte: Délégation de Sfax Ville, gouvernorat de Sfax.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sfax, région Centre-Est. Population : 101 176 habitants en 2014, 97 712 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3452
+  formes:
+  - sfax ouest
+  - صفاقس الغربية
+  type: lieu
+  note_courte: Délégation de Sfax Ouest, gouvernorat de Sfax.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sfax, région Centre-Est. Population : 110 125 habitants en 2014, 105 238 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3453
+  formes:
+  - sakiet ezzit
+  - ساقية الزيت
+  type: lieu
+  note_courte: Délégation de Sakiet Ezzit, gouvernorat de Sfax.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sfax, région Centre-Est. Population : 87 512 habitants en 2014, 96 648 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3454
+  formes:
+  - sakiet eddaier
+  - sakiet eddaïer
+  - ساقية الدائر
+  type: lieu
+  note_courte: Délégation de Sakiet Eddaier, gouvernorat de Sfax.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sfax, région Centre-Est. Population : 113 776 habitants en 2014, 123 457 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3455
+  formes:
+  - sfax sud
+  - صفاقس الجنوبية
+  type: lieu
+  note_courte: Délégation de Sfax Sud, gouvernorat de Sfax.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sfax, région Centre-Est. Population : 119 139 habitants en 2014, 142 716 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3456
+  formes:
+  - thyna
+  - طينة
+  type: lieu
+  note_courte: Délégation de Thyna, gouvernorat de Sfax.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sfax, région Centre-Est. Population : 62 997 habitants en 2014, 79 761 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3457
+  formes:
+  - agareb
+  - عقارب
+  type: lieu
+  note_courte: Délégation d'Agareb, gouvernorat de Sfax.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sfax, région Centre-Est. Population : 40 943 habitants en 2014, 46 652 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3458
+  formes:
+  - jebeniana
+  - jebiniana
+  - جبنيانة
+  type: lieu
+  note_courte: Délégation de Jebeniana, gouvernorat de Sfax.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sfax, région Centre-Est. Population : 49 678 habitants en 2014, 58 364 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3459
+  formes:
+  - el amra
+  - العامرة
+  type: lieu
+  note_courte: Délégation d'El Amra, gouvernorat de Sfax.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sfax, région Centre-Est. Population : 30 599 habitants en 2014, 35 808 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3460
+  formes:
+  - el hencha
+  - الحنشة
+  type: lieu
+  note_courte: Délégation d'El Hencha, gouvernorat de Sfax.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sfax, région Centre-Est. Population : 49 223 habitants en 2014, 55 434 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3461
+  formes:
+  - menzel chaker
+  - منزل شاكر
+  type: lieu
+  note_courte: Délégation de Menzel Chaker, gouvernorat de Sfax.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sfax, région Centre-Est. Population : 37 368 habitants en 2014, 42 546 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3462
+  formes:
+  - el ghraiba
+  - graïba
+  - الغريبة
+  type: lieu
+  note_courte: Délégation d'El Ghraiba, gouvernorat de Sfax.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sfax, région Centre-Est. Population : 15 776 habitants en 2014, 16 678 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3463
+  formes:
+  - bir ali ben khalifa
+  - بئر علي بن خليفة
+  type: lieu
+  note_courte: Délégation de Bir Ali Ben Khalifa, gouvernorat de Sfax.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sfax, région Centre-Est. Population : 52 678 habitants en 2014, 55 339 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3464
+  formes:
+  - skhira
+  - الصخيرة
+  type: lieu
+  note_courte: Délégation de Skhira, gouvernorat de Sfax.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sfax, région Centre-Est. Population : 34 673 habitants en 2014, 40 035 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3465
+  formes:
+  - el mahrès
+  - mahrès
+  - المحرس
+  type: lieu
+  note_courte: Délégation d'El Mahrès, gouvernorat de Sfax.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sfax, région Centre-Est. Population : 34 257 habitants en 2014, 35 698 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_3466
+  formes:
+  - kerkennah
+  - قرقنة
+  type: lieu
+  note_courte: Délégation de Kerkennah, gouvernorat de Sfax.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sfax, région Centre-Est. Population : 15 501 habitants en 2014, 15 382 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4151
+  formes:
+  - kairouan nord
+  - القيروان الشمالية
+  type: lieu
+  note_courte: Délégation de Kairouan Nord, gouvernorat de Kairouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kairouan, région Centre-Ouest. Population : 96 904 habitants en 2014, 103 461 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4152
+  formes:
+  - kairouan sud
+  - القيروان الجنوبية
+  type: lieu
+  note_courte: Délégation de Kairouan Sud, gouvernorat de Kairouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kairouan, région Centre-Ouest. Population : 93 101 habitants en 2014, 95 068 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4153
+  formes:
+  - chebika
+  - الشبيكة
+  type: lieu
+  note_courte: Délégation de Chebika, gouvernorat de Kairouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kairouan, région Centre-Ouest. Population : 35 308 habitants en 2014, 37 193 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4154
+  formes:
+  - sbikha
+  - السبيخة
+  type: lieu
+  note_courte: Délégation de Sbikha, gouvernorat de Kairouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kairouan, région Centre-Ouest. Population : 71 922 habitants en 2014, 77 650 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4155
+  formes:
+  - el ouslatia
+  - oueslatia
+  - الوسلاتية
+  type: lieu
+  note_courte: Délégation d'El Ouslatia, gouvernorat de Kairouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kairouan, région Centre-Ouest. Population : 27 672 habitants en 2014, 26 454 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4156
+  formes:
+  - haffouz
+  - حفوز
+  type: lieu
+  note_courte: Délégation de Haffouz, gouvernorat de Kairouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kairouan, région Centre-Ouest. Population : 40 066 habitants en 2014, 44 492 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4157
+  formes:
+  - el alâa
+  - العلاء
+  type: lieu
+  note_courte: Délégation d'El Alâa, gouvernorat de Kairouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kairouan, région Centre-Ouest. Population : 28 991 habitants en 2014, 28 897 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4158
+  formes:
+  - hajeb el ayoun
+  - حاجب العيون
+  type: lieu
+  note_courte: Délégation de Hajeb El Ayoun, gouvernorat de Kairouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kairouan, région Centre-Ouest. Population : 36 137 habitants en 2014, 40 655 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4159
+  formes:
+  - nasrallah
+  - نصر الله
+  type: lieu
+  note_courte: Délégation de Nasrallah, gouvernorat de Kairouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kairouan, région Centre-Ouest. Population : 21 129 habitants en 2014, 20 310 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4160
+  formes:
+  - echrarda
+  - الشراردة
+  type: lieu
+  note_courte: Délégation d'Echrarda, gouvernorat de Kairouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kairouan, région Centre-Ouest. Population : 27 518 habitants en 2014, 28 868 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4161
+  formes:
+  - bouhajla
+  - bou hajla
+  - بوحجلة
+  type: lieu
+  note_courte: Délégation de Bouhajla, gouvernorat de Kairouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kairouan, région Centre-Ouest. Population : 72 371 habitants en 2014, 78 634 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4162
+  formes:
+  - aïn djeloula
+  - ain djeloula
+  - عين جلولة
+  type: lieu
+  note_courte: Délégation d'Aïn Djeloula, gouvernorat de Kairouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kairouan, région Centre-Ouest. Population : 6 780 habitants en 2014, 6 441 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4163
+  formes:
+  - menzel mehiri
+  - منزل المهيري
+  type: lieu
+  note_courte: Délégation de Menzel Mehiri, gouvernorat de Kairouan.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kairouan, région Centre-Ouest. Population : 12 660 habitants en 2014, 12 680 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4251
+  formes:
+  - kasserine nord
+  - القصرين الشمالية
+  type: lieu
+  note_courte: Délégation de Kasserine Nord, gouvernorat de Kasserine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kasserine, région Centre-Ouest. Population : 65 322 habitants en 2014, 74 925 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4252
+  formes:
+  - kasserine sud
+  - القصرين الجنوبية
+  type: lieu
+  note_courte: Délégation de Kasserine Sud, gouvernorat de Kasserine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kasserine, région Centre-Ouest. Population : 21 653 habitants en 2014, 27 048 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4253
+  formes:
+  - ezzouhour
+  - الزهور
+  type: lieu
+  note_courte: Délégation d'Ezzouhour, gouvernorat de Kasserine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kasserine, région Centre-Ouest. Population : 21 819 habitants en 2014, 24 484 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4254
+  formes:
+  - hassi ferid
+  - hassi el ferid
+  - حاسي الفريد
+  type: lieu
+  note_courte: Délégation de Hassi Ferid, gouvernorat de Kasserine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kasserine, région Centre-Ouest. Population : 19 400 habitants en 2014, 22 886 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4255
+  formes:
+  - sbeitla
+  - sbeïtla
+  - سبيطلة
+  type: lieu
+  note_courte: Délégation de Sbeitla, gouvernorat de Kasserine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kasserine, région Centre-Ouest. Population : 75 245 habitants en 2014, 84 495 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4256
+  formes:
+  - sbiba
+  - سبيبة
+  type: lieu
+  note_courte: Délégation de Sbiba, gouvernorat de Kasserine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kasserine, région Centre-Ouest. Population : 41 189 habitants en 2014, 48 620 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4257
+  formes:
+  - djedeliane
+  - jedelienne
+  - جدليان
+  type: lieu
+  note_courte: Délégation de Djedeliane, gouvernorat de Kasserine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kasserine, région Centre-Ouest. Population : 12 297 habitants en 2014, 12 066 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4258
+  formes:
+  - el ayoun
+  - العيون
+  type: lieu
+  note_courte: Délégation d'El Ayoun, gouvernorat de Kasserine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kasserine, région Centre-Ouest. Population : 19 211 habitants en 2014, 20 115 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4259
+  formes:
+  - thala
+  - تالة
+  type: lieu
+  note_courte: Délégation de Thala, gouvernorat de Kasserine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kasserine, région Centre-Ouest. Population : 37 128 habitants en 2014, 31 680 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4260
+  formes:
+  - hidra
+  - haïdra
+  - حيدرة
+  type: lieu
+  note_courte: Délégation de Hidra, gouvernorat de Kasserine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kasserine, région Centre-Ouest. Population : 9 762 habitants en 2014, 8 160 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4261
+  formes:
+  - foussana
+  - فوسانة
+  type: lieu
+  note_courte: Délégation de Foussana, gouvernorat de Kasserine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kasserine, région Centre-Ouest. Population : 41 447 habitants en 2014, 50 663 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4262
+  formes:
+  - feriana
+  - fériana
+  - فريانة
+  type: lieu
+  note_courte: Délégation de Feriana, gouvernorat de Kasserine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kasserine, région Centre-Ouest. Population : 51 455 habitants en 2014, 59 584 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4263
+  formes:
+  - majel bel abbès
+  - ماجل بالعباس
+  type: lieu
+  note_courte: Délégation de Majel Bel Abbès, gouvernorat de Kasserine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kasserine, région Centre-Ouest. Population : 23 315 habitants en 2014, 28 015 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4351
+  formes:
+  - sidi bouzid ouest
+  - سيدي بوزيد الغربية
+  type: lieu
+  note_courte: Délégation de Sidi Bouzid Ouest, gouvernorat de Sidi Bouzid.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest. Population : 63 582 habitants en 2014, 72 511 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4352
+  formes:
+  - sidi bouzid est
+  - سيدي بوزيد الشرقية
+  type: lieu
+  note_courte: Délégation de Sidi Bouzid Est, gouvernorat de Sidi Bouzid.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest. Population : 45 701 habitants en 2014, 57 961 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4353
+  formes:
+  - jelma
+  - jilma
+  - جلمة
+  type: lieu
+  note_courte: Délégation de Jelma, gouvernorat de Sidi Bouzid.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest. Population : 40 239 habitants en 2014, 45 519 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4354
+  formes:
+  - cebalet ouled asker
+  - cebbala ouled asker
+  - سبالة أولاد عسكر
+  type: lieu
+  note_courte: Délégation de Cebalet Ouled Asker, gouvernorat de Sidi Bouzid.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest. Population : 20 382 habitants en 2014, 21 833 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4355
+  formes:
+  - bir el hafey
+  - بئر الحفي
+  type: lieu
+  note_courte: Délégation de Bir El Hafey, gouvernorat de Sidi Bouzid.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest. Population : 38 288 habitants en 2014, 45 208 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4356
+  formes:
+  - sidi ali ben aoûn
+  - sidi ali ben aoun
+  - سيدي علي بن عون
+  type: lieu
+  note_courte: Délégation de Sidi Ali Ben Aoûn, gouvernorat de Sidi Bouzid.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest. Population : 28 214 habitants en 2014, 31 424 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4357
+  formes:
+  - menzel bouzaïane
+  - menzel bouzaiane
+  - منزل بوزيان
+  type: lieu
+  note_courte: Délégation de Menzel Bouzaïane, gouvernorat de Sidi Bouzid.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest. Population : 25 321 habitants en 2014, 31 048 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4358
+  formes:
+  - meknassy
+  - المكناسي
+  type: lieu
+  note_courte: Délégation de Meknassy, gouvernorat de Sidi Bouzid.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest. Population : 23 789 habitants en 2014, 21 659 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4359
+  formes:
+  - souk jedid
+  - سوق الجديد
+  type: lieu
+  note_courte: Délégation de Souk Jedid, gouvernorat de Sidi Bouzid.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest. Population : 21 660 habitants en 2014, 22 974 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4360
+  formes:
+  - mezzouna
+  - المزونة
+  type: lieu
+  note_courte: Délégation de Mezzouna, gouvernorat de Sidi Bouzid.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest. Population : 24 766 habitants en 2014, 27 748 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4361
+  formes:
+  - regueb
+  - الرقاب
+  type: lieu
+  note_courte: Délégation de Regueb, gouvernorat de Sidi Bouzid.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest. Population : 41 823 habitants en 2014, 48 925 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4362
+  formes:
+  - ouled haffouz
+  - أولاد حفوز
+  type: lieu
+  note_courte: Délégation d'Ouled Haffouz, gouvernorat de Sidi Bouzid.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest. Population : 19 579 habitants en 2014, 20 127 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4363
+  formes:
+  - essaida
+  - essaïda
+  - السعيدة
+  type: lieu
+  note_courte: Délégation d'Essaida, gouvernorat de Sidi Bouzid.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest. Population : 23 175 habitants en 2014, 27 940 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_4364
+  formes:
+  - el hichria
+  - الهيشرية
+  type: lieu
+  note_courte: Délégation d'El Hichria, gouvernorat de Sidi Bouzid.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Sidi Bouzid, région Centre-Ouest. Population : 13 393 habitants en 2014, 15 114 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5151
+  formes:
+  - gabès ville
+  - gabès médina
+  - قابس المدينة
+  type: lieu
+  note_courte: Délégation de Gabès Ville, gouvernorat de Gabès.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gabès, région Sud-Est. Population : 46 731 habitants en 2014, 46 380 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5152
+  formes:
+  - gabès ouest
+  - قابس الغربية
+  type: lieu
+  note_courte: Délégation de Gabès Ouest, gouvernorat de Gabès.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gabès, région Sud-Est. Population : 31 768 habitants en 2014, 37 420 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5153
+  formes:
+  - gabès sud
+  - قابس الجنوبية
+  type: lieu
+  note_courte: Délégation de Gabès Sud, gouvernorat de Gabès.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gabès, région Sud-Est. Population : 74 422 habitants en 2014, 83 013 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5154
+  formes:
+  - ghanouch
+  - ghannouch
+  - غنوش
+  type: lieu
+  note_courte: Délégation de Ghanouch, gouvernorat de Gabès.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gabès, région Sud-Est. Population : 28 051 habitants en 2014, 35 329 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5155
+  formes:
+  - el metouia
+  - métouia
+  - المطوية
+  type: lieu
+  note_courte: Délégation d'El Metouia, gouvernorat de Gabès.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gabès, région Sud-Est. Population : 12 507 habitants en 2014, 13 613 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5156
+  formes:
+  - menzel el habib
+  - منزل الحبيب
+  type: lieu
+  note_courte: Délégation de Menzel El Habib, gouvernorat de Gabès.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gabès, région Sud-Est. Population : 10 148 habitants en 2014, 10 200 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5157
+  formes:
+  - el hamma
+  - الحامة
+  type: lieu
+  note_courte: Délégation d'El Hamma, gouvernorat de Gabès.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gabès, région Sud-Est. Population : 54 192 habitants en 2014, 57 856 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5158
+  formes:
+  - matmata
+  - مطماطة
+  type: lieu
+  note_courte: Délégation de Matmata, gouvernorat de Gabès.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gabès, région Sud-Est. Population : 4 444 habitants en 2014, 3 926 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5159
+  formes:
+  - nouvelle matmata
+  - مطماطة الجديدة
+  type: lieu
+  note_courte: Délégation de Nouvelle Matmata, gouvernorat de Gabès.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gabès, région Sud-Est. Population : 14 224 habitants en 2014, 16 779 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5160
+  formes:
+  - mareth
+  - مارث
+  type: lieu
+  note_courte: Délégation de Mareth, gouvernorat de Gabès.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gabès, région Sud-Est. Population : 52 845 habitants en 2014, 57 358 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5161
+  formes:
+  - dkhilet toujane
+  - دخيلة توجان
+  type: lieu
+  note_courte: Délégation de Dkhilet Toujane, gouvernorat de Gabès.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gabès, région Sud-Est. Population : 10 277 habitants en 2014, 9 690 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5162
+  formes:
+  - oudhref
+  - وذرف
+  type: lieu
+  note_courte: Délégation d'Oudhref, gouvernorat de Gabès.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gabès, région Sud-Est. Population : 15 371 habitants en 2014, 17 931 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5163
+  formes:
+  - habib thameur bouatouch
+  - الحبيب ثامر بوعطوش
+  type: lieu
+  note_courte: Délégation de Habib Thameur Bouatouch, gouvernorat de Gabès.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gabès, région Sud-Est. Population : 19 320 habitants en 2014, 21 352 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5251
+  formes:
+  - medenine nord
+  - médenine nord
+  - مدنين الشمالية
+  type: lieu
+  note_courte: Délégation de Medenine Nord, gouvernorat de Médenine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Médenine, région Sud-Est. Population : 54 769 habitants en 2014, 64 010 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5252
+  formes:
+  - medenine sud
+  - médenine sud
+  - مدنين االجنوبية
+  type: lieu
+  note_courte: Délégation de Medenine Sud, gouvernorat de Médenine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Médenine, région Sud-Est. Population : 54 640 habitants en 2014, 63 911 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5253
+  formes:
+  - beni khedech
+  - beni khedache
+  - بني خداش
+  type: lieu
+  note_courte: Délégation de Beni Khedech, gouvernorat de Médenine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Médenine, région Sud-Est. Population : 25 885 habitants en 2014, 26 847 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5254
+  formes:
+  - ben gardane
+  - بنقردان
+  type: lieu
+  note_courte: Délégation de Ben Gardane, gouvernorat de Médenine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Médenine, région Sud-Est. Population : 79 912 habitants en 2014, 90 504 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5255
+  formes:
+  - zarzis
+  - جرجيس
+  type: lieu
+  note_courte: Délégation de Zarzis, gouvernorat de Médenine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Médenine, région Sud-Est. Population : 75 382 habitants en 2014, 75 708 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5256
+  formes:
+  - djerba houmet souk
+  - djerba houmt souk
+  - جربة حومة السوق
+  type: lieu
+  note_courte: Délégation de Djerba Houmet Souk, gouvernorat de Médenine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Médenine, région Sud-Est. Population : 75 904 habitants en 2014, 89 228 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5257
+  formes:
+  - djerba midoun
+  - جربة ميدون
+  type: lieu
+  note_courte: Délégation de Djerba Midoun, gouvernorat de Médenine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Médenine, région Sud-Est. Population : 63 528 habitants en 2014, 74 437 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5258
+  formes:
+  - djerba ajim
+  - جربة أجيم
+  type: lieu
+  note_courte: Délégation de Djerba Ajim, gouvernorat de Médenine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Médenine, région Sud-Est. Population : 24 294 habitants en 2014, 24 166 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5259
+  formes:
+  - sidi makhlouf
+  - سيدي مخلوف
+  type: lieu
+  note_courte: Délégation de Sidi Makhlouf, gouvernorat de Médenine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Médenine, région Sud-Est. Population : 25 206 habitants en 2014, 28 444 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5351
+  formes:
+  - tataouine nord
+  - تطاوين الشمالية
+  type: lieu
+  note_courte: Délégation de Tataouine Nord, gouvernorat de Tataouine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tataouine, région Sud-Est. Population : 61 431 habitants en 2014, 66 986 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5352
+  formes:
+  - tataouine sud
+  - تطاوين الجنوبية
+  type: lieu
+  note_courte: Délégation de Tataouine Sud, gouvernorat de Tataouine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tataouine, région Sud-Est. Population : 34 344 habitants en 2014, 36 391 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5353
+  formes:
+  - smâr
+  - الصمار
+  type: lieu
+  note_courte: Délégation de Smâr, gouvernorat de Tataouine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tataouine, région Sud-Est. Population : 7 000 habitants en 2014, 8 080 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5354
+  formes:
+  - bir lahmar
+  - بئر الأحمر
+  type: lieu
+  note_courte: Délégation de Bir Lahmar, gouvernorat de Tataouine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tataouine, région Sud-Est. Population : 8 460 habitants en 2014, 10 772 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5355
+  formes:
+  - ghomrassen
+  - غمراسن
+  type: lieu
+  note_courte: Délégation de Ghomrassen, gouvernorat de Tataouine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tataouine, région Sud-Est. Population : 15 957 habitants en 2014, 16 351 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5356
+  formes:
+  - dhehiba
+  - dehiba
+  - الذهيبة
+  type: lieu
+  note_courte: Délégation de Dhehiba, gouvernorat de Tataouine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tataouine, région Sud-Est. Population : 4 295 habitants en 2014, 5 920 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5357
+  formes:
+  - remada
+  - رمادة
+  type: lieu
+  note_courte: Délégation de Remada, gouvernorat de Tataouine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tataouine, région Sud-Est. Population : 10 173 habitants en 2014, 9 964 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_5358
+  formes:
+  - beni mehira
+  - beni mhira
+  - بني مهيرة
+  type: lieu
+  note_courte: Délégation de Beni Mehira, gouvernorat de Tataouine.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tataouine, région Sud-Est. Population : 7 793 habitants en 2014, 8 190 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6151
+  formes:
+  - gafsa nord
+  - قفصة الشمالية
+  type: lieu
+  note_courte: Délégation de Gafsa Nord, gouvernorat de Gafsa.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gafsa, région Sud-Ouest. Population : 10 022 habitants en 2014, 11 657 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6152
+  formes:
+  - sidi aïch
+  - سيدي عيش
+  type: lieu
+  note_courte: Délégation de Sidi Aïch, gouvernorat de Gafsa.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gafsa, région Sud-Ouest. Population : 10 084 habitants en 2014, 12 029 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6153
+  formes:
+  - el ksar
+  type: lieu
+  note_courte: Délégation d'El Ksar, gouvernorat de Gafsa.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gafsa, région Sud-Ouest. Population : 36 482 habitants en 2014, 39 931 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6154
+  formes:
+  - gafsa sud
+  - قفصة الجنوبية
+  type: lieu
+  note_courte: Délégation de Gafsa Sud, gouvernorat de Gafsa.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gafsa, région Sud-Ouest. Population : 101 148 habitants en 2014, 118 274 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6155
+  formes:
+  - oum el araies
+  - moularès
+  - أم العرائس
+  type: lieu
+  note_courte: Délégation d'Oum El Araies, gouvernorat de Gafsa.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gafsa, région Sud-Ouest. Population : 22 798 habitants en 2014, 31 767 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6156
+  formes:
+  - redeyef
+  - الرديف
+  type: lieu
+  note_courte: Délégation de Redeyef, gouvernorat de Gafsa.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gafsa, région Sud-Ouest. Population : 26 976 habitants en 2014, 31 421 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6157
+  formes:
+  - metlaoui
+  - métlaoui
+  - المتلوي
+  type: lieu
+  note_courte: Délégation de Metlaoui, gouvernorat de Gafsa.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gafsa, région Sud-Ouest. Population : 38 634 habitants en 2014, 44 547 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6158
+  formes:
+  - mdhila
+  - المضيلة
+  type: lieu
+  note_courte: Délégation de Mdhila, gouvernorat de Gafsa.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gafsa, région Sud-Ouest. Population : 15 306 habitants en 2014, 16 883 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6159
+  formes:
+  - el guetar
+  - el guettar
+  - القطار
+  type: lieu
+  note_courte: Délégation d'El Guetar, gouvernorat de Gafsa.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gafsa, région Sud-Ouest. Population : 20 137 habitants en 2014, 20 784 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6160
+  formes:
+  - belkhir
+  - بلخير
+  type: lieu
+  note_courte: Délégation de Belkhir, gouvernorat de Gafsa.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gafsa, région Sud-Ouest. Population : 14 784 habitants en 2014, 15 923 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6161
+  formes:
+  - sened
+  type: lieu
+  note_courte: Délégation de Sened, gouvernorat de Gafsa.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gafsa, région Sud-Ouest. Population : 21 487 habitants en 2014, 23 633 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6162
+  formes:
+  - sidi boubaker
+  - سيدي بوبكر
+  type: lieu
+  note_courte: Délégation de Sidi Boubaker, gouvernorat de Gafsa.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gafsa, région Sud-Ouest. Population : 4 214 habitants en 2014, 5 402 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6163
+  formes:
+  - zannouch
+  - زانوش
+  type: lieu
+  note_courte: Délégation de Zannouch, gouvernorat de Gafsa.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Gafsa, région Sud-Ouest. Population : 15 259 habitants en 2014, 16 525 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6251
+  formes:
+  - tozeur
+  - توزر
+  type: lieu
+  note_courte: Délégation de Tozeur, gouvernorat de Tozeur.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tozeur, région Sud-Ouest. Population : 46 422 habitants en 2014, 50 362 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6252
+  formes:
+  - degache
+  - دقاش
+  type: lieu
+  note_courte: Délégation de Degache, gouvernorat de Tozeur.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tozeur, région Sud-Ouest. Population : 21 590 habitants en 2014, 24 426 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6253
+  formes:
+  - tameghza
+  - tamerza
+  - تمغزة
+  type: lieu
+  note_courte: Délégation de Tameghza, gouvernorat de Tozeur.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tozeur, région Sud-Ouest. Population : 6 516 habitants en 2014, 6 904 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6254
+  formes:
+  - nefta
+  - نفطة
+  type: lieu
+  note_courte: Délégation de Nefta, gouvernorat de Tozeur.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tozeur, région Sud-Ouest. Population : 21 731 habitants en 2014, 24 263 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6255
+  formes:
+  - hazoua
+  - حزوة
+  type: lieu
+  note_courte: Délégation de Hazoua, gouvernorat de Tozeur.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tozeur, région Sud-Ouest. Population : 4 700 habitants en 2014, 6 186 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6256
+  formes:
+  - el hamma du jérid
+  - el hamma du jerid
+  - حامة الجريد
+  type: lieu
+  note_courte: Délégation d'El Hamma du Jérid, gouvernorat de Tozeur.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Tozeur, région Sud-Ouest. Population : 6 953 habitants en 2014, 7 895 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6351
+  formes:
+  - kébili sud
+  - قبلي الجنوبية
+  type: lieu
+  note_courte: Délégation de Kébili Sud, gouvernorat de Kébili.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kébili, région Sud-Ouest. Population : 30 447 habitants en 2014, 35 847 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6352
+  formes:
+  - kébili nord
+  - قبلي الشمالية
+  type: lieu
+  note_courte: Délégation de Kébili Nord, gouvernorat de Kébili.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kébili, région Sud-Ouest. Population : 31 854 habitants en 2014, 36 132 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6353
+  formes:
+  - souk el ahad
+  - souk lahad
+  - سوق الأحد
+  type: lieu
+  note_courte: Délégation de Souk El Ahad, gouvernorat de Kébili.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kébili, région Sud-Ouest. Population : 27 865 habitants en 2014, 31 468 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6354
+  formes:
+  - douz nord
+  - دوز الشمالية
+  type: lieu
+  note_courte: Délégation de Douz Nord, gouvernorat de Kébili.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kébili, région Sud-Ouest. Population : 28 617 habitants en 2014, 33 951 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6355
+  formes:
+  - douz sud
+  - دوز الجنوبية
+  type: lieu
+  note_courte: Délégation de Douz Sud, gouvernorat de Kébili.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kébili, région Sud-Ouest. Population : 18 565 habitants en 2014, 21 279 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6356
+  formes:
+  - el faouar
+  - faouar
+  - الفوار
+  type: lieu
+  note_courte: Délégation d'El Faouar, gouvernorat de Kébili.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kébili, région Sud-Ouest. Population : 15 376 habitants en 2014, 19 875 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: delegation_6357
+  formes:
+  - rjim maatoug
+  - رجيم معتوق
+  type: lieu
+  note_courte: Délégation de Rjim Maatoug, gouvernorat de Kébili.
+  note_longue: 'Délégation (mo3tamdiya) du gouvernorat de Kébili, région Sud-Ouest. Population : 4 237 habitants en 2014, 4 649 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : delegations.csv (données administratives ; codes INS, OpenStreetMap)'
+

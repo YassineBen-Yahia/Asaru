@@ -1,0 +1,36 @@
+# Glossaire culturel tunisien — ASARU — sons culturels (statut : brouillon, valide_par à remplir).
+# Ces entrées peuvent être liées à un son de la bibliothèque par `glossary_ref`.
+
+- id: zgharit
+  formes:
+  - zgharit
+  - zaghrouta
+  - youyou
+  - youyous
+  - زغاريد
+  - زغرودة
+  - زغاريت
+  type: son
+  note_courte: 'Youyous : cris de joie des femmes lors des fêtes et des mariages.'
+  note_longue: 'Les youyous (zgharit) sont des cris aigus et modulés poussés par les femmes pour exprimer la joie : mariages,
+    naissances, réussites, retours. Pour un public étranger ils peuvent sembler être des cris d''alarme ; en Tunisie ils signalent
+    une célébration.'
+  valide_par: null
+  statut: brouillon
+  source: connaissance de l'équipe
+- id: adhan
+  formes:
+  - adhan
+  - adhen
+  - appel à la prière
+  - الأذان
+  - آذان
+  - أذان
+  - الاذان
+  type: son
+  note_courte: Appel à la prière, lancé depuis la mosquée cinq fois par jour.
+  note_longue: L'adhan est l'appel à la prière chanté par le muezzin depuis la mosquée, cinq fois par jour. Il rythme la journée
+    et sert souvent de repère temporel dans les films (aube, coucher du soleil, rupture du jeûne).
+  valide_par: null
+  statut: brouillon
+  source: connaissance de l'équipe

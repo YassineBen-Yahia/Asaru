@@ -1,0 +1,183 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: khomsa_main_protectrice
+  formes:
+  - khomsa
+  - khamsa
+  - khmissa
+  - khmisa
+  - خمسة
+  - خميسة
+  - main de fatma
+  - main de fatima
+  type: croyance
+  note_courte: Main à cinq doigts, amulette contre le mauvais œil.
+  note_longue: 'Khomsa vient de l''arabe khamsa, « cinq » : les cinq doigts de la main et, dans l''interprétation populaire, les cinq piliers de l''islam. C''est l''un des symboles les plus reconnaissables de protection contre le mauvais œil en Tunisie, porté en bijou, peint ou accroché dans la maison. L''Occident l''appelle « main de Fatma ». Antérieure à l''islam, elle protège : la traduire par « la main » ou « cinq » fait perdre ce sens.'
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://kapitalis.com/tunisie/?p=18840581, https://lepetitjournal.com/vivre-a-tunis/traditions-la-khomsa-ou-main-de-fatma-53643, https://www.webdo.tn/fr/?p=189117'
+
+- id: khamsa_wa_khamis_formule
+  formes:
+  - khamsa wa khamis
+  - khamsa wa khmis
+  - خمسة وخميس
+  - خمسة وخميسة
+  - khamsa fi ainek
+  - خمسة في عينك
+  type: croyance
+  note_courte: Formule dite pour repousser le mauvais œil.
+  note_longue: 'Formules arabes dites pour repousser le mauvais œil : khamsa wa khamis (« cinq et jeudi ») et khamsa fi ʿaynek (« cinq dans ton œil »). La seconde peut s''accompagner de la main droite levée, paume ouverte, pour « aveugler » l''envieux ; la première se dit sans geste. Prises au mot, elles paraissent absurdes : elles sont protectrices et reprennent le chiffre cinq de la khomsa. Elles sont répandues dans le monde arabe et ne sont pas propres à la Tunisie.'
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://en.wikipedia.org/wiki/Hamsa, https://playaling.com/?p=4453'
+
+- id: mashallah_compliment
+  formes:
+  - mashallah
+  - masha allah
+  - mashaallah
+  - ما شاء الله
+  - ماشاء الله
+  type: croyance
+  note_courte: Dit après un compliment pour ne pas attirer le mauvais œil.
+  note_longue: 'Mashallah, « ce que Dieu a voulu », se dit après un compliment, surtout sur un enfant, pour attribuer la beauté ou la réussite à Dieu et ne pas attirer le mauvais œil. Si la formule manque, la mère ou la personne complimentée peut la prononcer elle-même et prier tout bas pour se protéger. Ce n''est pas un simple « bravo » : la traduire ainsi fait perdre sa fonction protectrice. L''usage est répandu dans le monde arabe.'
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://acquiaprod.middleeasteye.net/node/229896, https://en.wikipedia.org/wiki/Evil_eye'
+
+- id: piment_rouge_protecteur
+  formes:
+  - piment rouge
+  - فلفل أحمر
+  - felfel ahmar
+  type: croyance
+  note_courte: Protège aussi du mauvais sort (métiers à tisser, corail).
+  note_longue: Le dossier tunisien d'inscription de la harissa à l'UNESCO relève que des piments sont accrochés aux métiers à tisser et que des répliques en corail servent à conjurer le mauvais sort. Le piment a donc aussi une valeur protectrice, au-delà de la cuisine. Le même dossier cite un calendrier agricole qui interdit de semer le piment à certaines périodes, car cela porterait malheur.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://ich.unesco.org/fr/RL/lharissa-savoirs-savoir-faire-et-pratiques-culinaires-et-sociales-01710'
+
+- id: henne_protection_mariage
+  formes:
+  - henné
+  - henna
+  - حنة
+  - الحنة
+  type: croyance
+  note_courte: On lui prête de chasser le mauvais œil et de porter chance.
+  note_longue: 'En Tunisie, le henné est associé à la fécondité, au bonheur conjugal et à la baraka d''une union, et on lui prête de chasser le mauvais œil et la jalousie. Au Maghreb, des femmes âgées prononcent des paroles contre le mauvais œil quand on pose le grand henné de la mariée. Ce n''est pas qu''un ornement : c''est un geste de protection et de bénédiction.'
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://journals.openedition.org/encyclopedieberbere/415, https://fr.vikidia.org/wiki/Henn%C3%A9_tunisien'
+
+- id: jinn_lieux_et_coran
+  formes:
+  - jinn
+  - jnun
+  - jnoun
+  - جن
+  - الجن
+  type: croyance
+  note_courte: Esprits qu'on croit habiter les cendres, les ruines et les lieux de sang.
+  note_longue: 'Dans une étude de terrain publiée en 2023 à Sidi Ali Ben Aoun (Sidi Bouzid), les jinn sont situés dans les cendres, les lieux où du sang a été versé et les bâtiments en ruine. Quand la peur survient, on lit le Coran, surtout la Fatiha et des sourates de protection, car on croit que les jinn le craignent. La récitation relève de la pratique religieuse, la localisation des jinn de la croyance populaire : les deux ne se confondent pas.'
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://doi.org/10.54940/ss33079162, https://drive.uqu.edu.sa/_/jss/files/15(1)/2.pdf'
+
+- id: magie_consultation_praticiens
+  formes:
+  - sihr
+  - سحر
+  - شعوذة
+  type: croyance
+  note_courte: On consulte des praticiens pour retrouver absents, objets perdus, travail.
+  note_longue: Dans la même étude de Sidi Ali Ben Aoun, on consulte des praticiens de la magie pour connaître le sort d'une personne absente, retrouver un bien perdu, « ouvrir la porte » du gagne-pain et faciliter les affaires commerciales. La médecine, la prédiction de l'avenir et les difficultés de la vie figurent aussi parmi les motifs cités. Ce sont des croyances rapportées par une enquête sur un petit échantillon, pas des méthodes dont l'efficacité serait établie.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://doi.org/10.54940/ss33079162, https://drive.uqu.edu.sa/_/jss/files/15(1)/2.pdf'
+
+- id: baraka_des_saints
+  formes:
+  - baraka
+  - بركة
+  type: croyance
+  note_courte: Bénédiction et pouvoir bienfaisant attribués aux saints et à leurs descendants.
+  note_longue: La baraka est une grâce venue de Dieu que l'on attribue aux saints (marabouts) et à leurs descendants. À Bir El Haffey (Sidi Bouzid), elle est perçue comme imprégnant les descendants du Prophète et de ses compagnons. On croit qu'elle permet aux saints d'aider, de guérir et d'éloigner le mauvais œil en faveur de ceux qui leur font des offrandes. C'est une dévotion populaire, et non une règle de l'islam pour tous.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://www.universalis.fr/encyclopedie/maraboutisme/3-islamisation-des-anciens-cultes/, https://core.ac.uk/download/224244293.pdf'
+
+- id: voeu_offrande_au_saint
+  formes:
+  - ziyara
+  - زيارة الولي
+  - زيارة الأولياء
+  type: croyance
+  note_courte: Visite à un saint avec prière, vœu et petite offrande.
+  note_longue: 'En Tunisie, on visite le mausolée d''un saint pour lui demander son aide : on prie Dieu, on laisse une modeste offrande et on peut brûler une bougie. Une étude sur le sanctuaire de Sidi Ali el Arian à Testour (années 1970) le décrit ainsi, avec une fête annuelle (zerda) qui réunit la communauté. À Tunis, les visiteuses de la sainte Sayyida Manoubia viennent aussi y formuler leurs vœux. On espère une faveur en échange de l''offrande, sans que l''issue soit garantie.'
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://www.anthropos.eu/anthropos/journal/abstracts/1152/115-2-09.php, https://www.universalis.fr/encyclopedie/maraboutisme/3-islamisation-des-anciens-cultes/, https://csmonitor.com/layout/set/amphtml/World/Middle-East/2024/0624/tunisia-women-sufi-saint-shrine-feminism'
+
+- id: stambeli_musique_de_transe
+  formes:
+  - stambeli
+  - stambali
+  - el stambeli
+  - سطمبالي
+  - السطمبالي
+  type: rite
+  note_courte: Musique de transe de guérison, héritée d'esclaves subsahariens.
+  note_longue: Le stambeli est une tradition de musique et de transe de guérison née en Tunisie chez les descendants d'esclaves venus d'Afrique subsaharienne aux XVIIIe et XIXe siècles ; ses instruments principaux sont le gumbri et les crotales de fer (shqashiq). Son panthéon réunit des esprits subsahariens et des saints musulmans d'Afrique du Nord. Chez des immigrés juifs tunisiens en Israël, le rite (stambali) est pratiqué à titre préventif, notamment contre le mauvais œil, et pour apaiser des démons tenus pour responsables d'une crise. Il s'agit d'un récit ethnographique d'un système de guérison rituel, non d'une preuve que des esprits causent la maladie.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://stambeli.com/the-book/, https://www.stambeli.com/the-stambeli/, https://www.somer.co.il/wp-content/uploads/2024/08/2000Stambali.TP_.pdf'
+
+- id: oeuf_voeu_ghriba_djerba
+  formes:
+  - la ghriba
+  - el ghriba
+  - الغريبة
+  type: rite
+  note_courte: À Djerba, on écrit un vœu sur un œuf déposé dans le sanctuaire.
+  note_longue: Lors du pèlerinage annuel à la synagogue de la Ghriba, à Djerba, des pèlerines, juives et musulmanes, écrivent un vœu sur un œuf et le déposent dans une cavité du sanctuaire. Les vœux les plus cités concernent la fécondité, le mariage et la santé. L'œuf sert de support au vœu, non de garantie qu'il soit exaucé. Le pèlerinage a lieu à Lag Ba'Omer.
+  valide_par: null
+  statut: brouillon
+  source: 'Base curatée fournie : https://www.jta.org/?p=444736, https://www.newsweekpakistan.com/muslims-pray-alongside-jews-at-africas-oldest-synagogue/, https://radiosefarad.com/la-ghriba-tunisia-jewish-pilgrimage-and-interview-with-the-communitys-president, https://guide-voyage-tunisie.com/en/the-ghriba-synagogue'
+
+- id: nuit_de_noces_mercredi_sabrya
+  formes:
+  - nuit de noces le mercredi
+  type: croyance
+  note_courte: Le jeudi, lié au cinq, écarte le mauvais œil.
+  note_longue: Chez les Sabrya de Nefzaoua, la nuit de noces était fixée au mercredi, veille du jeudi. Le jeudi était associé au cinq, et ce lien servait à écarter le mauvais œil du mariage.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : texte croyances (pièce jointe), non confirmé par recherche web ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: tbarkallah_compliment
+  formes:
+  - tbarkallah
+  - tbarak allah
+  - تبارك الله
+  type: croyance
+  note_courte: Dit en complimentant, surtout un enfant, contre le mauvais œil.
+  note_longue: Comme mashallah, tbarkallah se prononce en complimentant quelqu'un, surtout un enfant ou un nouveau-né, pour ne pas attirer le mauvais œil par l'admiration.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : texte croyances (pièce jointe), non confirmé par recherche web ; confirmé par l''équipe (Hind, 19/11/2026)'
+
+- id: bkhour_encens_maison
+  formes:
+  - bkhour
+  - bkhor
+  - بخور
+  type: croyance
+  note_courte: L'encens brûlé purifie la maison et écarte le mauvais œil.
+  note_longue: On fait brûler de l'encens (benjoin, jawi) dans la maison pour la purifier et écarter le mauvais œil ou les mauvais esprits.
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : texte croyances (pièce jointe), non confirmé par recherche web ; confirmé par l''équipe (Hind, 19/11/2026)'
+

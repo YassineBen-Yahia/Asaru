@@ -1,0 +1,319 @@
+# Glossaire culturel tunisien — ASARU — version finale du 19/11/2026 (statut : brouillon, valide_par à remplir).
+# Notes destinées aux spectateurs. Graphies arabes non sourcées : propositions.
+
+- id: gouvernorat_tn_11
+  formes:
+  - tunis
+  - تونس
+  - gouvernorat de tunis
+  - ولاية تونس
+  type: lieu
+  note_courte: 'Gouvernorat de Tunis (Grand Tunis), chef-lieu : Tunis.'
+  note_longue: 'Gouvernorat tunisien (code TN-11) de la région Grand Tunis, rattaché au deuxième district. Population : 1 056 247 habitants en 2014, 1 075 306 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_12
+  formes:
+  - ariana
+  - أريانة
+  - gouvernorat d'ariana
+  - ولاية أريانة
+  type: lieu
+  note_courte: 'Gouvernorat d''Ariana (Grand Tunis), chef-lieu : Ariana.'
+  note_longue: 'Gouvernorat tunisien (code TN-12) de la région Grand Tunis, rattaché au deuxième district. Population : 576 088 habitants en 2014, 668 552 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_13
+  formes:
+  - ben arous
+  - بن عروس
+  - gouvernorat de ben arous
+  - ولاية بن عروس
+  type: lieu
+  note_courte: 'Gouvernorat de Ben Arous (Grand Tunis), chef-lieu : Ben Arous.'
+  note_longue: 'Gouvernorat tunisien (code TN-13) de la région Grand Tunis, rattaché au deuxième district. Population : 631 842 habitants en 2014, 722 828 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_14
+  formes:
+  - la manouba
+  - manouba
+  - منوبة
+  - gouvernorat de la manouba
+  - ولاية منوبة
+  type: lieu
+  note_courte: 'Gouvernorat de La Manouba (Grand Tunis), chef-lieu : La Manouba.'
+  note_longue: 'Gouvernorat tunisien (code TN-14) de la région Grand Tunis, rattaché au deuxième district. Population : 379 518 habitants en 2014, 418 354 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_21
+  formes:
+  - nabeul
+  - نابل
+  - gouvernorat de nabeul
+  - ولاية نابل
+  type: lieu
+  note_courte: 'Gouvernorat de Nabeul (Nord-Est), chef-lieu : Nabeul.'
+  note_longue: 'Gouvernorat tunisien (code TN-21) de la région Nord-Est, rattaché au deuxième district. Population : 787 920 habitants en 2014, 863 172 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_22
+  formes:
+  - zaghouan
+  - زغوان
+  - gouvernorat de zaghouan
+  - ولاية زغوان
+  type: lieu
+  note_courte: 'Gouvernorat de Zaghouan (Nord-Est), chef-lieu : Zaghouan.'
+  note_longue: 'Gouvernorat tunisien (code TN-22) de la région Nord-Est, rattaché au deuxième district. Population : 176 945 habitants en 2014, 201 065 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_23
+  formes:
+  - bizerte
+  - بنزرت
+  - gouvernorat de bizerte
+  - ولاية بنزرت
+  type: lieu
+  note_courte: 'Gouvernorat de Bizerte (Nord-Est), chef-lieu : Bizerte.'
+  note_longue: 'Gouvernorat tunisien (code TN-23) de la région Nord-Est, rattaché au premier district. Population : 568 219 habitants en 2014, 607 388 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_31
+  formes:
+  - béja
+  - باجة
+  - gouvernorat de béja
+  - ولاية باجة
+  type: lieu
+  note_courte: 'Gouvernorat de Béja (Nord-Ouest), chef-lieu : Béja.'
+  note_longue: 'Gouvernorat tunisien (code TN-31) de la région Nord-Ouest, rattaché au premier district. Population : 303 032 habitants en 2014, 311 417 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_32
+  formes:
+  - jendouba
+  - جندوبة
+  - gouvernorat de jendouba
+  - ولاية جندوبة
+  type: lieu
+  note_courte: 'Gouvernorat de Jendouba (Nord-Ouest), chef-lieu : Jendouba.'
+  note_longue: 'Gouvernorat tunisien (code TN-32) de la région Nord-Ouest, rattaché au premier district. Population : 401 477 habitants en 2014, 404 352 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_33
+  formes:
+  - le kef
+  - kef
+  - الكاف
+  - gouvernorat de le kef
+  - ولاية الكاف
+  type: lieu
+  note_courte: 'Gouvernorat de Le Kef (Nord-Ouest), chef-lieu : Le Kef.'
+  note_longue: 'Gouvernorat tunisien (code TN-33) de la région Nord-Ouest, rattaché au premier district. Population : 243 156 habitants en 2014, 237 686 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_34
+  formes:
+  - siliana
+  - سليانة
+  - gouvernorat de siliana
+  - ولاية سليانة
+  type: lieu
+  note_courte: 'Gouvernorat de Siliana (Nord-Ouest), chef-lieu : Siliana.'
+  note_longue: 'Gouvernorat tunisien (code TN-34) de la région Nord-Ouest, rattaché au troisième district. Population : 223 087 habitants en 2014, 216 242 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_41
+  formes:
+  - kairouan
+  - القيروان
+  - gouvernorat de kairouan
+  - ولاية القيروان
+  type: lieu
+  note_courte: 'Gouvernorat de Kairouan (Centre-Ouest), chef-lieu : Kairouan.'
+  note_longue: 'Gouvernorat tunisien (code TN-41) de la région Centre-Ouest, rattaché au troisième district. Population : 570 559 habitants en 2014, 600 803 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_42
+  formes:
+  - kasserine
+  - القصرين
+  - gouvernorat de kasserine
+  - ولاية القصرين
+  type: lieu
+  note_courte: 'Gouvernorat de Kasserine (Centre-Ouest), chef-lieu : Kasserine.'
+  note_longue: 'Gouvernorat tunisien (code TN-42) de la région Centre-Ouest, rattaché au troisième district. Population : 439 243 habitants en 2014, 492 741 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_43
+  formes:
+  - sidi bouzid
+  - سيدي بوزيد
+  - gouvernorat de sidi bouzid
+  - ولاية سيدي بوزيد
+  type: lieu
+  note_courte: 'Gouvernorat de Sidi Bouzid (Centre-Ouest), chef-lieu : Sidi Bouzid.'
+  note_longue: 'Gouvernorat tunisien (code TN-43) de la région Centre-Ouest, rattaché au quatrième district. Population : 429 912 habitants en 2014, 489 991 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_51
+  formes:
+  - sousse
+  - سوسة
+  - gouvernorat de sousse
+  - ولاية سوسة
+  type: lieu
+  note_courte: 'Gouvernorat de Sousse (Centre-Est), chef-lieu : Sousse.'
+  note_longue: 'Gouvernorat tunisien (code TN-51) de la région Centre-Est, rattaché au troisième district. Population : 674 971 habitants en 2014, 762 281 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_52
+  formes:
+  - monastir
+  - المنستير
+  - gouvernorat de monastir
+  - ولاية المنستير
+  type: lieu
+  note_courte: 'Gouvernorat de Monastir (Centre-Est), chef-lieu : Monastir.'
+  note_longue: 'Gouvernorat tunisien (code TN-52) de la région Centre-Est, rattaché au troisième district. Population : 548 828 habitants en 2014, 599 769 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_53
+  formes:
+  - mahdia
+  - المهدية
+  - gouvernorat de mahdia
+  - ولاية المهدية
+  type: lieu
+  note_courte: 'Gouvernorat de Mahdia (Centre-Est), chef-lieu : Mahdia.'
+  note_longue: 'Gouvernorat tunisien (code TN-53) de la région Centre-Est, rattaché au troisième district. Population : 410 812 habitants en 2014, 449 985 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_61
+  formes:
+  - sfax
+  - صفاقس
+  - gouvernorat de sfax
+  - ولاية صفاقس
+  type: lieu
+  note_courte: 'Gouvernorat de Sfax (Centre-Est), chef-lieu : Sfax.'
+  note_longue: 'Gouvernorat tunisien (code TN-61) de la région Centre-Est, rattaché au quatrième district. Population : 955 421 habitants en 2014, 1 047 468 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_71
+  formes:
+  - gafsa
+  - قفصة
+  - gouvernorat de gafsa
+  - ولاية قفصة
+  type: lieu
+  note_courte: 'Gouvernorat de Gafsa (Sud-Ouest), chef-lieu : Gafsa.'
+  note_longue: 'Gouvernorat tunisien (code TN-71) de la région Sud-Ouest, rattaché au quatrième district. Population : 337 331 habitants en 2014, 388 776 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_72
+  formes:
+  - tozeur
+  - توزر
+  - gouvernorat de tozeur
+  - ولاية توزر
+  type: lieu
+  note_courte: 'Gouvernorat de Tozeur (Sud-Ouest), chef-lieu : Tozeur.'
+  note_longue: 'Gouvernorat tunisien (code TN-72) de la région Sud-Ouest, rattaché au quatrième district. Population : 107 912 habitants en 2014, 120 036 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_73
+  formes:
+  - kébili
+  - kebili
+  - قبلي
+  - gouvernorat de kébili
+  - ولاية قبلي
+  type: lieu
+  note_courte: 'Gouvernorat de Kébili (Sud-Ouest), chef-lieu : Kébili.'
+  note_longue: 'Gouvernorat tunisien (code TN-73) de la région Sud-Ouest, rattaché au cinquième district. Population : 156 961 habitants en 2014, 183 201 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_81
+  formes:
+  - gabès
+  - قابس
+  - gouvernorat de gabès
+  - ولاية قابس
+  type: lieu
+  note_courte: 'Gouvernorat de Gabès (Sud-Est), chef-lieu : Gabès.'
+  note_longue: 'Gouvernorat tunisien (code TN-81) de la région Sud-Est, rattaché au cinquième district. Population : 374 300 habitants en 2014, 410 847 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_82
+  formes:
+  - médenine
+  - medenine
+  - مدنين
+  - gouvernorat de médenine
+  - ولاية مدنين
+  type: lieu
+  note_courte: 'Gouvernorat de Médenine (Sud-Est), chef-lieu : Médenine.'
+  note_longue: 'Gouvernorat tunisien (code TN-82) de la région Sud-Est, rattaché au cinquième district. Population : 479 520 habitants en 2014, 537 255 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+
+- id: gouvernorat_tn_83
+  formes:
+  - tataouine
+  - تطاوين
+  - gouvernorat de tataouine
+  - ولاية تطاوين
+  type: lieu
+  note_courte: 'Gouvernorat de Tataouine (Sud-Est), chef-lieu : Tataouine.'
+  note_longue: 'Gouvernorat tunisien (code TN-83) de la région Sud-Est, rattaché au cinquième district. Population : 149 453 habitants en 2014, 162 654 en 2024.'
+  valide_par: null
+  statut: brouillon
+  source: 'Source fournie : governorates.csv (données administratives ; codes INS, OpenStreetMap)'
+

@@ -130,7 +130,9 @@ def test_glossary_match_prefers_longest_expression():
     s = load_settings()
     entries = load_glossary(s.resolve(s.paths.glossary))
     ids = [m.entry.id for m in find_in_text("يعطيك الصحة يا خويا", entries, 88)]
-    assert ids == ["yaatik_essaha"]  # « صحة » not double-counted as saha
+    assert "yaatik_essaha" in ids  # « صحة » not double-counted as saha or bsaha
+    assert not {"saha", "bsaha"} & set(ids)
+    assert "ya_khoya" in ids  # « يا خويا » est aussi une entrée à part entière de la nouvelle base
     ids = [m.entry.id for m in find_in_text("Inchallah on mange une brik", entries, 88)]
     assert set(ids) == {"inchallah", "brik"}
 
