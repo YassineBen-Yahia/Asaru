@@ -753,6 +753,7 @@ export function Workspace({ data }: { data: ProjectOut }) {
               projectId={project.id}
               draft={draft}
               duration={duration}
+              points={points}
               sounds={sounds}
               onChange={(range) => setDraft((d) => d && { ...d, ...range })}
               onPlay={() => clock.playRange(draft.start, draft.end)}
@@ -767,6 +768,7 @@ export function Workspace({ data }: { data: ProjectOut }) {
             <NewNotePanel
               draft={draft}
               duration={duration}
+              points={points}
               pending={addNote.isPending}
               onChange={(range) => setDraft((d) => d && { ...d, ...range })}
               onPlay={() => clock.playRange(draft.start, draft.end)}

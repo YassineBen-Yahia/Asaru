@@ -311,7 +311,8 @@ class ExportOut(BaseModel):
 
 REGISTRY_LIMIT = ("Le registre atteste uniquement de ce qu'Asaru a fait. "
                   "Il ne peut pas prouver qu'un film n'utilise pas d'IA ailleurs, et Asaru ne peut pas détecter à lui "
-                  "seul une sortie en dehors de la plateforme.")
+                  "seul une sortie en dehors de la plateforme. Il enregistre ce que l'outil a vu : il ne peut pas "
+                  "savoir ce que l'auteur·rice a retenu en lisant les propositions de l'IA.")
 
 
 class _Public(BaseModel):

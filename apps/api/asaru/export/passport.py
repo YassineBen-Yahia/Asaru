@@ -14,11 +14,15 @@ from asaru.core.storage import write_json
 from asaru.export.qr import qr_svg
 from asaru.validation.links import PLACED
 from asaru.validation.manual import was_moved
+from asaru.validation.provenance import AI_MODULES, Provenance, fate
 from asaru.validation.subtitles import was_retimed
 
 TEMPLATES = Path(__file__).parent / "templates"
 LICENCE_TYPE = "par projet, perpétuelle, non exclusive"
 NOTE_ELEMENT = "Note culturelle"  # the registry never shows the detail of these rows (notes are never public)
+PROPOSALS_ELEMENT = "Propositions de l'IA"  # what the AI proposed and what became of it (counts only)
+SPOTTED_MENTION = "moment signalé par l'IA"  # the AI found the moment, whoever chose what went there
+PROPOSALS_KIND = {"foley": "sons", "culture": "notes culturelles"}
 
 
 class IssuedLicence(NamedTuple):
@@ -118,7 +122,8 @@ def build_passport(
         "statut": "valide",
         "energie": {"estimation": None, "mention": "non mesurée"},
         "public": public._asdict() if public else None,
-        "qui_a_fait_quoi": _who_did_what(project, points, sounds_used, lines or []),
+        "qui_a_fait_quoi": _who_did_what(project, points, sounds_used, lines or [],
+                                         Provenance(points, decisions, project.jobs)),
     }
 
 
@@ -126,11 +131,37 @@ def _fait(element: str, mention: str, detail: str, ia: bool) -> dict:
     return {"element": element, "mention": mention, "detail": detail, "ia": ia}
 
 
+def _n(count: int, one: str, many: str) -> str:
+    return f"{count} {one if count == 1 else many}"
+
+
+def _spotted_detail(point: Point, ai: Point, what: str, same_sound: bool = False) -> str:
+    """Detail of a « moment signalé par l'IA » row: the element, and the AI proposal it replaces (none to name when
+    the element is that proposal, rewritten)."""
+    if ai.id == point.id:
+        return what
+    return f"{what} (proposition {ai.id} {fate(ai)}{', même son que proposé' if same_sound else ''})"
+
+
+def _funnel_fact(module: str, f: dict) -> dict:
+    parts = [_n(f["retenues"], "retenue telle quelle", "retenues telles quelles"),
+             _n(f["reecrites"], "réécrite", "réécrites"), _n(f["rejetees"], "rejetée", "rejetées"),
+             _n(f["sans_reponse"], "laissée sans réponse", "laissées sans réponse")]
+    detail = f"{_n(f['proposees'], 'proposée', 'proposées')} : " + ", ".join(p for p in parts if not p.startswith("0 "))
+    if f["ajoutees_a_la_main"]:
+        detail += f" ; {_n(f['ajoutees_a_la_main'], 'ajoutée', 'ajoutées')} à la main"
+        if f["dont_sur_moment_ia"]:
+            detail += f" (dont {f['dont_sur_moment_ia']} sur un moment signalé par l'IA)"
+    # The AI was used on this film whatever became of what it proposed; the per-element rows above say what remains.
+    return _fait(PROPOSALS_ELEMENT, PROPOSALS_KIND[module], detail, True)
+
+
 def _who_did_what(project: Project, points: list[Point], sounds_used: list[tuple[LibrarySound, str]],
-                  lines: list[SubtitleLine]) -> list[dict]:
+                  lines: list[SubtitleLine], prov: Provenance) -> list[dict]:
     """What the AI did and what the human decided, per element of the film (spec 7.1). Only what is true:
     subtitles are never marked as reviewed (there is no « relu » mark); only the lines the user rewrote or added
-    are counted (a deleted line leaves no trace)."""
+    are counted (a deleted line leaves no trace). A sound or a note the author added by hand, or rewrote, on a moment
+    the AI spotted says so (`Provenance`), and the AI's proposals are counted with what became of them."""
     facts: list[dict] = []
     if "subtitles" in project.modules_resolved:
         human = sum(1 for ln in lines if ln.nature == "humain")
@@ -154,10 +185,13 @@ def _who_did_what(project: Project, points: list[Point], sounds_used: list[tuple
                 mention = "ajoutée par l'auteur·rice"
             else:
                 mention = "brouillon IA, approuvé par l'auteur·rice" if ia else "réécrite par l'auteur·rice"
-            facts.append(_fait(NOTE_ELEMENT, mention, f"{p.id} : « {p.proposal.get('term', '')} »", ia))
+            what = f"{p.id} : « {p.proposal.get('term', '')} »"
+            facts.append(_fait(NOTE_ELEMENT, mention, what, ia))
+            ai = prov.spotted_by_ai(p)
+            if ai:
+                facts.append(_fait(NOTE_ELEMENT, SPOTTED_MENTION, _spotted_detail(p, ai, what), True))
             if was_moved(p):
-                facts.append(_fait(NOTE_ELEMENT, "moment ajusté par l'auteur·rice",
-                                   f"{p.id} : « {p.proposal.get('term', '')} »", False))
+                facts.append(_fait(NOTE_ELEMENT, "moment ajusté par l'auteur·rice", what, False))
     used = {rec.id: rec for rec, _ in sounds_used}
     placed = [(p, used[p.proposal.get("chosen")]) for p in points
               if p.type.value == "son" and p.status in PLACED and p.proposal.get("chosen") in used]
@@ -168,6 +202,10 @@ def _who_did_what(project: Project, points: list[Point], sounds_used: list[tuple
         else:
             mention = "proposé par IA, choisi par l'auteur·rice" if ia else "choisi par l'auteur·rice hors proposition"
         facts.append(_fait("Son", mention, rec.titre, ia))
+        ai = prov.spotted_by_ai(p)
+        if ai:
+            facts.append(_fait("Son", SPOTTED_MENTION,
+                               _spotted_detail(p, ai, rec.titre, prov.same_sound_proposed(p, ai)), True))
         if was_moved(p):
             facts.append(_fait("Son", "moment ajusté par l'auteur·rice", rec.titre, False))
     for p, rec in placed:
@@ -177,6 +215,10 @@ def _who_did_what(project: Project, points: list[Point], sounds_used: list[tuple
             else:
                 facts.append(_fait("SME", "écrits par le créateur du son" if rec.origine == "createur"
                                    else "rédigés par l'équipe", rec.titre, False))
+    for module in AI_MODULES:
+        funnel = prov.funnel(module)
+        if funnel:
+            facts.append(_funnel_fact(module, funnel))
     return facts
 
 

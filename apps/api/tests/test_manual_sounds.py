@@ -260,6 +260,24 @@ def test_passport_says_manual_sound_was_added_by_the_author(client, test_video):
 
 
 @needs_ffmpeg
+def test_rejecting_an_ai_sound_and_re_adding_it_by_hand_still_declares_the_ai(client, test_video):
+    pid = upload(client, test_video, modules=["subtitles", "foley"]).json()["project"]["id"]
+    ai_sound = next(p for p in points(client, pid) if p["type"] == "son" and p["proposal"].get("chosen"))
+    chosen = ai_sound["proposal"]["chosen"]
+    assert client.post(f"/api/projects/{pid}/points/{ai_sound['id']}/decision",
+                       json={"decision": "rejete"}).status_code == 200
+    r = add(client, pid, chosen=chosen, start=ai_sound["start"], end=ai_sound["end"])
+    assert r.status_code == 201, r.text
+    assert export(client, pid).status_code == 200
+    facts = client.get(f"/api/projects/{pid}/passport").json()["qui_a_fait_quoi"]
+    sons = [(f["mention"], f["ia"]) for f in facts if f["element"] == "Son"]
+    assert sons == [("ajouté par l'auteur·rice", False), ("moment signalé par l'IA", True)]
+    (funnel,) = [f for f in facts if f["element"] == "Propositions de l'IA" and f["mention"] == "sons"]
+    assert "rejetée" in funnel["detail"]
+    assert "1 ajoutée à la main (dont 1 sur un moment signalé par l'IA)" in funnel["detail"]
+
+
+@needs_ffmpeg
 def test_passport_and_export_follow_an_ai_sound_the_author_moved_and_a_subtitle_retimed(client, test_video):
     pid = upload(client, test_video, modules=["subtitles", "foley"]).json()["project"]["id"]
     ai_sound = next(p for p in points(client, pid) if p["type"] == "son" and p["proposal"].get("chosen"))

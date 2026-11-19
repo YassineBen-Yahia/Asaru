@@ -4,12 +4,14 @@ import { useMemo, useState } from "react"
 import { PlayIcon } from "lucide-react"
 
 import { PointTypeTag } from "@/components/points/point-badges"
+import { AiMomentNotice } from "@/components/workspace/ai-moment-notice"
 import { RangeFields } from "@/components/workspace/range-fields"
 import { DecisionBar } from "@/components/workspace/point-inspector"
 import { SoundPicker } from "@/components/workspace/sound-picker"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
-import type { LibrarySound } from "@/lib/api"
+import { aiMomentAt } from "@/lib/ai-moments"
+import type { LibrarySound, Point } from "@/lib/api"
 import { timecode } from "@/lib/format"
 import { rangeError } from "@/lib/points"
 import { isSoundLocked } from "@/lib/pricing"
@@ -23,6 +25,7 @@ export function NewSoundPanel({
   projectId,
   draft,
   duration,
+  points,
   sounds,
   onChange,
   onPlay,
@@ -32,6 +35,7 @@ export function NewSoundPanel({
   projectId: string
   draft: { start: number; end: number }
   duration: number
+  points: Point[]
   sounds: LibrarySound[]
   onChange: (range: { start: number; end: number }) => void
   onPlay: () => void
@@ -48,6 +52,10 @@ export function NewSoundPanel({
   const isLocked = (id: string | null) =>
     !!id && isSoundLocked(library[id], creditsSons)
   const invalid = rangeError(draft.start, draft.end, duration) !== null
+  const aiMoment = useMemo(
+    () => (invalid ? null : aiMomentAt(points, "son", draft.start, draft.end)),
+    [points, invalid, draft.start, draft.end]
+  )
 
   return (
     <div
@@ -85,6 +93,8 @@ export function NewSoundPanel({
           onChange={onChange}
           disabled={add.isPending}
         />
+
+        {aiMoment && <AiMomentNotice what="son" />}
 
         <Separator />
 

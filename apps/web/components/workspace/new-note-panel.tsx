@@ -1,16 +1,18 @@
 "use client"
 
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import { PlayIcon } from "lucide-react"
 
 import { PointTypeTag } from "@/components/points/point-badges"
+import { AiMomentNotice } from "@/components/workspace/ai-moment-notice"
 import { RangeFields } from "@/components/workspace/range-fields"
 import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
-import type { ManualNoteIn } from "@/lib/api"
+import { aiMomentAt } from "@/lib/ai-moments"
+import type { ManualNoteIn, Point } from "@/lib/api"
 import { timecode } from "@/lib/format"
 import { NOTE_SHORT_MAX } from "@/lib/labels"
 import { rangeError } from "@/lib/points"
@@ -26,6 +28,7 @@ const LONG_MAX = 1000
 export function NewNotePanel({
   draft,
   duration,
+  points,
   pending,
   onChange,
   onPlay,
@@ -34,6 +37,7 @@ export function NewNotePanel({
 }: {
   draft: { start: number; end: number }
   duration: number
+  points: Point[]
   pending: boolean
   onChange: (range: { start: number; end: number }) => void
   onPlay: () => void
@@ -44,7 +48,12 @@ export function NewNotePanel({
   const [short, setShort] = useState("")
   const [long, setLong] = useState("")
   const tooLong = short.trim().length > NOTE_SHORT_MAX
-  const ready = term.trim() !== "" && short.trim() !== "" && !tooLong && rangeError(draft.start, draft.end, duration) === null
+  const rangeOk = rangeError(draft.start, draft.end, duration) === null
+  const ready = term.trim() !== "" && short.trim() !== "" && !tooLong && rangeOk
+  const aiMoment = useMemo(
+    () => (rangeOk ? aiMomentAt(points, "sens", draft.start, draft.end) : null),
+    [points, rangeOk, draft.start, draft.end]
+  )
 
   function submit() {
     if (!ready || pending) return
@@ -82,6 +91,8 @@ export function NewNotePanel({
         </div>
 
         <RangeFields start={draft.start} end={draft.end} duration={duration} onChange={onChange} disabled={pending} />
+
+        {aiMoment && <AiMomentNotice what="note" />}
 
         <Field>
           <FieldLabel htmlFor="new-note-term">Expression expliquée</FieldLabel>
