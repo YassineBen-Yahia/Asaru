@@ -11,10 +11,12 @@ from pathlib import Path
 
 from asaru.core import media
 from asaru.core.asr import ASRClient
+from asaru.core.audio import AudioRecognizer
 from asaru.core.cache import DiskCache
 from asaru.core.config import Settings
 from asaru.core.llm import LLMClient
 from asaru.core.schemas import LibrarySound, SoundEvent
+from asaru.core.vision import VisionClient
 
 # (fraction de début, fraction de fin, darija, log-probabilité moyenne, français)
 FAKE_SEGMENTS = [
@@ -43,6 +45,28 @@ class FakeASR(ASRClient):
             for a, b, text, lp, _ in FAKE_SEGMENTS
         ]
 
+
+class FakeVision(VisionClient):
+    provider = "fake"
+
+    def __init__(self, settings: Settings, cache: DiskCache | None = None):
+        self.settings, self.cache, self.model, self.used = settings, cache or DiskCache(None), "simule", False
+
+    def describe(self, images: list[Path]) -> list[str]:
+        self.used = True
+        return ["Scène tunisienne simulée à analyser." for _ in images]
+
+
+
+class FakeAudio(AudioRecognizer):
+    provider = "fake"
+
+    def __init__(self, settings: Settings):
+        self.settings, self.model, self.used = settings, "simule", False
+
+    def analyze(self, wav: Path, windows: list[dict]) -> list[list[dict]]:
+        self.used = True
+        return [[] for _ in windows]
 
 
 class FakeLLM(LLMClient):
@@ -89,6 +113,8 @@ def _fake_detect(payload: dict) -> dict:
                          "note_short": "« Mon frère » : adresse familière, pas forcément un lien de sang.",
                          "note_long": "Khouya (« mon frère ») s'emploie couramment entre amis ou "
                                       "collègues en Tunisie. (Note simulée pour les tests.)"})
+    for ref in refs:
+        ref["evidence"] = "Réplique transcrite fournie au détecteur."
     return {"references": refs}
 
 
@@ -110,15 +136,10 @@ def fake_sound_events(duration: float) -> list[SoundEvent]:
 
 
 def fake_foley_search(query: str, library: dict[str, LibrarySound], k: int = 3) -> list[dict]:
-    words = set(query.lower().split())
-    scored = []
-    for rec in library.values():
-        vocab = ({t.lower() for t in rec.tags} | set(rec.titre.lower().split())
-                 | set((rec.description or "").lower().split()))
-        overlap = len(words & vocab)
-        if overlap:
-            scored.append({"library_id": rec.id, "score": round(overlap / len(words), 3)})
-    return sorted(scored, key=lambda c: -c["score"])[:k]
+    """Compatibility helper for the simulated manual-suggestion mode."""
+    from asaru.modules.foley.search import keyword_search
+
+    return keyword_search(query, library, k)
 
 
 def fake_sound_suggestions(query: str, library: dict[str, LibrarySound], k: int = 3) -> list:

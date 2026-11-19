@@ -32,12 +32,16 @@ class Context:
     logger: logging.Logger
     llm_factory: Callable[[], Any]
     asr_factory: Callable[[], Any]
+    vision_factory: Callable[[], Any] = lambda: None
+    audio_factory: Callable[[], Any] = lambda: None
     outputs: dict[str, Any] = field(default_factory=dict)  # module name -> output
     points: list[Point] = field(default_factory=list)  # points produced so far (read-only use)
     artifacts: dict[str, Any] = field(default_factory=dict)  # filename -> JSON data to persist
     next_id: int = 1
     _llm: Any = None
     _asr: Any = None
+    _vision: Any = None
+    _audio: Any = None
 
     # Clients are created lazily: a run without ASR/LLM modules never needs an API key.
     @property
@@ -51,6 +55,18 @@ class Context:
         if self._asr is None:
             self._asr = self.asr_factory()
         return self._asr
+
+    @property
+    def vision(self):
+        if self._vision is None:
+            self._vision = self.vision_factory()
+        return self._vision
+
+    @property
+    def audio(self):
+        if self._audio is None:
+            self._audio = self.audio_factory()
+        return self._audio
 
     @property
     def duration(self) -> float:

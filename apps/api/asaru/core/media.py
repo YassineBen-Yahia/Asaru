@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -62,6 +63,31 @@ def extract_keyframes(video: Path, out_dir: Path, interval_s: float) -> list[Pat
     out_dir.mkdir(parents=True, exist_ok=True)
     ffmpeg("-i", str(video), "-vf", f"fps=1/{interval_s}", "-q:v", "3", str(out_dir / "kf_%04d.jpg"))
     return sorted(out_dir.glob("kf_*.jpg"))
+
+
+def extract_analysis_keyframes(
+    video: Path, out_dir: Path, interval_s: float, scene_change_threshold: float,
+) -> list[tuple[Path, float]]:
+    """Keep sparse coverage plus scene cuts, without sending every video frame to an AI model."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for old in out_dir.glob("kf_*.jpg"):
+        old.unlink()
+    # `showinfo` emits the timestamp of every frame selected by the same filter that writes the JPEG.
+    # A selected scene cut resets the sparse-coverage clock, avoiding redundant images immediately after it.
+    select = (
+        f"select='isnan(prev_selected_t)+gte(t-prev_selected_t\\,{interval_s})"
+        f"+gt(scene\\,{scene_change_threshold})',showinfo"
+    )
+    proc = run([
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "info", "-i", str(video), "-vf", select,
+        "-fps_mode", "vfr", "-q:v", "3", str(out_dir / "kf_%04d.jpg"),
+    ])
+    frames = sorted(out_dir.glob("kf_*.jpg"))
+    times = [float(value) for value in re.findall(r"pts_time:([-+]?\d+(?:\.\d+)?)", proc.stderr)]
+    if len(times) != len(frames):
+        # A codec can omit showinfo lines; retain useful sparse coverage with deterministic timing.
+        times = [round(index * interval_s, 3) for index in range(len(frames))]
+    return list(zip(frames, times, strict=True))
 
 
 def split_audio(wav: Path, out_dir: Path, max_bytes: int) -> list[tuple[Path, float]]:

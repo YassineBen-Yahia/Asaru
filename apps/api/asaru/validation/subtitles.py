@@ -45,7 +45,7 @@ def edit_line(lines: list[SubtitleLine], index: int, text: str, max_lines: int, 
     cleaned = check_text(text, max_lines, max_chars)
     line = _find(lines, index)
     if cleaned != line.fr:
-        line.fr, line.nature = cleaned, "humain"
+        line.fr, line.nature, line.verification_required = cleaned, "humain", False
 
 
 def add_line(lines: list[SubtitleLine], start: float, end: float, text: str, max_lines: int, max_chars: int,

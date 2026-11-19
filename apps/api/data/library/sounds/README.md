@@ -1,6 +1,6 @@
 # Sons de la bibliothèque
 
-Fichiers de l'équipe (voir `../records.yaml`), tous des enregistrements réels :
+Enregistrements réels (voir `../records.yaml`). Trois sont de l'équipe :
 
 | Fichier | Contenu |
 |---|---|
@@ -8,7 +8,8 @@ Fichiers de l'équipe (voir `../records.yaml`), tous des enregistrements réels 
 | `street_tone.mp3` | ambiance de rue |
 | `adhan_tunis.mp3` | adhan (appel à la prière) à Tunis |
 
-Auteur, licence et lieu sont à compléter dans `records.yaml` quand on les connaît : rien n'est inventé.
+Pour ces trois-là, auteur, licence et lieu sont à compléter dans `records.yaml` quand on les connaît : rien n'est inventé.
+Les huit fichiers `*_cc0.mp3` viennent de Freesound sous licence CC0 1.0 ; auteur et lien de chacun sont dans `records.yaml`.
 
 Règles : enregistrements réels uniquement, licence CC0 ou enregistrement de l'équipe
 avec accord écrit. Jamais de son synthétique présenté comme réel.

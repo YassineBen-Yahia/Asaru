@@ -1,0 +1,264 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "dataset": "Tunisia Visual Culture Starter Set",
+  "items": [
+    {
+      "image": "images/01_tunis_medina_souk.jpg",
+      "expected_concepts": [
+        "medina_architecture"
+      ],
+      "prediction": {
+        "detected_concepts": [],
+        "visual_evidence": [
+          "A blue rectangular sign mounted on a white wall",
+          "Text on the sign reading 'SOUK ESSERAÏRIA' in Latin script",
+          "Arabic script above the Latin text",
+          "A partial view of a framed portrait or poster to the right of the sign"
+        ],
+        "confidence": "high",
+        "uncertainties": [
+          "The interior of the souk is not visible, so market stalls or goods cannot be confirmed",
+          "The specific location or city is not visually identifiable beyond the sign text"
+        ]
+      },
+      "scoring_prediction": [],
+      "metrics": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "latency_s": 1.632
+    },
+    {
+      "image": "images/02_zitouna_minaret.jpg",
+      "expected_concepts": [
+        "mosque"
+      ],
+      "prediction": {
+        "detected_concepts": [
+          "medina_architecture"
+        ],
+        "visual_evidence": [
+          "dense historic fabric",
+          "arched doorways",
+          "ornamental façades"
+        ],
+        "confidence": "high",
+        "uncertainties": [
+          "specific medina",
+          "construction era",
+          "current religious or commercial use"
+        ]
+      },
+      "scoring_prediction": [
+        "medina_architecture"
+      ],
+      "metrics": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "latency_s": 1.338
+    },
+    {
+      "image": "images/03_sidi_bou_said_door.jpg",
+      "expected_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "prediction": {
+        "detected_concepts": [
+          "blue_and_white_architecture"
+        ],
+        "visual_evidence": [
+          "whitewashed walls",
+          "bright blue doors"
+        ],
+        "confidence": "high",
+        "uncertainties": []
+      },
+      "scoring_prediction": [
+        "blue_and_white_architecture"
+      ],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "latency_s": 26.943
+    },
+    {
+      "image": "images/04_el_jem_amphitheatre.jpg",
+      "expected_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "prediction": {
+        "detected_concepts": [
+          "Roman_amphitheatre"
+        ],
+        "visual_evidence": [
+          "repeated Roman arches",
+          "tiered ancient masonry",
+          "large oval stone arena"
+        ],
+        "confidence": "high",
+        "uncertainties": [
+          "specific site",
+          "UNESCO status",
+          "gladiatorial reenactment"
+        ]
+      },
+      "scoring_prediction": [
+        "Roman_amphitheatre"
+      ],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "latency_s": 25.397
+    },
+    {
+      "image": "images/05_chott_el_jerid.jpg",
+      "expected_concepts": [
+        "salt_flat"
+      ],
+      "prediction": {
+        "detected_concepts": [
+          "salt_flat"
+        ],
+        "visual_evidence": [
+          "flat reflective surface with white crusty patches",
+          "arid terrain with very low horizon",
+          "sparse vegetation",
+          "shallow water reflecting the sky and clouds"
+        ],
+        "confidence": "high",
+        "uncertainties": [
+          "specific location of the salt flat",
+          "whether the water is currently receding or static"
+        ]
+      },
+      "scoring_prediction": [
+        "salt_flat"
+      ],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "latency_s": 24.059
+    },
+    {
+      "image": "images/06_djerba_mosque.jpg",
+      "expected_concepts": [
+        "mosque"
+      ],
+      "prediction": {
+        "detected_concepts": [
+          "mosque",
+          "blue_and_white_architecture"
+        ],
+        "visual_evidence": [
+          "A tall, square, multi-tiered tower structure (minaret) is visible on the left side of the image.",
+          "The building features whitewashed walls and a distinct bright blue door.",
+          "The architecture includes arched doorways and a courtyard setting.",
+          "The blue door has a grid pattern consistent with decorative ironwork or shutters."
+        ],
+        "confidence": "high",
+        "uncertainties": [
+          "It is not possible to confirm if the minaret is currently in use for the adhan.",
+          "The specific location or name of the mosque cannot be determined from the visual evidence alone."
+        ]
+      },
+      "scoring_prediction": [
+        "blue_and_white_architecture",
+        "mosque"
+      ],
+      "metrics": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0
+      },
+      "latency_s": 24.056
+    },
+    {
+      "image": "images/07_avenue_habib_bourguiba.jpg",
+      "expected_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "prediction": {
+        "detected_concepts": [
+          "Tunis_clock_tower"
+        ],
+        "visual_evidence": [
+          "tall modern clock tower",
+          "broad boulevard",
+          "urban traffic",
+          "palm-lined central avenue"
+        ],
+        "confidence": "high",
+        "uncertainties": []
+      },
+      "scoring_prediction": [
+        "Tunis_clock_tower"
+      ],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "latency_s": 24.397
+    },
+    {
+      "image": "images/08_nabeul_ceramist.jpg",
+      "expected_concepts": [
+        "ceramic_craft"
+      ],
+      "prediction": {
+        "detected_concepts": [
+          "ceramic_craft"
+        ],
+        "visual_evidence": [
+          "artisan workstation",
+          "brush or glaze",
+          "decorated plates, bowls or tiles"
+        ],
+        "confidence": "high",
+        "uncertainties": []
+      },
+      "scoring_prediction": [
+        "ceramic_craft"
+      ],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "latency_s": 24.532
+    }
+  ],
+  "summary": {
+    "tp": 6,
+    "fp": 2,
+    "fn": 2,
+    "precision": 0.75,
+    "recall": 0.75,
+    "latency_s": 19.044
+  }
+}

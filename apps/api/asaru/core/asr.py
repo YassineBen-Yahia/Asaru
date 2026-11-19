@@ -90,10 +90,36 @@ class FasterWhisperASR(ASRClient):
     provider = "faster_whisper"
 
     def transcribe(self, wav: Path, language: str) -> list[dict]:
-        raise NotImplementedError(
-            "faster_whisper non installé dans ce livrable (adaptateur local prévu, nécessite un GPU "
-            "pour être rapide). Utilisez providers.asr: groq."
+        self.used = True
+        key = hash_inputs(self.provider, self.model, language, Path(wav))
+        cached = self.cache.get(key, "asr")
+        if cached is not None:
+            return cached
+        try:
+            from faster_whisper import WhisperModel
+        except ImportError as exc:
+            raise RuntimeError(
+                "faster-whisper n'est pas installé. Exécutez `pip install -e '.[local-asr]'` dans apps/api."
+            ) from exc
+        options = self.settings.models[self.provider]
+        model = WhisperModel(
+            self.model,
+            device=options.get("device", "auto"),
+            compute_type=options.get("compute_type", "float16"),
         )
+        segments, _ = model.transcribe(str(wav), language=language, task="transcribe", beam_size=5)
+        result = [
+            {
+                "start": float(segment.start),
+                "end": float(segment.end),
+                "text": segment.text.strip(),
+                "avg_logprob": getattr(segment, "avg_logprob", None),
+                "no_speech_prob": getattr(segment, "no_speech_prob", None),
+            }
+            for segment in segments
+        ]
+        self.cache.set(key, "asr", result)
+        return result
 
 
 class VoskLintoASR(ASRClient):

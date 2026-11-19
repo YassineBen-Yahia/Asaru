@@ -1,0 +1,198 @@
+{
+  "model": {
+    "role": "asr",
+    "provider": "faster_whisper",
+    "model": "Tunisian asr model",
+    "cloud": false
+  },
+  "items": [
+    {
+      "id": "linto_001",
+      "reference": "أسبقية قبل أنا ما وصلت خممت فيه كيما باش نحكيو من بعد إلا ما أنا كإنطريبرنور كباعث مشروع صارولي برشا مشاكل فالجستين و صارولي مشاكل مع لعباد لي كانت موفرتلي اللوجسيل ولا اللوجسيل أوف لنيه ولا لوجسيل بيراتي",
+      "hypothesis": "أسبقية قبل أنا ما وصلت خممت فيه كيما بش نحكيو مبعد إلا ما أنا ك entrepreneur كباعث مشروع صارولي برشا مشاكل فال gestion و صارولي مشاكل مع لعباد لي كانت موفرتلي ال logiciel ولا ال logiciel off ligne ولا logiciel piraté",
+      "script": "arabe",
+      "latency_s": 33.596,
+      "wer": 0.3947,
+      "cer": 0.3137
+    },
+    {
+      "id": "linto_002",
+      "reference": "إنك أنت الوهاب",
+      "hypothesis": "إنك أنت الوهاب",
+      "script": "arabe",
+      "latency_s": 24.972,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "linto_003",
+      "reference": "ثمة غزوة كبيرة ياسر",
+      "hypothesis": "ثمة غزوة كبيرة ياسر",
+      "script": "arabe",
+      "latency_s": 25.499,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "linto_004",
+      "reference": "النبي صلى الله عليه وسلم",
+      "hypothesis": "النبي صلى الله عليه وسلم",
+      "script": "arabe",
+      "latency_s": 25.444,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "linto_005",
+      "reference": "ما عادش يبقيو فيكم حتى حد",
+      "hypothesis": "ما عادش يبقيو فيكم حتى حد",
+      "script": "arabe",
+      "latency_s": 24.927,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "linto_006",
+      "reference": "ومنهم بني سليم",
+      "hypothesis": "ومنهم بني سليم",
+      "script": "arabe",
+      "latency_s": 23.408,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "linto_007",
+      "reference": "وهوما في عهد مع سيد النبي صلى الله وسلم",
+      "hypothesis": "وهوما في عهد مع سيد النبي صلى الله وسلم",
+      "script": "arabe",
+      "latency_s": 26.71,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "linto_008",
+      "reference": "و تعرفوا العرب في الجاهلية عندهم الأنفة هاكة الخشم",
+      "hypothesis": "و تعرفوا العرب في الجاهلية عندهم الأنفة هاكة الخشم",
+      "script": "arabe",
+      "latency_s": 25.682,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "linto_009",
+      "reference": "هذاكة آش بيه فارسي سلمان من فارس موش من العرب",
+      "hypothesis": "هذاكة آش بيه فارسي سلمان من فارس موش من العرب",
+      "script": "arabe",
+      "latency_s": 26.194,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "linto_010",
+      "reference": "حفرة يدوروها على المدينة والمداخل متاع المدينة الكل",
+      "hypothesis": "حفرة يدوروها على المدينة والمداخل متاع المدينة الكل",
+      "script": "arabe",
+      "latency_s": 25.165,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "linto_011",
+      "reference": "وقفت شوية علاش خاطر الظلام جى",
+      "hypothesis": "وقفت شوية علاش خاطر الظلام جى",
+      "script": "arabe",
+      "latency_s": 25.911,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "linto_012",
+      "reference": "البرم إلي تغلي لكلها تقلبت",
+      "hypothesis": "البرم إلي تغلي لكلها تقلبت",
+      "script": "arabe",
+      "latency_s": 25.246,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "linto_013",
+      "reference": "وطاعوا أمر سيد النبي صلى الله عليه وسلم",
+      "hypothesis": "وطاعوا أمر سيد النبي صلى الله عليه وسلم",
+      "script": "arabe",
+      "latency_s": 26.107,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "linto_014",
+      "reference": "قال لو الرسول الأكرم صلى الله عليه وسلم",
+      "hypothesis": "قال لو الرسول الأكرم صلى الله عليه وسلم",
+      "script": "arabe",
+      "latency_s": 25.186,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "linto_015",
+      "reference": "ضد بني النضير إلي معاهم",
+      "hypothesis": "ضد بني النضير إلي معاهم",
+      "script": "arabe",
+      "latency_s": 25.784,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "linto_016",
+      "reference": "هذاكة خيرناك يا ربي",
+      "hypothesis": "هذاكة خيرناك يا ربي",
+      "script": "arabe",
+      "latency_s": 24.211,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "linto_017",
+      "reference": "حتى كان صلى وسلم الاستخارة حتى في الصباط",
+      "hypothesis": "حتى كان صلى وسلم الاستخارة حتى في السباط",
+      "script": "arabe",
+      "latency_s": 26.229,
+      "wer": 0.125,
+      "cer": 0.025
+    },
+    {
+      "id": "linto_018",
+      "reference": "دعاء الاستخارة آش فيه دعاء الاستخارة",
+      "hypothesis": "دعاء الاستخارة آش فيه دعاء الاستخارة",
+      "script": "arabe",
+      "latency_s": 24.9,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "linto_019",
+      "reference": "وكانوا هو فهمتني ولا لا هكة وهكة",
+      "hypothesis": "وكانوا هو فهمتني ولا لا هكة وهكة",
+      "script": "arabe",
+      "latency_s": 26.694,
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "id": "linto_020",
+      "reference": "ولا يخيبنا أجمعين في الدنيا و الآخرة",
+      "hypothesis": "ولا يخيبنا أجمعين في الدنيا والآخرة",
+      "script": "arabe",
+      "latency_s": 25.232,
+      "wer": 0.2857,
+      "cer": 0.0278
+    }
+  ],
+  "summary": {
+    "wer": 0.0403,
+    "cer": 0.0183,
+    "latency_s": 25.855,
+    "scripts": {
+      "arabe": 20
+    }
+  }
+}

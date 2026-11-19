@@ -9,6 +9,7 @@ from pydantic import BaseModel
 from asaru.core.config import SubtitlesCfg
 from asaru.core.schemas import Point, SubtitleLine
 from asaru.modules.base import Context
+from asaru.modules.culture.glossary import find_in_text, load_glossary
 from asaru.modules.translation.prompts import SYSTEM
 
 
@@ -24,12 +25,30 @@ class SubtitlesResult(BaseModel):
     lines: list[LLMLine]
 
 
+def glossary_hints(segments: list[dict], ctx: Context | object) -> dict[int, list[dict]]:
+    """Pass concise, matched cultural meanings to translation without exposing full editorial notes."""
+    settings = getattr(ctx, "settings", ctx)
+    entries = load_glossary(settings.resolve(settings.paths.glossary))
+    hints: dict[int, list[dict]] = {}
+    for segment in segments:
+        matches = find_in_text(segment["text"], entries, settings.culture.fuzzy_threshold)
+        if matches:
+            hints[int(segment["id"])] = [
+                {"id": match.entry.id, "forme": match.form, "type": match.entry.type,
+                 "sens_fr": match.entry.note_courte}
+                for match in matches
+            ]
+    return hints
+
+
 def wrap_fr(text: str, max_chars: int) -> list[str]:
     flat = " ".join(text.replace("\\n", " ").split())
     return textwrap.wrap(flat, width=max_chars, break_long_words=False) or [""]
 
 
-def normalize_lines(raw: list[LLMLine], cfg: SubtitlesCfg, duration: float) -> list[SubtitleLine]:
+def normalize_lines(
+    raw: list[LLMLine], cfg: SubtitlesCfg, duration: float, confidence_by_segment: dict[int, str] | None = None,
+) -> list[SubtitleLine]:
     """Enforce max 2×42 characters, 1–6 s on screen and no overlap (deterministic)."""
     pieces: list[dict] = []
     for line in sorted(raw, key=lambda x: x.start):
@@ -44,7 +63,8 @@ def normalize_lines(raw: list[LLMLine], cfg: SubtitlesCfg, duration: float) -> l
         for g in groups:  # too long for one cue: split time proportionally to text length
             share = (end - start) * len(" ".join(g)) / total_chars
             pieces.append({"start": t, "end": t + share, "darija": line.darija,
-                           "fr": "\n".join(g), "segment_id": line.segment_id})
+                           "fr": "\n".join(g), "segment_id": line.segment_id,
+                           "verification_required": (confidence_by_segment or {}).get(line.segment_id) == "medium"})
             t += share
 
     out: list[SubtitleLine] = []
@@ -55,7 +75,8 @@ def normalize_lines(raw: list[LLMLine], cfg: SubtitlesCfg, duration: float) -> l
             end = min(p["start"] + cfg.min_duration_s, next_start)
         end = min(end, next_start)
         out.append(SubtitleLine(index=len(out) + 1, start=round(p["start"], 3), end=round(end, 3),
-                                darija=p["darija"], fr=p["fr"], segment_id=p["segment_id"]))
+                                darija=p["darija"], fr=p["fr"], segment_id=p["segment_id"],
+                                verification_required=p["verification_required"]))
     return out
 
 
@@ -66,16 +87,21 @@ class SubtitlesModule:
     def run(self, ctx: Context) -> list[Point]:
         cfg = ctx.settings.subtitles
         segments = ctx.outputs["transcription"]["segments"]
+        confidence_by_segment = {int(segment["id"]): segment.get("confidence", "medium") for segment in segments}
         system = SYSTEM.format(min_d=cfg.min_duration_s, max_d=cfg.max_duration_s,
                                max_lines=cfg.max_lines, max_chars=cfg.max_chars_per_line)
         raw: list[LLMLine] = []
+        hints = glossary_hints(segments, ctx)
         for i in range(0, len(segments), cfg.batch_size):
             batch = segments[i:i + cfg.batch_size]
-            payload = {"segments": [{k: s[k] for k in ("id", "start", "end", "text")} for s in batch]}
+            payload = {"segments": [
+                {**{k: s[k] for k in ("id", "start", "end", "text")}, "glossaire": hints.get(s["id"], [])}
+                for s in batch
+            ]}
             result = ctx.llm.complete_json("subtitles", system, payload, SubtitlesResult)
             raw += result.lines
 
-        lines = normalize_lines(raw, cfg, ctx.duration)
+        lines = normalize_lines(raw, cfg, ctx.duration, confidence_by_segment)
         ctx.publish(self.name, {"lines": [ln.model_dump() for ln in lines]},
                     filename="subtitles_fr.json")
         return []

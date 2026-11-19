@@ -1,0 +1,18 @@
+{
+  "benchmark": "vision_eval_v1",
+  "purpose": "Smoke-test visual context used for sound suggestions; not sufficient for model selection.",
+  "items": [
+    {
+      "id": "medina_tunis_001",
+      "image": "images/medina_tunis.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:MedinaTunis.jpg",
+      "license": "CC0-1.0",
+      "human_observations": [
+        "narrow covered pedestrian alley",
+        "closed shutters or doors",
+        "stone or paved ground",
+        "artificial night lighting"
+      ]
+    }
+  ]
+}

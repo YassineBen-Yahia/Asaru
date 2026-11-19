@@ -11,6 +11,7 @@ from asaru.library.store import consent_label, sound_store
 from asaru.modules.base import Context
 from asaru.modules.foley.library import load_library, searchable, sound_path
 from asaru.modules.foley.module import FoleyModule
+from asaru.modules.foley.search import keyword_search
 
 
 def creator_sound(**kw) -> LibrarySound:
@@ -70,6 +71,13 @@ def test_foley_ignores_retired(settings, tmp_path):
          "present_in_audio": False}]}
     points = FoleyModule().run(ctx)
     assert all(c["library_id"] != "youyous" for p in points for c in p.proposal["candidates"])
+
+
+def test_keyword_search_ranks_a_library_sound_from_the_foley_query():
+    souk = creator_sound(tags=["souk", "ambiance", "foule"])
+    street = creator_sound(id="rue", titre="Rue calme", tags=["rue"])
+    candidates = keyword_search("souk ambiance foule", {souk.id: souk, street.id: street})
+    assert candidates[0]["library_id"] == souk.id
 
 
 def test_consent_label():

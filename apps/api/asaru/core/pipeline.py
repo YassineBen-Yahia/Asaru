@@ -8,11 +8,13 @@ from pathlib import Path
 
 from asaru.core import media
 from asaru.core.asr import make_asr
+from asaru.core.audio import make_audio
 from asaru.core.cache import DiskCache
 from asaru.core.config import Settings
 from asaru.core.llm import make_llm
 from asaru.core.schemas import Job, ModuleAddition, Point, Project, utcnow
 from asaru.core.storage import ProjectRepository
+from asaru.core.vision import make_vision
 from asaru.modules.base import Context, Module
 from asaru.modules.prepare.module import prepare_audio
 
@@ -181,6 +183,8 @@ def analyse_project(project_id: str, settings: Settings, repo: ProjectRepository
         asr_factory=lambda: make_asr(settings, cache),
         points=existing,
         next_id=max((int(i.split("_")[1]) for i in [*(p.id for p in existing), *used]), default=0) + 1,
+        vision_factory=lambda: make_vision(settings, cache),
+        audio_factory=lambda: make_audio(settings),
     )
     # What a failed late analysis puts back (see the except branch).
     kept_points = list(existing)
@@ -264,7 +268,7 @@ def recover_interrupted(repo: ProjectRepository) -> list[str]:
 
 def _record_providers(project: Project, ctx: Context) -> None:
     used = []
-    for client in (ctx._asr, ctx._llm):
+    for client in (ctx._asr, ctx._llm, ctx._vision, ctx._audio):
         if client is not None and client.used:
             used.append(client.info())
     known = {(u["role"], u["provider"], u["model"]) for u in project.providers_used}

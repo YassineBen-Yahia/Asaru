@@ -6,11 +6,16 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+.pytest-tmp/
+.pytest-*/
 .ruff_cache/
 *.egg-info/
 .ipynb_checkpoints/
 models/
 .cache/
+
+# Checkpoints downloaded locally for development/evaluation (never version model weights).
+/apps/api/Tunisian asr model/
 
 # Données de travail
 samples/
@@ -26,3 +31,5 @@ storage/
 # Impeccable: local screenshots and detector cache (the surface briefs are kept)
 .impeccable/review/
 **/.impeccable/hook.cache.json
+.worktrees/
+.agents/

@@ -14,7 +14,6 @@ from __future__ import annotations
 import argparse
 import os
 import sys
-import tempfile
 from pathlib import Path
 
 import httpx
@@ -22,7 +21,6 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from asaru.core import media  # noqa: E402
 from asaru.core.config import load_settings  # noqa: E402
 from asaru.core.http import request_with_retry  # noqa: E402
 
@@ -31,6 +29,14 @@ QUERIES = {
     "souk_ambiance": ["souk tunis", "medina market ambience", "souk ambience"],
     "pas_pierre": ["footsteps stone", "footsteps cobblestone"],
     "youyous": ["zaghareet", "ululation", "youyou"],
+    "ambiance_marche_cc0": ["market crowd"],
+    "rue_urbaine_cc0": ["busy street ambience"],
+    "pas_sol_pierre_cc0": ["footsteps stone"],
+    "porte_bois_cc0": ["wooden door close"],
+    "vaisselle_ceramique_cc0": ["ceramic dishes"],
+    "the_verse_cc0": ["tea pouring"],
+    "cour_ecole_vide_cc0": ["school yard ambience"],
+    "oiseaux_matin_cc0": ["morning birds"],
 }
 HEADER = """# Bibliothèque de sons ASARU : enregistrements RÉELS uniquement (CC0 Freesound ou enregistrements
 # de l'équipe). Aucun son synthétique ne doit être présenté comme réel.
@@ -51,10 +57,19 @@ def search(client: httpx.Client, key: str, query: str) -> list[dict]:
     return request_with_retry(lambda: client.get(API, params=params)).json().get("results", [])
 
 
+def preview_url(sound: dict) -> str:
+    """Return the directly playable Freesound preview used by this prototype library."""
+    return sound["previews"]["preview-hq-mp3"]
+
+
+def needs_acquisition(record: dict, sounds_dir: Path) -> bool:
+    """A curated record needs retrieval until both its file and source attribution exist."""
+    return record["id"] in QUERIES and (not (sounds_dir / record["fichier"]).exists() or not record.get("source_url"))
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--max-seconds", type=float, default=30.0)
     args = ap.parse_args(argv)
 
     settings = load_settings()
@@ -62,7 +77,7 @@ def main(argv=None) -> int:
     records_path = settings.resolve(settings.paths.library)
     sounds_dir = settings.resolve(settings.paths.library_sounds)
     records = yaml.safe_load(records_path.read_text(encoding="utf-8"))
-    missing = [r for r in records if not (sounds_dir / r["fichier"]).exists()]
+    missing = [r for r in records if needs_acquisition(r, sounds_dir)]
 
     if not key:
         print("FREESOUND_API_KEY absente : rien n'est téléchargé.")
@@ -86,12 +101,10 @@ def main(argv=None) -> int:
             print(f"✓ {rec['id']} : « {chosen['name']} » par {chosen['username']} ({chosen['url']})")
             if args.dry_run:
                 continue
-            preview = chosen["previews"]["preview-hq-ogg"]
-            with tempfile.TemporaryDirectory() as tmp:
-                ogg = Path(tmp) / "preview.ogg"
-                ogg.write_bytes(request_with_retry(lambda u=preview: client.get(u)).content)
-                media.ffmpeg("-i", str(ogg), "-t", str(args.max_seconds), "-ar", "48000",
-                             "-c:a", "pcm_s16le", str(sounds_dir / rec["fichier"]))
+            sound_path = sounds_dir / rec["fichier"]
+            if not sound_path.exists():
+                preview = preview_url(chosen)
+                sound_path.write_bytes(request_with_retry(lambda u=preview: client.get(u)).content)
             rec.update({
                 "titre": chosen["name"],
                 "auteur": chosen["username"],

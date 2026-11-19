@@ -55,6 +55,12 @@ def test_library(tmp_path) -> Path:
     return path
 
 
+@pytest.fixture(autouse=True)
+def _independent_of_local_env(monkeypatch):
+    """A developer's .env (ASARU_FAKE=1, real keys) must never change what the tests see."""
+    monkeypatch.setenv("ASARU_FAKE", "0")
+
+
 @pytest.fixture
 def settings(tmp_path, test_library):
     s = load_settings()

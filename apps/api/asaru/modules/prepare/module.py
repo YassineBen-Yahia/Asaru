@@ -30,11 +30,14 @@ class PrepareModule:
     def run(self, ctx: Context) -> list[Point]:
         p, cfg = ctx.paths, ctx.settings.prepare
         has_audio = prepare_audio(p.video, p.audio, cfg.sample_rate, ctx.duration, ctx.logger)
-        keyframes = media.extract_keyframes(p.video, p.keyframes, cfg.keyframe_interval_s)
+        selected = media.extract_analysis_keyframes(
+            p.video, p.keyframes, cfg.keyframe_interval_s, cfg.scene_change_threshold,
+        )
         ctx.publish(self.name, {
             "audio": str(p.audio),
             "has_audio": has_audio,
-            "keyframes": [k.name for k in keyframes],
+            "keyframes": [frame.name for frame, _ in selected],
+            "keyframe_times_s": [timestamp for _, timestamp in selected],
             "duration_s": ctx.duration,
         })
         return []

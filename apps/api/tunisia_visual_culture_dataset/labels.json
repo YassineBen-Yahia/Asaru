@@ -1,0 +1,776 @@
+{
+  "dataset_name": "Tunisia Visual Culture Dataset",
+  "version": "2.0",
+  "purpose": "Conservative visual grounding for Tunisia-related image and multimodal models. Labels describe visible content; cultural association and location remain separate metadata.",
+  "license_note": "Each source photograph retains its Wikimedia Commons licence and source page. Derived variants inherit the source image licence and are explicitly marked.",
+  "image_count": 40,
+  "source_photo_count": 26,
+  "derived_variant_count": 14,
+  "items": [
+    {
+      "image": "images/01_tunis_medina_souk.jpg",
+      "source_title": "Souk Esserairia, la médina de Tunis",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Souk_Esserairia_,_la_m%C3%A9dina_de_Tunis.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Medina of Tunis, Tunisia",
+      "visible_concepts": [
+        "souk_sign",
+        "Arabic_and_Latin_signage",
+        "whitewashed_wall",
+        "medina_architecture"
+      ],
+      "negative_concepts": [
+        "visible_market_stalls",
+        "mosque",
+        "beach",
+        "Roman_monument"
+      ],
+      "label_confidence": "high"
+    },
+    {
+      "image": "images/02_zitouna_minaret.jpg",
+      "source_title": "Minaret of Mosque Zitouna",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Minaret_of_Mosque_Zitouna.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Tunis, Tunisia",
+      "visible_concepts": [
+        "mosque",
+        "minaret",
+        "Islamic_architecture",
+        "historic_city"
+      ],
+      "negative_concepts": [
+        "adhan_audible",
+        "religious_event",
+        "souk"
+      ],
+      "label_confidence": "high"
+    },
+    {
+      "image": "images/03_sidi_bou_said_door.jpg",
+      "source_title": "Door Sidi Bou Said",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Door_Sidi_Bou_Said.jpg",
+      "license": "CC BY-SA 3.0",
+      "location_metadata": "Sidi Bou Said, Tunisia",
+      "visible_concepts": [
+        "blue_and_white_architecture",
+        "ornate_door",
+        "Mediterranean_street",
+        "Sidi_Bou_Said_style"
+      ],
+      "negative_concepts": [
+        "mosque",
+        "market_stalls",
+        "specific_person_identity"
+      ],
+      "label_confidence": "high"
+    },
+    {
+      "image": "images/04_el_jem_amphitheatre.jpg",
+      "source_title": "Anfiteatro, El Jem, Túnez",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Anfiteatro,_El_Jem,_T%C3%BAnez,_2016-09-04,_DD_35-37_HDR.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "El Jem, Tunisia",
+      "visible_concepts": [
+        "Roman_amphitheatre",
+        "archaeological_monument",
+        "stone_arches",
+        "heritage_site"
+      ],
+      "negative_concepts": [
+        "mosque",
+        "souk",
+        "modern_city_boulevard"
+      ],
+      "label_confidence": "high"
+    },
+    {
+      "image": "images/05_chott_el_jerid.jpg",
+      "source_title": "Barque sur une mer de sel à Chott Jrid",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Barque_sur_une_mer_de_sel_%C3%A0_Chott_Jrid.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Chott el Jerid, Tunisia",
+      "visible_concepts": [
+        "salt_flat",
+        "arid_landscape",
+        "boat",
+        "open_horizon"
+      ],
+      "negative_concepts": [
+        "sea",
+        "beach",
+        "souk",
+        "mosque"
+      ],
+      "label_confidence": "high"
+    },
+    {
+      "image": "images/06_djerba_mosque.jpg",
+      "source_title": "Walegh Mosque Djerba 05",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Walegh_Mosque_Djerba_05.jpg",
+      "license": "CC0",
+      "location_metadata": "Djerba, Tunisia",
+      "visible_concepts": [
+        "mosque",
+        "low_white_religious_architecture",
+        "Djerba_architecture",
+        "courtyard"
+      ],
+      "negative_concepts": [
+        "adhan_audible",
+        "religious_event",
+        "specific_denomination"
+      ],
+      "label_confidence": "high"
+    },
+    {
+      "image": "images/07_avenue_habib_bourguiba.jpg",
+      "source_title": "Habib Bourguiba Sloan 20141116",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Habib_Bourguiba_Sloan_20141116-_DSC0008-4.jpg",
+      "license": "CC BY-SA 2.0",
+      "location_metadata": "Avenue Habib Bourguiba, Tunis, Tunisia",
+      "visible_concepts": [
+        "Habib_Bourguiba_Avenue",
+        "Tunis_clock_tower",
+        "urban_boulevard",
+        "palm_trees",
+        "traffic"
+      ],
+      "negative_concepts": [
+        "mosque",
+        "souk",
+        "specific_event"
+      ],
+      "label_confidence": "high"
+    },
+    {
+      "image": "images/08_nabeul_ceramist.jpg",
+      "source_title": "Ceramist in Nabeul painting a plate",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ceramist_in_Nabeul_painting_a_plate.jpg",
+      "license": "CC BY-SA 2.0",
+      "location_metadata": "Nabeul, Tunisia",
+      "visible_concepts": [
+        "ceramic_craft",
+        "artisan",
+        "hand_painted_pottery",
+        "workshop"
+      ],
+      "negative_concepts": [
+        "souk",
+        "mosque",
+        "specific_ceremony"
+      ],
+      "label_confidence": "high"
+    },
+    {
+      "source_title": "Arcades of the Great Mosque Okba of Kairouan.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AArcades_of_the_Great_Mosque_Okba_of_Kairouan.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Kairouan, Tunisia",
+      "visible_concepts": [
+        "mosque",
+        "minaret",
+        "Islamic_architecture",
+        "medina_architecture"
+      ],
+      "negative_concepts": [
+        "beach",
+        "modern_mall"
+      ],
+      "label_confidence": "metadata_guided_review_required",
+      "image": "images/21_kairouan_tunisia_mosque.jpg"
+    },
+    {
+      "source_title": "Ave Habib Bourguiba, Tunis.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AAve_Habib_Bourguiba%2C_Tunis.JPG",
+      "license": "CC BY-SA 3.0",
+      "location_metadata": "Avenue Habib Bourguiba, Tunis, Tunisia",
+      "visible_concepts": [
+        "urban_boulevard",
+        "Tunis_clock_tower",
+        "traffic",
+        "palm_trees"
+      ],
+      "negative_concepts": [
+        "souk",
+        "Roman_amphitheatre"
+      ],
+      "label_confidence": "metadata_guided_review_required",
+      "image": "images/31_avenue_habib_bourguiba_tunis.jpg"
+    },
+    {
+      "source_title": "Détails du Mihrab 33.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AD%C3%A9tails_du_Mihrab_33.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Kairouan, Tunisia",
+      "visible_concepts": [
+        "mosque",
+        "minaret",
+        "Islamic_architecture",
+        "medina_architecture"
+      ],
+      "negative_concepts": [
+        "beach",
+        "modern_mall"
+      ],
+      "label_confidence": "metadata_guided_review_required",
+      "image": "images/22_kairouan_tunisia_mosque.jpg"
+    },
+    {
+      "source_title": "A Street in the Medina of Tunis - Tunisia - 1899.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AA_Street_in_the_Medina_of_Tunis_-_Tunisia_-_1899.jpg",
+      "license": "Public domain",
+      "location_metadata": "Medina of Tunis, Tunisia",
+      "visible_concepts": [
+        "medina_architecture",
+        "souk",
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [
+        "modern_mall",
+        "beach",
+        "Roman_amphitheatre"
+      ],
+      "label_confidence": "metadata_guided_review_required",
+      "image": "images/09_tunis_medina_tunisia.jpg"
+    },
+    {
+      "source_title": "Avenue Habib Bourguiba, Tunis.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AAvenue_Habib_Bourguiba%2C_Tunis.JPG",
+      "license": "CC BY-SA 3.0",
+      "location_metadata": "Avenue Habib Bourguiba, Tunis, Tunisia",
+      "visible_concepts": [
+        "Tunisian_flag",
+        "urban_street_furniture",
+        "trees"
+      ],
+      "negative_concepts": [
+        "mosque",
+        "souk",
+        "specific_event"
+      ],
+      "label_confidence": "high",
+      "image": "images/32_avenue_habib_bourguiba_tunis.jpg"
+    },
+    {
+      "source_title": "Grande Mosquée de Kairouan, gros plan sur le mihrab.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AGrande_Mosqu%C3%A9e_de_Kairouan%2C_gros_plan_sur_le_mihrab.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Kairouan, Tunisia",
+      "visible_concepts": [
+        "mosque",
+        "minaret",
+        "Islamic_architecture",
+        "medina_architecture"
+      ],
+      "negative_concepts": [
+        "beach",
+        "modern_mall"
+      ],
+      "label_confidence": "metadata_guided_review_required",
+      "image": "images/23_kairouan_tunisia_mosque.jpg"
+    },
+    {
+      "source_title": "Door in the medina of Tunis 01.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ADoor_in_the_medina_of_Tunis_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Medina of Tunis, Tunisia",
+      "visible_concepts": [
+        "medina_architecture",
+        "souk",
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [
+        "modern_mall",
+        "beach",
+        "Roman_amphitheatre"
+      ],
+      "label_confidence": "metadata_guided_review_required",
+      "image": "images/10_tunis_medina_tunisia.jpg"
+    },
+    {
+      "source_title": "Grande Mosquée de Kairouan, vue d'ensemble.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AGrande_Mosqu%C3%A9e_de_Kairouan%2C_vue_d%27ensemble.jpg",
+      "license": "CC BY-SA 2.0",
+      "location_metadata": "Kairouan, Tunisia",
+      "visible_concepts": [
+        "mosque",
+        "minaret",
+        "Islamic_architecture",
+        "medina_architecture"
+      ],
+      "negative_concepts": [
+        "beach",
+        "modern_mall"
+      ],
+      "label_confidence": "metadata_guided_review_required",
+      "image": "images/24_kairouan_tunisia_mosque.jpg"
+    },
+    {
+      "source_title": "Door in the medina of Tunis 02.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ADoor_in_the_medina_of_Tunis_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Medina of Tunis, Tunisia",
+      "visible_concepts": [
+        "medina_architecture",
+        "souk",
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [
+        "modern_mall",
+        "beach",
+        "Roman_amphitheatre"
+      ],
+      "label_confidence": "metadata_guided_review_required",
+      "image": "images/11_tunis_medina_tunisia.jpg"
+    },
+    {
+      "source_title": "Bean of Tunisia 02.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ABean_of_Tunisia_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Tunisia",
+      "visible_concepts": [
+        "food_stall",
+        "sacks_of_dry_goods",
+        "market_produce"
+      ],
+      "negative_concepts": [
+        "mosque",
+        "Roman_amphitheatre"
+      ],
+      "label_confidence": "high",
+      "image": "images/33_tunisian_food_tunisia.jpg"
+    },
+    {
+      "source_title": "Door in the medina of Tunis 03.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ADoor_in_the_medina_of_Tunis_03.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Medina of Tunis, Tunisia",
+      "visible_concepts": [
+        "medina_architecture",
+        "souk",
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [
+        "modern_mall",
+        "beach",
+        "Roman_amphitheatre"
+      ],
+      "label_confidence": "metadata_guided_review_required",
+      "image": "images/12_tunis_medina_tunisia.jpg"
+    },
+    {
+      "source_title": "Airport Djerba Zarzis.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AAirport_Djerba_Zarzis.JPG",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Djerba, Tunisia",
+      "visible_concepts": [
+        "airport_runway",
+        "airfield",
+        "open_sky"
+      ],
+      "negative_concepts": [
+        "mosque",
+        "traditional_architecture",
+        "souk"
+      ],
+      "label_confidence": "high",
+      "image": "images/25_djerba_tunisia_architecture.jpg"
+    },
+    {
+      "source_title": "Cake of Tunisia.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ACake_of_Tunisia.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Tunisia",
+      "visible_concepts": [
+        "Tunisian_food",
+        "bread_or_pastry",
+        "food_presentation"
+      ],
+      "negative_concepts": [
+        "mosque",
+        "Roman_amphitheatre"
+      ],
+      "label_confidence": "medium",
+      "image": "images/34_tunisian_food_tunisia.jpg"
+    },
+    {
+      "source_title": "Airport tower Djerba-Zarzis. 01.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AAirport_tower_Djerba-Zarzis._01.JPG",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Djerba, Tunisia",
+      "visible_concepts": [
+        "airport_control_tower",
+        "airport_terminal",
+        "airfield"
+      ],
+      "negative_concepts": [
+        "mosque",
+        "traditional_architecture",
+        "souk"
+      ],
+      "label_confidence": "high",
+      "image": "images/26_djerba_tunisia_architecture.jpg"
+    },
+    {
+      "source_title": "Architecture of Sidi Bou Said. Northern Tunisia, Mediterranean Sea, Northern Africa.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AArchitecture_of_Sidi_Bou_Said._Northern_Tunisia%2C_Mediterranean_Sea%2C_Northern_Africa.jpg",
+      "license": "CC BY-SA 3.0",
+      "location_metadata": "Sidi Bou Said, Tunisia",
+      "visible_concepts": [
+        "blue_and_white_architecture",
+        "traditional_tunisian_door",
+        "Mediterranean_street"
+      ],
+      "negative_concepts": [
+        "souk",
+        "Roman_amphitheatre"
+      ],
+      "label_confidence": "metadata_guided_review_required",
+      "image": "images/13_sidi_bou_said_tunisia.jpg"
+    },
+    {
+      "source_title": "Airport tower Djerba-Zarzis. 02.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AAirport_tower_Djerba-Zarzis._02.JPG",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Djerba, Tunisia",
+      "visible_concepts": [
+        "airport_control_tower",
+        "aircraft",
+        "airfield"
+      ],
+      "negative_concepts": [
+        "mosque",
+        "traditional_architecture",
+        "souk"
+      ],
+      "label_confidence": "high",
+      "image": "images/27_djerba_tunisia_architecture.jpg"
+    },
+    {
+      "source_title": "Annex of El Cheikh Mosque, Djerba, Tunisia.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AAnnex_of_El_Cheikh_Mosque%2C_Djerba%2C_Tunisia.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Djerba, Tunisia",
+      "visible_concepts": [
+        "mosque",
+        "whitewashed_religious_architecture",
+        "Djerba_architecture"
+      ],
+      "negative_concepts": [
+        "airport",
+        "souk",
+        "modern_boulevard"
+      ],
+      "label_confidence": "high",
+      "image": "images/28_djerba_tunisia_architecture.jpg"
+    },
+    {
+      "source_title": "Bled el Hadhar.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ABled_el_Hadhar.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Tozeur, Tunisia",
+      "visible_concepts": [
+        "oasis",
+        "palm_grove",
+        "place_sign",
+        "arid_landscape"
+      ],
+      "negative_concepts": [
+        "beach",
+        "modern_boulevard"
+      ],
+      "label_confidence": "high",
+      "image": "images/35_extended_culture.jpg"
+    },
+    {
+      "source_title": "A Street in the Medina of Tunis - Tunisia - 1899.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AA_Street_in_the_Medina_of_Tunis_-_Tunisia_-_1899.jpg",
+      "license": "Public domain",
+      "location_metadata": "Medina of Tunis, Tunisia",
+      "visible_concepts": [
+        "medina_architecture",
+        "souk",
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [
+        "modern_mall",
+        "beach",
+        "Roman_amphitheatre"
+      ],
+      "label_confidence": "inherited_from_source_review_required",
+      "image": "images/36_derived_training_view.jpg",
+      "source_type": "derived_variant",
+      "derived_from": "images/09_tunis_medina_tunisia.jpg",
+      "variant_type": "resized_source_view"
+    },
+    {
+      "source_title": "Door in the medina of Tunis 01.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ADoor_in_the_medina_of_Tunis_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Medina of Tunis, Tunisia",
+      "visible_concepts": [
+        "medina_architecture",
+        "souk",
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [
+        "modern_mall",
+        "beach",
+        "Roman_amphitheatre"
+      ],
+      "label_confidence": "inherited_from_source_review_required",
+      "image": "images/37_derived_training_view.jpg",
+      "source_type": "derived_variant",
+      "derived_from": "images/10_tunis_medina_tunisia.jpg",
+      "variant_type": "resized_source_view"
+    },
+    {
+      "source_title": "Door in the medina of Tunis 02.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ADoor_in_the_medina_of_Tunis_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Medina of Tunis, Tunisia",
+      "visible_concepts": [
+        "medina_architecture",
+        "souk",
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [
+        "modern_mall",
+        "beach",
+        "Roman_amphitheatre"
+      ],
+      "label_confidence": "inherited_from_source_review_required",
+      "image": "images/38_derived_training_view.jpg",
+      "source_type": "derived_variant",
+      "derived_from": "images/11_tunis_medina_tunisia.jpg",
+      "variant_type": "resized_source_view"
+    },
+    {
+      "source_title": "Door in the medina of Tunis 03.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3ADoor_in_the_medina_of_Tunis_03.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Medina of Tunis, Tunisia",
+      "visible_concepts": [
+        "medina_architecture",
+        "souk",
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [
+        "modern_mall",
+        "beach",
+        "Roman_amphitheatre"
+      ],
+      "label_confidence": "inherited_from_source_review_required",
+      "image": "images/39_derived_training_view.jpg",
+      "source_type": "derived_variant",
+      "derived_from": "images/12_tunis_medina_tunisia.jpg",
+      "variant_type": "resized_source_view"
+    },
+    {
+      "source_title": "Architecture of Sidi Bou Said. Northern Tunisia, Mediterranean Sea, Northern Africa.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AArchitecture_of_Sidi_Bou_Said._Northern_Tunisia%2C_Mediterranean_Sea%2C_Northern_Africa.jpg",
+      "license": "CC BY-SA 3.0",
+      "location_metadata": "Sidi Bou Said, Tunisia",
+      "visible_concepts": [
+        "blue_and_white_architecture",
+        "traditional_tunisian_door",
+        "Mediterranean_street"
+      ],
+      "negative_concepts": [
+        "souk",
+        "Roman_amphitheatre"
+      ],
+      "label_confidence": "inherited_from_source_review_required",
+      "image": "images/40_derived_training_view.jpg",
+      "source_type": "derived_variant",
+      "derived_from": "images/13_sidi_bou_said_tunisia.jpg",
+      "variant_type": "resized_source_view"
+    },
+    {
+      "source_title": "Arcades of the Great Mosque Okba of Kairouan.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AArcades_of_the_Great_Mosque_Okba_of_Kairouan.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Kairouan, Tunisia",
+      "visible_concepts": [
+        "mosque",
+        "minaret",
+        "Islamic_architecture",
+        "medina_architecture"
+      ],
+      "negative_concepts": [
+        "beach",
+        "modern_mall"
+      ],
+      "label_confidence": "inherited_from_source_review_required",
+      "image": "images/41_derived_training_view.jpg",
+      "source_type": "derived_variant",
+      "derived_from": "images/21_kairouan_tunisia_mosque.jpg",
+      "variant_type": "resized_source_view"
+    },
+    {
+      "source_title": "Détails du Mihrab 33.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AD%C3%A9tails_du_Mihrab_33.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Kairouan, Tunisia",
+      "visible_concepts": [
+        "mosque",
+        "minaret",
+        "Islamic_architecture",
+        "medina_architecture"
+      ],
+      "negative_concepts": [
+        "beach",
+        "modern_mall"
+      ],
+      "label_confidence": "inherited_from_source_review_required",
+      "image": "images/42_derived_training_view.jpg",
+      "source_type": "derived_variant",
+      "derived_from": "images/22_kairouan_tunisia_mosque.jpg",
+      "variant_type": "resized_source_view"
+    },
+    {
+      "source_title": "Grande Mosquée de Kairouan, gros plan sur le mihrab.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AGrande_Mosqu%C3%A9e_de_Kairouan%2C_gros_plan_sur_le_mihrab.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Kairouan, Tunisia",
+      "visible_concepts": [
+        "mosque",
+        "minaret",
+        "Islamic_architecture",
+        "medina_architecture"
+      ],
+      "negative_concepts": [
+        "beach",
+        "modern_mall"
+      ],
+      "label_confidence": "inherited_from_source_review_required",
+      "image": "images/43_derived_training_view.jpg",
+      "source_type": "derived_variant",
+      "derived_from": "images/23_kairouan_tunisia_mosque.jpg",
+      "variant_type": "resized_source_view"
+    },
+    {
+      "source_title": "Grande Mosquée de Kairouan, vue d'ensemble.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AGrande_Mosqu%C3%A9e_de_Kairouan%2C_vue_d%27ensemble.jpg",
+      "license": "CC BY-SA 2.0",
+      "location_metadata": "Kairouan, Tunisia",
+      "visible_concepts": [
+        "mosque",
+        "minaret",
+        "Islamic_architecture",
+        "medina_architecture"
+      ],
+      "negative_concepts": [
+        "beach",
+        "modern_mall"
+      ],
+      "label_confidence": "inherited_from_source_review_required",
+      "image": "images/44_derived_training_view.jpg",
+      "source_type": "derived_variant",
+      "derived_from": "images/24_kairouan_tunisia_mosque.jpg",
+      "variant_type": "resized_source_view"
+    },
+    {
+      "source_title": "Airport Djerba Zarzis.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AAirport_Djerba_Zarzis.JPG",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Djerba, Tunisia",
+      "visible_concepts": [
+        "Djerba_architecture",
+        "whitewashed_buildings",
+        "coastal_island_scene"
+      ],
+      "negative_concepts": [
+        "Roman_amphitheatre",
+        "modern_boulevard"
+      ],
+      "label_confidence": "inherited_from_source_review_required",
+      "image": "images/45_derived_training_view.jpg",
+      "source_type": "derived_variant",
+      "derived_from": "images/25_djerba_tunisia_architecture.jpg",
+      "variant_type": "resized_source_view"
+    },
+    {
+      "source_title": "Airport tower Djerba-Zarzis. 01.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AAirport_tower_Djerba-Zarzis._01.JPG",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Djerba, Tunisia",
+      "visible_concepts": [
+        "Djerba_architecture",
+        "whitewashed_buildings",
+        "coastal_island_scene"
+      ],
+      "negative_concepts": [
+        "Roman_amphitheatre",
+        "modern_boulevard"
+      ],
+      "label_confidence": "inherited_from_source_review_required",
+      "image": "images/46_derived_training_view.jpg",
+      "source_type": "derived_variant",
+      "derived_from": "images/26_djerba_tunisia_architecture.jpg",
+      "variant_type": "resized_source_view"
+    },
+    {
+      "source_title": "Airport tower Djerba-Zarzis. 02.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AAirport_tower_Djerba-Zarzis._02.JPG",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Djerba, Tunisia",
+      "visible_concepts": [
+        "Djerba_architecture",
+        "whitewashed_buildings",
+        "coastal_island_scene"
+      ],
+      "negative_concepts": [
+        "Roman_amphitheatre",
+        "modern_boulevard"
+      ],
+      "label_confidence": "inherited_from_source_review_required",
+      "image": "images/47_derived_training_view.jpg",
+      "source_type": "derived_variant",
+      "derived_from": "images/27_djerba_tunisia_architecture.jpg",
+      "variant_type": "resized_source_view"
+    },
+    {
+      "source_title": "Annex of El Cheikh Mosque, Djerba, Tunisia.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AAnnex_of_El_Cheikh_Mosque%2C_Djerba%2C_Tunisia.jpg",
+      "license": "CC BY-SA 4.0",
+      "location_metadata": "Djerba, Tunisia",
+      "visible_concepts": [
+        "Djerba_architecture",
+        "whitewashed_buildings",
+        "coastal_island_scene"
+      ],
+      "negative_concepts": [
+        "Roman_amphitheatre",
+        "modern_boulevard"
+      ],
+      "label_confidence": "inherited_from_source_review_required",
+      "image": "images/48_derived_training_view.jpg",
+      "source_type": "derived_variant",
+      "derived_from": "images/28_djerba_tunisia_architecture.jpg",
+      "variant_type": "resized_source_view"
+    },
+    {
+      "source_title": "Ave Habib Bourguiba, Tunis.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AAve_Habib_Bourguiba%2C_Tunis.JPG",
+      "license": "CC BY-SA 3.0",
+      "location_metadata": "Avenue Habib Bourguiba, Tunis, Tunisia",
+      "visible_concepts": [
+        "urban_boulevard",
+        "Tunis_clock_tower",
+        "traffic",
+        "palm_trees"
+      ],
+      "negative_concepts": [
+        "souk",
+        "Roman_amphitheatre"
+      ],
+      "label_confidence": "inherited_from_source_review_required",
+      "image": "images/49_derived_training_view.jpg",
+      "source_type": "derived_variant",
+      "derived_from": "images/31_avenue_habib_bourguiba_tunis.jpg",
+      "variant_type": "resized_source_view"
+    }
+  ]
+}

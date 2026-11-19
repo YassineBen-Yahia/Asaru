@@ -1,0 +1,33 @@
+{
+  "model": {
+    "role": "vision",
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "cloud": true
+  },
+  "items": [
+    {
+      "id": "medina_tunis_001",
+      "latency_s": 10.95,
+      "description": "Ruelle voûtée et étroite au sol de pavés mouillés, bordée de portes et de volets fermés sous des lampadaires allumés. Vue en plongée sur le mur latéral de la ruelle, montrant une porte à motifs, des volets sombres et des câbles électriques suspendus. Perspective rapprochée des volets et portes en bois sombre sur le côté droit, avec des branches sèches et des fils au-dessus du sol en pierre.",
+      "human_assessment": {
+        "supported_observations": [
+          "narrow covered pedestrian alley",
+          "closed shutters or doors",
+          "stone or paved ground",
+          "artificial night lighting"
+        ],
+        "unsupported_or_unreliable_claims": [
+          "overhead view",
+          "dry branches"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "status": "smoke_test_only",
+    "items": 1,
+    "latency_s": 10.95,
+    "selection_eligible": false
+  }
+}

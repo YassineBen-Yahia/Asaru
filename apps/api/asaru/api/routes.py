@@ -67,6 +67,7 @@ from asaru.billing.pricing import sound_price
 from asaru.core import media
 from asaru.core.config import Settings
 from asaru.core.db import database_for
+from asaru.core.llm import make_llm
 from asaru.core.pipeline import SELECTABLE, build_registry, create_project, resolve
 from asaru.core.schemas import Job, LibrarySound, Point, PointType, Project, SoundNote, SubtitleLine, utcnow
 from asaru.core.storage import ProjectRepository, read_json
@@ -769,14 +770,12 @@ def delete_sound(project_id: str, point_id: str, repo: RepoDep, runner: RunnerDe
 @router.post("/projects/{project_id}/sons/suggestions", response_model=SoundSuggestionsOut)
 def sound_suggestions(project_id: str, body: SoundSuggestionsIn, settings: SettingsDep, repo: RepoDep,
                       account: AccountDep) -> SoundSuggestionsOut:
-    """Sounds the AI would suggest for a moment of the film. Scaffold: simulated answers in fake mode, 501 otherwise."""
+    """Suggest only real, published library sounds for an editor-selected moment."""
     load_project(project_id, repo, account)
-    if not settings.fake_mode:
-        raise HTTPException(status.HTTP_501_NOT_IMPLEMENTED,
-                            "Les suggestions de l'IA pour un moment du film ne sont pas encore disponibles.")
     data = repo.load_artifact(project_id, "subtitles_fr.json") or {"lines": []}
     dialogue = [ln["fr"] for ln in data["lines"] if ln["start"] < body.end and ln["end"] > body.start]
-    found = suggest_sounds(settings, searchable(load_library(settings)), body.start, body.end, dialogue, body.query)
+    found = suggest_sounds(settings, searchable(load_library(settings)), body.start, body.end, dialogue, body.query,
+                           None if settings.fake_mode else make_llm(settings))
     return SoundSuggestionsOut(suggestions=found)
 
 

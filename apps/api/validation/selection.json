@@ -1,0 +1,64 @@
+{
+  "asr": {
+    "selected": "montachouig/whisperX-tunisian (local checkpoint)",
+    "candidates": [
+      {
+        "model": "montachouig/whisperX-tunisian (local checkpoint)",
+        "wer": 0.0403,
+        "cer": 0.0183,
+        "latency_s": 25.855,
+        "benchmark": "linto_eval_v1",
+        "items": 20,
+        "scripts": {
+          "arabe": 20
+        },
+        "status": "strong_in_benchmark_but_training_overlap_risk",
+        "selection_eligible": false,
+        "execution": "cpu_int8",
+        "result_file": "linto_eval_v1/asr_results_monta.json",
+        "limitation": "The model may have been fine-tuned on LinTO data. This score is not independent evidence of generalisation."
+      },
+      {
+        "model": "whisper-large-v3",
+        "wer": 0.3842,
+        "cer": 0.1327,
+        "latency_s": 0.79,
+        "benchmark": "linto_eval_v1",
+        "items": 20,
+        "scripts": {
+          "arabe": 20
+        },
+        "status": "paired_comparison_inconclusive",
+        "selection_eligible": false
+      },
+      {
+        "model": "whisper-large-v3-turbo",
+        "wer": 0.3889,
+        "cer": 0.1176,
+        "latency_s": 0.547,
+        "benchmark": "linto_eval_v1",
+        "items": 20,
+        "scripts": {
+          "arabe": 20
+        },
+        "status": "paired_comparison_inconclusive",
+        "selection_eligible": false
+      }
+    ],
+    "selected_by": "product_override",
+    "reason": "User prototype decision on 2026-11-18: trial the local Tunisian checkpoint after it achieved WER 0.0403 on the approved LinTO benchmark. It remains an explicit prototype override because LinTO training overlap has not been ruled out and CPU latency is 25.855 s per clip."
+  },
+  "vision": {
+    "selected": null,
+    "candidates": [
+      {
+        "model": "qwen/qwen3.8-27b",
+        "latency_s": 10.95,
+        "benchmark": "vision_eval_v1",
+        "items": 1,
+        "status": "smoke_test_only",
+        "selection_eligible": false
+      }
+    ]
+  }
+}

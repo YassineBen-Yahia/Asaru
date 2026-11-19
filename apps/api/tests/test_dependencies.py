@@ -2,36 +2,37 @@ import pytest
 
 from asaru.core.pipeline import DependencyError, build_registry, describe_additions, resolve
 
-SOUND = {"sound_analysis", "foley"}
-
 
 @pytest.fixture(scope="module")
 def registry():
     return build_registry()
 
 
-def test_culture_needs_the_transcript_not_the_subtitles(registry):
+def test_culture_needs_the_transcript_and_the_scene_analysis_not_the_subtitles(registry):
     order, added = resolve(["culture"], registry)
-    assert order == ["prepare", "transcription", "culture"]
+    assert order == ["prepare", "transcription", "sound_analysis", "culture"]
     assert "subtitles" not in order
-    assert {a.module: a.required_by for a in added} == {"transcription": "culture", "prepare": "transcription"}
+    assert {a.module: a.required_by for a in added} == {
+        "transcription": "culture", "prepare": "transcription", "sound_analysis": "culture",
+    }
     msgs = describe_additions(added)
     assert any("« transcription » ajouté automatiquement : requis par « culture »" in m for m in msgs)
 
 
 def test_subtitles_and_culture_are_siblings_sharing_one_transcription(registry):
     assert registry["subtitles"].requires == ["transcription"]
-    assert registry["culture"].requires == ["transcription"]
+    assert registry["culture"].requires == ["transcription", "sound_analysis"]
     order, added = resolve(["subtitles", "culture"], registry)
     assert order.count("transcription") == 1
     assert order.index("transcription") < order.index("subtitles")
     assert order.index("transcription") < order.index("culture")
-    assert {a.module for a in added} == {"transcription", "prepare"}
+    assert {a.module for a in added} == {"transcription", "prepare", "sound_analysis"}
 
 
-def test_subtitles_culture_never_runs_sound_modules(registry):
+def test_subtitles_culture_runs_the_scene_analysis_but_never_foley(registry):
+    """Culture notes use the scene evidence; no foley module means no sound is ever proposed or mixed."""
     order, _ = resolve(["subtitles", "culture"], registry)
-    assert not SOUND & set(order)
+    assert "sound_analysis" in order and "foley" not in order
 
 
 def test_foley_requires_sound_analysis(registry):

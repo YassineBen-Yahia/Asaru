@@ -124,8 +124,7 @@ def test_unchecked_sme_is_left_out_of_the_accessibility_layer(settings, repo, te
 def test_subtitles_culture_keeps_original_audio(settings, repo, test_video):
     project = run_pipeline(test_video, ["subtitles", "culture"], settings, repo,
                            project_id="sc", echo=lambda *_: None)
-    assert not {"sound_analysis", "foley"} & set(project.modules_resolved)
-    assert not (repo.paths("sc").root / "sound_events.json").exists()
+    assert "foley" not in project.modules_resolved  # the scene analysis runs for the notes, no sound is proposed
     points = approve(settings, repo, "sc")
     assert not [p for p in points if p.type == PointType.son]
     info = export_project("sc", settings, repo)
@@ -140,7 +139,7 @@ def test_subtitles_culture_keeps_original_audio(settings, repo, test_video):
 def test_culture_alone_runs_without_subtitles(settings, repo, test_video):
     """Sens reads the transcript: no subtitle step, no subtitle file, notes anchored on the transcript segments."""
     project = run_pipeline(test_video, ["culture"], settings, repo, project_id="so", echo=lambda *_: None)
-    assert project.modules_resolved == ["prepare", "transcription", "culture"]
+    assert project.modules_resolved == ["prepare", "transcription", "sound_analysis", "culture"]
     assert not repo.paths("so").subtitles.exists()
     points = approve(settings, repo, "so")
     sens = [p for p in points if p.type == PointType.sens]

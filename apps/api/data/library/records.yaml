@@ -1,45 +1,204 @@
 # Bibliothèque de sons ASARU : enregistrements RÉELS uniquement (CC0 Freesound ou enregistrements
 # de l'équipe). Aucun son synthétique ne doit être présenté comme réel.
-#
-# Trois enregistrements réels fournis par l'équipe. Auteur, licence et lieu restent à compléter : ils ne sont
-# pas connus avec certitude, et ne sont donc pas inventés. Les voix identifiables n'ont pas été vérifiées à
-# l'écoute (null = « non vérifié », affiché comme tel).
+# Les entrées complétées par scripts/fetch_freesound.py doivent être vérifiées à l'écoute
+# (lieu réel, voix identifiables) par l'ingénieur·e son.
 
 - id: ambiance_marches
   fichier: ambiance_marches.mp3
-  titre: "Ambiance des marchés"
-  tags: [souk, ambiance, foule, marche, marches, marché, medina]
+  titre: Ambiance des marchés
+  tags:
+  - souk
+  - ambiance
+  - foule
+  - marche
+  - marches
+  - marché
+  - medina
   lieu: null
   auteur: null
   licence: null
   nature: reel
   voix_identifiables: null
-  sme_fr: "[Brouhaha du marché]"
+  sme_fr: '[Brouhaha du marché]'
   glossary_ref: null
   source_url: null
-
 - id: street_tone
   fichier: street_tone.mp3
-  titre: "Ambiance de rue"
-  tags: [rue, ville, ambiance, passants, marche, ruelle]
+  titre: Ambiance de rue
+  tags:
+  - rue
+  - ville
+  - ambiance
+  - passants
+  - marche
+  - ruelle
   lieu: null
   auteur: null
   licence: null
   nature: reel
   voix_identifiables: null
-  sme_fr: "[Bruit de la rue]"
+  sme_fr: '[Bruit de la rue]'
   glossary_ref: null
   source_url: null
-
 - id: adhan_tunis
   fichier: adhan_tunis.mp3
-  titre: "Adhan à Tunis"
-  tags: [adhan, appel, priere, prière, mosquee, mosquée, muezzin, tunis]
+  titre: Adhan à Tunis
+  tags:
+  - adhan
+  - appel
+  - priere
+  - prière
+  - mosquee
+  - mosquée
+  - muezzin
+  - tunis
   lieu: Tunis, Tunisie
   auteur: null
   licence: null
   nature: reel
   voix_identifiables: null
-  sme_fr: "[Appel à la prière au loin]"
+  sme_fr: '[Appel à la prière au loin]'
   glossary_ref: adhan
   source_url: null
+- id: ambiance_marche_cc0
+  fichier: ambiance_marche_cc0.mp3
+  titre: Market environment.wav
+  tags:
+  - marche
+  - marché
+  - souk
+  - foule
+  - ambiance
+  - commerce
+  lieu: 43.360632885662326 -5.844554901123047
+  auteur: Oscar de Ávila
+  licence: CC0 1.0
+  nature: reel
+  voix_identifiables: null
+  sme_fr: '[Brouhaha de marché]'
+  glossary_ref: null
+  source_url: https://freesound.org/people/Oscar%20de%20%C3%81vila/sounds/139981/
+- id: rue_urbaine_cc0
+  fichier: rue_urbaine_cc0.mp3
+  titre: Busy Urban Street Sounds – People, Traffic, and City Life (Palestine)
+  tags:
+  - rue
+  - ville
+  - circulation
+  - passants
+  - ambiance
+  lieu: 32.31358 35.028291
+  auteur: sounds_from_palestine
+  licence: CC0 1.0
+  nature: reel
+  voix_identifiables: null
+  sme_fr: '[Rue animée et circulation]'
+  glossary_ref: null
+  source_url: https://freesound.org/people/sounds_from_palestine/sounds/812102/
+- id: pas_sol_pierre_cc0
+  fichier: pas_sol_pierre_cc0.mp3
+  titre: Footsteps Knight - Walk & run, courtyard
+  tags:
+  - pas
+  - marche
+  - pierre
+  - ruelle
+  - sol
+  lieu: null
+  auteur: Vrymaa
+  licence: CC0 1.0
+  nature: reel
+  voix_identifiables: null
+  sme_fr: '[Pas sur la pierre]'
+  glossary_ref: null
+  source_url: https://freesound.org/people/Vrymaa/sounds/770068/
+- id: porte_bois_cc0
+  fichier: porte_bois_cc0.mp3
+  titre: Foley_Door_Wood_Handle_Metal_Locked_Sequence_Stereo
+  tags:
+  - porte
+  - bois
+  - ouverture
+  - fermeture
+  - maison
+  lieu: null
+  auteur: Nox_Sound
+  licence: CC0 1.0
+  nature: reel
+  voix_identifiables: null
+  sme_fr: '[Porte en bois]'
+  glossary_ref: null
+  source_url: https://freesound.org/people/Nox_Sound/sounds/768656/
+- id: vaisselle_ceramique_cc0
+  fichier: vaisselle_ceramique_cc0.mp3
+  titre: Ceramic Dish and Lid 170430_1488.wav
+  tags:
+  - vaisselle
+  - ceramique
+  - céramique
+  - cuisine
+  - cafe
+  - café
+  lieu: null
+  auteur: megashroom
+  licence: CC0 1.0
+  nature: reel
+  voix_identifiables: null
+  sme_fr: '[Vaisselle en céramique]'
+  glossary_ref: null
+  source_url: https://freesound.org/people/megashroom/sounds/390538/
+- id: the_verse_cc0
+  fichier: the_verse_cc0.mp3
+  titre: Pouring Earl Grey Tea.mp3
+  tags:
+  - the
+  - thé
+  - verre
+  - boisson
+  - cuisine
+  - cafe
+  - café
+  lieu: null
+  auteur: Honokuropanda
+  licence: CC0 1.0
+  nature: reel
+  voix_identifiables: null
+  sme_fr: '[Thé versé dans un verre]'
+  glossary_ref: null
+  source_url: https://freesound.org/people/Honokuropanda/sounds/685933/
+- id: cour_ecole_vide_cc0
+  fichier: cour_ecole_vide_cc0.mp3
+  titre: Air Tone - School Yard - Dawn Empty City Air - Faint Bird Chirps
+  tags:
+  - ecole
+  - école
+  - cour
+  - ambiance
+  - vide
+  - oiseaux
+  lieu: null
+  auteur: leonelmail
+  licence: CC0 1.0
+  nature: reel
+  voix_identifiables: null
+  sme_fr: '[Ambiance calme de cour d''école]'
+  glossary_ref: null
+  source_url: https://freesound.org/people/leonelmail/sounds/427840/
+- id: oiseaux_matin_cc0
+  fichier: oiseaux_matin_cc0.mp3
+  titre: Bird, Robin Isolated
+  tags:
+  - oiseaux
+  - matin
+  - nature
+  - exterieur
+  - extérieur
+  - ambiance
+  lieu: null
+  auteur: JohnsonBrandEditing
+  licence: CC0 1.0
+  nature: reel
+  voix_identifiables: null
+  sme_fr: '[Chant d''oiseaux]'
+  glossary_ref: null
+  source_url: https://freesound.org/people/JohnsonBrandEditing/sounds/434024/

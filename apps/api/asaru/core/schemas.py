@@ -203,6 +203,8 @@ class TranscriptSegment(BaseModel):
     text: str  # darija, Arabic script
     avg_logprob: float | None = None
     no_speech_prob: float | None = None
+    # "medium" is retained for a human check; low-confidence segments are omitted altogether.
+    confidence: Literal["high", "medium"] = "high"
     low_confidence: bool = False
 
 
@@ -213,6 +215,8 @@ class SubtitleLine(BaseModel):
     darija: str
     fr: str  # may contain one "\n" (max 2 lines)
     segment_id: int | None = None
+    # A retained ASR segment was uncertain enough that the creator should listen and verify it.
+    verification_required: bool = False
     # "humain" once the user rewrote or added the line; the passport counts them.
     nature: Literal["ia", "humain"] = "ia"
     # The times the generator gave, kept the first time the user moves or trims the line (None = never retimed).
@@ -226,3 +230,5 @@ class SoundEvent(BaseModel):
     label: str  # short French label
     query: str  # library search query
     present_in_audio: bool  # True: heard in the original soundtrack; False: missing
+    scene_description: str = ""  # factual visual/audio context, shown to the editor
+    sme_draft: str | None = None  # bracketed draft, editable before export

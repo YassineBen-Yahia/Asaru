@@ -27,7 +27,7 @@ Pour chaque point, l'IA **propose** et l'utilisateur **décide** (approuver, ré
 
 **Bibliothèque ouverte aux créateurs de sons.** Tout utilisateur peut publier un enregistrement réel depuis l'écran « Publier un son ». La fiche exige un titre, une description, des mots-clés, le lieu, un pseudonyme, le **SME** (entre crochets, une ligne de 42 caractères au plus), la présence ou non de voix reconnaissables, une réponse sur le **consentement à l'entraînement** et les **garanties** du créateur (l'enregistrement lui appartient, les voix reconnaissables ont consenti, aucune musique d'un tiers). L'IA peut proposer une note culturelle (d'abord à partir du glossaire, sinon par le LLM, marquée « hors glossaire, à vérifier ») : le créateur l'approuve, la réécrit ou l'écarte avant d'envoyer. Le son est publié aussitôt, sans modération. Le créateur peut ensuite retirer le son (il n'est plus proposé, les projets qui l'ont déjà placé le gardent) ou retirer son consentement (définitif ; Asaru n'entraîne aucun modèle aujourd'hui). Il n'y a encore ni prix, ni licence, ni marque sonore sur les écoutes.
 
-**La créatrice choisit ses modules** : `subtitles`, `culture`, `foley`. Les dépendances sont résolues automatiquement et affichées. Avec seulement Sous-titres et Sens, aucun module sonore ne tourne et la vidéo exportée garde sa bande sonore d'origine.
+**La créatrice choisit ses modules** : `subtitles`, `culture`, `foley`. Les dépendances sont résolues automatiquement et affichées. Sens s'appuie aussi sur l'analyse des images et du son : l'ajouter lance cette analyse. Sans Bruitage, aucun son n'est proposé ni mixé et la vidéo exportée garde sa bande sonore d'origine.
 
 ## Schéma du pipeline
 
@@ -37,8 +37,8 @@ flowchart LR
     P --> T[transcription<br/>Whisper large-v3]
     T --> S[subtitles<br/>correction + découpage + français]
     T --> C[culture<br/>glossaire + LLM]
-    P --> SA["sound_analysis<br/>(simulé)"]
-    SA --> F["foley<br/>(recherche simulée)"]
+    P --> SA["sound_analysis<br/>vision + AudioSet"]
+    SA --> F["foley<br/>recherche bibliothèque"]
     C --> SE((sens))
     F --> SO((son))
     SE & SO --> H{décision humaine}
@@ -63,14 +63,14 @@ Les modules sélectionnables sont `subtitles`, `culture` et `foley`. `prepare`, 
 |---|---|
 | Orchestrateur, choix des modules, résolution des dépendances | **réel** |
 | Préparation média (ffmpeg : WAV mono 16 kHz, images clés) | **réel** |
-| Transcription (Groq `whisper-large-v3`, horodatage par segment, découpage > 24 Mo) | **réel** |
+| Transcription (modèle tunisien local `faster_whisper` par défaut, Groq Whisper en repli ; horodatage par segment, découpage > 24 Mo) | **réel** |
 | Correction, découpage en sous-titres (2 × 42 caractères, 1–6 s), traduction française (LLM) | **réel** |
-| Culture : correspondance floue avec le glossaire (rapidfuzz) + notes LLM | **réel**, glossaire de 10 entrées **en brouillon** |
-| Analyse sonore, propositions de bruitage | **simulé** : événements fixes, 3 sons de bibliothèque |
-| SME | logique **réelle** (SME obligatoire de chaque son, ajouté à l'export, décochable) ; les sons placés viennent du bruitage simulé |
+| Culture : correspondance floue avec le glossaire (rapidfuzz) + notes LLM | **réel**, glossaire de 45 entrées **en brouillon** |
+| Analyse sonore, propositions de bruitage | **réel hors mode `--fake`** : descriptions de plans par vision, labels AudioSet locaux sur la piste originale, fusion prudente par intervalle, puis propositions de bibliothèque |
+| SME | **réel** : une proposition IA produit un brouillon court, éditable, seulement pour un bruitage absent ; le SME de la fiche du son est ajouté à l'export et reste décochable |
 | Validation et points liés | **réel** |
 | Export : mixage, SRT/VTT, MP4 avec sous-titres activables, passeport | **réel** |
-| Fichiers audio de la bibliothèque | **réels** : 3 enregistrements de l'équipe (marchés, rue, adhan), auteur et licence à compléter, voir `apps/api/data/library/sounds/README.md` |
+| Fichiers audio de la bibliothèque | **réels** : 11 enregistrements, dont 3 de l'équipe (marchés, rue, adhan ; auteur et licence à compléter) et 8 CC0 de Freesound (auteur et lien dans `records.yaml`), voir `apps/api/data/library/sounds/README.md` |
 | Publication de sons par leurs créateurs (fiche, SME, garanties, consentement, note proposée, retraits, prix, écoute) | **réel** ; sans modération |
 | Comptes (e-mail, mot de passe, session par cookie), propriété des projets et des sons | **réel** ; ni vérification d'e-mail, ni mot de passe oublié |
 | Crédits : solde, grand livre, coût de l'analyse (débit, remboursement si elle échoue), frais d'export, prix des sons avec commission, licences par projet, gains des créateurs | **réel** ; **tous les montants sont provisoires** (`config/settings.yaml`, section `billing`) |
@@ -88,39 +88,45 @@ apps/web/   interface Next.js (App Router, shadcn/ui, Tailwind, TanStack Query)
 docs/       architecture, éthique, données
 ```
 
-## Installation
+## Lancer le projet
 
-Prérequis : Python 3.11 ou plus, ffmpeg (avec ffprobe), Node.js 20 ou plus avec pnpm, et une clé API Groq pour les vrais modèles.
+Prérequis : Python 3.11 ou plus, ffmpeg (avec ffprobe) et Node.js 20 ou plus avec pnpm.
+
+**1. Installer** (une fois) :
 
 ```bash
-make setup      # venv dans apps/api/.venv, asaru[dev], apps/api/.env, pnpm install dans apps/web
+make setup
 ```
 
-Sans `make` (Windows) :
+Sans `make` (Windows, PowerShell) :
 
-```bash
-cd apps/api && python -m venv .venv && .venv/Scripts/python -m pip install -e ".[dev]" && copy .env.example .env
-cd apps/web && pnpm install
+```powershell
+cd apps/api; python -m venv .venv; .venv\Scripts\python -m pip install -e ".[dev]"; copy .env.example .env
+cd ../web; pnpm install
 ```
 
-Sous Linux ou macOS, remplacez `.venv/Scripts/python` par `.venv/bin/python` et `copy` par `cp`.
+Sous Linux ou macOS : `.venv/bin/python` à la place de `.venv\Scripts\python`, et `cp` à la place de `copy`.
 
-Renseignez `GROQ_API_KEY` dans `apps/api/.env`. Les fournisseurs, les modèles et le mode de confidentialité se règlent dans `apps/api/config/settings.yaml`. Avec `privacy.cloud_allowed: false`, les fournisseurs cloud refusent de s'exécuter et l'expliquent.
-
-## Lancer l'application
-
-Deux terminaux :
+**2. Lancer** (deux terminaux) :
 
 ```bash
-make api        # API sur http://localhost:8000  (ou : make demo, en mode simulé, sans clé)
+make demo       # API sur http://localhost:8000, mode simulé : aucune clé, aucun modèle
 make web        # interface sur http://localhost:3000
 ```
 
-Sans `make` : `cd apps/api && .venv/Scripts/python -m uvicorn asaru.api.main:app --reload --port 8000` (avec `ASARU_FAKE=1` dans `apps/api/.env` pour le mode simulé), puis `cd apps/web && pnpm dev`.
+Sans `make` : `cd apps/api` puis `ASARU_FAKE=1 .venv/Scripts/python -m uvicorn asaru.api.main:app --port 8000` (PowerShell : `$env:ASARU_FAKE=1` avant la commande), et `cd apps/web` puis `pnpm dev`.
 
-Dans l'interface : **Nouveau projet** (clip, analyses, déclaration de droits), suivi de l'analyse en direct, puis l'espace de travail (vidéo avec couches, ligne de temps des points, décision point par point), puis **Kit de voyage** pour exporter et télécharger.
+Ouvrez http://localhost:3000, créez un compte (aucune vérification d'e-mail), puis **Nouveau projet**. `make test-video` crée un clip de test de 30 s (`apps/api/samples/test30s.mp4`). Le mode simulé répond avec des analyses figées ; l'interface affiche « Mode simulé ».
 
-`make test-video` crée une vidéo de test de 30 s (`apps/api/samples/test30s.mp4`) à importer.
+**Vrais modèles (facultatif).** `make api` à la place de `make demo`, après avoir préparé ce que l'analyse réelle demande (réglages dans `apps/api/config/settings.yaml`, section `providers`) :
+
+| Pour | Il faut | Comment |
+|---|---|---|
+| Sous-titres, notes culturelles, bruitages (LLM et vision) | une clé Groq | `GROQ_API_KEY` dans `apps/api/.env` |
+| Transcription locale (réglage actuel) | le paquet et le dossier du modèle tunisien | `pip install -e ".[local-asr]"` ; le modèle (non versionné, à demander à l'équipe) va dans `apps/api/Tunisian asr model/`. Sans cela : `asr: groq` dans `settings.yaml` |
+| Reconnaissance audio (bruitages et notes culturelles) | torch et transformers, plusieurs Go ; le modèle AudioSet est téléchargé au premier usage | `pip install -e ".[audio-recognition]"` ; sans carte graphique NVIDIA, `device: cpu` pour `ast` dans `settings.yaml` |
+
+Avec `privacy.cloud_allowed: false`, les fournisseurs cloud refusent de s'exécuter et l'expliquent.
 
 ## L'API
 
@@ -238,28 +244,29 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 | ASR | `whisper-large-v3` | Groq (cloud) | MIT (OpenAI Whisper) |
 | LLM | `llama-3.3-70b-versatile` (configurable) | Groq (cloud) | Llama 3.3 Community License |
 | LLM local | `qwen2.5:7b-instruct` (configurable) | Ollama | Apache 2.0 |
-| Vision (bouchon) | `meta-llama/llama-4-scout-17b-16e-instruct` | Groq | Llama 4 Community License |
+| Vision | `qwen/qwen3.8-27b` | Groq | voir les conditions du fournisseur |
+| Reconnaissance audio | `MIT/ast-finetuned-audioset-10-10-0.4593` | local (Transformers) | modèle AudioSet, à vérifier avant diffusion commerciale |
 | Glossaire | `apps/api/data/glossary/tn_culture.yaml` | équipe | rédigé par l'équipe, à valider |
 | Sons de l'équipe | `apps/api/data/library/records.yaml` | Freesound (CC0) ou équipe | CC0 uniquement |
 | Sons publiés | base SQLite + `apps/api/storage/library/` | leurs créateurs | licence par projet, perpétuelle et non exclusive, émise à l'export (identifiant dans le passeport) ; garanties du créateur |
 
 ## Limites connues
 
-- L'analyse sonore et la recherche de bruitage sont **simulées** (événements fixes, classement par mots-clés).
-- Les 3 fichiers audio de la bibliothèque sont **absents** tant qu'on n'a pas lancé `scripts/fetch_freesound.py` ou ajouté nos propres enregistrements. L'export ignore alors les sons et le signale.
-- Le glossaire (10 entrées) est en **brouillon** : aucune entrée n'est encore validée par un membre tunisien de l'équipe.
-- Le WER de la transcription darija n'est pas encore mesuré : **[à mesurer]** avec `scripts/eval_asr.py` et une référence humaine.
+- La détection vision + audio est une aide prudente, pas une vérité : AudioSet reconnaît des classes générales et la vision ne doit pas déduire un lieu, une identité ou une pratique culturelle hors champ. Toute proposition et tout SME restent modifiables et soumis à la décision humaine.
+- L'analyse réelle des images et du son (bruitages, et notes culturelles qui s'en servent) demande l'extra `audio-recognition` ; la transcription locale demande `local-asr` et le dossier du modèle. Voir « Lancer le projet » ; le mode simulé n'a besoin de rien.
+- Le glossaire (45 entrées) est en **brouillon** : aucune entrée n'est encore validée par un membre tunisien de l'équipe.
+- WER mesuré sur 20 clips LinTO : 0,0403 pour le modèle tunisien local, contre environ 0,38 pour Groq Whisper (`apps/api/validation/`, `docs/ai-modules/model-validation.md`). Un recouvrement avec les données d'entraînement n'est pas exclu et rien n'est mesuré sur des scènes de film : **[à mesurer]**.
 - Les sous-titres sont en lecture seule dans l'interface : la correction ligne par ligne et le bouton « marquer comme relus » n'existent pas encore.
 - Les sons placés sont mixés dans la bande-son du MP4 exporté (au niveau d'origine), alors que le document de référence demande des pistes séparées. Le clip importé, lui, n'est jamais modifié.
 - La marque sonore décourage l'usage gratuit des aperçus, mais n'empêche pas d'enregistrer l'écran. L'aperçu est le son seul : l'aperçu mixé avec la scène n'existe pas encore.
 - **Aucun argent réel ne circule** : l'achat d'un pack de crédits et le retrait des gains sont simulés, et tous les montants (packs, coût de l'analyse, frais d'export, commission, taux de conversion, seuil et rétention des gains) sont **provisoires**. La « qualité » du clip n'entre pas encore dans le coût de l'analyse. Les points juridiques du document de référence (conversion en argent, rédaction de la licence) restent à vérifier.
 - Comptes : pas de vérification d'e-mail, pas de mot de passe oublié, pas de limitation des tentatives de connexion, pseudonyme non modifiable. L'application de bureau et les postes multiples du pack Professional Studio n'existent pas : ce pack donne seulement plus de crédits.
 - Les crédits n'expirent jamais et ne circulent pas entre comptes. Un film préparé pour un client appartient au compte qui l'a importé : la licence aussi.
-- La recherche de sons reste simulée (mots-clés).
+- La recherche de sons est un simple recouvrement de mots-clés (titre, mots-clés, description).
 - Supprimer un projet ne rembourse pas son analyse, et les licences déjà émises restent enregistrées.
 - Les sons déjà présents dans le film ne reçoivent pas de SME (hors périmètre pour l'instant).
 - La note de contexte n'est pas affichée si l'espace avant la réplique suivante est inférieur à 1 s, ni au-delà de deux notes par réplique. Elle est alors signalée dans `notes.json`.
-- `faster_whisper`, `vosk_linto` et la vision sont des bouchons.
+- `vosk_linto` est un bouchon.
 - Les projets créés avant le passage à SQLite (dossiers avec `project.json`) ne se chargent plus. Ceux créés avant les comptes n'ont pas de propriétaire et personne ne les voit : après avoir récupéré cette version, supprimez `apps/api/storage/` (la base et les projets locaux) et repartez de zéro.
 
 ## Organisation du code
@@ -274,9 +281,9 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 ## Prochaines étapes
 
 1. Faire valider le glossaire par un membre tunisien de l'équipe (`valide_par`, `statut: valide`).
-2. Ajouter les 3 sons réels (Freesound CC0 ou enregistrements de l'équipe) et vérifier les voix identifiables.
+2. Compléter auteur et licence des 3 sons de l'équipe et vérifier les voix identifiables.
 3. Mesurer le WER de Whisper sur des scènes annotées en darija (**[à mesurer]**).
-4. Remplacer l'analyse sonore simulée (images clés + vision, CLAP pour les seuils et la recherche, notebooks 03–04).
+4. Classer les sons de la bibliothèque par un modèle (CLAP) plutôt que par mots-clés.
 5. Ajouter l'édition des sous-titres, l'aperçu mixé avec la scène, un vrai prestataire de paiement et le registre public ; fixer les montants définitifs (formule du coût de l'analyse, packs, commission).
 6. Mesurer les temps et la consommation sur des films réels.
 

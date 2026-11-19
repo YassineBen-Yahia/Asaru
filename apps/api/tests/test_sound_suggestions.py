@@ -1,10 +1,10 @@
-"""Scaffold of the AI scene suggestion: canned in fake mode, not built in real mode (route 501, no UI)."""
+"""AI sound suggestion for a moment of the film: canned in fake mode, ranked by the LLM over the library otherwise."""
 
 import pytest
 from fastapi.testclient import TestClient
 
 from asaru.api.app import create_app
-from asaru.library.suggest import suggest_sounds
+from asaru.library.suggest import SoundSuggestion, SoundSuggestionsResult, suggest_sounds
 from asaru.modules.foley.library import load_library
 
 from .conftest import needs_ffmpeg, register
@@ -37,18 +37,34 @@ def test_fake_mode_returns_canned_suggestions_with_a_reason(client, test_video):
 
 
 @needs_ffmpeg
-def test_real_mode_is_not_available_yet(app, settings, client, test_video):
+def test_real_mode_asks_the_llm_and_keeps_only_library_sounds(app, settings, client, test_video, monkeypatch):
     pid = upload(client, test_video, modules=["subtitles"]).json()["project"]["id"]
     settings.providers.asr = settings.providers.llm = "groq"
+
+    class LLM:
+        def complete_json(self, *args):
+            return SoundSuggestionsResult(suggestions=[
+                SoundSuggestion(sound_id="souk_ambiance", raison="Correspond à l'ambiance."),
+                SoundSuggestion(sound_id="invente", raison="À ignorer."),
+            ])
+
+    monkeypatch.setattr("asaru.api.routes.make_llm", lambda *_: LLM())
     r = suggest(client, pid, query="souk")
-    assert r.status_code == 501
-    assert r.json()["detail"] == "Les suggestions de l'IA pour un moment du film ne sont pas encore disponibles."
+    assert r.status_code == 200, r.text
+    assert [s["sound_id"] for s in r.json()["suggestions"]] == ["souk_ambiance"]
 
 
-def test_suggest_sounds_raises_in_real_mode(settings):
+def test_suggest_sounds_in_real_mode_filters_unknown_ids(settings):
+    class LLM:
+        def complete_json(self, *args):
+            return SoundSuggestionsResult(suggestions=[
+                SoundSuggestion(sound_id="souk_ambiance", raison="Correspond à l'ambiance."),
+                SoundSuggestion(sound_id="invente", raison="À ignorer."),
+            ])
+
     settings.providers.asr = settings.providers.llm = "groq"
-    with pytest.raises(NotImplementedError):
-        suggest_sounds(settings, load_library(settings), 0, 2, [], "souk")
+    suggestions = suggest_sounds(settings, load_library(settings), 0, 2, [], "souk", llm=LLM())
+    assert [suggestion.sound_id for suggestion in suggestions] == ["souk_ambiance"]
 
 
 @needs_ffmpeg

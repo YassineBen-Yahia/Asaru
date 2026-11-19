@@ -14,8 +14,8 @@ from asaru.export.subtitles import (
     to_ms,
 )
 from asaru.export.ttml import PROFILE, render_ttml
-from asaru.modules.culture.glossary import find_in_text, load_glossary
-from asaru.modules.translation.module import LLMLine, normalize_lines
+from asaru.modules.culture.glossary import find_in_text, load_glossary, normalize
+from asaru.modules.translation.module import LLMLine, glossary_hints, normalize_lines
 
 
 def line(i, start, end, fr="Bonjour"):
@@ -101,6 +101,30 @@ def test_normalize_lines_respects_limits():
     assert len(out) >= 3
 
 
+def test_normalize_lines_marks_subtitles_from_medium_confidence_as_needing_review():
+    raw = [LLMLine(segment_id=1, start=0.0, end=2.0, darija="x", fr="A verifier")]
+
+    out = normalize_lines(raw, SubtitlesCfg(), 2.0, confidence_by_segment={1: "medium"})
+
+    assert out[0].verification_required is True
+
+
+def test_glossary_hints_give_translator_the_cultural_meaning(settings):
+    hints = glossary_hints(
+        [{"id": 7, "text": "ya3tik essaha, khouya"}],
+        settings,
+    )
+
+    assert hints == {
+        7: [{
+            "id": "yaatik_essaha",
+            "forme": "ya3tik essaha",
+            "type": "expression",
+            "sens_fr": "« Que Dieu te donne la santé » : merci pour l'effort fourni.",
+        }]
+    }
+
+
 def test_glossary_notes_are_short_and_drafts():
     s = load_settings()
     entries = load_glossary(s.resolve(s.paths.glossary))
@@ -117,6 +141,15 @@ def test_glossary_match_prefers_longest_expression():
     assert ids == ["yaatik_essaha"]  # « صحة » not double-counted as saha
     ids = [m.entry.id for m in find_in_text("Inchallah on mange une brik", entries, 88)]
     assert set(ids) == {"inchallah", "brik"}
+
+
+def test_glossary_normalizes_digit_transliteration_and_curated_proverbs():
+    s = load_settings()
+    entries = load_glossary(s.resolve(s.paths.glossary))
+    assert normalize("Ya3tik essaha") == normalize("Yatik essaha")
+    ids = [m.entry.id for m in find_in_text("elli estahaw metou", entries, 88)]
+    assert "tp042_elli_estahaw_metou" in ids
+    assert len(entries) >= 45  # 10 project entries + 35 curated entries with a non-Scribd source
 
 
 TT = "{http://www.w3.org/ns/ttml}"

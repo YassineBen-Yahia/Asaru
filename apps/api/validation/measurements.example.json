@@ -1,0 +1,10 @@
+{
+  "asr": [
+    {"model": "whisper-large-v3", "wer": 0.0, "cer": 0.0, "latency_s": 0.0},
+    {"model": "whisper-large-v3-turbo", "wer": 0.0, "cer": 0.0, "latency_s": 0.0}
+  ],
+  "vision": [
+    {"model": "meta-llama/llama-4-scout-17b-16e-instruct", "precision": 0.0, "recall": 0.0, "latency_s": 0.0},
+    {"model": "qwen/qwen3.8-27b", "precision": 0.0, "recall": 0.0, "latency_s": 0.0}
+  ]
+}

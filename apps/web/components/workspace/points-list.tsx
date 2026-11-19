@@ -88,7 +88,7 @@ export function PointsList({
             <EmptyTitle>{total === 0 ? "Aucune proposition" : "Rien avec ce filtre"}</EmptyTitle>
             <EmptyDescription>
               {total === 0
-                ? "Asaru n'a rien repéré qui risque de se perdre. Il peut en avoir manqué : regardez le film en entier."
+                ? "Aucune suggestion justifiable n'a été trouvée à partir du dialogue, des images ou de l'audio. Relisez le film : la liste n'est jamais exhaustive."
                 : "Changez de filtre pour retrouver les autres propositions."}
             </EmptyDescription>
           </EmptyHeader>

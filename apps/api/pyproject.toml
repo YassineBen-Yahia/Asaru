@@ -24,6 +24,8 @@ dependencies = [
 [project.optional-dependencies]
 eval = ["jiwer>=3.0"]
 dev = ["pytest>=8.0", "ruff>=0.4", "jiwer>=3.0"]
+local-asr = ["faster-whisper>=1.2.1"]
+audio-recognition = ["transformers>=4.48", "torch>=2.5", "soundfile>=0.12"]
 
 [tool.setuptools.packages.find]
 include = ["asaru*"]

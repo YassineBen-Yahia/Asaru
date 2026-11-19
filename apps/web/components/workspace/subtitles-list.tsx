@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { PencilIcon, PlusIcon, Trash2Icon } from "lucide-react"
+import { CircleAlertIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
@@ -156,6 +156,12 @@ export function SubtitlesList({
                     )}
                     {ln.nature === "humain" && (
                       <span className="text-[11px] text-muted-foreground">Écrit par vous</span>
+                    )}
+                    {ln.verification_required && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-700 dark:text-amber-400">
+                        <CircleAlertIcon className="size-3" aria-hidden="true" />
+                        À vérifier : confiance ASR moyenne
+                      </span>
                     )}
                   </span>
                 </button>

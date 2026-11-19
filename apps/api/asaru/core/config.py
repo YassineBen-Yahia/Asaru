@@ -23,6 +23,7 @@ class Providers(BaseModel):
     asr: str = "groq"
     llm: str = "groq"
     vision: str = "groq"
+    audio: str = "ast"
 
 
 class HttpCfg(BaseModel):
@@ -42,14 +43,24 @@ class Paths(BaseModel):
 
 class PrepareCfg(BaseModel):
     sample_rate: int = 16000
-    keyframe_interval_s: float = 2.0
+    keyframe_interval_s: float = 8.0
+    scene_change_threshold: float = Field(0.30, ge=0.0, le=1.0)
+    detail_window_s: float = Field(3.0, gt=0.0, le=15.0)
+
+
+class AudioCfg(BaseModel):
+    top_k: int = Field(5, ge=1, le=20)
 
 
 class AsrCfg(BaseModel):
     language: str = "ar"
     chunk_max_mb: float = 24
-    low_confidence_avg_logprob: float = -0.8
-    low_confidence_no_speech_prob: float = 0.6
+    # Whisper's native segment scores. Below discard_* no text is emitted; below review_* it is retained
+    # but visibly marked for the creator. These defaults must be calibrated again on a larger held-out set.
+    discard_avg_logprob: float = -1.5
+    review_avg_logprob: float = -0.8
+    discard_no_speech_prob: float = 0.6
+    review_no_speech_prob: float = 0.3
 
 
 class SubtitlesCfg(BaseModel):
@@ -164,6 +175,7 @@ class Settings(BaseModel):
     http: HttpCfg = HttpCfg()
     paths: Paths = Paths()
     prepare: PrepareCfg = PrepareCfg()
+    audio: AudioCfg = AudioCfg()
     asr: AsrCfg = AsrCfg()
     subtitles: SubtitlesCfg = SubtitlesCfg()
     culture: CultureCfg = CultureCfg()

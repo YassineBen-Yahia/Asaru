@@ -105,11 +105,24 @@ class OpenAICompatLLM(LLMClient):
         }
         http = self.settings.http
         with httpx.Client(timeout=http.timeout_s) as client:
-            resp = request_with_retry(
-                lambda: client.post(url, json=body, headers=self._headers()),
-                max_retries=http.max_retries,
-                backoff_base_s=http.backoff_base_s,
-            )
+            try:
+                resp = request_with_retry(
+                    lambda: client.post(url, json=body, headers=self._headers()),
+                    max_retries=http.max_retries,
+                    backoff_base_s=http.backoff_base_s,
+                )
+            except ProviderError as exc:
+                # Some OpenAI-compatible models reject their own empty generation under
+                # JSON enforcement. The prompt still requires JSON and complete_json
+                # validates/retries it, so retry once without provider-side enforcement.
+                if "json_validate_failed" not in str(exc):
+                    raise
+                body.pop("response_format")
+                resp = request_with_retry(
+                    lambda: client.post(url, json=body, headers=self._headers()),
+                    max_retries=http.max_retries,
+                    backoff_base_s=http.backoff_base_s,
+                )
         return resp.json()["choices"][0]["message"]["content"]
 
 
