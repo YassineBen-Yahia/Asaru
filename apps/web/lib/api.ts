@@ -1,5 +1,6 @@
-// Typed client for the Asaru FastAPI backend (apps/api, asaru/api/routes.py).
-// Types mirror the Pydantic models; keep them in sync when the API contract changes.
+// Typed client for the Asaru FastAPI backend (apps/api, asaru/api/*_routes.py).
+// Types mirror the Pydantic models; keep them in sync when the API contract changes: `lib/api-contract.ts` makes
+// `pnpm typecheck` fail when a type here no longer has the fields of its model (see `pnpm gen:api`).
 
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "")
 
@@ -538,6 +539,7 @@ export interface DecisionOut {
 
 /** A sound added by hand (no AI point): when it plays and which library sound. */
 export interface ManualSoundIn {
+  type?: "son" // the API's default; only sounds can be added this way
   start: number
   end: number
   chosen: string
