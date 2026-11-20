@@ -17,10 +17,14 @@ from asaru.accounts.store import AccountError, AuthError
 from asaru.api import (
     account_routes,
     admin_routes,
+    export_routes,
+    library_routes,
+    point_routes,
+    project_routes,
     public_routes,
     registre_compte_routes,
     registre_routes,
-    routes,
+    subtitle_routes,
 )
 from asaru.api.runner import AnalysisRunner, refund_failed_analysis
 from asaru.billing.errors import BillingConflict, BillingError, InsufficientCredits, PaidSoundLocked, QuoteChanged
@@ -154,5 +158,6 @@ def create_app(settings: Settings | None = None, executor: Executor | None = Non
     app.include_router(account_routes.router)
     app.include_router(registre_compte_routes.router)
     app.include_router(admin_routes.router)
-    app.include_router(routes.router)
+    for domain in (library_routes, project_routes, subtitle_routes, point_routes, export_routes):
+        app.include_router(domain.router)
     return app

@@ -153,7 +153,7 @@ def test_failed_debit_leaves_no_project_and_no_charge(client, settings, repo, te
     def broken(*_args, **_kwargs):
         raise RuntimeError("base verrouillée")
 
-    monkeypatch.setattr("asaru.api.routes._debit_analysis", broken)
+    monkeypatch.setattr("asaru.api.project_routes._debit_analysis", broken)
     with pytest.raises(RuntimeError):
         upload(client, test_video, cost=7)
     monkeypatch.undo()

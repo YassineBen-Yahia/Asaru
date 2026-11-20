@@ -48,7 +48,7 @@ def test_real_mode_asks_the_llm_and_keeps_only_library_sounds(app, settings, cli
                 SoundSuggestion(sound_id="invente", raison="À ignorer."),
             ])
 
-    monkeypatch.setattr("asaru.api.routes.make_llm", lambda *_: LLM())
+    monkeypatch.setattr("asaru.api.point_routes.make_llm", lambda *_: LLM())
     r = suggest(client, pid, query="souk")
     assert r.status_code == 200, r.text
     assert [s["sound_id"] for s in r.json()["suggestions"]] == ["souk_ambiance"]

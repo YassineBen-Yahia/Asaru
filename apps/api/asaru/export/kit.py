@@ -38,7 +38,7 @@ def staging_dir(repo: ProjectRepository, project_id: str) -> Path:
 
 
 def export_project(project_id: str, settings: Settings, repo: ProjectRepository, echo=print) -> dict:
-    """Builds and publishes the kit without billing (pipeline tests); the API bills (asaru/api/routes.py)."""
+    """Builds and publishes the kit without billing (pipeline tests); the API bills (asaru/api/export_routes.py)."""
     built = staging_dir(repo, project_id)
     old = None
     try:

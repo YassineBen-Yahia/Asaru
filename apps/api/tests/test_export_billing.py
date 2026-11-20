@@ -188,7 +188,7 @@ def test_price_change_between_quote_and_confirm(client, other, repo, wav, test_v
 
 def test_price_change_during_build_charges_nothing(client, other, settings, repo, wav, test_video, monkeypatch):
     """The quote is checked again inside the transaction: a price changed while ffmpeg ran is a 409."""
-    import asaru.api.routes as routes
+    import asaru.api.export_routes as routes
     from asaru.library.publish import set_price
 
     pid, sid = priced_setup(client, other, wav, test_video)
@@ -278,7 +278,7 @@ def test_locked_previous_kit_fails_before_any_charge(client, other, settings, re
 
 
 def test_refused_charge_puts_the_previous_kit_back(client, other, settings, repo, wav, test_video, monkeypatch):
-    import asaru.api.routes as routes
+    import asaru.api.export_routes as routes
     from asaru.library.publish import set_price
 
     pid, second, kit = exported_then_new_sound(client, other, repo, wav, test_video)
@@ -300,7 +300,7 @@ def test_refused_charge_puts_the_previous_kit_back(client, other, settings, repo
 
 
 def test_publish_failure_after_charge_lets_a_free_reexport(client, other, repo, wav, test_video, monkeypatch):
-    import asaru.api.routes as routes
+    import asaru.api.export_routes as routes
 
     pid, _ = priced_setup(client, other, wav, test_video)
 
