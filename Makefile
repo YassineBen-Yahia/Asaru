@@ -1,7 +1,10 @@
 # Asaru : apps/api (FastAPI, Python) + apps/web (Next.js, pnpm).
 # Fonctionne sous Linux, macOS et Git Bash (Windows).
 
-PY ?= $(shell command -v python3.11 || command -v python3 || command -v python)
+# Python : uv (https://docs.astral.sh/uv/) installe les dépendances figées par apps/api/uv.lock dans apps/api/.venv.
+# `uv sync` retire les extras non demandés : passez-les tous à la fois, par exemple
+#   make setup EXTRAS="dev local-asr gpu yamnet"   (transcription locale sur carte NVIDIA + YAMNet)
+EXTRAS ?= dev
 API = apps/api
 WEB = apps/web
 VENV = $(API)/.venv
@@ -10,8 +13,7 @@ BIN = $(if $(wildcard $(VENV)/Scripts),$(VENV)/Scripts,$(VENV)/bin)
 .PHONY: setup api demo web dev test lint test-video
 
 setup:
-	cd $(API) && $(PY) -m venv .venv
-	$(BIN)/python -m pip install -e "$(API)[dev]"
+	cd $(API) && uv sync $(foreach e,$(EXTRAS),--extra $(e))
 	@test -f $(API)/.env || cp $(API)/.env.example $(API)/.env
 	cd $(WEB) && pnpm install
 	@echo "Renseignez GROQ_API_KEY dans $(API)/.env (ou lancez 'make demo' pour le mode simulé)."
@@ -35,6 +37,7 @@ dev:
 test:
 	cd $(API) && $(CURDIR)/$(BIN)/python -m pytest -q
 	cd $(WEB) && pnpm typecheck
+	cd $(WEB) && pnpm test
 
 lint:
 	cd $(API) && $(CURDIR)/$(BIN)/python -m ruff check asaru scripts tests
