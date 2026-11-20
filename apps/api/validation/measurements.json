@@ -45,6 +45,18 @@
       "items": 1,
       "status": "smoke_test_only",
       "selection_eligible": false
+    },
+    {
+      "model": "qwen/qwen3.8-27b",
+      "precision": 0.75,
+      "recall": 0.75,
+      "latency_s": 19.044,
+      "benchmark": "tunisia_visual_culture_v1",
+      "items": 8,
+      "status": "guided_partial_run",
+      "selection_eligible": false,
+      "result_file": "tunisia_visual_culture_v1/qwen_guided_results.json",
+      "limitation": "8 of the 40 labelled images (starter set), 8 scored concepts (tp 6, fp 2, fn 2); the full 40-image run is not done."
     }
   ],
   "decisions": {

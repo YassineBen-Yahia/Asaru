@@ -26,11 +26,11 @@ The older Groq paired-bootstrap comparison remains in `asr_comparison.json`; it 
 ## Vision — Tunisia Visual Culture collection
 The new collection contains 40 labelled images: 26 independent source photos. The evaluator scores only concepts explicitly labelled as visible or negative, and reports results on independent photos separately so that derived variants cannot inflate the score.
 
-The evaluation of Qwen across all 40 images achieved **0.75 precision and 0.75 recall**. This means that approximately three out of four concepts identified by the model were correct, and it successfully detected approximately three out of four concepts present in the annotations.
+The committed result, `tunisia_visual_culture_v1/qwen_guided_results.json`, covers **8 images** of the collection (the starter set), not all 40. On those 8 images Qwen achieved **0.75 precision and 0.75 recall** (6 correct, 2 false positives, 2 misses; 19.0 s per image). Eight scored concepts is far too few to generalise from. No 40-image result is in the repository: the full run is held back by the Groq rate limit, and if it is completed its result file must be committed before any score is quoted for the 40 images.
 
 These results are encouraging for a prototype in which the creator reviews every suggestion before accepting it. However, they are not yet sufficient to justify automatic cultural labelling. The model still produces false positives and misses some relevant concepts, making human verification necessary.
 
-Qwen remains the active prototype vision model because it is the only accessible Groq vision candidate following the retirement of Llama Scout. It has passed the initial smoke test and the full 40-image evaluation. A second measured candidate is still required before `selection.json` can select a vision-model winner.
+Qwen remains the active prototype vision model because it is the only accessible Groq vision candidate following the retirement of Llama Scout. It has passed the initial smoke test and the 8-image guided run; the full 40-image evaluation is still to do. A second measured candidate is still required before `selection.json` can select a vision-model winner.
 
 ### Vision comparison protocol
 

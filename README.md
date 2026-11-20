@@ -25,7 +25,7 @@ Pour chaque point, l'IA **propose** et l'utilisateur **décide** (approuver, ré
 
 **Note culturelle jointe au son.** Un son de la bibliothèque peut être fourni avec une note culturelle, comme il est fourni avec son SME ; la plupart n'en ont pas. Pour un son publié par son créateur, c'est la note qu'il a décidée à la publication ; pour un son de l'équipe, l'entrée du glossaire désignée par `glossary_ref` sur la fiche du son. Placer un son qui en a une ajoute la note sous forme de point `sens` lié, à décider : l'utilisateur peut la rejeter et garder le son. La note suit le son : si le son est rejeté ou remplacé par un autre, sa note est retirée du projet, même si elle avait été acceptée.
 
-**Bibliothèque ouverte aux créateurs de sons.** Tout utilisateur peut publier un enregistrement réel depuis l'écran « Publier un son ». La fiche exige un titre, une description, des mots-clés, le lieu, un pseudonyme, le **SME** (entre crochets, une ligne de 42 caractères au plus), la présence ou non de voix reconnaissables, une réponse sur le **consentement à l'entraînement** et les **garanties** du créateur (l'enregistrement lui appartient, les voix reconnaissables ont consenti, aucune musique d'un tiers). L'IA peut proposer une note culturelle (d'abord à partir du glossaire, sinon par le LLM, marquée « hors glossaire, à vérifier ») : le créateur l'approuve, la réécrit ou l'écarte avant d'envoyer. Le son est publié aussitôt, sans modération. Le créateur peut ensuite retirer le son (il n'est plus proposé, les projets qui l'ont déjà placé le gardent) ou retirer son consentement (définitif ; Asaru n'entraîne aucun modèle aujourd'hui). Il n'y a encore ni prix, ni licence, ni marque sonore sur les écoutes.
+**Bibliothèque ouverte aux créateurs de sons.** Tout utilisateur peut publier un enregistrement réel depuis l'écran « Publier un son ». La fiche exige un titre, une description, des mots-clés, le lieu, un pseudonyme, le **SME** (entre crochets, une ligne de 42 caractères au plus), la présence ou non de voix reconnaissables, une réponse sur le **consentement à l'entraînement** et les **garanties** du créateur (l'enregistrement lui appartient, les voix reconnaissables ont consenti, aucune musique d'un tiers). L'IA peut proposer une note culturelle (d'abord à partir du glossaire, sinon par le LLM, marquée « hors glossaire, à vérifier ») : le créateur l'approuve, la réécrit ou l'écarte avant d'envoyer. Le son est publié aussitôt, sans modération. Le créateur fixe un prix en crédits (0 = gratuit) et peut le changer. Avant l'achat, on n'entend qu'un aperçu marqué d'un bip audible ; placer un son payant et exporter achète une licence par projet, perpétuelle et non exclusive, et le créateur reçoit ses gains. Il peut ensuite retirer le son (il n'est plus proposé, les projets qui l'ont déjà placé le gardent) ou retirer son consentement (définitif ; Asaru n'entraîne aucun modèle aujourd'hui).
 
 **La créatrice choisit ses modules** : `subtitles`, `culture`, `foley`. Les dépendances sont résolues automatiquement et affichées. Sens s'appuie aussi sur l'analyse des images et du son : l'ajouter lance cette analyse. Sans Bruitage, aucun son n'est proposé ni mixé et la vidéo exportée garde sa bande sonore d'origine.
 
@@ -34,10 +34,11 @@ Pour chaque point, l'IA **propose** et l'utilisateur **décide** (approuver, ré
 ```mermaid
 flowchart LR
     V[vidéo] --> P[prepare<br/>WAV mono 16 kHz + images clés]
-    P --> T[transcription<br/>Whisper large-v3]
+    P --> T[transcription<br/>modèle tunisien local]
     T --> S[subtitles<br/>correction + découpage + français]
     T --> C[culture<br/>glossaire + LLM]
-    P --> SA["sound_analysis<br/>vision + AudioSet"]
+    P --> SA["sound_analysis<br/>vision + YAMNet (AudioSet)"]
+    SA --> C
     SA --> F["foley<br/>recherche bibliothèque"]
     C --> SE((sens))
     F --> SO((son))
@@ -49,12 +50,12 @@ flowchart LR
     SO -. SME de la fiche du son .-> E
 ```
 
-Les modules sélectionnables sont `subtitles`, `culture` et `foley`. `prepare`, `transcription` et `sound_analysis` sont ajoutés quand un module en a besoin. `subtitles` et `culture` sont indépendants : ils partagent seulement la transcription, et `culture` lit la transcription (darija), pas les sous-titres.
+Les modules sélectionnables sont `subtitles`, `culture` et `foley`. `prepare`, `transcription` et `sound_analysis` sont ajoutés quand un module en a besoin (sans frais : seuls les modules choisis sont facturés). `subtitles` et `culture` partagent la transcription ; `culture` lit la transcription (darija), jamais les sous-titres, et s'appuie aussi sur les observations de scène de `sound_analysis` pour étayer ses notes. Sous-titres + Sens lance donc l'analyse de scène, mais jamais `foley` : aucun son n'est proposé.
 
 | Module | Requiert |
 |---|---|
 | `subtitles` | `transcription` → `prepare` |
-| `culture` | `transcription` → `prepare` |
+| `culture` | `transcription` + `sound_analysis` → `prepare` |
 | `foley` | `sound_analysis` → `prepare` |
 
 ## Réel ou simulé dans ce livrable
@@ -66,7 +67,7 @@ Les modules sélectionnables sont `subtitles`, `culture` et `foley`. `prepare`, 
 | Transcription (modèle tunisien local `faster_whisper` par défaut, Groq Whisper en repli ; horodatage par segment, découpage > 24 Mo) | **réel** |
 | Correction, découpage en sous-titres (2 × 42 caractères, 1–6 s), traduction française (LLM) | **réel** |
 | Culture : correspondance floue avec le glossaire (rapidfuzz) + notes LLM | **réel**, glossaire de 5 850 entrées **en brouillon** (967 cherchées dans les répliques) |
-| Analyse sonore, propositions de bruitage | **réel hors mode `--fake`** : descriptions de plans par vision, labels AudioSet locaux sur la piste originale, fusion prudente par intervalle, puis propositions de bibliothèque |
+| Analyse sonore, propositions de bruitage | **réel hors mode simulé (`ASARU_FAKE=1`)** : descriptions de plans par vision, labels AudioSet locaux sur la piste originale, fusion prudente par intervalle, puis propositions de bibliothèque |
 | SME | **réel** : une proposition IA produit un brouillon court, éditable, seulement pour un bruitage absent ; le SME de la fiche du son est ajouté à l'export et reste décochable |
 | Validation et points liés | **réel** |
 | Export : mixage, SRT/VTT, MP4 avec sous-titres activables, passeport | **réel** |
@@ -83,29 +84,32 @@ Le réglage serveur `ASARU_FAKE=1` remplace l'ASR et le LLM par des réponses fi
 ## Organisation du dépôt
 
 ```
-apps/api/   API FastAPI + pipeline Python (paquet asaru/, config/, data/, tests/, scripts/, notebooks/)
-apps/web/   interface Next.js (App Router, shadcn/ui, Tailwind, TanStack Query)
-docs/       architecture, éthique, données
+apps/api/              API FastAPI + pipeline Python (paquet asaru/, config/, data/, tests/, scripts/, notebooks/)
+apps/api/validation/   jeux d'évaluation des modèles (LinTO, images tunisiennes), mesures et sélection
+apps/web/              interface Next.js (App Router, shadcn/ui, Tailwind, TanStack Query)
+docs/                  architecture, éthique, données, énergie, modules IA ; docs/archive/ : anciens plans et specs
+.claude/               CLAUDE.md, document de référence de l'équipe et skills (versionnés, figés par skills-lock.json)
 ```
 
 ## Lancer le projet
 
-Prérequis : Python 3.11 ou plus, ffmpeg (avec ffprobe) et Node.js 20 ou plus avec pnpm.
+Prérequis : Python 3.11 ou plus, [uv](https://docs.astral.sh/uv/), ffmpeg (avec ffprobe) et Node.js 20 ou plus avec pnpm. Les dépendances Python sont figées par `apps/api/uv.lock` et installées dans `apps/api/.venv`.
 
 **1. Installer** (une fois) :
 
 ```bash
-make setup
+make setup                                   # mode simulé et tests
+make setup EXTRAS="dev local-asr gpu yamnet" # + modèles locaux (voir plus bas)
 ```
 
 Sans `make` (Windows, PowerShell) :
 
 ```powershell
-cd apps/api; python -m venv .venv; .venv\Scripts\python -m pip install -e ".[dev]"; copy .env.example .env
+cd apps/api; uv sync --extra dev; copy .env.example .env
 cd ../web; pnpm install
 ```
 
-Sous Linux ou macOS : `.venv/bin/python` à la place de `.venv\Scripts\python`, et `cp` à la place de `copy`.
+Sous Linux ou macOS : `cp` à la place de `copy`. **Attention :** `uv sync` retire les extras qu'on ne lui demande pas. Passez-les toujours tous ensemble, par exemple `uv sync --extra dev --extra local-asr --extra gpu --extra yamnet`.
 
 **2. Lancer** (deux terminaux) :
 
@@ -124,14 +128,13 @@ Ouvrez http://localhost:3000, créez un compte (aucune vérification d'e-mail), 
 |---|---|---|
 | Sous-titres, notes culturelles, bruitages (LLM et vision) | une clé Groq | `GROQ_API_KEY` dans `apps/api/.env` |
 | Transcription locale (réglage actuel) | le paquet, le dossier du modèle tunisien et, pour une carte NVIDIA, les bibliothèques CUDA | deux commandes depuis `apps/api`, voir « Transcription locale » ci-dessous. Sans cela : `asr: groq` dans `settings.yaml` |
-| Reconnaissance audio (bruitages et notes culturelles) | YAMNet ONNX local, léger, 521 classes AudioSet | `uv sync --extra yamnet`, puis télécharger les deux fichiers ci-dessous dans `apps/api/models/yamnet/` |
+| Reconnaissance audio (bruitages et notes culturelles) | YAMNet ONNX local, léger, 521 classes AudioSet | l'extra `yamnet`, puis télécharger les deux fichiers ci-dessous dans `apps/api/models/yamnet/` |
 
-Les commandes `pip` se lancent **depuis `apps/api`**, avec le Python du venv (`.venv\Scripts\python` sous Windows, `.venv/bin/python` ailleurs ; pas celui de conda ou du système) : `cd apps/api` puis `.venv\Scripts\python -m pip install -e ".[local-asr]"`.
+Toutes les commandes se lancent **depuis `apps/api`**. Pour tout installer d'un coup (carte NVIDIA comprise) : `uv sync --extra dev --extra local-asr --extra gpu --extra yamnet` ; sans carte NVIDIA, retirez `--extra gpu`.
 
-**Reconnaissance audio YAMNet (réglage actuel).** Depuis `apps/api` :
+**Reconnaissance audio YAMNet (réglage actuel).** Après le `uv sync` ci-dessus, depuis `apps/api` :
 
 ```powershell
-& "$env:USERPROFILE\.local\bin\uv.exe" sync --extra yamnet
 New-Item -ItemType Directory -Force models\yamnet
 curl.exe -L --fail --output models\yamnet\yamnet.onnx https://huggingface.co/niobures/YAMNet/resolve/main/yamnetonnx/yamnet.onnx
 curl.exe -L --fail --output models\yamnet\yamnet_class_map.csv https://huggingface.co/niobures/YAMNet/resolve/main/yamnetonnx/yamnet_class_map.csv
@@ -139,14 +142,14 @@ curl.exe -L --fail --output models\yamnet\yamnet_class_map.csv https://huggingfa
 
 Les poids (16 Mo) restent locaux et sont ignorés par Git. La conversion ONNX provient de [`niobures/YAMNet`](https://huggingface.co/niobures/YAMNet/tree/main/yamnetonnx) ; SHA-256 attendu : `04e27fca08e7a3aea2630d1a63a51e6b437c803e0ff6e26399f80870ac251dda`. YAMNet est un filtre rapide AudioSet ; ses labels généraux doivent être confrontés à l'image et restent une preuve insuffisante à eux seuls pour proposer un son culturel.
 
-**Transcription locale (modèle tunisien).** Depuis `apps/api`, avec le Python du venv (Windows ; sous Linux `.venv/bin/python` et `.venv/bin/hf`) :
+**Transcription locale (modèle tunisien).** Depuis `apps/api` (sous Linux, `.venv/bin/hf`) :
 
 ```powershell
-.venv\Scripts\python -m pip install -e ".[local-asr,gpu]"
+uv sync --extra dev --extra local-asr --extra gpu --extra yamnet
 .venv\Scripts\hf download montachouig/whisperX-tunisian --local-dir "Tunisian asr model"
 ```
 
-La première commande installe le moteur local et les bibliothèques CUDA 12 (≈ 1,2 Go) ; la seconde télécharge le modèle (3,1 Go, non versionné) dans `apps/api/Tunisian asr model/`. **Sans carte NVIDIA**, remplacez `.[local-asr,gpu]` par `.[local-asr]`. Rien d'autre à régler :
+La première commande installe le moteur local et les bibliothèques CUDA 12 (≈ 1,2 Go) ; la seconde télécharge le modèle (3,1 Go, non versionné) dans `apps/api/Tunisian asr model/`. **Sans carte NVIDIA**, retirez `--extra gpu`. Rien d'autre à régler :
 
 - **Carte ou processeur** : par défaut (`device: auto`), la carte NVIDIA est prise si elle sert vraiment (carte détectée et bibliothèques CUDA chargeables), sinon le processeur, en `int8`. Si la carte échoue en cours de route (mémoire pleine par exemple), l'analyse reprend sur le processeur. Le journal de l'API dit lequel est utilisé (« Transcription locale sur la carte NVIDIA (float16) »).
 - **Précision et mémoire** : par défaut `compute_type: float16`, le plus précis, pour une carte de 6 Go ou plus. Avec une carte de **4 Go**, ajoutez `ASARU_ASR_COMPUTE_TYPE=int8_float16` dans `apps/api/.env` : plus léger et plus rapide (mesuré sur une carte de 4 Go : 14 s contre 34 s pour le `float16`, sur 10 s d'audio de bruit, chargement du modèle compris ; pas encore comparé sur de la parole réelle). `ASARU_ASR_DEVICE=cpu` dans le même fichier force le processeur. Ces deux variables ne changent que votre machine ; les valeurs communes restent dans `config/settings.yaml`.
@@ -164,6 +167,7 @@ La documentation interactive est servie sur http://localhost:8000/docs.
 | `GET` | `/api/system` | mode simulé, cloud, fournisseurs, analyses disponibles et leurs dépendances, taux de commission (public, sans session) |
 | `POST` | `/api/auth/inscription`, `/api/auth/connexion`, `/api/auth/deconnexion` | créer un compte (le pack Hobbyist est offert une fois) ; ouvrir ou fermer la session (cookie `asaru_session`) |
 | `GET` | `/api/auth/moi` | compte connecté et soldes (crédits, gains disponibles, gains en attente) |
+| `PUT` | `/api/compte/profil`, `/api/compte/mot-de-passe` | changer le pseudonyme (réécrit l'auteur des sons publiés) ; changer le mot de passe (mot de passe actuel exigé, ferme les autres sessions) |
 | `GET`, `POST` | `/api/packs`, `/api/packs/{id}/achat` | packs de crédits ; achat **simulé** |
 | `GET` | `/api/compte/historique`, `/api/compte/gains` | grand livre du compte ; gains, seuil, taux, ventes et retraits |
 | `POST` | `/api/compte/gains/retrait` | retrait des gains, **simulé** (aucun virement) |
@@ -171,24 +175,35 @@ La documentation interactive est servie sur http://localhost:8000/docs.
 | `GET`, `POST` | `/api/library` | lister les sons (retirés compris, avec présence du fichier audio) ; publier (multipart : `audio`, fiche, `prix`, `tags` et `garanties` répétés, `note` en JSON) |
 | `POST` | `/api/library/note-suggestion` | proposer une note culturelle pour un son en cours de publication (rien n'est enregistré) |
 | `GET` | `/api/library/{id}`, `/api/library/{id}/audio` | fiche d'un son ; aperçu **avec marque sonore** toutes les 2 s (lecture avec `Range`) ; avec `?projet=<id>`, le son propre si le projet en détient la licence |
-| `GET`, `POST` | `/api/projects/{id}/licences`, `/api/projects/{id}/sons/{sound_id}/licence` | sons dont le projet détient la licence ; acheter la licence d'un son depuis l'éditeur (l'export ne la refacture pas) |
 | `GET`, `PUT` | `/api/library/{id}/fichier`, `/api/library/{id}/prix` | fichier propre, **réservé au créateur** ; modifier le prix (créateur) |
 | `POST` | `/api/library/{id}/retirer`, `/api/library/{id}/retirer-consentement` | retirer le son ; retirer le consentement à l'entraînement (définitifs, créateur) |
-| `GET`, `POST` | `/api/projects` | lister les projets du compte ; créer (multipart : `video`, `modules`, `rights_declared`, `title`, `cout_accepte`) et lancer l'analyse, débitée |
+| `GET`, `POST` | `/api/projects/{id}/licences`, `/api/projects/{id}/sons/{sound_id}/licence` | sons dont le projet détient la licence ; acheter la licence d'un son depuis l'éditeur (l'export ne la refacture pas) |
+| `POST` | `/api/projects/{id}/sons/suggestions` | classer les sons de la bibliothèque pour un moment (LLM ; aucune interface ne l'utilise encore) |
+| `GET`, `POST` | `/api/projects` | lister les projets du compte ; importer (multipart : `video`, `modules`, `rights_declared`, `title`, `cout_accepte`), sans analyse ou avec, débitée |
 | `GET`, `DELETE` | `/api/projects/{id}` | projet et statistiques ; supprimer |
 | `GET` | `/api/projects/{id}/events` | progression de l'analyse en direct (SSE) |
-| `POST` | `/api/projects/{id}/analyse` | relancer une analyse en échec (débitée de nouveau, `cout_accepte`) ; l'analyse échouée est remboursée automatiquement |
-| `GET` | `/api/projects/{id}/video`, `/subtitles`, `/transcript`, `/points` | vidéo (lecture avec `Range`), sous-titres, transcription, points |
+| `POST` | `/api/projects/{id}/analyse` | relancer une analyse en échec, ou ajouter des analyses (`modules`) à un projet qui a déjà du travail ; débité (`cout_accepte`), remboursé en cas d'échec |
+| `GET` | `/api/projects/{id}/video`, `/api/projects/{id}/waveform`, `/api/projects/{id}/transcript` | vidéo (lecture avec `Range`) ; forme d'onde du film (un octet par 1/20 s) ; transcription |
+| `GET`, `POST` | `/api/projects/{id}/subtitles` | sous-titres ; ajouter une ligne (ou en remettre une supprimée, `restaurer`) |
+| `PUT`, `DELETE` | `/api/projects/{id}/subtitles/{index}` | réécrire une ligne et/ou ses horaires ; la supprimer |
+| `GET`, `POST` | `/api/projects/{id}/points` | propositions (points) ; ajouter un son à la main (créé déjà approuvé) |
+| `POST` | `/api/projects/{id}/notes` | ajouter une note culturelle à la main (créée déjà approuvée) |
 | `POST` | `/api/projects/{id}/points/{pid}/decision` | `approuve`, `reecrit` (avec `proposal`) ou `rejete` ; ajoute ou retire la note culturelle jointe au son (`created`, `removed`) |
-| `PUT` | `/api/projects/{id}/points/{pid}/sme` | cocher ou décocher le SME d'un son |
+| `PUT` | `/api/projects/{id}/points/{pid}/intervalle` | déplacer ou raccourcir un son ou une note |
+| `DELETE` | `/api/projects/{id}/points/{pid}` | supprimer un son ou une note ajouté à la main |
+| `PUT` | `/api/projects/{id}/points/{pid}/sme` | cocher ou décocher le SME d'un son, ou le réécrire pour ce projet |
 | `POST` | `/api/projects/{id}/approve-all` | tout accepter (preuve technique, signalé dans le passeport) |
 | `GET` | `/api/projects/{id}/export/devis` | récapitulatif avant export : frais, sons à licencier, total, solde |
 | `GET`, `POST` | `/api/projects/{id}/export` | lire ; produire le kit et payer (`total_accepte`, 409 si un prix a changé, 402 si le solde ne suffit pas) |
-| `GET` | `/api/projects/{id}/export/files/{nom}`, `/export/zip`, `/passport` | télécharger un fichier du kit ; **tous les fichiers du kit en un zip** ; passeport |
+| `GET` | `/api/projects/{id}/export/files/{nom}`, `/api/projects/{id}/export/zip`, `/api/projects/{id}/passport` | télécharger un fichier du kit ; **tous les fichiers du kit en un zip** ; passeport |
 | `GET` | `/api/registre?q=&page=`, `/api/registre/{id}` | **public (sans session)** : chercher dans le registre des passeports ; lire une entrée (scellée, révélée ou révoquée ; 404 si inconnue) |
 | `POST` | `/api/registre/signalements` | **public** : signaler qu'un film scellé est devenu public (sans effet seul) |
-| `GET` `POST` | `/api/compte/registre`, `/api/compte/registre/{id}/lever`, `/renouveler`, `/declarer`, `/date-prevue` | lever, renouveler ou déclarer « non rendu public » sur ses entrées scellées |
-| `GET` `POST` | `/api/admin/signalements`, `…/{id}/confirmer`, `…/{id}/classer` | comptes `is_admin` (`scripts/make_admin.py`) : traiter les signalements |
+| `GET` | `/api/compte/registre` | ses entrées du registre et leurs échéances |
+| `POST` | `/api/compte/registre/{id}/lever`, `/api/compte/registre/{id}/renouveler`, `/api/compte/registre/{id}/declarer`, `/api/compte/registre/{id}/date-prevue` | lever le scellement, le renouveler, déclarer « non rendu public », avancer la date prévue |
+| `GET` | `/api/admin/signalements` | comptes `is_admin` (`scripts/make_admin.py`) : signalements et entrées scellées candidates |
+| `POST` | `/api/admin/signalements/{id}/confirmer`, `/api/admin/signalements/{id}/classer` | confirmer (révèle, révoque, suspend l'embargo du compte) ou classer un signalement |
+
+La liste est vérifiée par `tests/test_readme_routes.py` : une route ajoutée ou retirée sans mettre ce tableau à jour fait échouer les tests.
 
 L'export accepte aussi `embargo` (`motif`, `date_prevue`, `conditions_acceptees` ; premier export seulement) : il scelle l'identité du film dans l'entrée du registre, qui existe dans tous les cas dès l'export. L'embargo est borné (12 mois, renouvelable par pas de 6 mois, 24 mois au plus ; réglages `registre.*`, provisoires) et le silence révèle l'identité.
 
@@ -260,7 +275,7 @@ Le détail se trouve dans [`docs/ethique.md`](docs/ethique.md).
 - **Données.** La vidéo reste dans `apps/api/storage/` en local. Le mode cloud se coupe avec `privacy.cloud_allowed` et le mode utilisé est inscrit dans le passeport. Les secrets restent dans `.env`. Le cache disque évite de renvoyer les données aux API.
 - **Cultures et langues.** Le darija est traité comme une langue : transcription en écriture arabe, glossaire tunisien rédigé et **validé par des Tunisien·nes** (les entrées sont pour l'instant `brouillon`). Les notes hors glossaire sont marquées « hors glossaire, à vérifier ».
 - **Transparence.** Chaque point indique s'il vient de l'IA ou d'un humain, qui l'a validé et par quel module il est passé. Le passeport liste les modèles, les fournisseurs et les temps de traitement. L'approbation en bloc y est signalée.
-- **Planète.** Le travail est modulaire : on ne calcule que ce qui est demandé. Chaque réponse d'API est mise en cache et une relance ne rappelle pas l'API. Il n'y a ni GPU obligatoire ni infrastructure lourde (pas de Docker, de file de tâches ou de base vectorielle). Le pipeline enregistre les Wh GPU locaux par module quand `nvidia-smi` est disponible ; CPU, RAM et cloud restent explicitement partiels ou non mesurés. La formule, l'incertitude et le lien avec les crédits sont documentés dans [`docs/energy-and-credit-accounting.md`](docs/energy-and-credit-accounting.md).
+- **Planète.** Le travail est modulaire : on ne calcule que ce qui est demandé. Chaque réponse d'API est mise en cache et une relance ne rappelle pas l'API. Il n'y a ni GPU obligatoire ni infrastructure lourde (pas de Docker, de file de tâches ou de base vectorielle). Le pipeline enregistre les Wh GPU locaux par module et pour l'export quand `nvidia-smi` est disponible, et le passeport en déduit des grammes de CO₂e (facteur moyen de la Tunisie, 560 gCO₂e/kWh, inscrit dans le passeport) ; CPU, RAM et cloud ne sont pas mesurés, donc le chiffre est un minorant, étiqueté comme tel. La formule, l'incertitude et le lien avec les crédits sont documentés dans [`docs/energy-and-credit-accounting.md`](docs/energy-and-credit-accounting.md).
 
 ## Modèles et licences
 
@@ -268,11 +283,12 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 
 | Rôle | Modèle | Fournisseur | Licence du modèle |
 |---|---|---|---|
-| ASR | `whisper-large-v3` | Groq (cloud) | MIT (OpenAI Whisper) |
-| LLM | `llama-3.3-70b-versatile` (configurable) | Groq (cloud) | Llama 3.3 Community License |
+| ASR (réglage actuel) | `montachouig/whisperX-tunisian` via faster-whisper | local (carte NVIDIA ou processeur) | voir la fiche du modèle sur Hugging Face |
+| ASR de repli | `whisper-large-v3-turbo` | Groq (cloud) | MIT (OpenAI Whisper) |
+| LLM | `qwen/qwen3.8-27b` (configurable) | Groq (cloud) | voir les conditions du fournisseur |
 | LLM local | `qwen2.5:7b-instruct` (configurable) | Ollama | Apache 2.0 |
-| Vision | `qwen/qwen3.8-27b` | Groq | voir les conditions du fournisseur |
-| Reconnaissance audio | `YAMNet` ONNX | local (ONNX Runtime) | modèle AudioSet léger, 521 classes ; à valider sur les scènes tunisiennes |
+| Vision | `qwen/qwen3.8-27b` (configurable) ; `llava:7b` en local | Groq ; Ollama | voir les conditions du fournisseur |
+| Reconnaissance audio | `YAMNet` ONNX (réglage actuel) ; AST (`MIT/ast-finetuned-audioset`) en comparaison | local (ONNX Runtime ; PyTorch pour AST) | modèles AudioSet, 521 classes ; à valider sur les scènes tunisiennes |
 | Glossaire | `apps/api/data/glossary/` (un fichier par thème, manifeste `index.yaml`) | équipe | rédigé par l'équipe, à valider |
 | Sons de l'équipe | `apps/api/data/library/records.yaml` | Freesound (CC0) ou équipe | CC0 uniquement |
 | Sons publiés | base SQLite + `apps/api/storage/library/` | leurs créateurs | licence par projet, perpétuelle et non exclusive, émise à l'export (identifiant dans le passeport) ; garanties du créateur |
@@ -280,20 +296,21 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 ## Limites connues
 
 - La détection vision + audio est une aide prudente, pas une vérité : AudioSet reconnaît des classes générales et la vision ne doit pas déduire un lieu, une identité ou une pratique culturelle hors champ. Toute proposition et tout SME restent modifiables et soumis à la décision humaine.
-- L'analyse réelle des images et du son (bruitages, et notes culturelles qui s'en servent) demande l'extra `audio-recognition` ; la transcription locale demande `local-asr` et le dossier du modèle. Voir « Lancer le projet » ; le mode simulé n'a besoin de rien.
+- L'analyse réelle des images et du son (bruitages, et notes culturelles qui s'en servent) demande l'extra `yamnet` et ses deux fichiers (l'extra `audio-recognition` seulement pour comparer avec AST) ; la transcription locale demande `local-asr` et le dossier du modèle. Voir « Lancer le projet » ; le mode simulé n'a besoin de rien.
 - Le glossaire (5 850 entrées) est en **brouillon** : aucune entrée n'est encore validée par un membre tunisien de l'équipe.
 - WER mesuré sur 20 clips LinTO : 0,0403 pour le modèle tunisien local, contre environ 0,38 pour Groq Whisper (`apps/api/validation/`, `docs/ai-modules/model-validation.md`). Un recouvrement avec les données d'entraînement n'est pas exclu et rien n'est mesuré sur des scènes de film : **[à mesurer]**.
-- Les sous-titres sont en lecture seule dans l'interface : la correction ligne par ligne et le bouton « marquer comme relus » n'existent pas encore.
+- Les sous-titres se corrigent, se retiment, s'ajoutent et se suppriment dans l'éditeur, mais le bouton « marquer comme relus » n'existe pas encore : le passeport dit « aucune relecture enregistrée » ou compte les lignes modifiées.
 - Les sons placés sont mixés dans la bande-son du MP4 exporté (au niveau d'origine), alors que le document de référence demande des pistes séparées. Le clip importé, lui, n'est jamais modifié.
 - La marque sonore décourage l'usage gratuit des aperçus, mais n'empêche pas d'enregistrer l'écran. L'aperçu est le son seul : l'aperçu mixé avec la scène n'existe pas encore.
 - **Aucun argent réel ne circule** : l'achat d'un pack de crédits et le retrait des gains sont simulés, et tous les montants (packs, coût de l'analyse, frais d'export, commission, taux de conversion, seuil et rétention des gains) sont **provisoires**. La « qualité » du clip n'entre pas encore dans le coût de l'analyse. Les points juridiques du document de référence (conversion en argent, rédaction de la licence) restent à vérifier.
-- Comptes : pas de vérification d'e-mail, pas de mot de passe oublié, pas de limitation des tentatives de connexion, pseudonyme non modifiable. L'application de bureau et les postes multiples du pack Professional Studio n'existent pas : ce pack donne seulement plus de crédits.
+- Comptes : pas de vérification d'e-mail, pas de mot de passe oublié, pas de limitation des tentatives de connexion. L'application de bureau et les postes multiples du pack Professional Studio n'existent pas : ce pack donne seulement plus de crédits.
 - Les crédits n'expirent jamais et ne circulent pas entre comptes. Un film préparé pour un client appartient au compte qui l'a importé : la licence aussi.
 - La recherche de sons est un simple recouvrement de mots-clés (titre, mots-clés, description).
 - Supprimer un projet ne rembourse pas son analyse, et les licences déjà émises restent enregistrées.
 - Les sons déjà présents dans le film ne reçoivent pas de SME (hors périmètre pour l'instant).
 - La note de contexte n'est pas affichée si l'espace avant la réplique suivante est inférieur à 1 s, ni au-delà de deux notes par réplique. Elle est alors signalée dans `notes.json`.
 - `vosk_linto` est un bouchon.
+- `apps/api/data/library/sounds/street_tone.mp3` (enregistrement de l'équipe, 29 min) pèse 54 Mo dans l'historique Git : chaque clone le télécharge. Le réduire, le couper ou passer les sons à Git LFS reste une décision d'équipe.
 - Les projets créés avant le passage à SQLite (dossiers avec `project.json`) ne se chargent plus. Ceux créés avant les comptes n'ont pas de propriétaire et personne ne les voit : après avoir récupéré cette version, supprimez `apps/api/storage/` (la base et les projets locaux) et repartez de zéro.
 
 ## Organisation du code
@@ -309,17 +326,19 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 
 1. Faire valider le glossaire par un membre tunisien de l'équipe (`valide_par`, `statut: valide`).
 2. Compléter auteur et licence des 3 sons de l'équipe et vérifier les voix identifiables.
-3. Mesurer le WER de Whisper sur des scènes annotées en darija (**[à mesurer]**).
+3. Mesurer le WER du modèle tunisien sur des scènes de film annotées en darija, tenues à l'écart de son entraînement, avec alternance français/darija (**[à mesurer]**), et sa latence sur carte NVIDIA.
 4. Classer les sons de la bibliothèque par un modèle (CLAP) plutôt que par mots-clés.
-5. Ajouter l'édition des sous-titres, l'aperçu mixé avec la scène, un vrai prestataire de paiement et le registre public ; fixer les montants définitifs (formule du coût de l'analyse, packs, commission).
+5. Ajouter le bouton « marquer comme relus », l'aperçu mixé avec la scène, les sons en pistes séparées et un vrai prestataire de paiement ; fixer les montants définitifs (formule du coût de l'analyse, packs, commission).
 6. Mesurer les temps et la consommation sur des films réels.
 
 ## Tests
 
 ```bash
-make test       # pytest (apps/api) + vérification des types (apps/web)
+make test       # pytest (apps/api) + vérification des types et tests unitaires (apps/web)
 make lint       # ruff + eslint
 ```
+
+**Contrat entre l'API et l'interface.** `apps/web/lib/openapi.json` est le schéma OpenAPI de l'API et `apps/web/lib/api-schema.ts` les types qui en sont générés. Après un changement de route ou de modèle d'API : `python scripts/export_openapi.py` (depuis `apps/api`), puis `pnpm gen:api` (depuis `apps/web`). `tests/test_openapi_contract.py` échoue tant que le schéma est périmé, et `pnpm typecheck` (`lib/api-contract.ts`) nomme chaque type écrit à la main dans `lib/api.ts` dont les champs ne correspondent plus au modèle de l'API.
 
 Les tests Python tournent hors ligne et sans clé API. Ils couvrent :
 
@@ -331,6 +350,10 @@ Les tests Python tournent hors ligne et sans clé API. Ils couvrent :
 - le pipeline complet sur une vidéo ffmpeg de 5 s, avec vérification par ffprobe des pistes et de la copie du flux vidéo ;
 - l'API de bout en bout : import, déclaration de droits, progression SSE, décisions, SME, export, téléchargements, lecture avec `Range`, relance d'une analyse en échec, reprise après arrêt du serveur ;
 - le stockage SQLite : projets, points, décisions, suppression, lecture pendant une écriture ;
-- la bibliothèque : import du YAML de l'équipe, publication et ses refus (SME, garanties, fichier non audio, taille), identifiants, note proposée, retraits, son retiré refusé ailleurs mais encore exporté là où il était placé.
+- la bibliothèque : import du YAML de l'équipe, publication et ses refus (SME, garanties, fichier non audio, taille), identifiants, note proposée, retraits, son retiré refusé ailleurs mais encore exporté là où il était placé ;
+- les crédits, les licences et l'export payant, le registre public et son scellement, la provenance IA/humain du passeport ;
+- la documentation : le tableau de l'API de ce README liste exactement les routes servies (`tests/test_readme_routes.py`).
+
+Côté interface, `pnpm test` couvre les parties pures : planification audio, glisser et aimantation sur la frise, zoom, recherche de sons, engagement du registre.
 
 Les sons du test de bout en bout sont des sinusoïdes **générées pour le test**. Elles vivent dans un dossier temporaire, sont marquées `synthetique_test` et n'entrent jamais dans la bibliothèque.

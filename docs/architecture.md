@@ -11,9 +11,10 @@ flowchart TD
     RUN --> PIPE[core/pipeline.py<br/>registre + résolution + exécution]
     PIPE --> CTX[Context<br/>chemins, config, sorties, clients, journal]
     CTX --> M1[prepare] & M2[transcription] & M3[subtitles] & M4[culture] & M5[sound_analysis] & M6[foley]
-    M2 -. ASR .-> ASR[core/asr.py<br/>GroqWhisper · bouchons · Fake]
-    M3 & M4 -. LLM .-> LLM[core/llm.py<br/>GroqLLM · OllamaLLM · Fake]
-    ASR & LLM --> CACHE[(cache disque<br/>par hash d'entrée)]
+    M2 -. ASR .-> ASR[core/asr.py<br/>FasterWhisper tunisien · GroqWhisper · Fake]
+    M3 & M4 & M5 -. LLM .-> LLM[core/llm.py<br/>GroqLLM · OllamaLLM · Fake]
+    M5 -. vision + audio .-> VIS[core/vision.py · core/audio.py<br/>vision Groq/Ollama · YAMNet/AST]
+    ASR & LLM & VIS --> CACHE[(cache disque<br/>par hash d'entrée)]
     PIPE --> REPO[core/storage.py<br/>ProjectRepository]
     API --> VAL[validation/links.py<br/>décisions + notes culturelles liées]
     API --> LIB[library/<br/>publication, note proposée, retraits, aperçu marqué]
@@ -51,7 +52,7 @@ Un module :
 - crée ses points avec `ctx.make_point(...)`, qui attribue l'identifiant et valide la proposition ;
 - peut renvoyer une version mise à jour d'un point existant (même `id`), que le pipeline remplace.
 
-Les clients ASR et LLM sont créés **à la demande** : un projet `--modules foley` n'a besoin d'aucune clé.
+Les clients ASR et LLM sont créés **à la demande** : un projet sans Sous-titres ni Sens ne charge pas le modèle de transcription.
 
 ## Résolution des dépendances
 
@@ -60,7 +61,7 @@ Les clients ASR et LLM sont créés **à la demande** : un projet `--modules fol
 - l'ordre d'exécution ;
 - la liste des modules ajoutés, avec le module qui les a demandés.
 
-`GET /api/system` expose, pour chaque analyse, celles qu'elle entraîne : aujourd'hui aucune (Sous-titres et Sens ne dépendent que de la transcription, qu'ils partagent). Un module interne (`prepare`, `transcription`, `sound_analysis`) ne peut pas être demandé directement.
+`GET /api/system` expose, pour chaque analyse, les autres analyses sélectionnables qu'elle entraîne : aujourd'hui aucune. Les dépendances internes : `subtitles → transcription → prepare`, `culture → transcription + sound_analysis → prepare` (Sens lit la transcription et les observations de scène), `foley → sound_analysis → prepare`. Aucune analyse n'est obligatoire : sans module, l'import extrait seulement l'audio (forme d'onde) et le projet prend le statut `importe`. Un module interne (`prepare`, `transcription`, `sound_analysis`) ne peut pas être demandé directement.
 
 ## Stockage
 
@@ -73,10 +74,10 @@ storage/library/apercus/  # aperçus marqués, générés à la demande (cache)
 storage/projects/<id>/    # apps/api/storage, ignoré par git
   video.mp4           # copie de la vidéo source
   audio.wav           # mono 16 kHz
-  keyframes/          # une image toutes les 2 s
+  keyframes/          # une image toutes les 8 s au plus, plus les coupures de plan
   transcript.json     # segments darija horodatés (+ confiance)
   subtitles_fr.json   # lignes de sous-titres darija + français
-  sound_events.json   # (simulé) événements sonores
+  sound_events.json   # événements sonores (vision + YAMNet + LLM ; figés en mode simulé)
   cache/              # réponses API par hash d'entrée
   export/             # le kit
 ```
@@ -85,9 +86,10 @@ storage/projects/<id>/    # apps/api/storage, ignoré par git
 
 | Rôle | Choix (`config/settings.yaml`) | Notes |
 |---|---|---|
-| `asr` | `groq` · `faster_whisper` · `vosk_linto` · `fake` | Groq : `verbose_json`, segments, `avg_logprob` et `no_speech_prob` |
+| `asr` | `faster_whisper` (réglage actuel : modèle tunisien local) · `groq` · `vosk_linto` (bouchon) · `fake` | Segments horodatés ; scores `avg_logprob` et `no_speech_prob` pour écarter ou signaler un segment douteux ; carte NVIDIA ou processeur (`core/gpu.py`) |
 | `llm` | `groq` · `ollama` · `fake` | Endpoint compatible OpenAI, `response_format: json_object` |
-| `vision` | `groq` · `ollama` | Bouchon |
+| `vision` | `groq` · `ollama` | Images clés par groupes de trois, en cache |
+| `audio` | `yamnet` (réglage actuel, ONNX local) · `ast` · `fake` | Classes AudioSet sur une courte fenêtre autour de chaque image clé |
 
 - Le JSON renvoyé est validé avec Pydantic. S'il est invalide, l'erreur est renvoyée au modèle et la demande est relancée **une fois**.
 - Sur HTTP 429 ou 5xx : attente exponentielle (en respectant `Retry-After`), au plus 4 nouvelles tentatives.
@@ -135,7 +137,7 @@ Deux soldes par compte, calculés comme la somme des écritures du grand livre (
 | Mixage | Tous les sons placés, qu'ils viennent de l'IA ou d'un ajout manuel (plus de condition sur `foley`). Pour chaque son : `atrim` à la durée du point, fondu de sortie, gain, `adelay`. Puis `amix` avec `normalize=0` et `duration=first`, pour que la piste d'origine garde son niveau. |
 | Sous-titres | quatre jeux, chacun en `.srt`, `.vtt` et `.ttml` : `fr`, `sme`, `fr_contexte` et `sme_contexte` (dialogue + SME + notes, seulement si un son et une note sont placés) ; détail ci-dessous. Avant : `fr.srt` et `fr.vtt` ; `sme.srt` (dialogue + SME de chaque son réellement mixé dont `sme_actif` est vrai ; absent si aucun) ; `fr_contexte.srt`. Dans ce dernier, chaque note `<i>ℹ …</i>` est écrite **dans le même sous-titre que sa réplique** (mêmes minutes de début et de fin), car les cues qui se chevauchent ne sont pas portables en SRT ni dans le MP4 ; au plus deux notes par réplique. Dans `fr_contexte.vtt`, la note est une cue à part, simultanée, positionnée en haut à gauche (`line:0 position:2% align:start`). `fr_contexte.ttml` (et `sme.ttml`, avec le SME juste au-dessus du dialogue) est le fichier de référence au format **IMSC1.1 (profil texte de TTML)**, le format d'échange de l'industrie : régions et tailles dans le fichier, dialogue en bas, notes petites en haut à gauche (`export/ttml.py`, bibliothèque standard seule). Le XML est vérifié (bien formé, régions et styles référencés) par les tests, **pas validé contre un processeur IMSC de référence**. Dans la copie `_incruste.mp4`, la note est dessinée petite en haut à gauche, comme dans l'éditeur. |
 | MP4 | `-c:v copy` (jamais de ré-encodage). Pistes `mov_text` titrées « Français », « SME », « Français + contexte », langue `fre`. |
-| Passeport | `passport.json` et `passport.html` (Jinja2) : modules, IA ou humain, modèles, mode cloud, local ou simulé, sons avec leur identifiant de licence (jamais leur prix), pseudonyme du cinéaste, glossaire, temps mesurés, avertissements. S'y ajoutent `qui_a_fait_quoi` (par élément, avec un indicateur `ia`), `statut` (`valide`), `energie` (« non mesurée »), `public` (identifiant, lien et date de publication ; QR code en SVG inline, `export/qr.py`) et `empreinte`. Plus de statut de consentement à l'entraînement. |
+| Passeport | `passport.json` et `passport.html` (Jinja2) : modules, IA ou humain, modèles, mode cloud, local ou simulé, sons avec leur identifiant de licence (jamais leur prix), pseudonyme du cinéaste, glossaire, temps mesurés, avertissements. S'y ajoutent `qui_a_fait_quoi` (par élément, avec un indicateur `ia`), `statut` (`valide`), `energie` (grammes de CO₂e par module et au total, export compris, à partir des Wh GPU mesurés par `nvidia-smi` et du facteur 560 gCO₂e/kWh ; chaque valeur porte `mesure_locale_partielle`, `profil_cloud` ou `non_mesure`, voir `docs/energy-and-credit-accounting.md`), `public` (identifiant, lien et date de publication ; QR code en SVG inline, `export/qr.py`) et `empreinte`. Plus de statut de consentement à l'entraînement. |
 | Empreinte | `export/fingerprint.py` : SHA-256 de chaque fichier du kit **sauf `passport.*`**, puis SHA-256 de la liste triée `nom:hash` (une ligne par fichier). Calculée dans `build_kit` avant l'écriture du passeport. |
 
 **Ordre d'un export payant** (`POST /api/projects/{id}/export`, sous le verrou du projet) : devis recalculé (409 s'il diffère du total accepté, 402 si le solde manque) → kit construit dans `export.tmp/` → `export/` mis de côté (`export.old`) → transaction immédiate qui revérifie le devis puis écrit licences, débit et gains → `export.tmp/` devient `export/`. Rien n'est débité si ffmpeg ou une opération sur les fichiers échoue avant la transaction, et le kit payé n'est jamais supprimé après elle ; un nouvel export, alors gratuit, le reconstruit. Les sons mixés et les sons facturés suivent la même règle (`billing.export.placed_sounds`).
@@ -145,7 +147,7 @@ Deux soldes par compte, calculés comme la somme des écritures du grand livre (
 ## API (`asaru/api/`)
 
 - `app.py` : `create_app(settings, executor)`. Au démarrage, `recover_interrupted()` marque en échec les analyses coupées par un arrêt du serveur, puis toute analyse en échec encore débitée est remboursée. CORS avec cookies, ouvert aux origines de `ASARU_CORS_ORIGINS` (jamais `*`).
-- `public_routes.py` (système, inscription, connexion, déconnexion), `account_routes.py` (compte, packs, historique, gains, devis d'analyse) et `routes.py` (bibliothèque, projets, décisions, export) : toutes les routes sous `/api` (liste dans le README). Codes : 401 sans session, 402 crédits insuffisants, 403 action de créateur sur le son d'un autre, 404 projet d'un autre compte, 409 coût ou récapitulatif changé. Les erreurs ont toujours la forme `{"detail": "message en français"}`.
+- `public_routes.py` (système, inscription, connexion, déconnexion), `account_routes.py` (compte, packs, historique, gains, devis d'analyse) puis un routeur par domaine : `library_routes.py` (bibliothèque, licences achetées depuis l'éditeur), `project_routes.py` (import, analyses et leur progression, vidéo, forme d'onde, transcription), `subtitle_routes.py`, `point_routes.py` (décisions, sons et notes ajoutés à la main, horaires, SME, tout accepter) et `export_routes.py` (devis, kit payé, fichiers, passeport), qui partagent `project_access.py` (charger un projet ou un son que le compte a le droit de voir) : toutes les routes sous `/api` (liste dans le README). Codes : 401 sans session, 402 crédits insuffisants, 403 action de créateur sur le son d'un autre, 404 projet d'un autre compte, 409 coût ou récapitulatif changé. Les erreurs ont toujours la forme `{"detail": "message en français"}`.
 - `registre_routes.py` : `GET /api/registre?q=&page=` (20 par page, recherche insensible à la casse et aux accents sur le titre, le cinéaste et les créateurs de sons des seules entrées révélées), `GET /api/registre/{id}` et `POST /api/registre/signalements`, **sans session**. Les modèles de réponse (`RegistreScelleeOut`, `RegistreEntryOut`, `RegistreCard…`) refusent tout champ en trop (`extra="forbid"`) : ajouter un champ privé par erreur fait échouer au lieu de fuiter.
 - `runner.py` : `AnalysisRunner`. L'import (`POST /api/projects`) crée le projet et copie la vidéo de façon synchrone, puis `analyse_project()` tourne dans un pool de deux threads. Un verrou par projet sérialise les écritures (décisions, SME, export, suppression).
 - Progression : `analyse_project()` enregistre le projet en base après chaque module ; `GET /api/projects/{id}/events` le relit et envoie un événement SSE `project` à chaque changement, puis `done`. Le flux survit donc à un rechargement de la page.
@@ -158,5 +160,7 @@ Deux soldes par compte, calculés comme la somme des écritures du grand livre (
 - `lib/api.ts` : client typé (types alignés sur les modèles Pydantic) ; l'URL de l'API vient de `NEXT_PUBLIC_API_URL`.
 - `lib/queries.ts` : requêtes et mutations ; `useProjectEvents` suit l'analyse en SSE et met à jour le cache. Le cookie de session part avec chaque appel (`credentials: "include"`, `withCredentials` pour le flux SSE) ; un 401 renvoie vers `/connexion?suite=…` (`components/providers.tsx`).
 - Écrans : `/connexion` et `/inscription`, `/credits` (solde, packs, historique) et `/gains` (retrait simulé), `/projets` (liste), `/projets/nouveau` (import), `/projets/[id]` (analyse en direct, puis espace de travail), `/projets/[id]/kit` (récapitulatif d'export à confirmer, fichiers, passeport), `/sons` (bibliothèque, recherche, écoute), `/sons/publier` (publication), `/sons/[id]` (fiche, retraits). Pages **publiques**, hors de la coque connectée (groupe `app/(public)`, aucune route privée appelée) : `/registre` (recherche) et `/registre/[id]` (passeport public). La boîte d'export propose, au premier export, de sceller l'identité du film (motif, date de sortie prévue, conditions). `/projets` affiche un bandeau quand une échéance approche, la page du kit un panneau (lever, renouveler, déclarer), et `/admin/signalements` (comptes `is_admin`) le traitement des signalements.
-- Espace de travail : liste des points (filtres type et statut), lecteur avec couches (sous-titres, SME, notes acceptées), ligne de temps des points (une piste par type ; creux = à traiter, plein = accepté, pointillé = rejeté), panneau de décision. Raccourcis : `J`/`K`, `Espace`, `A`, `E`, `R`.
+- Page d'accueil publique `/` et `/profil` (pseudonyme, mot de passe). Le formulaire d'import ne coche aucune analyse : « Importer » seul ne coûte rien, et « Analyser » dans l'espace de travail ajoute des analyses plus tard.
+- Espace de travail (`components/workspace/`) : lecteur avec couches (sous-titres, SME, notes acceptées), liste des propositions, panneau de décision, et une frise de montage écrite à la main (`components/workspace/timeline/`) : lignes Sous-titres, Son, Sens et Film (forme d'onde), zoom et défilement, déplacer et rogner chaque élément (aimantation, `Maj` l'inverse), ajouter un sous-titre, un son ou une note en traçant son intervalle, annuler et rétablir (`lib/edit-history.ts`). Les sons placés sont joués avec la vidéo par Web Audio (`lib/sound-mixer.ts`), planifiés comme le mixage de l'export. L'heure de lecture vit hors de l'état React (`useVideoClock`) et seuls les clips proches de l'écran sont montés, pour qu'un film de deux heures reste fluide. Les raccourcis pressent les boutons de décision visibles, donc clavier et souris font la même chose.
+- Contrat avec l'API : `lib/openapi.json` (exporté par `scripts/export_openapi.py`) génère `lib/api-schema.ts` (`pnpm gen:api`), et `lib/api-contract.ts` fait échouer `pnpm typecheck` si un type de `lib/api.ts` n'a plus les champs du modèle de l'API.
 - Thème : jetons de couleur dans `app/globals.css` (teal, encre, papier de la marque ; bleu pour Son, ocre pour Sens), clair et sombre, contrastes vérifiés AA.
