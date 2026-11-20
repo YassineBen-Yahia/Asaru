@@ -97,7 +97,7 @@ class PackCfg(BaseModel):
 
 
 class GainsCfg(BaseModel):
-    taux_conversion: float = 0.05  # argent pour 1 crédit de gains
+    taux_conversion: float = 0.075  # argent pour 1 crédit de gains
     seuil_retrait: int = Field(100, ge=1)  # en crédits
     retention_jours: int = 14
 
@@ -106,7 +106,7 @@ def _default_packs() -> list[PackCfg]:
     return [
         PackCfg(id="hobbyist", nom="Hobbyist", prix=0, credits=50, offert_a_l_inscription=True),
         PackCfg(id="indie", nom="Indie Maker", prix=30, credits=400),
-        PackCfg(id="studio", nom="Professional Studio", prix=150, credits=2500),
+        PackCfg(id="studio", nom="Professional Studio", prix=150, credits=2000),
     ]
 
 
@@ -136,10 +136,12 @@ class BillingCfg(BaseModel):
         payants = [p for p in self.packs if p.prix > 0 and p.credits > 0]
         if payants:
             moins_cher = min(p.prix / p.credits for p in payants)
-            if self.gains.taux_conversion >= moins_cher:
+            # Égal suffit : acheter des crédits pour les revendre en gains ne rapporte rien, et la commission
+            # en fait une perte. Au-dessus, deux comptes fabriqueraient de l'argent (document de référence, § 8.6).
+            if self.gains.taux_conversion > moins_cher:
                 raise ValueError(
-                    f"Le taux de conversion des gains ({self.gains.taux_conversion}) doit être strictement "
-                    f"inférieur au prix du crédit le moins cher ({moins_cher:g}) "
+                    f"Le taux de conversion des gains ({self.gains.taux_conversion}) doit être inférieur ou égal "
+                    f"au prix du crédit le moins cher ({moins_cher:g}) "
                     "dans config/settings.yaml (section billing.gains)."
                 )
         return self

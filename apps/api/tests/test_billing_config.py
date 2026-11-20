@@ -53,7 +53,6 @@ def test_conversion_rate_below_cheapest_paid_credit():
     ]
     with pytest.raises(ValidationError, match="taux de conversion"):
         BillingCfg.model_validate({"packs": packs, "gains": {"taux_conversion": 0.08}})
-    # strictement inférieur : 0.075 exactement est refusé aussi
-    with pytest.raises(ValidationError, match="taux de conversion"):
-        BillingCfg.model_validate({"packs": packs, "gains": {"taux_conversion": 0.075}})
+    # inférieur ou égal : 0.075, le prix exact du crédit le moins cher, est accepté
+    assert BillingCfg.model_validate({"packs": packs, "gains": {"taux_conversion": 0.075}})
     assert BillingCfg.model_validate({"packs": packs, "gains": {"taux_conversion": 0.05}})

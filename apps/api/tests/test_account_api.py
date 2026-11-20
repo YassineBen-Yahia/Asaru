@@ -37,7 +37,7 @@ def test_packs_listed_in_order_with_price_per_credit(client):
     assert hobbyist["offert_a_l_inscription"] is True and hobbyist["prix_par_credit"] == 0
     assert indie["prix_par_credit"] == 0.075 and indie["credits"] == 400 and indie["devise"] == "TND"
     assert indie["nom"] == "Indie Maker" and indie["prix"] == 30
-    assert studio["prix_par_credit"] == 0.06
+    assert studio["prix_par_credit"] == 0.075
 
 
 def test_packs_require_a_session(client):
@@ -73,7 +73,7 @@ def test_history_newest_first_and_own_account_only(client):
     assert [r["kind"] for r in rows] == ["achat_pack", "achat_pack", "pack_offert"]
     assert [r["pack_id"] for r in rows] == ["studio", "indie", "hobbyist"]
     assert rows[0]["id"] > rows[1]["id"] > rows[2]["id"]
-    assert rows[0]["amount"] == 2500 and rows[0]["wallet"] == "credits"
+    assert rows[0]["amount"] == 2000 and rows[0]["wallet"] == "credits"
 
     client.post("/api/auth/deconnexion")
     register(client, email="autre@test.tn", pseudonyme="Autre")
@@ -86,7 +86,7 @@ def test_fresh_account_gains_are_empty(client):
     assert r.status_code == 200
     gains = r.json()
     assert gains["disponibles"] == 0 and gains["en_attente"] == 0 and gains["prochaine_disponibilite"] is None
-    assert gains["seuil_retrait"] == 100 and gains["taux_conversion"] == 0.05 and gains["devise"] == "TND"
+    assert gains["seuil_retrait"] == 100 and gains["taux_conversion"] == 0.075 and gains["devise"] == "TND"
     assert gains["ventes"] == [] and gains["retraits"] == []
 
 
@@ -122,7 +122,7 @@ def test_gains_sales_pending_and_withdrawal(client, settings):
     assert after["disponibles"] == 30 and after["en_attente"] == 40
     assert len(after["retraits"]) == 1
     retrait = after["retraits"][0]
-    assert retrait["credits"] == 120 and retrait["montant"] == "6.00" and retrait["devise"] == "TND"
+    assert retrait["credits"] == 120 and retrait["montant"] == "9.00" and retrait["devise"] == "TND"
     assert retrait["statut"] == "simule" and retrait["le"]
 
     r = client.post("/api/compte/gains/retrait", json={"credits": 100})

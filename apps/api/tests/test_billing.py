@@ -173,10 +173,10 @@ def test_gains_retention_and_withdrawal(settings, db, account):
         withdraw_gains(db, account.id, 100, cfg, iso(now))
 
     result = withdraw_gains(db, account.id, 100, cfg, iso(later))
-    assert result["montant"] == "5.00"
+    assert result["montant"] == "7.50"
     assert result["statut"] == "simule"
     with db.connect() as con:
         assert gains_available(con, account.id, iso(later)) == 50
         row = con.execute("SELECT credits, montant, taux, statut FROM withdrawals").fetchone()
         assert balance(con, account.id) == 50  # le portefeuille de crédits est inchangé
-    assert row == (100, "5.00", "0.05", "simule")
+    assert row == (100, "7.50", "0.075", "simule")
