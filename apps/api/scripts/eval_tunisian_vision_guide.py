@@ -26,7 +26,7 @@ def _json(text: str) -> dict:
 
 
 def main() -> None:
-    root = Path(sys.argv[1] if len(sys.argv) > 1 else "tunisia_visual_culture_dataset")
+    root = Path(sys.argv[1] if len(sys.argv) > 1 else "validation/tunisia_visual_culture_v1")
     output = Path(sys.argv[2] if len(sys.argv) > 2 else "validation/tunisia_visual_culture_v1/qwen_guided_results.json")
     labels = json.loads((root / "labels.json").read_text(encoding="utf-8"))
     guide = json.loads((root / "cultural_detection_guide.json").read_text(encoding="utf-8"))

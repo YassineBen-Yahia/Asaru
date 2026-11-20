@@ -1,6 +1,9 @@
 # Secrets
 .env
 
+# Personal Claude Code settings (CLAUDE.md, the reference doc and skills/ stay versioned)
+.claude/settings.local.json
+
 # Environnements et caches
 .venv/
 __pycache__/
