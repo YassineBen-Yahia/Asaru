@@ -124,9 +124,20 @@ Ouvrez http://localhost:3000, créez un compte (aucune vérification d'e-mail), 
 |---|---|---|
 | Sous-titres, notes culturelles, bruitages (LLM et vision) | une clé Groq | `GROQ_API_KEY` dans `apps/api/.env` |
 | Transcription locale (réglage actuel) | le paquet, le dossier du modèle tunisien et, pour une carte NVIDIA, les bibliothèques CUDA | deux commandes depuis `apps/api`, voir « Transcription locale » ci-dessous. Sans cela : `asr: groq` dans `settings.yaml` |
-| Reconnaissance audio (bruitages et notes culturelles) | torch et transformers, plusieurs Go ; le modèle AudioSet est téléchargé au premier usage | `python -m pip install -e ".[audio-recognition]"` ; sans carte graphique NVIDIA, `device: cpu` pour `ast` dans `settings.yaml` |
+| Reconnaissance audio (bruitages et notes culturelles) | YAMNet ONNX local, léger, 521 classes AudioSet | `uv sync --extra yamnet`, puis télécharger les deux fichiers ci-dessous dans `apps/api/models/yamnet/` |
 
 Les commandes `pip` se lancent **depuis `apps/api`**, avec le Python du venv (`.venv\Scripts\python` sous Windows, `.venv/bin/python` ailleurs ; pas celui de conda ou du système) : `cd apps/api` puis `.venv\Scripts\python -m pip install -e ".[local-asr]"`.
+
+**Reconnaissance audio YAMNet (réglage actuel).** Depuis `apps/api` :
+
+```powershell
+& "$env:USERPROFILE\.local\bin\uv.exe" sync --extra yamnet
+New-Item -ItemType Directory -Force models\yamnet
+curl.exe -L --fail --output models\yamnet\yamnet.onnx https://huggingface.co/niobures/YAMNet/resolve/main/yamnetonnx/yamnet.onnx
+curl.exe -L --fail --output models\yamnet\yamnet_class_map.csv https://huggingface.co/niobures/YAMNet/resolve/main/yamnetonnx/yamnet_class_map.csv
+```
+
+Les poids (16 Mo) restent locaux et sont ignorés par Git. La conversion ONNX provient de [`niobures/YAMNet`](https://huggingface.co/niobures/YAMNet/tree/main/yamnetonnx) ; SHA-256 attendu : `04e27fca08e7a3aea2630d1a63a51e6b437c803e0ff6e26399f80870ac251dda`. YAMNet est un filtre rapide AudioSet ; ses labels généraux doivent être confrontés à l'image et restent une preuve insuffisante à eux seuls pour proposer un son culturel.
 
 **Transcription locale (modèle tunisien).** Depuis `apps/api`, avec le Python du venv (Windows ; sous Linux `.venv/bin/python` et `.venv/bin/hf`) :
 
@@ -261,7 +272,7 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 | LLM | `llama-3.3-70b-versatile` (configurable) | Groq (cloud) | Llama 3.3 Community License |
 | LLM local | `qwen2.5:7b-instruct` (configurable) | Ollama | Apache 2.0 |
 | Vision | `qwen/qwen3.8-27b` | Groq | voir les conditions du fournisseur |
-| Reconnaissance audio | `MIT/ast-finetuned-audioset-10-10-0.4593` | local (Transformers) | modèle AudioSet, à vérifier avant diffusion commerciale |
+| Reconnaissance audio | `YAMNet` ONNX | local (ONNX Runtime) | modèle AudioSet léger, 521 classes ; à valider sur les scènes tunisiennes |
 | Glossaire | `apps/api/data/glossary/` (un fichier par thème, manifeste `index.yaml`) | équipe | rédigé par l'équipe, à valider |
 | Sons de l'équipe | `apps/api/data/library/records.yaml` | Freesound (CC0) ou équipe | CC0 uniquement |
 | Sons publiés | base SQLite + `apps/api/storage/library/` | leurs créateurs | licence par projet, perpétuelle et non exclusive, émise à l'export (identifiant dans le passeport) ; garanties du créateur |

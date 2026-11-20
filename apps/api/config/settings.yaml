@@ -8,7 +8,7 @@ providers:
   asr: faster_whisper # Essai local tunisien ; groq reste disponible comme repli/benchmark. 
   llm: groq          # groq | ollama | fake
   vision: groq       # groq | ollama (bouchon pour l'instant)
-  audio: ast         # ast (AudioSet local) | fake
+  audio: yamnet      # yamnet (AudioSet ONNX local) | ast | fake
 
 models:
   groq:
@@ -30,6 +30,9 @@ models:
   ast:
     audio: MIT/ast-finetuned-audioset-10-10-0.4593
     device: cuda
+  yamnet:
+    audio: models/yamnet/yamnet.onnx
+    device: cpu
   vosk_linto:
     asr: linto-darija
 
