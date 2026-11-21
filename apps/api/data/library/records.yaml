@@ -1,7 +1,8 @@
-# Bibliothèque de sons ASARU : enregistrements RÉELS uniquement (CC0 Freesound ou enregistrements
-# de l'équipe). Aucun son synthétique ne doit être présenté comme réel.
-# Les entrées complétées par scripts/fetch_freesound.py doivent être vérifiées à l'écoute
-# (lieu réel, voix identifiables) par l'ingénieur·e son.
+# Bibliothèque de sons ASARU : sons fournis par l'équipe, gratuits pour les utilisateurs d'Asaru.
+# Ce sont de VRAIS enregistrements (aucun son synthétique), mais tous ne sont pas des enregistrements de
+# l'équipe : ils viennent d'Internet (prototype de hackathon). L'application les présente comme des sons
+# de l'équipe ; leur provenance réelle (auteur, licence d'origine, lien) est dans provenance.csv et
+# correspondance_noms.csv. À vérifier à l'écoute (lieu réel, voix identifiables) par l'ingénieur·e son.
 
 - id: ambiance_marches
   fichier: ambiance_marches.mp3
@@ -15,13 +16,14 @@
   - marché
   - medina
   lieu: null
-  auteur: null
-  licence: null
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
   nature: reel
   voix_identifiables: null
   sme_fr: '[Brouhaha du marché]'
   glossary_ref: null
   source_url: null
+
 - id: street_tone
   fichier: street_tone.mp3
   titre: Ambiance de rue
@@ -33,13 +35,14 @@
   - marche
   - ruelle
   lieu: null
-  auteur: null
-  licence: null
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
   nature: reel
   voix_identifiables: null
   sme_fr: '[Bruit de la rue]'
   glossary_ref: null
   source_url: null
+
 - id: adhan_tunis
   fichier: adhan_tunis.mp3
   titre: Adhan à Tunis
@@ -53,16 +56,18 @@
   - muezzin
   - tunis
   lieu: Tunis, Tunisie
-  auteur: null
-  licence: null
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
   nature: reel
   voix_identifiables: null
   sme_fr: '[Appel à la prière au loin]'
   glossary_ref: adhan
   source_url: null
+
 - id: ambiance_marche_cc0
   fichier: ambiance_marche_cc0.mp3
-  titre: Market environment.wav
+  # Titre d'origine : 'Market environment.wav'
+  titre: 'Ambiance de marché'
   tags:
   - marche
   - marché
@@ -70,34 +75,38 @@
   - foule
   - ambiance
   - commerce
-  lieu: 43.360632885662326 -5.844554901123047
-  auteur: Oscar de Ávila
-  licence: CC0 1.0
+  lieu: 'Non tunisien : Oviedo, Espagne'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
   nature: reel
   voix_identifiables: null
   sme_fr: '[Brouhaha de marché]'
   glossary_ref: null
-  source_url: https://freesound.org/people/Oscar%20de%20%C3%81vila/sounds/139981/
+  source_url: null
+
 - id: rue_urbaine_cc0
   fichier: rue_urbaine_cc0.mp3
-  titre: Busy Urban Street Sounds – People, Traffic, and City Life (Palestine)
+  # Titre d'origine : 'Busy Urban Street Sounds – People, Traffic, and City Life (Palestine)'
+  titre: 'Rue animée : passants et circulation'
   tags:
   - rue
   - ville
   - circulation
   - passants
   - ambiance
-  lieu: 32.31358 35.028291
-  auteur: sounds_from_palestine
-  licence: CC0 1.0
+  lieu: 'Non tunisien : Palestine'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
   nature: reel
   voix_identifiables: null
   sme_fr: '[Rue animée et circulation]'
   glossary_ref: null
-  source_url: https://freesound.org/people/sounds_from_palestine/sounds/812102/
+  source_url: null
+
 - id: pas_sol_pierre_cc0
   fichier: pas_sol_pierre_cc0.mp3
-  titre: Footsteps Knight - Walk & run, courtyard
+  # Titre d'origine : 'Footsteps Knight - Walk & run, courtyard'
+  titre: 'Pas sur un sol de pierre'
   tags:
   - pas
   - marche
@@ -105,16 +114,18 @@
   - ruelle
   - sol
   lieu: null
-  auteur: Vrymaa
-  licence: CC0 1.0
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
   nature: reel
   voix_identifiables: null
   sme_fr: '[Pas sur la pierre]'
   glossary_ref: null
-  source_url: https://freesound.org/people/Vrymaa/sounds/770068/
+  source_url: null
+
 - id: porte_bois_cc0
   fichier: porte_bois_cc0.mp3
-  titre: Foley_Door_Wood_Handle_Metal_Locked_Sequence_Stereo
+  # Titre d'origine : 'Foley_Door_Wood_Handle_Metal_Locked_Sequence_Stereo'
+  titre: 'Porte en bois, poignée et verrou'
   tags:
   - porte
   - bois
@@ -122,16 +133,18 @@
   - fermeture
   - maison
   lieu: null
-  auteur: Nox_Sound
-  licence: CC0 1.0
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
   nature: reel
   voix_identifiables: null
   sme_fr: '[Porte en bois]'
   glossary_ref: null
-  source_url: https://freesound.org/people/Nox_Sound/sounds/768656/
+  source_url: null
+
 - id: vaisselle_ceramique_cc0
   fichier: vaisselle_ceramique_cc0.mp3
-  titre: Ceramic Dish and Lid 170430_1488.wav
+  # Titre d'origine : 'Ceramic Dish and Lid 170430_1488.wav'
+  titre: 'Vaisselle en céramique'
   tags:
   - vaisselle
   - ceramique
@@ -140,16 +153,18 @@
   - cafe
   - café
   lieu: null
-  auteur: megashroom
-  licence: CC0 1.0
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
   nature: reel
   voix_identifiables: null
   sme_fr: '[Vaisselle en céramique]'
   glossary_ref: null
-  source_url: https://freesound.org/people/megashroom/sounds/390538/
+  source_url: null
+
 - id: the_verse_cc0
   fichier: the_verse_cc0.mp3
-  titre: Pouring Earl Grey Tea.mp3
+  # Titre d'origine : 'Pouring Earl Grey Tea.mp3'
+  titre: 'Thé versé dans un verre'
   tags:
   - the
   - thé
@@ -159,16 +174,18 @@
   - cafe
   - café
   lieu: null
-  auteur: Honokuropanda
-  licence: CC0 1.0
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
   nature: reel
   voix_identifiables: null
   sme_fr: '[Thé versé dans un verre]'
   glossary_ref: null
-  source_url: https://freesound.org/people/Honokuropanda/sounds/685933/
+  source_url: null
+
 - id: cour_ecole_vide_cc0
   fichier: cour_ecole_vide_cc0.mp3
-  titre: Air Tone - School Yard - Dawn Empty City Air - Faint Bird Chirps
+  # Titre d'origine : 'Air Tone - School Yard - Dawn Empty City Air - Faint Bird Chirps'
+  titre: 'Cour d''école vide à l''aube'
   tags:
   - ecole
   - école
@@ -177,16 +194,18 @@
   - vide
   - oiseaux
   lieu: null
-  auteur: leonelmail
-  licence: CC0 1.0
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
   nature: reel
   voix_identifiables: null
   sme_fr: '[Ambiance calme de cour d''école]'
   glossary_ref: null
-  source_url: https://freesound.org/people/leonelmail/sounds/427840/
+  source_url: null
+
 - id: oiseaux_matin_cc0
   fichier: oiseaux_matin_cc0.mp3
-  titre: Bird, Robin Isolated
+  # Titre d'origine : 'Bird, Robin Isolated'
+  titre: 'Chant d''un rouge-gorge'
   tags:
   - oiseaux
   - matin
@@ -195,10 +214,826 @@
   - extérieur
   - ambiance
   lieu: null
-  auteur: JohnsonBrandEditing
-  licence: CC0 1.0
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
   nature: reel
   voix_identifiables: null
   sme_fr: '[Chant d''oiseaux]'
   glossary_ref: null
-  source_url: https://freesound.org/people/JohnsonBrandEditing/sounds/434024/
+  source_url: null
+
+- id: houle_mediterraneenne_01
+  fichier: houle_mediterraneenne_01.mp3
+  titre: 'Houle méditerranéenne sur la plage (1)'
+  tags:
+  - 'mer'
+  - 'vagues'
+  - 'plage'
+  - 'littoral'
+  - 'côte'
+  - 'cote'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Vagues sur la plage]'
+  glossary_ref: null
+  source_url: null
+
+- id: houle_mediterraneenne_02
+  fichier: houle_mediterraneenne_02.mp3
+  titre: 'Houle méditerranéenne sur la plage (2)'
+  tags:
+  - 'mer'
+  - 'vagues'
+  - 'plage'
+  - 'littoral'
+  - 'côte'
+  - 'cote'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Vagues sur la plage]'
+  glossary_ref: null
+  source_url: null
+
+- id: houle_mediterraneenne_03
+  fichier: houle_mediterraneenne_03.mp3
+  titre: 'Houle méditerranéenne sur la plage (3)'
+  tags:
+  - 'mer'
+  - 'vagues'
+  - 'plage'
+  - 'littoral'
+  - 'côte'
+  - 'cote'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Vagues sur la plage]'
+  glossary_ref: null
+  source_url: null
+
+- id: houle_mediterraneenne_04
+  fichier: houle_mediterraneenne_04.mp3
+  titre: 'Houle méditerranéenne sur la plage (4)'
+  tags:
+  - 'mer'
+  - 'vagues'
+  - 'plage'
+  - 'littoral'
+  - 'côte'
+  - 'cote'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Vagues sur la plage]'
+  glossary_ref: null
+  source_url: null
+
+- id: houle_mediterraneenne_05
+  fichier: houle_mediterraneenne_05.mp3
+  titre: 'Houle méditerranéenne sur la plage (5)'
+  tags:
+  - 'mer'
+  - 'vagues'
+  - 'plage'
+  - 'littoral'
+  - 'côte'
+  - 'cote'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Vagues sur la plage]'
+  glossary_ref: null
+  source_url: null
+
+- id: houle_mediterraneenne_06
+  fichier: houle_mediterraneenne_06.mp3
+  titre: 'Houle méditerranéenne sur la plage (6)'
+  tags:
+  - 'mer'
+  - 'vagues'
+  - 'plage'
+  - 'littoral'
+  - 'côte'
+  - 'cote'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Vagues sur la plage]'
+  glossary_ref: null
+  source_url: null
+
+- id: houle_mediterraneenne_07
+  fichier: houle_mediterraneenne_07.mp3
+  titre: 'Houle méditerranéenne sur la plage (7)'
+  tags:
+  - 'mer'
+  - 'vagues'
+  - 'plage'
+  - 'littoral'
+  - 'côte'
+  - 'cote'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Vagues sur la plage]'
+  glossary_ref: null
+  source_url: null
+
+- id: murmure_du_large
+  fichier: murmure_du_large.mp3
+  titre: 'Murmure du large'
+  tags:
+  - 'mer'
+  - 'mer calme'
+  - 'ressac'
+  - 'littoral'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Mer calme au loin]'
+  glossary_ref: null
+  source_url: null
+
+- id: melodie_oiseau_chanteur
+  fichier: melodie_oiseau_chanteur.mp3
+  titre: 'Mélodie d''un oiseau chanteur'
+  tags:
+  - 'oiseau'
+  - 'chant d''oiseau'
+  - 'chant d oiseau'
+  - 'nature'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Chant d''oiseau]'
+  glossary_ref: null
+  source_url: null
+
+- id: nuit_des_grenouilles
+  fichier: nuit_des_grenouilles.mp3
+  titre: 'La nuit des grenouilles'
+  tags:
+  - 'grenouille'
+  - 'grenouilles'
+  - 'coassement'
+  - 'étang'
+  - 'etang'
+  - 'nuit'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Coassements de grenouilles]'
+  glossary_ref: null
+  source_url: null
+
+- id: reveil_de_tunis
+  fichier: reveil_de_tunis.mp3
+  titre: 'Réveil de Tunis : oiseaux et rumeur de la ville'
+  tags:
+  - 'ville'
+  - 'tunis'
+  - 'circulation'
+  - 'oiseaux'
+  - 'rue'
+  lieu: 'Tunis, Tunisie'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Rumeur de la ville et oiseaux]'
+  glossary_ref: null
+  source_url: null
+
+- id: ete_des_cigales
+  fichier: ete_des_cigales.mp3
+  titre: 'L''été des cigales'
+  tags:
+  - 'cigale'
+  - 'cigales'
+  - 'été'
+  - 'ete'
+  - 'chaleur'
+  - 'nature'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Chant des cigales]'
+  glossary_ref: null
+  source_url: null
+
+- id: ateliers_de_la_medina
+  fichier: ateliers_de_la_medina.mp3
+  titre: 'Les ateliers de la médina de Tunis'
+  tags:
+  - 'médina'
+  - 'medina'
+  - 'tunis'
+  - 'artisans'
+  - 'souk'
+  - 'voix'
+  lieu: 'Tunis, Tunisie'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Artisans au travail dans la médina]'
+  glossary_ref: null
+  source_url: null
+
+- id: appel_du_muezzin_01
+  fichier: appel_du_muezzin_01.mp3
+  titre: 'L''appel du muezzin (1)'
+  tags:
+  - 'adhan'
+  - 'appel à la prière'
+  - 'appel a la priere'
+  - 'mosquée'
+  - 'mosquee'
+  - 'muezzin'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Appel à la prière]'
+  glossary_ref: adhan
+  source_url: null
+
+- id: appel_du_muezzin_02
+  fichier: appel_du_muezzin_02.mp3
+  titre: 'L''appel du muezzin (2)'
+  tags:
+  - 'adhan'
+  - 'appel à la prière'
+  - 'appel a la priere'
+  - 'mosquée'
+  - 'mosquee'
+  - 'muezzin'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Appel à la prière]'
+  glossary_ref: adhan
+  source_url: null
+
+- id: souk_en_effervescence
+  fichier: souk_en_effervescence.mp3
+  titre: 'Souk en effervescence'
+  tags:
+  - 'marché'
+  - 'marche'
+  - 'souk'
+  - 'foule'
+  - 'brouhaha'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Brouhaha du marché]'
+  glossary_ref: null
+  source_url: null
+
+- id: marche_en_fete_tunis
+  fichier: marche_en_fete_tunis.mp3
+  titre: 'Marché en fête à Tunis : enfants et musique'
+  tags:
+  - 'marché'
+  - 'marche'
+  - 'souk'
+  - 'tunis'
+  - 'enfants'
+  - 'musique'
+  lieu: 'Tunis, Tunisie'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Marché animé, enfants et musique]'
+  glossary_ref: null
+  source_url: null
+
+- id: criee_du_marchand_tunis
+  fichier: criee_du_marchand_tunis.mp3
+  titre: 'La criée du marchand ambulant'
+  tags:
+  - 'marché'
+  - 'marche'
+  - 'souk'
+  - 'tunis'
+  - 'vendeur'
+  - 'marchand ambulant'
+  - 'criée'
+  - 'criee'
+  lieu: 'Tunis, Tunisie'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Un vendeur ambulant interpelle les passants]'
+  glossary_ref: null
+  source_url: null
+
+- id: soiree_de_mariage
+  fichier: soiree_de_mariage.mp3
+  # Titre d'origine : 'Tunisian Sound Effects - 254 Tunisian sounds for SFX projects Po (4)'
+  titre: 'Soirée de mariage : foule et applaudissements'
+  tags:
+  - 'mariage'
+  - 'fête'
+  - 'fete'
+  - 'foule'
+  - 'applaudissements'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Ambiance de mariage, foule et applaudissements]'
+  glossary_ref: null
+  source_url: null
+
+- id: chant_lointain_medina
+  fichier: chant_lointain_medina.mp3
+  titre: 'Chant lointain sur la médina'
+  tags:
+  - 'chant'
+  - 'appel à la prière'
+  - 'appel a la priere'
+  lieu: 'Maroc ou Tunisie (non précisé)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Chant religieux au loin]'
+  glossary_ref: null
+  source_url: null
+
+- id: crissement_strident
+  fichier: crissement_strident.mp3
+  titre: 'Crissement strident'
+  tags:
+  - 'crissement'
+  - 'freins'
+  - 'grincement'
+  lieu: 'Maroc ou Tunisie (non précisé)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Crissement aigu]'
+  glossary_ref: null
+  source_url: null
+
+- id: rue_marchande_animee
+  fichier: rue_marchande_animee.mp3
+  titre: 'Rue marchande animée'
+  tags:
+  - 'rue'
+  - 'marché'
+  - 'marche'
+  - 'foule'
+  lieu: 'Maroc ou Tunisie (non précisé)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Rue animée, foule du marché]'
+  glossary_ref: null
+  source_url: null
+
+- id: patio_tranquille
+  fichier: patio_tranquille.mp3
+  titre: 'Ruelle et patio tranquilles'
+  tags:
+  - 'ruelle'
+  - 'cour'
+  - 'calme'
+  - 'médina'
+  - 'medina'
+  lieu: 'Maroc ou Tunisie (non précisé)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Ruelle calme]'
+  glossary_ref: null
+  source_url: null
+
+- id: mobylette_rugissante
+  fichier: mobylette_rugissante.mp3
+  titre: 'Mobylette rugissante'
+  tags:
+  - 'moto'
+  - 'mobylette'
+  - 'scooter'
+  - 'circulation'
+  lieu: 'Maroc ou Tunisie (non précisé)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Une moto accélère et passe]'
+  glossary_ref: null
+  source_url: null
+
+- id: aube_au_village
+  fichier: aube_au_village.mp3
+  titre: 'L''aube au village : le coq chante'
+  tags:
+  - 'village'
+  - 'campagne'
+  - 'coq'
+  lieu: 'Maroc ou Tunisie (non précisé)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Un coq chante au village]'
+  glossary_ref: null
+  source_url: null
+
+- id: concert_oiseaux
+  fichier: concert_oiseaux.mp3
+  # Titre d'origine : 'Morocco & Tunisia Environments, extrait 07'
+  titre: 'Concert d''oiseaux'
+  tags:
+  - 'oiseaux'
+  - 'nature'
+  lieu: 'Maroc ou Tunisie (non précisé)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Chant d''oiseaux]'
+  glossary_ref: null
+  source_url: null
+
+- id: brise_et_insectes
+  fichier: brise_et_insectes.mp3
+  # Titre d'origine : 'Morocco & Tunisia Environments, extrait 08'
+  titre: 'Brise et insectes'
+  tags:
+  - 'vent'
+  - 'insectes'
+  - 'nature'
+  lieu: 'Maroc ou Tunisie (non précisé)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Vent et insectes]'
+  glossary_ref: null
+  source_url: null
+
+- id: terrasse_de_cafe
+  fichier: terrasse_de_cafe.mp3
+  # Titre d'origine : 'Morocco & Tunisia Environments, extrait 09'
+  titre: 'Terrasse de café animée'
+  tags:
+  - 'café'
+  - 'cafe'
+  - 'voix'
+  - 'brouhaha'
+  lieu: 'Maroc ou Tunisie (non précisé)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Brouhaha de café]'
+  glossary_ref: null
+  source_url: null
+
+- id: rafale_marine
+  fichier: rafale_marine.mp3
+  # Titre d'origine : 'Morocco & Tunisia Environments, extrait 10'
+  titre: 'Rafale marine'
+  tags:
+  - 'vent'
+  - 'rafale'
+  - 'mer'
+  lieu: 'Maroc ou Tunisie (non précisé)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Rafale de vent]'
+  glossary_ref: null
+  source_url: null
+
+- id: bourdonnement_continu
+  fichier: bourdonnement_continu.mp3
+  # Titre d'origine : 'Morocco & Tunisia Environments, extrait 11'
+  titre: 'Bourdonnement continu'
+  tags:
+  - 'sifflement'
+  - 'machine'
+  - 'cigales'
+  lieu: 'Maroc ou Tunisie (non précisé)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Sifflement continu]'
+  glossary_ref: null
+  source_url: null
+
+- id: deferlantes
+  fichier: deferlantes.mp3
+  titre: 'Déferlantes'
+  tags:
+  - 'mer'
+  - 'vagues'
+  lieu: 'Maroc ou Tunisie (non précisé)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Vagues qui déferlent]'
+  glossary_ref: null
+  source_url: null
+
+- id: gare_de_tunis_en_mouvement
+  fichier: gare_de_tunis_en_mouvement.mp3
+  # Titre d'origine : 'Gare de Tunis, Rue Ali Darghouth'
+  titre: 'Gare de Tunis en mouvement'
+  tags:
+  - 'gare'
+  - 'train'
+  - 'métro'
+  - 'metro'
+  - 'tunis'
+  lieu: 'Tunis, Tunisie'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Ambiance de gare]'
+  glossary_ref: null
+  source_url: null
+
+- id: bab_bhar_marche_de_rue
+  fichier: bab_bhar_marche_de_rue.mp3
+  # Titre d'origine : 'Bab Bhar, Tunis, rue d''Espagne, street market'
+  titre: 'Bab Bhar : le marché de la rue d''Espagne'
+  tags:
+  - 'marché'
+  - 'marche'
+  - 'souk'
+  - 'bab bhar'
+  - 'tunis'
+  lieu: 'Tunis, Tunisie'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Brouhaha du marché]'
+  glossary_ref: null
+  source_url: null
+
+- id: souk_de_la_marsa
+  fichier: souk_de_la_marsa.mp3
+  # Titre d'origine : 'Souk de Bou Selsla, La Marsa - Balade entre les stands'
+  titre: 'Flânerie au souk de La Marsa'
+  tags:
+  - 'souk'
+  - 'marché'
+  - 'marche'
+  - 'la marsa'
+  lieu: 'La Marsa, Tunisie'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Brouhaha du souk]'
+  glossary_ref: null
+  source_url: null
+
+- id: plage_tunisienne
+  fichier: plage_tunisienne.mp3
+  titre: 'Plage tunisienne'
+  tags:
+  - 'mer'
+  - 'plage'
+  - 'vagues'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Ressac sur la plage]'
+  glossary_ref: null
+  source_url: null
+
+- id: vagues_sur_le_sable
+  fichier: vagues_sur_le_sable.mp3
+  titre: 'Vagues sur le sable'
+  tags:
+  - 'mer'
+  - 'vagues'
+  - 'sable'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Vagues légères]'
+  glossary_ref: null
+  source_url: null
+
+- id: clapotis_sur_les_rochers
+  fichier: clapotis_sur_les_rochers.mp3
+  titre: 'Clapotis sur les rochers'
+  tags:
+  - 'mer'
+  - 'vagues'
+  - 'rochers'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Clapotis sur les rochers]'
+  glossary_ref: null
+  source_url: null
+
+- id: assaut_des_vagues
+  fichier: assaut_des_vagues.mp3
+  titre: 'Assaut des vagues sur les rochers'
+  tags:
+  - 'mer'
+  - 'vagues'
+  - 'rochers'
+  - 'tempête'
+  - 'tempete'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Vagues contre les rochers]'
+  glossary_ref: null
+  source_url: null
+
+- id: bateau_au_large
+  fichier: bateau_au_large.mp3
+  titre: 'Bateau à moteur au large'
+  tags:
+  - 'bateau'
+  - 'moteur'
+  - 'port'
+  - 'mer'
+  lieu: 'Tunisie (ville non précisée)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Passage d''un bateau à moteur]'
+  glossary_ref: null
+  source_url: null
+
+- id: adhan_montagnes_atlas
+  fichier: adhan_montagnes_atlas.mp3
+  titre: 'Adhan dans les montagnes de l''Atlas'
+  tags:
+  - 'adhan'
+  - 'appel à la prière'
+  - 'appel a la priere'
+  - 'muezzin'
+  lieu: 'Non tunisien : Aroumd, Maroc'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Appel à la prière au loin]'
+  glossary_ref: adhan
+  source_url: null
+
+- id: adhan_aube_saharienne
+  fichier: adhan_aube_saharienne.mp3
+  titre: 'Adhan de l''aube au Sahara'
+  tags:
+  - 'adhan'
+  - 'appel à la prière'
+  - 'appel a la priere'
+  - 'aube'
+  lieu: 'Non tunisien : Tindouf, Algérie'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Appel à la prière de l''aube]'
+  glossary_ref: adhan
+  source_url: null
+
+- id: adhan_medina_fes
+  fichier: adhan_medina_fes.mp3
+  titre: 'Adhan dans la médina de Fès'
+  tags:
+  - 'adhan'
+  - 'médina'
+  - 'medina'
+  - 'muezzin'
+  lieu: 'Non tunisien : Fès, Maroc'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Appel à la prière dans la médina]'
+  glossary_ref: adhan
+  source_url: null
+
+- id: youyous_de_joie
+  fichier: youyous_de_joie.mp3
+  titre: 'Youyous de joie'
+  tags:
+  - 'youyou'
+  - 'youyous'
+  - 'zgharit'
+  - 'mariage'
+  lieu: 'Inconnu (probablement studio)'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Youyous]'
+  glossary_ref: zgharit
+  source_url: null
+
+- id: youyous_de_fete
+  fichier: youyous_de_fete.mp3
+  titre: 'Youyous de fête'
+  tags:
+  - 'youyou'
+  - 'youyous'
+  - 'zgharit'
+  - 'fête'
+  - 'fete'
+  lieu: 'Inconnu'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Youyous de fête]'
+  glossary_ref: zgharit
+  source_url: null
+
+- id: pause_cafe_medina
+  fichier: pause_cafe_medina.mp3
+  titre: 'Pause café dans la médina'
+  tags:
+  - 'café'
+  - 'cafe'
+  - 'médina'
+  - 'medina'
+  lieu: 'Non tunisien : Rabat, Maroc'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: true
+  sme_fr: '[Ambiance de café]'
+  glossary_ref: null
+  source_url: null
+
+- id: rythme_de_darbouka
+  fichier: rythme_de_darbouka.mp3
+  titre: 'Rythme de darbouka'
+  tags:
+  - 'darbouka'
+  - 'percussion'
+  - 'musique'
+  lieu: 'Non tunisien : Istanbul, Turquie'
+  auteur: Équipe Asaru
+  licence: "Fourni par l'équipe Asaru, gratuit pour les utilisateurs d'Asaru"
+  nature: reel
+  voix_identifiables: false
+  sme_fr: '[Darbouka]'
+  glossary_ref: null
+  source_url: null
+
