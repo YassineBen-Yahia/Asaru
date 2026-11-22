@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import threading
 from pathlib import Path
 
 import httpx
@@ -14,6 +15,10 @@ from asaru.core.http import request_with_retry
 from asaru.core.llm import groq_key, require_cloud
 
 log = logging.getLogger("asaru.asr")
+
+# Modèles faster-whisper déjà chargés, par (classe, modèle, appareil, type de calcul).
+_WHISPER_MODELS: dict[tuple, object] = {}
+_WHISPER_LOCK = threading.Lock()
 
 
 class ASRClient:
@@ -118,9 +123,23 @@ class FasterWhisperASR(ASRClient):
         return result
 
     def _run(self, whisper_model, wav: Path, language: str, device: str, compute_type: str) -> list[dict]:
-        model = whisper_model(self.model, device=device, compute_type=compute_type)
-        segments, _ = model.transcribe(str(wav), language=language, task="transcribe", beam_size=5)
-        # `segments` est paresseux : c'est ici, pas dans `transcribe`, que les erreurs CUDA remontent.
+        key = (whisper_model, self.model, device, compute_type)
+        with _WHISPER_LOCK:
+            # Charger le modèle prend ~20 s : il est gardé pour les appels suivants du même processus.
+            model = _WHISPER_MODELS.get(key)
+            if model is None:
+                model = _WHISPER_MODELS[key] = whisper_model(self.model, device=device, compute_type=compute_type)
+        try:
+            segments, _ = model.transcribe(str(wav), language=language, task="transcribe", beam_size=5)
+            # `segments` est paresseux : c'est ici, pas dans `transcribe`, que les erreurs CUDA remontent.
+            return self._segments(segments)
+        except RuntimeError:
+            with _WHISPER_LOCK:  # un modèle qui vient d'échouer n'est pas réutilisé
+                _WHISPER_MODELS.pop(key, None)
+            raise
+
+    @staticmethod
+    def _segments(segments) -> list[dict]:
         return [
             {
                 "start": float(segment.start),

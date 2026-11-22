@@ -20,6 +20,21 @@
       "source_url": "https://doi.org/10.5281/zenodo.8370566",
       "license": null,
       "reason": "The public record does not state a licence."
+    },
+    {
+      "id": "derja_ninja_sentences",
+      "status": "pending_rights_confirmation",
+      "source_url": "https://github.com/ArmelVidali/derja_ninja_scraper",
+      "audio_host": "https://static.derjaninja.com/recordings/",
+      "license": null,
+      "reason": "Neither the scraper repository nor derja.ninja states a licence. Used for internal evaluation only; audio stays git-ignored until derja.ninja confirms.",
+      "selection": "Seeded random sample of 1,300 unique clips (validation/derja_ninja_eval_v1, scripts/acquire_derja_ninja_eval.py); the first 1 h of audio is benchmarked.",
+      "caveats": [
+        "Each recording reads an entry number, the headword three times, then the sentence twice; the reference holds one reading, so scoring uses the best-matching window (optimistic).",
+        "Transcripts are the site's, not reviewed by the team.",
+        "Arabic script only, short read sentences, no French code-switching.",
+        "Possible overlap with the local model's training data is unknown."
+      ]
     }
   ],
   "vision_sound": [

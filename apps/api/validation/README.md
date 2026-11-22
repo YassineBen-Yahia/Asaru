@@ -15,6 +15,20 @@ Monta is the active **prototype trial** because it is dramatically more accurate
 
 The older Groq paired-bootstrap comparison remains in `asr_comparison.json`; it compares only Groq v3 and Turbo. The current override is recorded in `measurements.json` and generated into `selection.json` for auditability.
 
+### ASR — derja.ninja, 1 h of read sentences (internal, unreviewed)
+
+`derja_ninja_eval_v1/`: a seeded sample of 1,300 unique clips (`scripts/acquire_derja_ninja_eval.py`) of the 10,160 example sentences scraped by [derja_ninja_scraper](https://github.com/ArmelVidali/derja_ninja_scraper). The first 290 clips (1.00 h) were run on the Monta checkpoint (local GPU, float16): `asr_results_monta_1h.json`.
+
+| Candidate | WER | CER | Exact (WER 0) | Mean latency / mean clip | Execution |
+|---|---:|---:|---:|---:|---|
+| Monta `whisperX-tunisian` | 0.3019 (median 0.268) | 0.0939 (median 0.067) | 65 / 290 | 12.1 s / 12.4 s | local GPU float16 |
+
+How to read it:
+- **Best-window scoring** (`--best-window`): each recording reads an entry number, the headword three times, then the sentence twice; the reference is one reading. The score is that of the run of output words that best matches the reference, so it is **optimistic** (best of two readings). Scored on the whole clip, WER is 3.8, which says nothing about the model.
+- **References are unreviewed** (`source_unreviewed`): they are the site's, often with diacritics and spelling choices (برشة / برشا, ة / ه, 100 / مية) that count as word errors. CER is the better guide here; WER mixes recognition and spelling.
+- **Different from LinTO, not film-like**: new speakers and recording setups (8–48 kHz), but short read sentences, Arabic script only, no French switching. Possible overlap with the model's training data is unknown.
+- **Not in `measurements.json`**: that file holds only approved references. The rights to this source are unconfirmed (`datasets.json`), so the audio stays git-ignored.
+
 ### ASR comparison protocol
 
 - **Same material:** each candidate transcribes the same 20 approved audio clips from `linto_eval_v1/manifest.json`.
