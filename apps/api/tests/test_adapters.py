@@ -152,6 +152,31 @@ def test_faster_whisper_adapter_returns_timestamped_local_segments(monkeypatch, 
                      "path": str(wav), "language": "ar", "task": "transcribe", "beam_size": 5}
 
 
+def test_faster_whisper_loads_the_model_once_per_process(monkeypatch, tmp_path):
+    monkeypatch.delenv("ASARU_ASR_DEVICE", raising=False)
+    monkeypatch.delenv("ASARU_ASR_COMPUTE_TYPE", raising=False)
+    loads = []
+
+    class WhisperModel:
+        def __init__(self, model, device, compute_type):
+            loads.append(model)
+
+        def transcribe(self, path, **kwargs):
+            return iter([SimpleNamespace(start=0.0, end=1.0, text="سلام")]), None
+
+    module = ModuleType("faster_whisper")
+    module.WhisperModel = WhisperModel
+    monkeypatch.setitem(sys.modules, "faster_whisper", module)
+    s = load_settings()
+    s.providers.asr = "faster_whisper"
+    s.models["faster_whisper"] = {"asr": "m", "device": "cpu", "compute_type": "int8"}
+    for name in ("a.wav", "b.wav"):  # two different files: the disk cache does not answer
+        (tmp_path / name).write_bytes(name.encode())
+        make_asr(s).transcribe(tmp_path / name, "ar")
+
+    assert loads == ["m"]
+
+
 @pytest.fixture
 def no_asr_env(monkeypatch):
     monkeypatch.delenv("ASARU_ASR_DEVICE", raising=False)
