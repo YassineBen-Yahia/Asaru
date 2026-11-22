@@ -298,7 +298,7 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 - La détection vision + audio est une aide prudente, pas une vérité : AudioSet reconnaît des classes générales et la vision ne doit pas déduire un lieu, une identité ou une pratique culturelle hors champ. Toute proposition et tout SME restent modifiables et soumis à la décision humaine.
 - L'analyse réelle des images et du son (bruitages, et notes culturelles qui s'en servent) demande l'extra `yamnet` et ses deux fichiers (l'extra `audio-recognition` seulement pour comparer avec AST) ; la transcription locale demande `local-asr` et le dossier du modèle. Voir « Lancer le projet » ; le mode simulé n'a besoin de rien.
 - Le glossaire (5 850 entrées) est en **brouillon** : aucune entrée n'est encore validée par un membre tunisien de l'équipe.
-- WER mesuré sur 20 clips LinTO : 0,0403 pour le modèle tunisien local, contre environ 0,38 pour Groq Whisper (`apps/api/validation/`, `docs/ai-modules/model-validation.md`). Un recouvrement avec les données d'entraînement n'est pas exclu et rien n'est mesuré sur des scènes de film : **[à mesurer]**.
+- WER mesuré sur 20 clips LinTO : 0,0403 pour le modèle tunisien local, contre environ 0,38 pour Groq Whisper (`apps/api/validation/`, `docs/ai-modules/model-validation.md`). Un recouvrement avec les données d'entraînement n'est pas exclu. Sur 1 h de phrases lues de derja.ninja (290 extraits, autres voix et autres enregistrements), le même modèle fait un WER de 0,30 et un CER de 0,094 : score optimiste (meilleure des deux lectures de chaque phrase), références non relues, beaucoup d'« erreurs » qui sont des variantes d'orthographe ; usage interne, droits non confirmés. Rien n'est mesuré sur des scènes de film : **[à mesurer]**.
 - Les sous-titres se corrigent, se retiment, s'ajoutent et se suppriment dans l'éditeur, mais le bouton « marquer comme relus » n'existe pas encore : le passeport dit « aucune relecture enregistrée » ou compte les lignes modifiées.
 - Les sons placés sont mixés dans la bande-son du MP4 exporté (au niveau d'origine), alors que le document de référence demande des pistes séparées. Le clip importé, lui, n'est jamais modifié.
 - La marque sonore décourage l'usage gratuit des aperçus, mais n'empêche pas d'enregistrer l'écran. L'aperçu est le son seul : l'aperçu mixé avec la scène n'existe pas encore.
@@ -326,7 +326,7 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 
 1. Faire valider le glossaire par un membre tunisien de l'équipe (`valide_par`, `statut: valide`).
 2. Compléter auteur et licence des 3 sons de l'équipe et vérifier les voix identifiables.
-3. Mesurer le WER du modèle tunisien sur des scènes de film annotées en darija, tenues à l'écart de son entraînement, avec alternance français/darija (**[à mesurer]**), et sa latence sur carte NVIDIA.
+3. Mesurer le WER du modèle tunisien sur des scènes de film annotées en darija, tenues à l'écart de son entraînement, avec alternance français/darija (**[à mesurer]**). Sa latence sur carte NVIDIA est mesurée sur le banc derja.ninja (environ le temps réel sur une RTX 3050 6 Go), pas encore sur le banc LinTO.
 4. Classer les sons de la bibliothèque par un modèle (CLAP) plutôt que par mots-clés.
 5. Ajouter le bouton « marquer comme relus », l'aperçu mixé avec la scène, les sons en pistes séparées et un vrai prestataire de paiement ; fixer les montants définitifs (formule du coût de l'analyse, packs, commission).
 6. Mesurer les temps et la consommation sur des films réels.
