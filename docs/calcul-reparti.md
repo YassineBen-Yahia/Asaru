@@ -248,6 +248,40 @@ Depuis `apps/api` sur le PC principal, avec le venv (`.venv\Scripts\python` sous
 
 4. **Essayer l'application** (facultatif) : relancer l'API, faire une analyse depuis l'interface. Les mêmes machines servent.
 
+## Mesuré le 23 novembre : 3 PC de l'équipe
+
+Mesure fiable, faite sur les trois PC réels de l'équipe reliés par Tailscale, avec `bench_distributed.py`, le
+modèle actuel (`qwen3-vl:4b-instruct`) et une vraie analyse complète (sous-titres, culture, bruitage) du clip
+`asaru-demo` (109,5 s de dialogue tunisien) :
+
+| Machine | Carte | Part du modèle sur la carte | Réponse à chaud (texte court) |
+|---|---|---|---|
+| medamine | — | 100 % | 0,17 s |
+| PC principal (Yassine) | RTX 3050 Laptop 6 Go | 100 % (80 % quand Whisper est chargé) | 2,2 s |
+| louay | 4 Go | 40 à 46 % | 0,55 s |
+
+| Passage | Sous-titres | Images + son | Culture | Bruitage | **Total hors transcription** | × durée du film |
+|---|---|---|---|---|---|---|
+| 1 PC (PC principal) | 61 s | 582 s | 32 s | 1 s | **683 s** | 6,2 |
+| **3 PC** (medamine, PC principal, louay) | **3 s** | **78 s** | **19 s** | 1 s | **105 s** | **1,0** |
+
+La transcription (105 s, sur le PC principal) est la même dans les deux cas : mesurée au premier passage, reprise
+ensuite. Résultats complets (sous-titres, notes, descriptions) : `apps/api/storage/bench/passages/`.
+
+**Ce que montre la mesure :**
+
+- **Avec 3 PC, l'analyse prend la durée du film** (1,0 fois), contre 6,2 fois avec le PC principal seul.
+- **Les images sont l'étape qui gagne le plus** : 6 lots de 3 images clés répartis (4 sur le PC principal, 8 s
+  chacun ; 1 sur louay, 26 s ; 1 sur medamine, 75 s). L'étape dure ce que dure son lot le plus lent.
+- Seul, le PC principal garde Whisper sur sa carte pendant l'analyse : le modèle de vision déborde sur le
+  processeur, et trois lots d'images y ont dépassé le délai de 120 s (`http.timeout_s`) avant d'être relancés.
+  Réparties, les images n'attendent plus ce PC.
+- **Les mêmes résultats** : 8 notes culturelles proposées dans les deux passages.
+- **Aucun appel en échec avec 3 PC**, une fois `OLLAMA_CONTEXT_LENGTH=8192` réglé sur chaque PC d'aide (sans lui,
+  un PC refusait les longs appels du LLM, renvoyés aux autres machines).
+- **Ordre conseillé** : medamine est la plus rapide sur le texte (sous-titres en 3 s), mais lente sur les images
+  (75 s le lot) ; une carte qui tient tout le modèle passe en tête, celle de 4 Go (40 %) en dernier.
+
 ## Vérifié le 22 novembre (une seule machine, ancien modèle)
 
 Les PC de l'équipe n'étaient pas là : tout a été vérifié sur le PC principal (RTX 3050 Laptop 4 Go, Ollama 0.40.17, clip de 28 s `test-clip-2`), avec `gemma4:e2b`, le modèle Ollama de l'époque (remplacé depuis par `qwen3-vl:4b-instruct`).
@@ -257,7 +291,8 @@ Les PC de l'équipe n'étaient pas là : tout a été vérifié sur le PC princi
 - Le même PC déclaré deux fois (`localhost` et `127.0.0.1`) : les lots d'images partent bien sur les deux « machines » en même temps, et les résultats reviennent complets et dans l'ordre. Le gain mesuré (113 s → 92 s hors transcription) ne dit **rien** de plusieurs PC : c'est une seule carte, qui a traité deux requêtes à la fois.
 - Les 23 tests de `tests/test_distributed.py` passent, ainsi que le reste de la suite (457 tests). Deux tests existants de la transcription échouent sur ce PC, avant comme après ce travail : `load_settings()` y relit `ASARU_ASR_DEVICE=cuda` dans `apps/api/.env`.
 
-**Ce qui reste à vérifier avec l'équipe** : le vrai gain avec 2, 3 et 4 PC, avec `qwen3-vl:4b-instruct` ; Tailscale et le pare-feu de chaque PC ; le comportement quand un PC se met en veille pendant une analyse.
+Le gain avec 3 PC, Tailscale et le pare-feu ont été mesurés le 23 novembre (section précédente). **Reste à voir** :
+le comportement quand un PC se met en veille pendant une analyse, et un film plus long (plus de lots à répartir).
 
 ## Ce qu'on peut attendre (estimation, à mesurer)
 
