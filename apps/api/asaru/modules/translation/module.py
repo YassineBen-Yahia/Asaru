@@ -7,6 +7,7 @@ import textwrap
 from pydantic import BaseModel
 
 from asaru.core.config import SubtitlesCfg
+from asaru.core.parallel import run_parallel
 from asaru.core.schemas import Point, SubtitleLine
 from asaru.modules.base import Context
 from asaru.modules.culture.glossary import find_in_text, load_glossary
@@ -90,16 +91,20 @@ class SubtitlesModule:
         confidence_by_segment = {int(segment["id"]): segment.get("confidence", "medium") for segment in segments}
         system = SYSTEM.format(min_d=cfg.min_duration_s, max_d=cfg.max_duration_s,
                                max_lines=cfg.max_lines, max_chars=cfg.max_chars_per_line)
-        raw: list[LLMLine] = []
         hints = glossary_hints(segments, ctx)
-        for i in range(0, len(segments), cfg.batch_size):
-            batch = segments[i:i + cfg.batch_size]
+        llm = ctx.llm if segments else None  # created once here (not by each parallel call), only if needed
+
+        def translate(batch: list[dict]) -> list[LLMLine]:
             payload = {"segments": [
                 {**{k: s[k] for k in ("id", "start", "end", "text")}, "glossaire": hints.get(s["id"], [])}
                 for s in batch
             ]}
-            result = ctx.llm.complete_json("subtitles", system, payload, SubtitlesResult)
-            raw += result.lines
+            return llm.complete_json("subtitles", system, payload, SubtitlesResult).lines
+
+        # Batches are independent: with several machines they are translated at the same time, in order.
+        batches = [segments[i:i + cfg.batch_size] for i in range(0, len(segments), cfg.batch_size)]
+        parallel = getattr(llm, "parallelism", 1)  # a client without machines (or a test double): one at a time
+        raw: list[LLMLine] = [line for lines in run_parallel(translate, batches, parallel) for line in lines]
 
         lines = normalize_lines(raw, cfg, ctx.duration, confidence_by_segment)
         ctx.publish(self.name, {"lines": [ln.model_dump() for ln in lines]},

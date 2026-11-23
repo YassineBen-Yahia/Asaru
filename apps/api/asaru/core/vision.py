@@ -5,12 +5,13 @@ from __future__ import annotations
 import base64
 from pathlib import Path
 
-import httpx
-
+from asaru.core import workers
 from asaru.core.cache import DiskCache, hash_inputs
 from asaru.core.config import Settings
-from asaru.core.http import request_with_retry
 from asaru.core.llm import groq_key, require_cloud
+from asaru.core.parallel import run_parallel
+
+GROQ_MAX_IMAGES = 3  # images per request Groq accepts
 
 
 def image_batches(images: list[Path], size: int) -> list[list[Path]]:
@@ -21,12 +22,22 @@ def image_batches(images: list[Path], size: int) -> list[list[Path]]:
 class VisionClient:
     provider = "base"
     cloud = False
+    parallelism = 1
 
     def __init__(self, settings: Settings, cache: DiskCache | None = None):
         self.settings = settings
         self.cache = cache or DiskCache(None)
         self.model = settings.model_name(self.provider, "vision")
         self.used = False
+        # Batches sent at once: the machines' slots (`distributed.workers`), 1 for one endpoint.
+        self.parallelism = settings.parallelism(self.provider, "vision")
+
+    def batch_size(self) -> int:
+        """Images per request: `distributed.vision_batch_size` (0 = all at once), never more than Groq takes."""
+        size = self.settings.distributed.vision_batch_size
+        if self.provider == "groq":
+            return min(size, GROQ_MAX_IMAGES) if size else GROQ_MAX_IMAGES
+        return size
 
     def info(self) -> dict:
         return {"role": "vision", "provider": self.provider, "model": self.model, "cloud": self.cloud}
@@ -40,8 +51,11 @@ class VisionClient:
         cached = self.cache.get(key, "vision")
         if cached is not None:
             return cached
-        if self.provider == "groq" and len(images) > 3:
-            descriptions = [description for batch in image_batches(images, 3) for description in self.describe(batch)]
+        size = self.batch_size()
+        if size and len(images) > size:
+            # Batches are independent: with several machines they are described at the same time.
+            described = run_parallel(self.describe, image_batches(images, size), self.parallelism)
+            descriptions = [description for batch in described for description in batch]
             self.cache.set(key, "vision", descriptions)
             return descriptions
         content: list[dict] = [{"type": "text", "text": (
@@ -51,12 +65,8 @@ class VisionClient:
         for image in images:
             encoded = base64.b64encode(Path(image).read_bytes()).decode("ascii")
             content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{encoded}"}})
-        url = self.settings.endpoints[self.provider].rstrip("/") + "/chat/completions"
         body = {"model": self.model, "messages": [{"role": "user", "content": content}], "temperature": 0.1}
-        http = self.settings.http
-        with httpx.Client(timeout=http.timeout_s) as client:
-            response = request_with_retry(lambda: client.post(url, json=body, headers=self._headers()),
-                                          max_retries=http.max_retries, backoff_base_s=http.backoff_base_s)
+        response = workers.post(self.settings, self.provider, "vision", "/chat/completions", body, self._headers())
         raw = response.json()["choices"][0]["message"]["content"]
         descriptions = [line.strip(" -•\t") for line in raw.splitlines() if line.strip()]
         if len(descriptions) != len(images):

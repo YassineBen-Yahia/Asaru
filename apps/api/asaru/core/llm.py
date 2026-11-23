@@ -8,12 +8,12 @@ import os
 import re
 from typing import TypeVar
 
-import httpx
 from pydantic import BaseModel, ValidationError
 
+from asaru.core import workers
 from asaru.core.cache import DiskCache, hash_inputs
 from asaru.core.config import Settings
-from asaru.core.http import CloudNotAllowedError, ProviderError, request_with_retry
+from asaru.core.http import CloudNotAllowedError, ProviderError
 
 log = logging.getLogger("asaru.llm")
 T = TypeVar("T", bound=BaseModel)
@@ -42,6 +42,8 @@ class LLMClient:
         self.model = self._model_name()
         self.used = False
         self.n_calls = 0
+        # Calls a module may send at once: the machines' slots (`distributed.workers`), 1 for one endpoint.
+        self.parallelism = settings.parallelism(self.provider, "llm")
 
     def _model_name(self) -> str:
         return self.settings.model_name(self.provider, "llm")
@@ -96,33 +98,22 @@ class OpenAICompatLLM(LLMClient):
         return {}
 
     def _chat(self, messages: list[dict], task: str) -> str:
-        url = self.settings.endpoints[self.provider].rstrip("/") + "/chat/completions"
         body = {
             "model": self.model,
             "messages": messages,
             "temperature": 0.2,
             "response_format": {"type": "json_object"},
         }
-        http = self.settings.http
-        with httpx.Client(timeout=http.timeout_s) as client:
-            try:
-                resp = request_with_retry(
-                    lambda: client.post(url, json=body, headers=self._headers()),
-                    max_retries=http.max_retries,
-                    backoff_base_s=http.backoff_base_s,
-                )
-            except ProviderError as exc:
-                # Some OpenAI-compatible models reject their own empty generation under
-                # JSON enforcement. The prompt still requires JSON and complete_json
-                # validates/retries it, so retry once without provider-side enforcement.
-                if "json_validate_failed" not in str(exc):
-                    raise
-                body.pop("response_format")
-                resp = request_with_retry(
-                    lambda: client.post(url, json=body, headers=self._headers()),
-                    max_retries=http.max_retries,
-                    backoff_base_s=http.backoff_base_s,
-                )
+        try:
+            resp = workers.post(self.settings, self.provider, "llm", "/chat/completions", body, self._headers())
+        except ProviderError as exc:
+            # Some OpenAI-compatible models reject their own empty generation under
+            # JSON enforcement. The prompt still requires JSON and complete_json
+            # validates/retries it, so retry once without provider-side enforcement.
+            if "json_validate_failed" not in str(exc):
+                raise
+            body.pop("response_format")
+            resp = workers.post(self.settings, self.provider, "llm", "/chat/completions", body, self._headers())
         return resp.json()["choices"][0]["message"]["content"]
 
 

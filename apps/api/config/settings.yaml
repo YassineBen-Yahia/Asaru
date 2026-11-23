@@ -40,10 +40,24 @@ endpoints:
   groq: https://api.groq.com/openai/v1
   ollama: http://localhost:11434/v1
 
+# Calcul réparti (docs/calcul-reparti.md) : plusieurs PC Ollama se partagent les appels du LLM et de la vision.
+# Liste vide = une seule machine, `endpoints.ollama`, comme avant. Le plus simple : ASARU_OLLAMA_URLS dans
+# apps/api/.env (mêmes machines pour llm et vision), qui remplace ce qui suit sans toucher à ce fichier.
+# Chaque machine : « adresse », « nom=adresse » ou {url, name, parallel}. La première est préférée (la plus
+# rapide en tête) ; toutes doivent avoir le modèle de `models.ollama` (vérifier : scripts/check_workers.py).
+distributed:
+  workers:
+    ollama:
+      llm: []       # ex. [pc2=100.64.0.2, pc3=100.64.0.3, louay=localhost]
+      vision: []
+  vision_batch_size: 3   # images par requête de vision ; 0 = toutes en une requête (Groq : 3 au plus)
+  cooldown_s: 60         # une machine en échec est évitée ce temps-là (sauf si toutes le sont)
+
 http:
   timeout_s: 120
   max_retries: 4        # backoff exponentiel sur HTTP 429 / 5xx
   backoff_base_s: 2.0
+  connect_timeout_s: 10 # calcul réparti seulement : un PC éteint est sauté après ce délai
 
 paths:
   storage: storage/projects

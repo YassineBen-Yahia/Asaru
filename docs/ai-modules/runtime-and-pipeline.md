@@ -24,3 +24,5 @@ culture -> transcription + sound_analysis -> prepare
 ```
 
 Les fournisseurs utilisés sont inscrits dans le projet afin que le passeport d'export puisse indiquer ce qui a réellement tourné.
+
+Les modules tournent l'un après l'autre. À l'intérieur d'un module, les appels indépendants au LLM ou à la vision (lots d'images, lots de sous-titres, les deux appels de la culture) peuvent partir en même temps sur plusieurs PC : voir [Calcul réparti](../calcul-reparti.md).

@@ -30,6 +30,68 @@ class HttpCfg(BaseModel):
     timeout_s: float = 120
     max_retries: int = 4
     backoff_base_s: float = 2.0
+    # Only for distributed machines (`distributed.workers`): an unreachable PC is skipped after this delay
+    # instead of holding the call for `timeout_s`.
+    connect_timeout_s: float = Field(10.0, gt=0)
+
+
+OLLAMA_PORT = 11434
+ENV_OLLAMA_URLS = "ASARU_OLLAMA_URLS"
+
+
+def normalize_ollama_url(url: str) -> str:
+    """Accept what a person types: `100.64.0.2`, `pc:11434`, `http://pc:11434` or the full `/v1` address."""
+    url = url.strip().rstrip("/")
+    if "://" not in url:
+        url = "http://" + url
+    scheme, rest = url.split("://", 1)
+    host, _, path = rest.partition("/")
+    if ":" not in host.rsplit("]", 1)[-1]:  # no port (an IPv6 literal keeps its colons inside brackets)
+        host = f"{host}:{OLLAMA_PORT}"
+    return f"{scheme}://{host}/{path or 'v1'}"
+
+
+class WorkerCfg(BaseModel):
+    """One machine serving a model role. `parallel`: calls it takes at once (1 = one GPU, one request)."""
+
+    url: str
+    name: str = ""
+    parallel: int = Field(1, ge=1, le=8)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _from_text(cls, value):
+        if isinstance(value, str):  # « nom=adresse » or just the address
+            name, sep, url = value.partition("=")
+            return {"name": name.strip(), "url": url} if sep and "://" not in name else {"url": value}
+        return value
+
+    @property
+    def label(self) -> str:
+        if self.name:
+            return self.name
+        return self.url.split("://", 1)[-1].split("/", 1)[0]
+
+
+class DistributedCfg(BaseModel):
+    """Several machines sharing the calls of one provider (docs/calcul-reparti.md).
+
+    `workers[provider][role]` lists the machines; an empty or missing list means the single
+    `endpoints[provider]`, exactly as before (one machine, no pool, no parallel calls)."""
+
+    workers: dict[str, dict[str, list[WorkerCfg]]] = {}
+    # Images per vision request (0 = all the keyframes in one request). Small batches can go to
+    # different machines at the same time; Groq never takes more than 3.
+    vision_batch_size: int = Field(3, ge=0, le=50)
+    # A machine that failed is skipped this long (unless every machine is down).
+    cooldown_s: float = Field(60.0, ge=0)
+
+    @model_validator(mode="after")
+    def _normalize(self) -> DistributedCfg:
+        for role_list in self.workers.get("ollama", {}).values():
+            for worker in role_list:
+                worker.url = normalize_ollama_url(worker.url)
+        return self
 
 
 class Paths(BaseModel):
@@ -174,6 +236,7 @@ class Settings(BaseModel):
     providers: Providers = Providers()
     models: dict[str, dict[str, str]] = {}
     endpoints: dict[str, str] = {}
+    distributed: DistributedCfg = Field(default_factory=DistributedCfg)
     http: HttpCfg = HttpCfg()
     paths: Paths = Paths()
     prepare: PrepareCfg = PrepareCfg()
@@ -196,6 +259,14 @@ class Settings(BaseModel):
                 f"dans config/settings.yaml (section models)."
             ) from exc
 
+    def workers(self, provider: str, role: str) -> list[WorkerCfg]:
+        """The machines configured for this provider and role; empty = the single `endpoints[provider]`."""
+        return list(self.distributed.workers.get(provider, {}).get(role) or [])
+
+    def parallelism(self, provider: str, role: str) -> int:
+        """How many calls of this role may run at once: the machines' total capacity, 1 without machines."""
+        return max(1, sum(w.parallel for w in self.workers(provider, role)))
+
     @property
     def fake_mode(self) -> bool:
         """True when ASR and LLM are the canned offline providers (mode simulé)."""
@@ -214,4 +285,19 @@ def load_settings(path: str | Path | None = None) -> Settings:
     # Mode simulé : réglage serveur, jamais choisi depuis l'interface.
     if os.environ.get("ASARU_FAKE", "").strip().lower() in TRUTHY:
         settings.providers.asr = settings.providers.llm = "fake"
+    apply_ollama_urls(settings, os.environ.get(ENV_OLLAMA_URLS, ""))
     return settings
+
+
+def apply_ollama_urls(settings: Settings, value: str) -> None:
+    """`ASARU_OLLAMA_URLS` (apps/api/.env): the Ollama machines of this computer, for the llm AND vision roles,
+    in order of preference, e.g. `pc2=100.64.0.2,louay=localhost`. Empty = settings.yaml is kept."""
+    entries = [item.strip() for item in value.split(",") if item.strip()]
+    if not entries:
+        return
+    machines = [WorkerCfg.model_validate(item) for item in entries]
+    for machine in machines:
+        machine.url = normalize_ollama_url(machine.url)
+    roles = settings.distributed.workers.setdefault("ollama", {})
+    for role in ("llm", "vision"):
+        roles[role] = [m.model_copy() for m in machines]

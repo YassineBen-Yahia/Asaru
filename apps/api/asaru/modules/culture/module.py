@@ -4,8 +4,12 @@ Reads the transcript (darija), never the subtitles: the two modules are siblings
 
 from __future__ import annotations
 
+from collections.abc import Callable
+from typing import Any
+
 from pydantic import BaseModel
 
+from asaru.core.parallel import run_parallel
 from asaru.core.schemas import Point, PointType, TranscriptSegment
 from asaru.modules.base import Context
 from asaru.modules.culture.glossary import find_in_text, load_glossary, normalize
@@ -66,18 +70,34 @@ class CultureModule:
         # one point per (entry, segment)
         items = list({it["item_id"]: it for it in items}.values())
 
-        notes: dict[str, Note] = {}
+        # The two LLM calls (notes on the glossary matches, detection of other references) are independent:
+        # with several machines they run at the same time. Points are made afterwards, in the same order.
+        # Created once here (not by each parallel call), and only when there is something to ask.
+        llm = ctx.llm if items or segments or observations else None
+        calls: dict[str, Callable[[], Any]] = {}
         if items:
-            payload = {"items": [{
+            notes_payload = {"items": [{
                 "item_id": it["item_id"], "terme": it["term"],
                 "replique_darija": it["segment"].text,
                 "glossaire": {"type": it["entry"].type, "note_courte": it["entry"].note_courte,
                               "note_longue": it["entry"].note_longue},
             } for it in items]}
-            res = ctx.llm.complete_json("culture_notes",
-                                        NOTES_SYSTEM.format(max_short=cfg.note_short_max),
-                                        payload, NotesResult)
-            notes = {n.item_id: n for n in res.notes}
+            calls["notes"] = lambda: llm.complete_json("culture_notes",
+                                                       NOTES_SYSTEM.format(max_short=cfg.note_short_max),
+                                                       notes_payload, NotesResult)
+        if segments or observations:
+            detect_payload = {
+                "repliques": [{"id": seg.id, "darija": seg.text} for seg in segments],
+                "observations": observations,
+                "deja_trouves": sorted({it["term"] for it in items}),
+            }
+            calls["detect"] = lambda: llm.complete_json("culture_detect",
+                                                        DETECT_SYSTEM.format(max_short=cfg.note_short_max),
+                                                        detect_payload, DetectResult)
+        parallel = getattr(llm, "parallelism", 1)  # a client without machines (or a test double): one at a time
+        results = dict(zip(calls, run_parallel(lambda call: call(), calls.values(), parallel), strict=True))
+
+        notes: dict[str, Note] = {n.item_id: n for n in results["notes"].notes} if "notes" in results else {}
 
         points: list[Point] = []
         for it in items:
@@ -102,15 +122,8 @@ class CultureModule:
             ))
 
         # 2. Other likely references proposed by the LLM (never presented as validated)
-        if segments or observations:
-            payload = {
-                "repliques": [{"id": seg.id, "darija": seg.text} for seg in segments],
-                "observations": observations,
-                "deja_trouves": sorted({it["term"] for it in items}),
-            }
-            res = ctx.llm.complete_json("culture_detect",
-                                        DETECT_SYSTEM.format(max_short=cfg.note_short_max),
-                                        payload, DetectResult)
+        if "detect" in results:
+            res = results["detect"]
             by_id = {seg.id: seg for seg in segments}
             by_context = {str(observation["id"]): observation for observation in observations}
             known = {normalize(f) for e in glossary for f in e.formes}

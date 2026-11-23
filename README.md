@@ -158,6 +158,8 @@ La première commande installe le moteur local et les bibliothèques CUDA 12 (�
 
 Avec `privacy.cloud_allowed: false`, les fournisseurs cloud refusent de s'exécuter et l'expliquent.
 
+**Plusieurs PC (calcul réparti).** Les PC de l'équipe peuvent se partager les appels d'Ollama (LLM et vision) : une ligne `ASARU_OLLAMA_URLS` dans `apps/api/.env`, puis `scripts/check_workers.py` pour vérifier les machines et `scripts/bench_distributed.py` pour mesurer. Préparation des PC, sécurité et test : [docs/calcul-reparti.md](docs/calcul-reparti.md).
+
 ## L'API
 
 La documentation interactive est servie sur http://localhost:8000/docs.
@@ -346,6 +348,7 @@ Les tests Python tournent hors ligne et sans clé API. Ils couvrent :
 - la note culturelle jointe aux sons (ajoutée au placement, retirée avec le son) ;
 - le format SRT/VTT et le non-chevauchement des notes de contexte ;
 - l'adaptateur HTTP (429, nouvelles tentatives) ;
+- le calcul réparti, avec de petits serveurs HTTP qui jouent les PC (lent, éteint, sans le modèle) : répartition, une requête à la fois par machine, bascule sur la suivante, ordre des résultats, et le même résultat d'analyse avec une ou trois machines ;
 - le refus du cloud ;
 - le pipeline complet sur une vidéo ffmpeg de 5 s, avec vérification par ffprobe des pistes et de la copie du flux vidéo ;
 - l'API de bout en bout : import, déclaration de droits, progression SSE, décisions, SME, export, téléchargements, lecture avec `Range`, relance d'une analyse en échec, reprise après arrêt du serveur ;

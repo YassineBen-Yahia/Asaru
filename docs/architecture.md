@@ -88,13 +88,14 @@ storage/projects/<id>/    # apps/api/storage, ignoré par git
 |---|---|---|
 | `asr` | `faster_whisper` (réglage actuel : modèle tunisien local) · `groq` · `vosk_linto` (bouchon) · `fake` | Segments horodatés ; scores `avg_logprob` et `no_speech_prob` pour écarter ou signaler un segment douteux ; carte NVIDIA ou processeur (`core/gpu.py`) |
 | `llm` | `groq` · `ollama` · `fake` | Endpoint compatible OpenAI, `response_format: json_object` |
-| `vision` | `groq` · `ollama` | Images clés par groupes de trois, en cache |
+| `vision` | `groq` · `ollama` | Images clés par lots (`distributed.vision_batch_size`, 3 par défaut, 3 au plus chez Groq), en cache |
 | `audio` | `yamnet` (réglage actuel, ONNX local) · `ast` · `fake` | Classes AudioSet sur une courte fenêtre autour de chaque image clé |
 
 - Le JSON renvoyé est validé avec Pydantic. S'il est invalide, l'erreur est renvoyée au modèle et la demande est relancée **une fois**.
 - Sur HTTP 429 ou 5xx : attente exponentielle (en respectant `Retry-After`), au plus 4 nouvelles tentatives.
 - Les noms de modèles se trouvent **uniquement** dans la configuration.
 - `privacy.cloud_allowed: false` fait lever `CloudNotAllowedError` aux adaptateurs Groq.
+- **Calcul réparti** ([calcul-reparti.md](calcul-reparti.md)) : plusieurs PC Ollama (même modèle) se partagent les appels du LLM et de la vision. Tous les appels HTTP de ces deux rôles passent par `core/workers.py::post` : sans machine déclarée, l'adresse unique comme avant ; avec des machines (`ASARU_OLLAMA_URLS` ou `distributed.workers`), une file commune au serveur, une requête à la fois par machine, une machine en panne sautée. Les lots d'images, les lots de sous-titres et les deux appels de la culture partent en même temps (`core/parallel.py`) ; les modules tournent toujours l'un après l'autre.
 
 ## Validation et points liés
 

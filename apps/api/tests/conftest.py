@@ -57,8 +57,9 @@ def test_library(tmp_path) -> Path:
 
 @pytest.fixture(autouse=True)
 def _independent_of_local_env(monkeypatch):
-    """A developer's .env (ASARU_FAKE=1, real keys) must never change what the tests see."""
+    """A developer's .env (ASARU_FAKE=1, real keys, the team's machines) must never change what the tests see."""
     monkeypatch.setenv("ASARU_FAKE", "0")
+    monkeypatch.setenv("ASARU_OLLAMA_URLS", "")  # set (even empty), the .env value is not loaded
 
 
 @pytest.fixture
