@@ -35,6 +35,9 @@ gpu = [
 audio-recognition =["transformers>=4.48", "torch>=2.5", "soundfile>=0.12"]
 # YAMNet is an independent, lighter AudioSet model. Keep it optional so AST remains usable without TensorFlow.
 yamnet = ["onnxruntime>=1.20", "soundfile>=0.12"]
+# Local concept detection on keyframes (SigLIP2 embeddings + one small classifier per concept), evaluation only for
+# now: scripts/eval_siglip_concepts.py. On Windows, PyPI's torch is the CPU build (enough for a few hundred images).
+vision-local = ["torch>=2.5", "transformers>=4.49", "scikit-learn>=1.4", "pillow>=10"]
 
 [tool.setuptools.packages.find]
 include = ["asaru*"]

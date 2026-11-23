@@ -1,0 +1,1440 @@
+{
+  "benchmark": "tunisia_visual_culture_v1 (26 source photos)",
+  "mode": "zero-shot",
+  "model": "google/siglip2-base-patch16-224",
+  "device": "cpu",
+  "min_precision_target": 0.9,
+  "scoring": "Same as the guided Qwen benchmark: only concepts labelled visible or negative on an image are scored; predictions on unlabelled concepts are kept in predicted_unscored, not counted.",
+  "limits": [
+    "26 photos: see ci95 before reading a difference as real",
+    "Wikimedia Commons photos may be in SigLIP2's training data (overlap not checked)",
+    "tourist photos, not film keyframes"
+  ],
+  "siglip": {
+    "summary": {
+      "tp": 29,
+      "fp": 1,
+      "fn": 10,
+      "items": 26,
+      "precision": 0.9667,
+      "recall": 0.7436,
+      "f1": 0.8406
+    },
+    "ci95": {
+      "precision": [
+        0.8966,
+        1.0
+      ],
+      "recall": [
+        0.6,
+        0.8919
+      ],
+      "f1": [
+        0.7353,
+        0.9315
+      ]
+    },
+    "per_concept": {
+      "Roman_amphitheatre": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Tunis_clock_tower": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Tunisian_flag": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "airport_control_tower": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "airport_runway": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "blue_and_white_architecture": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667
+      },
+      "ceramic_craft": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "food_stall": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "medina_architecture": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.7778,
+        "f1": 0.875
+      },
+      "mosque": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.5714,
+        "f1": 0.7273
+      },
+      "oasis": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "salt_flat": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "souk": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333
+      },
+      "souk_sign": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "traditional_tunisian_door": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889
+      }
+    }
+  },
+  "rows": [
+    {
+      "image": "images/01_tunis_medina_souk.jpg",
+      "present": [
+        "medina_architecture",
+        "souk_sign"
+      ],
+      "absent": [
+        "mosque"
+      ],
+      "predicted": [
+        "medina_architecture",
+        "souk_sign"
+      ],
+      "predicted_unscored": [
+        "Tunisian_flag",
+        "blue_and_white_architecture"
+      ],
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "scores": {
+        "souk": 0.0,
+        "souk_sign": 0.9904,
+        "mosque": 0.0002,
+        "zawiya_or_mausoleum": 0.0003,
+        "medina_architecture": 0.0095,
+        "blue_and_white_architecture": 0.0136,
+        "traditional_tunisian_door": 0.0001,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0078,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/02_zitouna_minaret.jpg",
+      "present": [
+        "mosque"
+      ],
+      "absent": [
+        "souk"
+      ],
+      "predicted": [
+        "mosque"
+      ],
+      "predicted_unscored": [
+        "medina_architecture",
+        "zawiya_or_mausoleum"
+      ],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "scores": {
+        "souk": 0.0,
+        "souk_sign": 0.0,
+        "mosque": 0.2273,
+        "zawiya_or_mausoleum": 0.003,
+        "medina_architecture": 0.0078,
+        "blue_and_white_architecture": 0.0,
+        "traditional_tunisian_door": 0.0,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0044,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/03_sidi_bou_said_door.jpg",
+      "present": [
+        "blue_and_white_architecture"
+      ],
+      "absent": [
+        "mosque"
+      ],
+      "predicted": [
+        "blue_and_white_architecture"
+      ],
+      "predicted_unscored": [
+        "medina_architecture",
+        "traditional_tunisian_door"
+      ],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "scores": {
+        "souk": 0.0,
+        "souk_sign": 0.0,
+        "mosque": 0.0,
+        "zawiya_or_mausoleum": 0.0,
+        "medina_architecture": 0.0016,
+        "blue_and_white_architecture": 0.0582,
+        "traditional_tunisian_door": 0.1829,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/04_el_jem_amphitheatre.jpg",
+      "present": [
+        "Roman_amphitheatre"
+      ],
+      "absent": [
+        "mosque",
+        "souk"
+      ],
+      "predicted": [
+        "Roman_amphitheatre"
+      ],
+      "predicted_unscored": [
+        "medina_architecture"
+      ],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "scores": {
+        "souk": 0.0002,
+        "souk_sign": 0.0,
+        "mosque": 0.0063,
+        "zawiya_or_mausoleum": 0.0003,
+        "medina_architecture": 0.9078,
+        "blue_and_white_architecture": 0.0,
+        "traditional_tunisian_door": 0.0,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.1556,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/05_chott_el_jerid.jpg",
+      "present": [
+        "salt_flat"
+      ],
+      "absent": [
+        "mosque",
+        "souk"
+      ],
+      "predicted": [
+        "salt_flat"
+      ],
+      "predicted_unscored": [
+        "Tunisian_flag"
+      ],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "scores": {
+        "souk": 0.0,
+        "souk_sign": 0.0,
+        "mosque": 0.0,
+        "zawiya_or_mausoleum": 0.0,
+        "medina_architecture": 0.0,
+        "blue_and_white_architecture": 0.0,
+        "traditional_tunisian_door": 0.0,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0,
+        "salt_flat": 0.0022,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0048,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/06_djerba_mosque.jpg",
+      "present": [
+        "mosque"
+      ],
+      "absent": [],
+      "predicted": [
+        "mosque"
+      ],
+      "predicted_unscored": [
+        "blue_and_white_architecture",
+        "medina_architecture",
+        "zawiya_or_mausoleum"
+      ],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "scores": {
+        "souk": 0.0001,
+        "souk_sign": 0.0001,
+        "mosque": 0.1912,
+        "zawiya_or_mausoleum": 0.0082,
+        "medina_architecture": 0.0198,
+        "blue_and_white_architecture": 0.4366,
+        "traditional_tunisian_door": 0.0001,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0003,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0001,
+        "Tunisian_flag": 0.0,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0001,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/07_avenue_habib_bourguiba.jpg",
+      "present": [
+        "Tunis_clock_tower"
+      ],
+      "absent": [
+        "mosque",
+        "souk"
+      ],
+      "predicted": [
+        "Tunis_clock_tower"
+      ],
+      "predicted_unscored": [
+        "Tunisian_flag"
+      ],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "scores": {
+        "souk": 0.0002,
+        "souk_sign": 0.0,
+        "mosque": 0.0068,
+        "zawiya_or_mausoleum": 0.0,
+        "medina_architecture": 0.0001,
+        "blue_and_white_architecture": 0.0,
+        "traditional_tunisian_door": 0.0,
+        "Tunis_clock_tower": 0.9751,
+        "Roman_amphitheatre": 0.0,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.003,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/08_nabeul_ceramist.jpg",
+      "present": [
+        "ceramic_craft"
+      ],
+      "absent": [
+        "mosque",
+        "souk"
+      ],
+      "predicted": [
+        "ceramic_craft"
+      ],
+      "predicted_unscored": [],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "scores": {
+        "souk": 0.0,
+        "souk_sign": 0.0,
+        "mosque": 0.0,
+        "zawiya_or_mausoleum": 0.0,
+        "medina_architecture": 0.0,
+        "blue_and_white_architecture": 0.0,
+        "traditional_tunisian_door": 0.0,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.6301,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/21_kairouan_tunisia_mosque.jpg",
+      "present": [
+        "medina_architecture",
+        "mosque"
+      ],
+      "absent": [],
+      "predicted": [
+        "medina_architecture"
+      ],
+      "predicted_unscored": [],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5
+      },
+      "scores": {
+        "souk": 0.0,
+        "souk_sign": 0.0,
+        "mosque": 0.001,
+        "zawiya_or_mausoleum": 0.0003,
+        "medina_architecture": 0.6889,
+        "blue_and_white_architecture": 0.0,
+        "traditional_tunisian_door": 0.0,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0016,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/31_avenue_habib_bourguiba_tunis.jpg",
+      "present": [
+        "Tunis_clock_tower"
+      ],
+      "absent": [
+        "Roman_amphitheatre",
+        "souk"
+      ],
+      "predicted": [
+        "Tunis_clock_tower"
+      ],
+      "predicted_unscored": [],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "scores": {
+        "souk": 0.0,
+        "souk_sign": 0.0,
+        "mosque": 0.0002,
+        "zawiya_or_mausoleum": 0.0,
+        "medina_architecture": 0.0,
+        "blue_and_white_architecture": 0.0,
+        "traditional_tunisian_door": 0.0,
+        "Tunis_clock_tower": 0.0036,
+        "Roman_amphitheatre": 0.0,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/22_kairouan_tunisia_mosque.jpg",
+      "present": [
+        "medina_architecture",
+        "mosque"
+      ],
+      "absent": [],
+      "predicted": [],
+      "predicted_unscored": [
+        "traditional_tunisian_door",
+        "zawiya_or_mausoleum"
+      ],
+      "metrics": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "scores": {
+        "souk": 0.0006,
+        "souk_sign": 0.0,
+        "mosque": 0.0072,
+        "zawiya_or_mausoleum": 0.0106,
+        "medina_architecture": 0.0001,
+        "blue_and_white_architecture": 0.0,
+        "traditional_tunisian_door": 0.0011,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0002,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/09_tunis_medina_tunisia.jpg",
+      "present": [
+        "medina_architecture",
+        "souk",
+        "traditional_tunisian_door"
+      ],
+      "absent": [
+        "Roman_amphitheatre"
+      ],
+      "predicted": [
+        "medina_architecture",
+        "traditional_tunisian_door"
+      ],
+      "predicted_unscored": [
+        "blue_and_white_architecture",
+        "traditional_cafe"
+      ],
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.6667
+      },
+      "scores": {
+        "souk": 0.0002,
+        "souk_sign": 0.0,
+        "mosque": 0.0059,
+        "zawiya_or_mausoleum": 0.0001,
+        "medina_architecture": 0.7338,
+        "blue_and_white_architecture": 0.0018,
+        "traditional_tunisian_door": 0.0444,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0001,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0011,
+        "Tunisian_flag": 0.0,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/32_avenue_habib_bourguiba_tunis.jpg",
+      "present": [
+        "Tunisian_flag"
+      ],
+      "absent": [
+        "mosque",
+        "souk"
+      ],
+      "predicted": [
+        "Tunisian_flag"
+      ],
+      "predicted_unscored": [],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "scores": {
+        "souk": 0.0,
+        "souk_sign": 0.0001,
+        "mosque": 0.0,
+        "zawiya_or_mausoleum": 0.0,
+        "medina_architecture": 0.0,
+        "blue_and_white_architecture": 0.0,
+        "traditional_tunisian_door": 0.0,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0115,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/23_kairouan_tunisia_mosque.jpg",
+      "present": [
+        "medina_architecture",
+        "mosque"
+      ],
+      "absent": [],
+      "predicted": [
+        "medina_architecture"
+      ],
+      "predicted_unscored": [
+        "traditional_tunisian_door",
+        "zawiya_or_mausoleum"
+      ],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5
+      },
+      "scores": {
+        "souk": 0.0,
+        "souk_sign": 0.0,
+        "mosque": 0.0021,
+        "zawiya_or_mausoleum": 0.0346,
+        "medina_architecture": 0.0016,
+        "blue_and_white_architecture": 0.0,
+        "traditional_tunisian_door": 0.2301,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0007,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/10_tunis_medina_tunisia.jpg",
+      "present": [
+        "medina_architecture",
+        "souk",
+        "traditional_tunisian_door"
+      ],
+      "absent": [
+        "Roman_amphitheatre"
+      ],
+      "predicted": [
+        "medina_architecture",
+        "traditional_tunisian_door"
+      ],
+      "predicted_unscored": [
+        "mosque",
+        "zawiya_or_mausoleum"
+      ],
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.6667
+      },
+      "scores": {
+        "souk": 0.001,
+        "souk_sign": 0.0,
+        "mosque": 0.7272,
+        "zawiya_or_mausoleum": 0.0027,
+        "medina_architecture": 0.1039,
+        "blue_and_white_architecture": 0.0002,
+        "traditional_tunisian_door": 0.0108,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0004,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0004,
+        "Tunisian_flag": 0.0001,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/24_kairouan_tunisia_mosque.jpg",
+      "present": [
+        "medina_architecture",
+        "mosque"
+      ],
+      "absent": [],
+      "predicted": [
+        "medina_architecture",
+        "mosque"
+      ],
+      "predicted_unscored": [
+        "zawiya_or_mausoleum"
+      ],
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "scores": {
+        "souk": 0.0,
+        "souk_sign": 0.0,
+        "mosque": 0.048,
+        "zawiya_or_mausoleum": 0.001,
+        "medina_architecture": 0.0012,
+        "blue_and_white_architecture": 0.0,
+        "traditional_tunisian_door": 0.0,
+        "Tunis_clock_tower": 0.0002,
+        "Roman_amphitheatre": 0.0001,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/11_tunis_medina_tunisia.jpg",
+      "present": [
+        "medina_architecture",
+        "souk",
+        "traditional_tunisian_door"
+      ],
+      "absent": [
+        "Roman_amphitheatre"
+      ],
+      "predicted": [
+        "medina_architecture",
+        "souk",
+        "traditional_tunisian_door"
+      ],
+      "predicted_unscored": [
+        "souk_sign",
+        "traditional_cafe"
+      ],
+      "metrics": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "scores": {
+        "souk": 0.0011,
+        "souk_sign": 0.015,
+        "mosque": 0.005,
+        "zawiya_or_mausoleum": 0.0001,
+        "medina_architecture": 0.0178,
+        "blue_and_white_architecture": 0.0005,
+        "traditional_tunisian_door": 0.0129,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0043,
+        "Tunisian_flag": 0.0001,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/33_tunisian_food_tunisia.jpg",
+      "present": [
+        "food_stall"
+      ],
+      "absent": [
+        "Roman_amphitheatre",
+        "mosque"
+      ],
+      "predicted": [
+        "food_stall"
+      ],
+      "predicted_unscored": [],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "scores": {
+        "souk": 0.0,
+        "souk_sign": 0.0,
+        "mosque": 0.0,
+        "zawiya_or_mausoleum": 0.0,
+        "medina_architecture": 0.0,
+        "blue_and_white_architecture": 0.0,
+        "traditional_tunisian_door": 0.0,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.1211,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/12_tunis_medina_tunisia.jpg",
+      "present": [
+        "medina_architecture",
+        "souk",
+        "traditional_tunisian_door"
+      ],
+      "absent": [
+        "Roman_amphitheatre"
+      ],
+      "predicted": [
+        "traditional_tunisian_door"
+      ],
+      "predicted_unscored": [],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.3333
+      },
+      "scores": {
+        "souk": 0.0,
+        "souk_sign": 0.0,
+        "mosque": 0.0,
+        "zawiya_or_mausoleum": 0.0001,
+        "medina_architecture": 0.0003,
+        "blue_and_white_architecture": 0.0,
+        "traditional_tunisian_door": 0.1872,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/25_djerba_tunisia_architecture.jpg",
+      "present": [
+        "airport_runway"
+      ],
+      "absent": [
+        "mosque",
+        "souk"
+      ],
+      "predicted": [
+        "airport_runway"
+      ],
+      "predicted_unscored": [
+        "airport_control_tower"
+      ],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "scores": {
+        "souk": 0.0,
+        "souk_sign": 0.0,
+        "mosque": 0.0,
+        "zawiya_or_mausoleum": 0.0,
+        "medina_architecture": 0.0,
+        "blue_and_white_architecture": 0.0,
+        "traditional_tunisian_door": 0.0,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0206,
+        "airport_control_tower": 0.3907,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/34_tunisian_food_tunisia.jpg",
+      "present": [],
+      "absent": [
+        "Roman_amphitheatre",
+        "mosque"
+      ],
+      "predicted": [],
+      "predicted_unscored": [],
+      "metrics": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "scores": {
+        "souk": 0.0,
+        "souk_sign": 0.0,
+        "mosque": 0.0,
+        "zawiya_or_mausoleum": 0.0,
+        "medina_architecture": 0.0,
+        "blue_and_white_architecture": 0.0,
+        "traditional_tunisian_door": 0.0,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/26_djerba_tunisia_architecture.jpg",
+      "present": [
+        "airport_control_tower"
+      ],
+      "absent": [
+        "mosque",
+        "souk"
+      ],
+      "predicted": [
+        "airport_control_tower"
+      ],
+      "predicted_unscored": [],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "scores": {
+        "souk": 0.0,
+        "souk_sign": 0.0,
+        "mosque": 0.0006,
+        "zawiya_or_mausoleum": 0.0002,
+        "medina_architecture": 0.0,
+        "blue_and_white_architecture": 0.0,
+        "traditional_tunisian_door": 0.0,
+        "Tunis_clock_tower": 0.0001,
+        "Roman_amphitheatre": 0.0,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0002,
+        "airport_control_tower": 0.9713,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/13_sidi_bou_said_tunisia.jpg",
+      "present": [
+        "blue_and_white_architecture",
+        "traditional_tunisian_door"
+      ],
+      "absent": [
+        "Roman_amphitheatre",
+        "souk"
+      ],
+      "predicted": [],
+      "predicted_unscored": [
+        "medina_architecture",
+        "zawiya_or_mausoleum"
+      ],
+      "metrics": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "scores": {
+        "souk": 0.0,
+        "souk_sign": 0.0,
+        "mosque": 0.003,
+        "zawiya_or_mausoleum": 0.0106,
+        "medina_architecture": 0.0347,
+        "blue_and_white_architecture": 0.0001,
+        "traditional_tunisian_door": 0.0,
+        "Tunis_clock_tower": 0.0004,
+        "Roman_amphitheatre": 0.0,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0001
+      }
+    },
+    {
+      "image": "images/27_djerba_tunisia_architecture.jpg",
+      "present": [
+        "airport_control_tower"
+      ],
+      "absent": [
+        "mosque",
+        "souk"
+      ],
+      "predicted": [
+        "airport_control_tower"
+      ],
+      "predicted_unscored": [
+        "airport_runway"
+      ],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "scores": {
+        "souk": 0.0,
+        "souk_sign": 0.0,
+        "mosque": 0.0,
+        "zawiya_or_mausoleum": 0.0,
+        "medina_architecture": 0.0,
+        "blue_and_white_architecture": 0.0,
+        "traditional_tunisian_door": 0.0,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0,
+        "olive_grove": 0.0,
+        "airport_runway": 0.012,
+        "airport_control_tower": 0.9142,
+        "food_stall": 0.0,
+        "oasis": 0.0
+      }
+    },
+    {
+      "image": "images/28_djerba_tunisia_architecture.jpg",
+      "present": [
+        "mosque"
+      ],
+      "absent": [
+        "souk"
+      ],
+      "predicted": [
+        "mosque",
+        "souk"
+      ],
+      "predicted_unscored": [
+        "Tunisian_flag",
+        "blue_and_white_architecture",
+        "medina_architecture",
+        "zawiya_or_mausoleum"
+      ],
+      "metrics": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0
+      },
+      "scores": {
+        "souk": 0.0006,
+        "souk_sign": 0.0006,
+        "mosque": 0.0684,
+        "zawiya_or_mausoleum": 0.338,
+        "medina_architecture": 0.2477,
+        "blue_and_white_architecture": 0.0307,
+        "traditional_tunisian_door": 0.0001,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0003,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0002,
+        "Tunisian_flag": 0.0017,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0001
+      }
+    },
+    {
+      "image": "images/35_extended_culture.jpg",
+      "present": [
+        "oasis"
+      ],
+      "absent": [],
+      "predicted": [
+        "oasis"
+      ],
+      "predicted_unscored": [
+        "Tunisian_flag",
+        "blue_and_white_architecture",
+        "souk_sign"
+      ],
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "scores": {
+        "souk": 0.0,
+        "souk_sign": 0.7401,
+        "mosque": 0.0001,
+        "zawiya_or_mausoleum": 0.0,
+        "medina_architecture": 0.0007,
+        "blue_and_white_architecture": 0.0021,
+        "traditional_tunisian_door": 0.0,
+        "Tunis_clock_tower": 0.0,
+        "Roman_amphitheatre": 0.0,
+        "salt_flat": 0.0,
+        "ceramic_craft": 0.0,
+        "traditional_cafe": 0.0,
+        "Tunisian_flag": 0.0036,
+        "olive_grove": 0.0,
+        "airport_runway": 0.0,
+        "airport_control_tower": 0.0,
+        "food_stall": 0.0,
+        "oasis": 0.0077
+      }
+    }
+  ],
+  "seconds_per_image": 1.239,
+  "thresholds_all_photos": {
+    "souk": 0.001,
+    "souk_sign": 0.001,
+    "mosque": 0.0072,
+    "zawiya_or_mausoleum": 0.001,
+    "medina_architecture": 0.001,
+    "blue_and_white_architecture": 0.001,
+    "traditional_tunisian_door": 0.001,
+    "Tunis_clock_tower": 0.001,
+    "Roman_amphitheatre": 0.1556,
+    "salt_flat": 0.001,
+    "ceramic_craft": 0.001,
+    "traditional_cafe": 0.001,
+    "Tunisian_flag": 0.001,
+    "olive_grove": 0.001,
+    "airport_runway": 0.001,
+    "airport_control_tower": 0.001,
+    "food_stall": 0.001,
+    "oasis": 0.001
+  },
+  "threshold_protocol": "leave-one-photo-out on the 26 test photos (cut-offs never see the judged photo, but come from the same small set: indicative, not a held-out score)",
+  "prompts": "validation/tunisia_visual_culture_v2/prompts.json",
+  "qwen": {
+    "model": "qwen/qwen3.8-27b",
+    "result_file": "validation/tunisia_visual_culture_v1/qwen_guided_results_40.json",
+    "missing_images": [],
+    "summary": {
+      "tp": 22,
+      "fp": 0,
+      "fn": 17,
+      "items": 26,
+      "precision": 1.0,
+      "recall": 0.5641,
+      "f1": 0.7213
+    },
+    "ci95": {
+      "precision": [
+        1.0,
+        1.0
+      ],
+      "recall": [
+        0.4186,
+        0.7143
+      ],
+      "f1": [
+        0.5902,
+        0.8333
+      ]
+    },
+    "per_concept": {
+      "Roman_amphitheatre": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Tunis_clock_tower": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Tunisian_flag": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "airport_control_tower": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "airport_runway": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "blue_and_white_architecture": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667
+      },
+      "ceramic_craft": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "food_stall": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "medina_architecture": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.5556,
+        "f1": 0.7143
+      },
+      "mosque": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.2857,
+        "f1": 0.4444
+      },
+      "oasis": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "salt_flat": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "souk": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "souk_sign": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "traditional_tunisian_door": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75
+      }
+    }
+  }
+}

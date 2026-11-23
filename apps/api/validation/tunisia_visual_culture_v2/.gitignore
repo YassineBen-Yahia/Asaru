@@ -1,0 +1,7 @@
+# Images are not versioned (116 MB of full-size Commons originals): labels.json keeps each source page and licence.
+pool300/images/
+pool300/review.html
+# Drafts from an interrupted Commons fetch and the optional Qwen sample: local only.
+pool/
+qwen_sample/
+train/

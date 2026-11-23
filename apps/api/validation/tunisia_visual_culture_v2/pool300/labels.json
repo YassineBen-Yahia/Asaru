@@ -1,0 +1,4806 @@
+{
+  "dataset_name": "Tunisia Visual Culture Dataset — 300 Wikimedia Commons sources",
+  "imported_from": "tunisia_visual_culture_dataset_300",
+  "note": "Query labels only, not visual ground truth, until label_status is verifie.",
+  "concepts": [
+    "Roman_amphitheatre",
+    "Tunis_clock_tower",
+    "Tunisian_flag",
+    "blue_and_white_architecture",
+    "ceramic_craft",
+    "medina_architecture",
+    "mosque",
+    "salt_flat",
+    "souk",
+    "traditional_tunisian_door"
+  ],
+  "left_out_as_v1_test_photos": [
+    "images/mosque_024.jpg",
+    "images/traditional_tunisian_door_008.jpg",
+    "images/traditional_tunisian_door_017.jpg",
+    "images/traditional_tunisian_door_018.jpg",
+    "images/traditional_tunisian_door_019.jpg",
+    "images/blue_and_white_architecture_002.jpg",
+    "images/salt_flat_001.jpg",
+    "images/Tunis_clock_tower_004.jpg"
+  ],
+  "items": [
+    {
+      "image": "images/mosque_001.jpg",
+      "source_title": "Al zaytuna mosque architecture.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Al_zaytuna_mosque_architecture.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Mohamed Aziz Smaoui",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Al_zaytuna_mosque_architecture.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_002.jpg",
+      "source_title": "Al zaytuna mosque bird.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Al_zaytuna_mosque_bird.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Mohamed Aziz Smaoui",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Al_zaytuna_mosque_bird.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/mosque_003.jpg",
+      "source_title": "Al zaytuna mosque from inside.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Al_zaytuna_mosque_from_inside.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Mohamed Aziz Smaoui",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Al_zaytuna_mosque_from_inside.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_004.jpg",
+      "source_title": "Al zaytuna mosque gathering.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Al_zaytuna_mosque_gathering.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Mohamed Aziz Smaoui",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Al_zaytuna_mosque_gathering.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_005.jpg",
+      "source_title": "Al zaytuna mosque people.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Al_zaytuna_mosque_people.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Mohamed Aziz Smaoui",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Al_zaytuna_mosque_people.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_006.jpg",
+      "source_title": "Al zaytuna mosque view from inside.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Al_zaytuna_mosque_view_from_inside.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Mohamed Aziz Smaoui",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Al_zaytuna_mosque_view_from_inside.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/mosque_007.jpg",
+      "source_title": "Courtyard of the Great Mosque of Sousse.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Courtyard_of_the_Great_Mosque_of_Sousse.jpg",
+      "license": "CC BY-SA 2.0",
+      "author": "Dennis G. Jarvis",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Courtyard_of_the_Great_Mosque_of_Sousse.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_008.jpg",
+      "source_title": "Dome and Minaret of Jamaa Zitouna.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Dome_and_Minaret_of_Jamaa_Zitouna.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "IssamBarhoumi",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Dome_and_Minaret_of_Jamaa_Zitouna.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_009.jpg",
+      "source_title": "Dome of mosque of Mohammed Bey.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Dome_of_mosque_of_Mohammed_Bey.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "IssamBarhoumi",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Dome_of_mosque_of_Mohammed_Bey.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_010.jpg",
+      "source_title": "El Zaytouna Mosque in Tunis.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:El_Zaytouna_Mosque_in_Tunis.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Kacem elyass",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:El_Zaytouna_Mosque_in_Tunis.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_011.jpg",
+      "source_title": "Entourage mosquée.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Entourage_mosqu%C3%A9e.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Foued Béjaoui",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Entourage_mosqu%C3%A9e.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_012.jpg",
+      "source_title": "Entourage mosquée zitouna.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Entourage_mosqu%C3%A9e_zitouna.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Foued Béjaoui",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Entourage_mosqu%C3%A9e_zitouna.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/mosque_013.jpg",
+      "source_title": "Ezzitouna Mosque 01.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ezzitouna_Mosque_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Monaam Ben Fredj",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Ezzitouna_Mosque_01.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_014.jpg",
+      "source_title": "Ezzitouna Mosque 02.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ezzitouna_Mosque_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Monaam Ben Fredj",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Ezzitouna_Mosque_02.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_015.jpg",
+      "source_title": "Flickr - …trialsanderrors - Main street and mosque, Kairouan, Tunisia, ca. 1899.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Flickr_-_%E2%80%A6trialsanderrors_-_Main_street_and_mosque%2C_Kairouan%2C_Tunisia%2C_ca._1899.jpg",
+      "license": "CC BY 2.0",
+      "author": "…trialsanderrors",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Flickr_-_%E2%80%A6trialsanderrors_-_Main_street_and_mosque%2C_Kairouan%2C_Tunisia%2C_ca._1899.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_016.jpg",
+      "source_title": "Great Mosque of Kairouan, prayer hall.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Kairouan%2C_prayer_hall.jpg",
+      "license": "CC BY-SA 2.0",
+      "author": "Dennis G. Jarvis",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Kairouan%2C_prayer_hall.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/mosque_017.jpg",
+      "source_title": "Great Mosque of Kairouan (Okba Mosque), the main dome 3.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Kairouan_(Okba_Mosque)%2C_the_main_dome_3.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "IssamBarhoumi",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Kairouan_(Okba_Mosque)%2C_the_main_dome_3.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_018.jpg",
+      "source_title": "Great Mosque of Kairouan mihrab view.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Kairouan_mihrab_view.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "IssamBarhoumi",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Kairouan_mihrab_view.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/mosque_019.jpg",
+      "source_title": "Great Mosque of Kairouan minaret view 01.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Kairouan_minaret_view_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "IssamBarhoumi",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Kairouan_minaret_view_01.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_020.jpg",
+      "source_title": "Great Mosque of Monastir.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Monastir.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Hamed Gamaoun",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Monastir.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/mosque_021.jpg",
+      "source_title": "Great Mosque of Sfax 2.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Sfax_2.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Hamed Gamaoun",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Sfax_2.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_022.jpg",
+      "source_title": "Manuscrit mosquée zitouna.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Manuscrit_mosqu%C3%A9e_zitouna.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Noomen9",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Manuscrit_mosqu%C3%A9e_zitouna.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_023.jpg",
+      "source_title": "MinaretMosqueeZitounaTunis.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:MinaretMosqueeZitounaTunis.JPG",
+      "license": "CC BY-SA 3.0",
+      "author": "Citizen59",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:MinaretMosqueeZitounaTunis.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_025.jpg",
+      "source_title": "Mohamed Bey Mosque after sunset.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Mohamed_Bey_Mosque_after_sunset.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "IssamBarhoumi",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Mohamed_Bey_Mosque_after_sunset.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/mosque_026.jpg",
+      "source_title": "Mosque Zitouna1.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Mosque_Zitouna1.JPG",
+      "license": "CC BY-SA 3.0",
+      "author": "IssamBarhoumi",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Mosque_Zitouna1.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_027.jpg",
+      "source_title": "Mosque Zitouna10.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Mosque_Zitouna10.JPG",
+      "license": "CC BY-SA 3.0",
+      "author": "IssamBarhoumi",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Mosque_Zitouna10.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/mosque_028.jpg",
+      "source_title": "Mosque Zitouna2.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Mosque_Zitouna2.JPG",
+      "license": "CC BY-SA 3.0",
+      "author": "IssamBarhoumi",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Mosque_Zitouna2.JPG",
+      "source_split": "test"
+    },
+    {
+      "image": "images/mosque_029.jpg",
+      "source_title": "Mosque Zitouna3.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Mosque_Zitouna3.JPG",
+      "license": "CC BY-SA 3.0",
+      "author": "IssamBarhoumi",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Mosque_Zitouna3.JPG",
+      "source_split": "test"
+    },
+    {
+      "image": "images/mosque_030.jpg",
+      "source_title": "Mosque Zitouna4.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Mosque_Zitouna4.JPG",
+      "license": "CC BY-SA 3.0",
+      "author": "IssamBarhoumi",
+      "query": "mosque",
+      "found_for": "mosque",
+      "visible_concepts": [
+        "mosque"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Mosque_Zitouna4.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_001.jpg",
+      "source_title": "Borj El Ghazi Mustapha - Houmt El Souk, Djerba 01.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Borj_El_Ghazi_Mustapha_-_Houmt_El_Souk%2C_Djerba_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Rawen Ab",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Borj_El_Ghazi_Mustapha_-_Houmt_El_Souk%2C_Djerba_01.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/souk_002.jpg",
+      "source_title": "Borj El Ghazi Mustapha - Houmt El Souk, Djerba 02.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Borj_El_Ghazi_Mustapha_-_Houmt_El_Souk%2C_Djerba_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Rawen Ab",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Borj_El_Ghazi_Mustapha_-_Houmt_El_Souk%2C_Djerba_02.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/souk_003.jpg",
+      "source_title": "Borj El Kebir, Mahdia.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Borj_El_Kebir%2C_Mahdia.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Skiki",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Borj_El_Kebir%2C_Mahdia.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_004.jpg",
+      "source_title": "Borj El Kebir Fortess (Kasbah) - Mahdia, Tunisia.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Borj_El_Kebir_Fortess_(Kasbah)_-_Mahdia%2C_Tunisia.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Rawen Ab",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Borj_El_Kebir_Fortess_(Kasbah)_-_Mahdia%2C_Tunisia.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_005.jpg",
+      "source_title": "Borj El Kebir Mahdia.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Borj_El_Kebir_Mahdia.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Mehri Khouloud",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Borj_El_Kebir_Mahdia.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_006.jpg",
+      "source_title": "Borj El Kebir on Djerba (Tunisia).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Borj_El_Kebir_on_Djerba_(Tunisia).jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Raphaël Toussaint",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Borj_El_Kebir_on_Djerba_(Tunisia).jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/souk_007.jpg",
+      "source_title": "Borj Ghazi Mustapha3.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Borj_Ghazi_Mustapha3.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Hamrouni Ismail",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Borj_Ghazi_Mustapha3.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_008.jpg",
+      "source_title": "Borj el Kebir (39981126612).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Borj_el_Kebir_(39981126612).jpg",
+      "license": "CC BY 2.0",
+      "author": "David Stanley from Nanaimo, Canada",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Borj_el_Kebir_(39981126612).jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_009.jpg",
+      "source_title": "Borj ghazi Mustapha003.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Borj_ghazi_Mustapha003.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "El Golli Mohamed",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Borj_ghazi_Mustapha003.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/souk_010.jpg",
+      "source_title": "El Borj El Kebir Fort, Mahdia 01.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:El_Borj_El_Kebir_Fort%2C_Mahdia_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Meriem Mach",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:El_Borj_El_Kebir_Fort%2C_Mahdia_01.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_011.jpg",
+      "source_title": "Entrée au souk des Étoffes.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_au_souk_des_%C3%89toffes.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Noomen9",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_au_souk_des_%C3%89toffes.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_012.jpg",
+      "source_title": "Fort Ghazi Mustapha12.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Fort_Ghazi_Mustapha12.JPG",
+      "license": "CC BY-SA 3.0",
+      "author": "Brahim Guedich",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Fort_Ghazi_Mustapha12.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_013.jpg",
+      "source_title": "Fort Ghazi Mustapha18.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Fort_Ghazi_Mustapha18.JPG",
+      "license": "CC BY-SA 3.0",
+      "author": "Brahim Guedich",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Fort_Ghazi_Mustapha18.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_014.jpg",
+      "source_title": "Houmit Souk 01.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Houmit_Souk_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Radiusmed",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Houmit_Souk_01.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/souk_015.jpg",
+      "source_title": "Nabeul Souk R01.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Nabeul_Souk_R01.jpg",
+      "license": "CC BY 3.0",
+      "author": "Marc Ryckaert (MJJR)",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Nabeul_Souk_R01.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_016.jpg",
+      "source_title": "Nabeul Souk R02.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Nabeul_Souk_R02.jpg",
+      "license": "CC BY 3.0",
+      "author": "Marc Ryckaert (MJJR)",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Nabeul_Souk_R02.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_017.jpg",
+      "source_title": "Porte du souk des Étoffes.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Porte_du_souk_des_%C3%89toffes.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Nizarkalech",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Porte_du_souk_des_%C3%89toffes.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_018.jpg",
+      "source_title": "Produits de souk En Nhas ou cuivre.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Produits_de_souk_En_Nhas_ou_cuivre.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Sami Mlouhi",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Produits_de_souk_En_Nhas_ou_cuivre.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_019.jpg",
+      "source_title": "Souk Kriaâ.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A2.JPG",
+      "license": "CC BY-SA 4.0",
+      "author": "Fehmi bouguezzi",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A2.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_020.jpg",
+      "source_title": "Souk Kriaâ000.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A2000.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "El Golli Mohamed",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A2000.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/souk_021.jpg",
+      "source_title": "Souk Kriaâ001.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A2001.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "El Golli Mohamed",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A2001.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_022.jpg",
+      "source_title": "Souk Kriaâ2.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A22.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Fatma Hamdi",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A22.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_023.jpg",
+      "source_title": "Souk Kriaâ3.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A23.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Fatma Hamdi",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A23.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_024.jpg",
+      "source_title": "Souk Kriaâ4.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A24.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Fatma Hamdi",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A24.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_025.jpg",
+      "source_title": "Souk Kriaâ5.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A25.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Fatma Hamdi",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A25.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_026.jpg",
+      "source_title": "Souk Kriaâ6.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A26.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Fatma Hamdi",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A26.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_027.jpg",
+      "source_title": "Souk Kriaâ 11.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A2_11.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "IssamBarhoumi",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A2_11.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_028.jpg",
+      "source_title": "Souk Kriaâ 12.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A2_12.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "IssamBarhoumi",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Souk_Kria%C3%A2_12.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/souk_029.jpg",
+      "source_title": "Souk in Tunisia 1.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Souk_in_Tunisia_1.jpg",
+      "license": "CC BY 2.0",
+      "author": "matthew Hunt",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Souk_in_Tunisia_1.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/souk_030.jpg",
+      "source_title": "Souk in Tunisia 2.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Souk_in_Tunisia_2.jpg",
+      "license": "CC BY 2.0",
+      "author": "matthew Hunt",
+      "query": "souk",
+      "found_for": "souk",
+      "visible_concepts": [
+        "souk"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Souk_in_Tunisia_2.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_001.jpg",
+      "source_title": "Brown door — Medina of Tozeur 09.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Brown_door_%E2%80%94_Medina_of_Tozeur_09.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Rawen Ab",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Brown_door_%E2%80%94_Medina_of_Tozeur_09.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_002.jpg",
+      "source_title": "Carthage (municipality), Tunisia January 2024 - Blue Door.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Carthage_(municipality)%2C_Tunisia_January_2024_-_Blue_Door.jpg",
+      "license": "CC BY 2.0",
+      "author": "Sharon Hahn Darlin",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Carthage_(municipality)%2C_Tunisia_January_2024_-_Blue_Door.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_003.jpg",
+      "source_title": "Carthage (municipality), Tunisia January 2024 - Blue Doors.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Carthage_(municipality)%2C_Tunisia_January_2024_-_Blue_Doors.jpg",
+      "license": "CC BY 2.0",
+      "author": "Sharon Hahn Darlin",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Carthage_(municipality)%2C_Tunisia_January_2024_-_Blue_Doors.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_004.jpg",
+      "source_title": "Carthage (municipality), Tunisia January 2024 - Blue Doors Archway.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Carthage_(municipality)%2C_Tunisia_January_2024_-_Blue_Doors_Archway.jpg",
+      "license": "CC BY 2.0",
+      "author": "Sharon Hahn Darlin",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Carthage_(municipality)%2C_Tunisia_January_2024_-_Blue_Doors_Archway.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_005.jpg",
+      "source_title": "Carthage (municipality), Tunisia January 2024 - Yellow and Blue Doors.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Carthage_(municipality)%2C_Tunisia_January_2024_-_Yellow_and_Blue_Doors.jpg",
+      "license": "CC BY 2.0",
+      "author": "Sharon Hahn Darlin",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Carthage_(municipality)%2C_Tunisia_January_2024_-_Yellow_and_Blue_Doors.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/traditional_tunisian_door_006.jpg",
+      "source_title": "Door 4, Mahdia.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Door_4%2C_Mahdia.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Meriem Mach",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Door_4%2C_Mahdia.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/traditional_tunisian_door_007.jpg",
+      "source_title": "Door Béja.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Door_B%C3%A9ja.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Nidhal Bechrifa",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Door_B%C3%A9ja.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_009.jpg",
+      "source_title": "Door and flowers.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Door_and_flowers.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Soulaymabenammar",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Door_and_flowers.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_010.jpg",
+      "source_title": "Door in Hammamet 31032013.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Door_in_Hammamet_31032013.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Yamen",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Door_in_Hammamet_31032013.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_011.jpg",
+      "source_title": "Door in Rejiche.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Door_in_Rejiche.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Meriem Mach",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Door_in_Rejiche.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_012.jpg",
+      "source_title": "Door in Rejiche2 رجيش.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Door_in_Rejiche2_%D8%B1%D8%AC%D9%8A%D8%B4.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Meriem Mach",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Door_in_Rejiche2_%D8%B1%D8%AC%D9%8A%D8%B4.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_013.jpg",
+      "source_title": "Door in Rejiche 2.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Door_in_Rejiche_2.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Meriem Mach",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Door_in_Rejiche_2.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_014.jpg",
+      "source_title": "Door in Rejiche 4.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Door_in_Rejiche_4.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Meriem Mach",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Door_in_Rejiche_4.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/traditional_tunisian_door_015.jpg",
+      "source_title": "Door in Sidi Bousaid, Tunisia.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Door_in_Sidi_Bousaid%2C_Tunisia.JPG",
+      "license": "CC BY-SA 3.0",
+      "author": "Emnamizouni",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Door_in_Sidi_Bousaid%2C_Tunisia.JPG",
+      "source_split": "test"
+    },
+    {
+      "image": "images/traditional_tunisian_door_016.jpg",
+      "source_title": "Door in Tunisia.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Door_in_Tunisia.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Ingeborg Bernhard (Schnorch)",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Door_in_Tunisia.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_020.jpg",
+      "source_title": "Door in the medina of Tunis 06.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Door_in_the_medina_of_Tunis_06.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Kritzolina",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Door_in_the_medina_of_Tunis_06.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/traditional_tunisian_door_021.jpg",
+      "source_title": "Door in the medina of Tunis 07.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Door_in_the_medina_of_Tunis_07.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Kritzolina",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Door_in_the_medina_of_Tunis_07.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_022.jpg",
+      "source_title": "Door in the old town of Bizerte 01.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Door_in_the_old_town_of_Bizerte_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Kritzolina",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Door_in_the_old_town_of_Bizerte_01.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_023.jpg",
+      "source_title": "Door in the old town of Bizerte 02.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Door_in_the_old_town_of_Bizerte_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Kritzolina",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Door_in_the_old_town_of_Bizerte_02.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_024.jpg",
+      "source_title": "Door in the old town of Bizerte 03.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Door_in_the_old_town_of_Bizerte_03.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Kritzolina",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Door_in_the_old_town_of_Bizerte_03.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_025.jpg",
+      "source_title": "Door in the old town of Bizerte 04.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Door_in_the_old_town_of_Bizerte_04.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Kritzolina",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Door_in_the_old_town_of_Bizerte_04.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_026.jpg",
+      "source_title": "Door in the old town of Bizerte 05.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Door_in_the_old_town_of_Bizerte_05.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Kritzolina",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Door_in_the_old_town_of_Bizerte_05.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_027.jpg",
+      "source_title": "Doors of médina l atika.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Doors_of_m%C3%A9dina_l_atika.jpg",
+      "license": "CC0",
+      "author": "Esrre",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Doors_of_m%C3%A9dina_l_atika.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/traditional_tunisian_door_028.jpg",
+      "source_title": "El door in tunisia02.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:El_door_in_tunisia02.JPG",
+      "license": "CC BY-SA 2.5",
+      "author": "elian",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:El_door_in_tunisia02.JPG",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/traditional_tunisian_door_029.jpg",
+      "source_title": "El door in tunisia05.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:El_door_in_tunisia05.JPG",
+      "license": "CC BY-SA 2.5",
+      "author": "elian",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:El_door_in_tunisia05.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/traditional_tunisian_door_030.jpg",
+      "source_title": "El door in tunisia08.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:El_door_in_tunisia08.JPG",
+      "license": "CC BY-SA 2.5",
+      "author": "elian",
+      "query": "traditional_tunisian_door",
+      "found_for": "traditional_tunisian_door",
+      "visible_concepts": [
+        "traditional_tunisian_door"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:El_door_in_tunisia08.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/blue_and_white_architecture_001.jpg",
+      "source_title": "Architecture des murs.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Architecture_des_murs.JPG",
+      "license": "CC BY-SA 4.0",
+      "author": "Noomen9",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Architecture_des_murs.JPG",
+      "source_split": "test"
+    },
+    {
+      "image": "images/blue_and_white_architecture_003.jpg",
+      "source_title": "Café des Délices terrasse.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_des_D%C3%A9lices_terrasse.JPG",
+      "license": "CC BY-SA 3.0",
+      "author": "Cimoi",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_des_D%C3%A9lices_terrasse.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/blue_and_white_architecture_004.jpg",
+      "source_title": "Champs de blé et village sur la falaise - A65246S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Champs_de_bl%C3%A9_et_village_sur_la_falaise_-_A65246S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Champs_de_bl%C3%A9_et_village_sur_la_falaise_-_A65246S.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/blue_and_white_architecture_005.jpg",
+      "source_title": "Ennejma Ezzahra.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ennejma_Ezzahra.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Khalil Mokaddem",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Ennejma_Ezzahra.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/blue_and_white_architecture_006.jpg",
+      "source_title": "Entrée Sidi Boussaid- Tunisie.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_Sidi_Boussaid-_Tunisie.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Amal chtourou",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_Sidi_Boussaid-_Tunisie.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/blue_and_white_architecture_007.jpg",
+      "source_title": "La route montant vers le village - A65210S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:La_route_montant_vers_le_village_-_A65210S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:La_route_montant_vers_le_village_-_A65210S.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/blue_and_white_architecture_008.jpg",
+      "source_title": "La route montant vers le village - A65211S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:La_route_montant_vers_le_village_-_A65211S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:La_route_montant_vers_le_village_-_A65211S.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/blue_and_white_architecture_009.jpg",
+      "source_title": "La rue principale du village - A65231S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:La_rue_principale_du_village_-_A65231S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:La_rue_principale_du_village_-_A65231S.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/blue_and_white_architecture_010.jpg",
+      "source_title": "La rue principale du village avec à l'arrière-plan le minaret de la mosquée - A65230S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:La_rue_principale_du_village_avec_%C3%A0_l%27arri%C3%A8re-plan_le_minaret_de_la_mosqu%C3%A9e_-_A65230S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:La_rue_principale_du_village_avec_%C3%A0_l%27arri%C3%A8re-plan_le_minaret_de_la_mosqu%C3%A9e_-_A65230S.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/blue_and_white_architecture_011.jpg",
+      "source_title": "La végétation aux abords du village - A65213S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:La_v%C3%A9g%C3%A9tation_aux_abords_du_village_-_A65213S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:La_v%C3%A9g%C3%A9tation_aux_abords_du_village_-_A65213S.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/blue_and_white_architecture_012.jpg",
+      "source_title": "Le Palais Ennejma Ezzahra 14.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Le_Palais_Ennejma_Ezzahra_14.jpg",
+      "license": "CC0",
+      "author": "Houss 2020",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Le_Palais_Ennejma_Ezzahra_14.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/blue_and_white_architecture_013.jpg",
+      "source_title": "Le village, avec le minaret de la mosquée; vue vers Carthage prise depuis une terrasse - A65233.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Le_village%2C_avec_le_minaret_de_la_mosqu%C3%A9e%3B_vue_vers_Carthage_prise_depuis_une_terrasse_-_A65233.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Le_village%2C_avec_le_minaret_de_la_mosqu%C3%A9e%3B_vue_vers_Carthage_prise_depuis_une_terrasse_-_A65233.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/blue_and_white_architecture_014.jpg",
+      "source_title": "Le village et le minaret de la mosquée vus en direction de Carthage - A65232.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Le_village_et_le_minaret_de_la_mosqu%C3%A9e_vus_en_direction_de_Carthage_-_A65232.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Le_village_et_le_minaret_de_la_mosqu%C3%A9e_vus_en_direction_de_Carthage_-_A65232.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/blue_and_white_architecture_015.jpg",
+      "source_title": "Le village vu depuis le bas des falaises - A65242S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Le_village_vu_depuis_le_bas_des_falaises_-_A65242S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Le_village_vu_depuis_le_bas_des_falaises_-_A65242S.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/blue_and_white_architecture_016.jpg",
+      "source_title": "Le village vu depuis le bas des falaises - A65243S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Le_village_vu_depuis_le_bas_des_falaises_-_A65243S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Le_village_vu_depuis_le_bas_des_falaises_-_A65243S.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/blue_and_white_architecture_017.jpg",
+      "source_title": "Le village vu depuis le bas des falaises - A65244S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Le_village_vu_depuis_le_bas_des_falaises_-_A65244S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Le_village_vu_depuis_le_bas_des_falaises_-_A65244S.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/blue_and_white_architecture_018.jpg",
+      "source_title": "Le village vu depuis le bas des falaises - A65245S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Le_village_vu_depuis_le_bas_des_falaises_-_A65245S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Le_village_vu_depuis_le_bas_des_falaises_-_A65245S.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/blue_and_white_architecture_019.jpg",
+      "source_title": "L’arc de Sidi bou said.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:L%E2%80%99arc_de_Sidi_bou_said.jpg",
+      "license": "CC BY 4.0",
+      "author": "Elh Katcha",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:L%E2%80%99arc_de_Sidi_bou_said.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/blue_and_white_architecture_020.jpg",
+      "source_title": "Palais Ennejma Ezzahra 03.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Palais_Ennejma_Ezzahra_03.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Youssefbensaad",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Palais_Ennejma_Ezzahra_03.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/blue_and_white_architecture_021.jpg",
+      "source_title": "Palais Naceur Bey (sidi bou said) 04.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Palais_Naceur_Bey_(sidi_bou_said)_04.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Youssefbensaad",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Palais_Naceur_Bey_(sidi_bou_said)_04.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/blue_and_white_architecture_022.jpg",
+      "source_title": "SIDI BOUSÏD.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:SIDI_BOUS%C3%8FD.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Mariem0306",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:SIDI_BOUS%C3%8FD.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/blue_and_white_architecture_023.jpg",
+      "source_title": "Sidi Bou Said 1992 07.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Sidi_Bou_Said_1992_07.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "LBM1948",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Sidi_Bou_Said_1992_07.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/blue_and_white_architecture_024.jpg",
+      "source_title": "Sidi Bou Said Roundabout Fountain 2010.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Sidi_Bou_Said_Roundabout_Fountain_2010.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Cayambe",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Sidi_Bou_Said_Roundabout_Fountain_2010.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/blue_and_white_architecture_025.jpg",
+      "source_title": "Tunezja, Sidi Bou Said, CAFE des Delices - panoramio.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunezja%2C_Sidi_Bou_Said%2C_CAFE_des_Delices_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Mietek Ł",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunezja%2C_Sidi_Bou_Said%2C_CAFE_des_Delices_-_panoramio.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/blue_and_white_architecture_026.jpg",
+      "source_title": "Tunezja, Sidi Bou Said - panoramio.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunezja%2C_Sidi_Bou_Said_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Mietek Ł",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunezja%2C_Sidi_Bou_Said_-_panoramio.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/blue_and_white_architecture_027.jpg",
+      "source_title": "Tunezja, Sidi Bou Said - panoramio (10).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunezja%2C_Sidi_Bou_Said_-_panoramio_(10).jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Mietek Ł",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunezja%2C_Sidi_Bou_Said_-_panoramio_(10).jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/blue_and_white_architecture_028.jpg",
+      "source_title": "Tunezja, Sidi Bou Said - panoramio (12).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunezja%2C_Sidi_Bou_Said_-_panoramio_(12).jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Mietek Ł",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunezja%2C_Sidi_Bou_Said_-_panoramio_(12).jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/blue_and_white_architecture_029.jpg",
+      "source_title": "Tunezja, Sidi Bou Said - panoramio (13).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunezja%2C_Sidi_Bou_Said_-_panoramio_(13).jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Mietek Ł",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunezja%2C_Sidi_Bou_Said_-_panoramio_(13).jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/blue_and_white_architecture_030.jpg",
+      "source_title": "Tunezja, Sidi Bou Said - panoramio (15).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunezja%2C_Sidi_Bou_Said_-_panoramio_(15).jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Mietek Ł",
+      "query": "blue_and_white_architecture",
+      "found_for": "blue_and_white_architecture",
+      "visible_concepts": [
+        "blue_and_white_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunezja%2C_Sidi_Bou_Said_-_panoramio_(15).jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/salt_flat_002.jpg",
+      "source_title": "COLLECTIE TROPENMUSEUM Een karavaan dromedarissen tussen Degache en Kebili in de Chott el Jerid TMnr 60033800.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Een_karavaan_dromedarissen_tussen_Degache_en_Kebili_in_de_Chott_el_Jerid_TMnr_60033800.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Fotograaf / photographer: niet bekend / unknown",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Een_karavaan_dromedarissen_tussen_Degache_en_Kebili_in_de_Chott_el_Jerid_TMnr_60033800.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_003.jpg",
+      "source_title": "Chott-El-Jerid-Sunrise.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott-El-Jerid-Sunrise.JPG",
+      "license": "CC BY 3.0",
+      "author": "Francesco Piraneo G.",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott-El-Jerid-Sunrise.JPG",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/salt_flat_004.jpg",
+      "source_title": "Chott-el-Jerid-Road.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott-el-Jerid-Road.JPG",
+      "license": "CC BY 3.0",
+      "author": "Francesco Piraneo G.",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott-el-Jerid-Road.JPG",
+      "source_split": "test"
+    },
+    {
+      "image": "images/salt_flat_005.jpg",
+      "source_title": "Chott-el-jerid.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott-el-jerid.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Arnaudus at French Wikipedia",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott-el-jerid.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_006.jpg",
+      "source_title": "Chott El-Jerid by night, Tunisia, oct 2010 - panoramio.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El-Jerid_by_night%2C_Tunisia%2C_oct_2010_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "anagh",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El-Jerid_by_night%2C_Tunisia%2C_oct_2010_-_panoramio.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/salt_flat_007.jpg",
+      "source_title": "Chott El Jerid, Sahara Desert, Kebili (150103) (9463891196).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid%2C_Sahara_Desert%2C_Kebili_(150103)_(9463891196).jpg",
+      "license": "CC BY 2.0",
+      "author": "Robert Linsdell from St. Andrews, Canada",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid%2C_Sahara_Desert%2C_Kebili_(150103)_(9463891196).jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_008.jpg",
+      "source_title": "Chott El Jerid (site Ramsar) 01.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Nagaboussi",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_01.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/salt_flat_009.jpg",
+      "source_title": "Chott El Jerid (site Ramsar) 02.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Nagaboussi",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_02.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_010.jpg",
+      "source_title": "Chott El Jerid (site Ramsar) 03.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_03.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Nagaboussi",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_03.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/salt_flat_011.jpg",
+      "source_title": "Chott El Jerid (site Ramsar) 04.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_04.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Nagaboussi",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_04.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_012.jpg",
+      "source_title": "Chott El Jerid (site Ramsar) 05.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_05.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Nagaboussi",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_05.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_013.jpg",
+      "source_title": "Chott El Jerid (site Ramsar) 06.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_06.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Nagaboussi",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_06.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/salt_flat_014.jpg",
+      "source_title": "Chott El Jerid (site Ramsar) 07.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_07.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Nagaboussi",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_07.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_015.jpg",
+      "source_title": "Chott El Jerid (site Ramsar) 08.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_08.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Nagaboussi",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_08.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_016.jpg",
+      "source_title": "Chott El Jerid (site Ramsar) 09.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_09.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Nagaboussi",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_09.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_017.jpg",
+      "source_title": "Chott El Jerid (site Ramsar) 10.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_10.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Nagaboussi",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_10.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_018.jpg",
+      "source_title": "Chott El Jerid (site Ramsar) 11.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_11.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Nagaboussi",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_11.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/salt_flat_019.jpg",
+      "source_title": "Chott El Jerid (site Ramsar) 12.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_12.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Nagaboussi",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_12.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_020.jpg",
+      "source_title": "Chott El Jerid (site Ramsar) 13.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_13.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Nagaboussi",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_13.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_021.jpg",
+      "source_title": "Chott El Jerid (site Ramsar) 14.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_14.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Nagaboussi",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_14.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_022.jpg",
+      "source_title": "Chott El Jerid (site Ramsar) 15.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_15.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Nagaboussi",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_15.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/salt_flat_023.jpg",
+      "source_title": "Chott El Jerid (site Ramsar) 16.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_16.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Nagaboussi",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El_Jerid_(site_Ramsar)_16.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_024.jpg",
+      "source_title": "Chott El Jérid.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_El_J%C3%A9rid.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Khaoula Laghmani",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_El_J%C3%A9rid.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_025.jpg",
+      "source_title": "Chott Jerid-Tunisie.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_Jerid-Tunisie.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Skander zarrad",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_Jerid-Tunisie.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_026.jpg",
+      "source_title": "Chott Jerid- Tunisie.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_Jerid-_Tunisie.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Skander zarrad",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_Jerid-_Tunisie.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/salt_flat_027.jpg",
+      "source_title": "Chott Jerid -Tunisie.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_Jerid_-Tunisie.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Skander zarrad",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_Jerid_-Tunisie.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_028.jpg",
+      "source_title": "Chott Jerid - Tunisie.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_Jerid_-_Tunisie.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Skander zarrad",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_Jerid_-_Tunisie.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_029.jpg",
+      "source_title": "Chott Jerid - Tunisie - fevrier 2025.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_Jerid_-_Tunisie_-_fevrier_2025.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Skander zarrad",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_Jerid_-_Tunisie_-_fevrier_2025.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/salt_flat_030.jpg",
+      "source_title": "Chott el-Jerid 1117.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chott_el-Jerid_1117.jpg",
+      "license": "CC BY-SA 2.0",
+      "author": "Gorik Francois",
+      "query": "salt_flat",
+      "found_for": "salt_flat",
+      "visible_concepts": [
+        "salt_flat"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chott_el-Jerid_1117.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_001.jpg",
+      "source_title": "Catino - Maiolica a cobalto e mandanese - Tunisia, fine XII - inizi XIII secolo (chiesa di San Michele degli Scalzi, Pisa) - Museo nazionale di San Matteo.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Catino_-_Maiolica_a_cobalto_e_mandanese_-_Tunisia%2C_fine_XII_-_inizi_XIII_secolo_(chiesa_di_San_Michele_degli_Scalzi%2C_Pisa)_-_Museo_nazionale_di_San_Matteo.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Giuseppe Capitano",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Catino_-_Maiolica_a_cobalto_e_mandanese_-_Tunisia%2C_fine_XII_-_inizi_XIII_secolo_(chiesa_di_San_Michele_degli_Scalzi%2C_Pisa)_-_Museo_nazionale_di_San_Matteo.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/ceramic_craft_002.jpg",
+      "source_title": "Catino - maiolica policroma - Tunisia, primo quarto XI secolo (chiesa di San Pieto a Grado, Pisa) - Museo nazionale di San Matteo.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Catino_-_maiolica_policroma_-_Tunisia%2C_primo_quarto_XI_secolo_(chiesa_di_San_Pieto_a_Grado%2C_Pisa)_-_Museo_nazionale_di_San_Matteo.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Giuseppe Capitano",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Catino_-_maiolica_policroma_-_Tunisia%2C_primo_quarto_XI_secolo_(chiesa_di_San_Pieto_a_Grado%2C_Pisa)_-_Museo_nazionale_di_San_Matteo.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_003.jpg",
+      "source_title": "Ceramica sigillata africana, dala tunisia centrale, piatto con amorini e centauro-tritone, 350 circa.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ceramica_sigillata_africana%2C_dala_tunisia_centrale%2C_piatto_con_amorini_e_centauro-tritone%2C_350_circa.JPG",
+      "license": "CC BY-SA 3.0",
+      "author": "sailko",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Ceramica_sigillata_africana%2C_dala_tunisia_centrale%2C_piatto_con_amorini_e_centauro-tritone%2C_350_circa.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_004.jpg",
+      "source_title": "Ceramica tunisina.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ceramica_tunisina.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Constantino Luis Marino",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Ceramica_tunisina.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_005.jpg",
+      "source_title": "Céramique Tunisienne.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:C%C3%A9ramique_Tunisienne.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Soumaya sousou",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:C%C3%A9ramique_Tunisienne.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/ceramic_craft_006.jpg",
+      "source_title": "Hand-painting ceramics.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Hand-painting_ceramics.jpg",
+      "license": "CC BY 2.0",
+      "author": "Andrea Calabretta",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Hand-painting_ceramics.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_007.jpg",
+      "source_title": "Houmt Souk-ceramics-katinalynn.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Houmt_Souk-ceramics-katinalynn.jpg",
+      "license": "CC BY 2.0",
+      "author": "Katina Rogers",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Houmt_Souk-ceramics-katinalynn.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_008.jpg",
+      "source_title": "Medenine-stegop-24.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Medenine-stegop-24.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Stegop",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Medenine-stegop-24.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_009.jpg",
+      "source_title": "Plates of Tunisia 1.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Plates_of_Tunisia_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Touzrimounir",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Plates_of_Tunisia_1.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_010.jpg",
+      "source_title": "Porcelan.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Porcelan.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Bobik",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Porcelan.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/ceramic_craft_011.jpg",
+      "source_title": "Poterie tunisienne.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Poterie_tunisienne.JPG",
+      "license": "CC BY-SA 4.0",
+      "author": "Noomen9",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Poterie_tunisienne.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_012.jpg",
+      "source_title": "Pottery 1.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Pottery_1.JPG",
+      "license": "CC BY-SA 3.0",
+      "author": "Vivaystn",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Pottery_1.JPG",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/ceramic_craft_013.jpg",
+      "source_title": "Scodella - Maiolica a cobalto e manganese - Tunisia - Prima metà XIII secolo (chiesa di Santo Stefano extra moenia, Pisa) - Museo nazionale di San Matteo.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Scodella_-_Maiolica_a_cobalto_e_manganese_-_Tunisia_-_Prima_met%C3%A0_XIII_secolo_(chiesa_di_Santo_Stefano_extra_moenia%2C_Pisa)_-_Museo_nazionale_di_San_Matteo.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Giuseppe Capitano",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Scodella_-_Maiolica_a_cobalto_e_manganese_-_Tunisia_-_Prima_met%C3%A0_XIII_secolo_(chiesa_di_Santo_Stefano_extra_moenia%2C_Pisa)_-_Museo_nazionale_di_San_Matteo.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/ceramic_craft_014.jpg",
+      "source_title": "Sidi Bou Said souvenir market, colorful Tunisian ceramics. Northern Tunisia, Mediterranean Sea, Northern Africa.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Sidi_Bou_Said_souvenir_market%2C_colorful_Tunisian_ceramics._Northern_Tunisia%2C_Mediterranean_Sea%2C_Northern_Africa.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Mstyslav Chernov",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Sidi_Bou_Said_souvenir_market%2C_colorful_Tunisian_ceramics._Northern_Tunisia%2C_Mediterranean_Sea%2C_Northern_Africa.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_015.jpg",
+      "source_title": "Technical Center for Building Materials, Ceramics and Glass - Centre Technique des Matériaux de Construction, de la Céramique et du Verre (CTMCCV) - المركز التقني لمواد البناء والخزف و البلور photo1.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Technical_Center_for_Building_Materials%2C_Ceramics_and_Glass_-_Centre_Technique_des_Mat%C3%A9riaux_de_Construction%2C_de_la_C%C3%A9ramique_et_du_Verre_(CTMCCV)_-_%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2_%D8%A7%D9%84%D8%AA%D9%82%D9%86%D9%8A_%D9%84%D9%85%D9%88%D8%A7%D8%AF_%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1_%D9%88%D8%A7%D9%84%D8%AE%D8%B2%D9%81_%D9%88_%D8%A7%D9%84%D8%A8%D9%84%D9%88%D8%B1_photo1.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Sami Mlouhi",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Technical_Center_for_Building_Materials%2C_Ceramics_and_Glass_-_Centre_Technique_des_Mat%C3%A9riaux_de_Construction%2C_de_la_C%C3%A9ramique_et_du_Verre_(CTMCCV)_-_%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2_%D8%A7%D9%84%D8%AA%D9%82%D9%86%D9%8A_%D9%84%D9%85%D9%88%D8%A7%D8%AF_%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1_%D9%88%D8%A7%D9%84%D8%AE%D8%B2%D9%81_%D9%88_%D8%A7%D9%84%D8%A8%D9%84%D9%88%D8%B1_photo1.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_016.jpg",
+      "source_title": "Technical Center for Building Materials, Ceramics and Glass - Centre Technique des Matériaux de Construction, de la Céramique et du Verre (CTMCCV) - المركز التقني لمواد البناء والخزف و البلور photo2.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Technical_Center_for_Building_Materials%2C_Ceramics_and_Glass_-_Centre_Technique_des_Mat%C3%A9riaux_de_Construction%2C_de_la_C%C3%A9ramique_et_du_Verre_(CTMCCV)_-_%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2_%D8%A7%D9%84%D8%AA%D9%82%D9%86%D9%8A_%D9%84%D9%85%D9%88%D8%A7%D8%AF_%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1_%D9%88%D8%A7%D9%84%D8%AE%D8%B2%D9%81_%D9%88_%D8%A7%D9%84%D8%A8%D9%84%D9%88%D8%B1_photo2.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Sami Mlouhi",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Technical_Center_for_Building_Materials%2C_Ceramics_and_Glass_-_Centre_Technique_des_Mat%C3%A9riaux_de_Construction%2C_de_la_C%C3%A9ramique_et_du_Verre_(CTMCCV)_-_%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2_%D8%A7%D9%84%D8%AA%D9%82%D9%86%D9%8A_%D9%84%D9%85%D9%88%D8%A7%D8%AF_%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1_%D9%88%D8%A7%D9%84%D8%AE%D8%B2%D9%81_%D9%88_%D8%A7%D9%84%D8%A8%D9%84%D9%88%D8%B1_photo2.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_017.jpg",
+      "source_title": "Technical Center for Building Materials, Ceramics and Glass - Centre Technique des Matériaux de Construction, de la Céramique et du Verre (CTMCCV) - المركز التقني لمواد البناء والخزف و البلور photo3.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Technical_Center_for_Building_Materials%2C_Ceramics_and_Glass_-_Centre_Technique_des_Mat%C3%A9riaux_de_Construction%2C_de_la_C%C3%A9ramique_et_du_Verre_(CTMCCV)_-_%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2_%D8%A7%D9%84%D8%AA%D9%82%D9%86%D9%8A_%D9%84%D9%85%D9%88%D8%A7%D8%AF_%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1_%D9%88%D8%A7%D9%84%D8%AE%D8%B2%D9%81_%D9%88_%D8%A7%D9%84%D8%A8%D9%84%D9%88%D8%B1_photo3.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Sami Mlouhi",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Technical_Center_for_Building_Materials%2C_Ceramics_and_Glass_-_Centre_Technique_des_Mat%C3%A9riaux_de_Construction%2C_de_la_C%C3%A9ramique_et_du_Verre_(CTMCCV)_-_%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2_%D8%A7%D9%84%D8%AA%D9%82%D9%86%D9%8A_%D9%84%D9%85%D9%88%D8%A7%D8%AF_%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1_%D9%88%D8%A7%D9%84%D8%AE%D8%B2%D9%81_%D9%88_%D8%A7%D9%84%D8%A8%D9%84%D9%88%D8%B1_photo3.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_018.jpg",
+      "source_title": "Tunisia, anfora per l'acqua, ante 1894.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_anfora_per_l%27acqua%2C_ante_1894.jpg",
+      "license": "CC BY 3.0",
+      "author": "Sailko",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_anfora_per_l%27acqua%2C_ante_1894.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_019.jpg",
+      "source_title": "Tunisia, bacino, 1190-1250 ca..JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_bacino%2C_1190-1250_ca..JPG",
+      "license": "CC BY-SA 3.0",
+      "author": "Sailko",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_bacino%2C_1190-1250_ca..JPG",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/ceramic_craft_020.jpg",
+      "source_title": "Tunisia, catino con imbarcazione a vela, in maiolica a cobalto e manganese, 1190-1210 ca., da s. michele degli scalzi a pisa 01.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_catino_con_imbarcazione_a_vela%2C_in_maiolica_a_cobalto_e_manganese%2C_1190-1210_ca.%2C_da_s._michele_degli_scalzi_a_pisa_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Francesco Bini",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_catino_con_imbarcazione_a_vela%2C_in_maiolica_a_cobalto_e_manganese%2C_1190-1210_ca.%2C_da_s._michele_degli_scalzi_a_pisa_01.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_021.jpg",
+      "source_title": "Tunisia, catino con imbarcazione a vela, in maiolica a cobalto e manganese, 1190-1210 ca., da s. michele degli scalzi a pisa 02.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_catino_con_imbarcazione_a_vela%2C_in_maiolica_a_cobalto_e_manganese%2C_1190-1210_ca.%2C_da_s._michele_degli_scalzi_a_pisa_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Francesco Bini",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_catino_con_imbarcazione_a_vela%2C_in_maiolica_a_cobalto_e_manganese%2C_1190-1210_ca.%2C_da_s._michele_degli_scalzi_a_pisa_02.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_022.jpg",
+      "source_title": "Tunisia, catino in maiolica in bruno su smalto verde, 1100-1125 ca., da s. andrea a pisa.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_catino_in_maiolica_in_bruno_su_smalto_verde%2C_1100-1125_ca.%2C_da_s._andrea_a_pisa.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Francesco Bini",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_catino_in_maiolica_in_bruno_su_smalto_verde%2C_1100-1125_ca.%2C_da_s._andrea_a_pisa.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_023.jpg",
+      "source_title": "Tunisia, catino in maiolica policroma a boli gialli e fondo chiaro, 990-1025 ca., da s. piero a grado.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_catino_in_maiolica_policroma_a_boli_gialli_e_fondo_chiaro%2C_990-1025_ca.%2C_da_s._piero_a_grado.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Francesco Bini",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_catino_in_maiolica_policroma_a_boli_gialli_e_fondo_chiaro%2C_990-1025_ca.%2C_da_s._piero_a_grado.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_024.jpg",
+      "source_title": "Tunisia, catino invetriato policromo, 990-1025 ca., da s. piero a grado, con aquila e cervide.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_catino_invetriato_policromo%2C_990-1025_ca.%2C_da_s._piero_a_grado%2C_con_aquila_e_cervide.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Francesco Bini",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_catino_invetriato_policromo%2C_990-1025_ca.%2C_da_s._piero_a_grado%2C_con_aquila_e_cervide.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/ceramic_craft_025.jpg",
+      "source_title": "Tunisia, ceramica con decorazione a cobalto e manganese su smalto bianco, dal campanile di sant'antino a piombino.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_ceramica_con_decorazione_a_cobalto_e_manganese_su_smalto_bianco%2C_dal_campanile_di_sant%27antino_a_piombino.JPG",
+      "license": "CC BY 3.0",
+      "author": "Sailko",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_ceramica_con_decorazione_a_cobalto_e_manganese_su_smalto_bianco%2C_dal_campanile_di_sant%27antino_a_piombino.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_026.jpg",
+      "source_title": "Tunisia, epoca ottomana, mattonella a decoro di garofani, XVII-XVIII secolo, 10.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_epoca_ottomana%2C_mattonella_a_decoro_di_garofani%2C_XVII-XVIII_secolo%2C_10.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Francesco Bini",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_epoca_ottomana%2C_mattonella_a_decoro_di_garofani%2C_XVII-XVIII_secolo%2C_10.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/ceramic_craft_027.jpg",
+      "source_title": "Tunisia, epoca ottomana, mattonella a decoro geometrico, XVII-XVIII secolo, 01.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_epoca_ottomana%2C_mattonella_a_decoro_geometrico%2C_XVII-XVIII_secolo%2C_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Francesco Bini",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_epoca_ottomana%2C_mattonella_a_decoro_geometrico%2C_XVII-XVIII_secolo%2C_01.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/ceramic_craft_028.jpg",
+      "source_title": "Tunisia, epoca ottomana, mattonella a decoro geometrico, XVII-XVIII secolo, 02.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_epoca_ottomana%2C_mattonella_a_decoro_geometrico%2C_XVII-XVIII_secolo%2C_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Francesco Bini",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_epoca_ottomana%2C_mattonella_a_decoro_geometrico%2C_XVII-XVIII_secolo%2C_02.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_029.jpg",
+      "source_title": "Tunisia, epoca ottomana, mattonella a decoro geometrico, XVII-XVIII secolo, 03.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_epoca_ottomana%2C_mattonella_a_decoro_geometrico%2C_XVII-XVIII_secolo%2C_03.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Francesco Bini",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_epoca_ottomana%2C_mattonella_a_decoro_geometrico%2C_XVII-XVIII_secolo%2C_03.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/ceramic_craft_030.jpg",
+      "source_title": "Tunisia, epoca ottomana, mattonella a decoro geometrico, XVII-XVIII secolo, 04.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_epoca_ottomana%2C_mattonella_a_decoro_geometrico%2C_XVII-XVIII_secolo%2C_04.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Francesco Bini",
+      "query": "ceramic_craft",
+      "found_for": "ceramic_craft",
+      "visible_concepts": [
+        "ceramic_craft"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunisia%2C_epoca_ottomana%2C_mattonella_a_decoro_geometrico%2C_XVII-XVIII_secolo%2C_04.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/Roman_amphitheatre_001.jpg",
+      "source_title": "AMPHITHEATRE EL JEM SOUSSE.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:AMPHITHEATRE_EL_JEM_SOUSSE.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Farnaz guzel bir kiz",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:AMPHITHEATRE_EL_JEM_SOUSSE.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_002.jpg",
+      "source_title": "Amphi El Jem.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphi_El_Jem.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Cimoi",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphi_El_Jem.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_003.jpg",
+      "source_title": "Amphitheater at El Djem.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphitheater_at_El_Djem.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Agnieszka Wolska",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphitheater_at_El_Djem.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_004.jpg",
+      "source_title": "Amphitheatre, El Jem, Tunisia.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphitheatre%2C_El_Jem%2C_Tunisia.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Fatma Hamdi",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphitheatre%2C_El_Jem%2C_Tunisia.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/Roman_amphitheatre_005.png",
+      "source_title": "Amphitheatre, El Jem, Tunisia.png",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphitheatre%2C_El_Jem%2C_Tunisia.png",
+      "license": "CC BY-SA 4.0",
+      "author": "Fatma Hamdi",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphitheatre%2C_El_Jem%2C_Tunisia.png",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_006.jpg",
+      "source_title": "Amphitheatre EL JEM.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphitheatre_EL_JEM.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Farnaz guzel bir kiz",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphitheatre_EL_JEM.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_007.jpg",
+      "source_title": "Amphitheatre El Jem(js)1.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphitheatre_El_Jem(js)1.jpg",
+      "license": "CC BY 3.0",
+      "author": "Jerzystrzelecki",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphitheatre_El_Jem(js)1.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_008.jpg",
+      "source_title": "Amphitheatre El Jem - vue des gradins.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphitheatre_El_Jem_-_vue_des_gradins.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Skander zarrad",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphitheatre_El_Jem_-_vue_des_gradins.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_009.jpg",
+      "source_title": "Amphitheatre El Jem - vue exterieur.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphitheatre_El_Jem_-_vue_exterieur.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Skander zarrad",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphitheatre_El_Jem_-_vue_exterieur.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_010.jpg",
+      "source_title": "Amphitheatre El Jem Front Entrance.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphitheatre_El_Jem_Front_Entrance.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Fatma Hamdi",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphitheatre_El_Jem_Front_Entrance.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/Roman_amphitheatre_011.jpg",
+      "source_title": "Amphitheatre of El Jem, Tunisia in January 2023.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphitheatre_of_El_Jem%2C_Tunisia_in_January_2023.jpg",
+      "license": "CC0",
+      "author": "Ridiculopathy",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphitheatre_of_El_Jem%2C_Tunisia_in_January_2023.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/Roman_amphitheatre_012.jpg",
+      "source_title": "Amphitheatre of El Jem-walking through.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphitheatre_of_El_Jem-walking_through.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Elena Tatiana Chis",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphitheatre_of_El_Jem-walking_through.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_013.jpg",
+      "source_title": "Amphitheatre of El Jem - arch closeup.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphitheatre_of_El_Jem_-_arch_closeup.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Elena Tatiana Chis",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphitheatre_of_El_Jem_-_arch_closeup.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_014.jpg",
+      "source_title": "Amphitheatre of El Jem - inner view.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphitheatre_of_El_Jem_-_inner_view.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Elena Tatiana Chis",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphitheatre_of_El_Jem_-_inner_view.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_015.jpg",
+      "source_title": "Amphitheatre of El Jem - side view.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphitheatre_of_El_Jem_-_side_view.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Elena Tatiana Chis",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphitheatre_of_El_Jem_-_side_view.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/Roman_amphitheatre_016.jpg",
+      "source_title": "Amphitheatre of El Jem Mahdia.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphitheatre_of_El_Jem_Mahdia.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Yassin Grayaa",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphitheatre_of_El_Jem_Mahdia.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_017.jpg",
+      "source_title": "Amphithéâtre El Jem full.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_El_Jem_full.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Aymenbf",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_El_Jem_full.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/Roman_amphitheatre_018.jpg",
+      "source_title": "Amphithéâtre d'ElJem 11.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_d%27ElJem_11.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "IssamBarhoumi",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_d%27ElJem_11.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_019.jpg",
+      "source_title": "Amphithéâtre d'ElJem 2.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_d%27ElJem_2.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "IssamBarhoumi",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_d%27ElJem_2.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_020.jpg",
+      "source_title": "Amphithéâtre d'El Jem 121.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_d%27El_Jem_121.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "IssamBarhoumi",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_d%27El_Jem_121.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_021.jpg",
+      "source_title": "Amphithéâtre d’El Jem vue aerienne (2023) 1.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_d%E2%80%99El_Jem_vue_aerienne_(2023)_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Skander zarrad",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_d%E2%80%99El_Jem_vue_aerienne_(2023)_1.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_022.jpg",
+      "source_title": "Amphithéâtre el jem (47814).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_el_jem_(47814).jpg",
+      "license": "CC0",
+      "author": "Noomen9",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_el_jem_(47814).jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_023.jpg",
+      "source_title": "Amphithéâtre vue interieur 5.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_vue_interieur_5.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Skander zarrad",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_vue_interieur_5.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_024.jpg",
+      "source_title": "Anfiteatro, El Jem, Túnez, 2016-09-04, DD 07.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Anfiteatro%2C_El_Jem%2C_T%C3%BAnez%2C_2016-09-04%2C_DD_07.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Diego Delso",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Anfiteatro%2C_El_Jem%2C_T%C3%BAnez%2C_2016-09-04%2C_DD_07.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_025.jpg",
+      "source_title": "Anfiteatro, El Jem, Túnez, 2016-09-04, DD 08.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Anfiteatro%2C_El_Jem%2C_T%C3%BAnez%2C_2016-09-04%2C_DD_08.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Diego Delso",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Anfiteatro%2C_El_Jem%2C_T%C3%BAnez%2C_2016-09-04%2C_DD_08.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_026.jpg",
+      "source_title": "Anfiteatro, El Jem, Túnez, 2016-09-04, DD 09.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Anfiteatro%2C_El_Jem%2C_T%C3%BAnez%2C_2016-09-04%2C_DD_09.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Diego Delso",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Anfiteatro%2C_El_Jem%2C_T%C3%BAnez%2C_2016-09-04%2C_DD_09.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/Roman_amphitheatre_027.jpg",
+      "source_title": "Anfiteatro, El Jem, Túnez, 2016-09-04, DD 10.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Anfiteatro%2C_El_Jem%2C_T%C3%BAnez%2C_2016-09-04%2C_DD_10.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Diego Delso",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Anfiteatro%2C_El_Jem%2C_T%C3%BAnez%2C_2016-09-04%2C_DD_10.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Roman_amphitheatre_028.jpg",
+      "source_title": "Anfiteatro, El Jem, Túnez, 2016-09-04, DD 11.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Anfiteatro%2C_El_Jem%2C_T%C3%BAnez%2C_2016-09-04%2C_DD_11.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Diego Delso",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Anfiteatro%2C_El_Jem%2C_T%C3%BAnez%2C_2016-09-04%2C_DD_11.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/Roman_amphitheatre_029.jpg",
+      "source_title": "Anfiteatro, El Jem, Túnez, 2016-09-04, DD 12-15 PAN.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Anfiteatro%2C_El_Jem%2C_T%C3%BAnez%2C_2016-09-04%2C_DD_12-15_PAN.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Diego Delso",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Anfiteatro%2C_El_Jem%2C_T%C3%BAnez%2C_2016-09-04%2C_DD_12-15_PAN.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/Roman_amphitheatre_030.jpg",
+      "source_title": "Anfiteatro, El Jem, Túnez, 2016-09-04, DD 18-21 PAN.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Anfiteatro%2C_El_Jem%2C_T%C3%BAnez%2C_2016-09-04%2C_DD_18-21_PAN.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Diego Delso",
+      "query": "Roman_amphitheatre",
+      "found_for": "Roman_amphitheatre",
+      "visible_concepts": [
+        "Roman_amphitheatre"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Anfiteatro%2C_El_Jem%2C_T%C3%BAnez%2C_2016-09-04%2C_DD_18-21_PAN.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/Tunis_clock_tower_001.jpg",
+      "source_title": "Centre ville (tunis).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Centre_ville_(tunis).jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Mariem dridi",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Centre_ville_(tunis).jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_002.jpg",
+      "source_title": "Clock tower, Tunis, Tunisia.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Clock_tower%2C_Tunis%2C_Tunisia.JPG",
+      "license": "CC BY-SA 4.0",
+      "author": "User: (WT-shared) Shoestring at wts wikivoyage",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Clock_tower%2C_Tunis%2C_Tunisia.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_003.jpg",
+      "source_title": "Clock tower, Tunis - panoramio.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Clock_tower%2C_Tunis_-_panoramio.jpg",
+      "license": "CC BY 3.0",
+      "author": "Ádám Fejes",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Clock_tower%2C_Tunis_-_panoramio.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_005.jpg",
+      "source_title": "Southern Italy and Sicily, with excursions to Malta, Sardinia, Tunis, and Corfu - handbook for travellers (1908) (14783276893).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Southern_Italy_and_Sicily%2C_with_excursions_to_Malta%2C_Sardinia%2C_Tunis%2C_and_Corfu_-_handbook_for_travellers_(1908)_(14783276893).jpg",
+      "license": "No restrictions",
+      "author": "Internet Archive Book Images",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Southern_Italy_and_Sicily%2C_with_excursions_to_Malta%2C_Sardinia%2C_Tunis%2C_and_Corfu_-_handbook_for_travellers_(1908)_(14783276893).jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/Tunis_clock_tower_006.jpg",
+      "source_title": "TunisClocktowerWT.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:TunisClocktowerWT.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Niels Elgaard Larsen - (WT-en) Elgaard at English Wikivoyage",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:TunisClocktowerWT.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_007.jpg",
+      "source_title": "Tunisia-4690 - Clock Tower (7863947018).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunisia-4690_-_Clock_Tower_(7863947018).jpg",
+      "license": "CC BY-SA 2.0",
+      "author": "Dennis G. Jarvis",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunisia-4690_-_Clock_Tower_(7863947018).jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_008.jpg",
+      "source_title": "\"Revolution of dignity\" banner in Tunis.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:%22Revolution_of_dignity%22_banner_in_Tunis.JPG",
+      "license": "CC BY-SA 3.0",
+      "author": "OsamaK",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:%22Revolution_of_dignity%22_banner_in_Tunis.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_009.jpg",
+      "source_title": "A Public Clock in Tunis (8597875314).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:A_Public_Clock_in_Tunis_(8597875314).jpg",
+      "license": "CC BY 2.0",
+      "author": "oatsy40",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:A_Public_Clock_in_Tunis_(8597875314).jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_010.jpg",
+      "source_title": "AvenueHabibBourguibaTunisJuin2012.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:AvenueHabibBourguibaTunisJuin2012.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Citizen59",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:AvenueHabibBourguibaTunisJuin2012.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_011.jpg",
+      "source_title": "Bourguiba Clocktower, Downtown Tunis.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Bourguiba_Clocktower%2C_Downtown_Tunis.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Donnager",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Bourguiba_Clocktower%2C_Downtown_Tunis.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_012.jpg",
+      "source_title": "Clock-big-ben-in-tunis.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Clock-big-ben-in-tunis.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Eastmanenator",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Clock-big-ben-in-tunis.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_013.jpg",
+      "source_title": "Clock of Avenue Habib Bourguiba - Horloge de l'avenue Habib Bourghiba - ساعة شارع الحبيب بورقيبة.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Clock_of_Avenue_Habib_Bourguiba_-_Horloge_de_l%27avenue_Habib_Bourghiba_-_%D8%B3%D8%A7%D8%B9%D8%A9_%D8%B4%D8%A7%D8%B1%D8%B9_%D8%A7%D9%84%D8%AD%D8%A8%D9%8A%D8%A8_%D8%A8%D9%88%D8%B1%D9%82%D9%8A%D8%A8%D8%A9.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Sami Mlouhi",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Clock_of_Avenue_Habib_Bourguiba_-_Horloge_de_l%27avenue_Habib_Bourghiba_-_%D8%B3%D8%A7%D8%B9%D8%A9_%D8%B4%D8%A7%D8%B1%D8%B9_%D8%A7%D9%84%D8%AD%D8%A8%D9%8A%D8%A8_%D8%A8%D9%88%D8%B1%D9%82%D9%8A%D8%A8%D8%A9.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_014.jpg",
+      "source_title": "Funérailles de Beji Caid Essebsi by Karim2k DSC2862 (48404682217).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Fun%C3%A9railles_de_Beji_Caid_Essebsi_by_Karim2k_DSC2862_(48404682217).jpg",
+      "license": "CC BY-SA 2.0",
+      "author": "Abdelakrim Benabdallah - Karim2k",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Fun%C3%A9railles_de_Beji_Caid_Essebsi_by_Karim2k_DSC2862_(48404682217).jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_015.jpg",
+      "source_title": "Habib-bourguiba-tunisia 23858288336 o.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Habib-bourguiba-tunisia_23858288336_o.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Bassoudilus",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Habib-bourguiba-tunisia_23858288336_o.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/Tunis_clock_tower_016.jpg",
+      "source_title": "Horloge, avenue Habib Bourguiba Tunis, septembre 2015.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Horloge%2C_avenue_Habib_Bourguiba_Tunis%2C_septembre_2015.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Habib M'henni",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Horloge%2C_avenue_Habib_Bourguiba_Tunis%2C_septembre_2015.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/Tunis_clock_tower_018.jpg",
+      "source_title": "January 14th, 2011 Square sign.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:January_14th%2C_2011_Square_sign.JPG",
+      "license": "CC BY-SA 3.0",
+      "author": "OsamaK",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:January_14th%2C_2011_Square_sign.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_019.jpg",
+      "source_title": "January 14th, 2011 Square sign 1.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:January_14th%2C_2011_Square_sign_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Touzrimounir",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:January_14th%2C_2011_Square_sign_1.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_020.jpg",
+      "source_title": "Place14Janvier2011Tunis Jan2013.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Place14Janvier2011Tunis_Jan2013.JPG",
+      "license": "CC BY 3.0",
+      "author": "Citizen59",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Place14Janvier2011Tunis_Jan2013.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_022.jpg",
+      "source_title": "Place dafrique.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Place_dafrique.JPG",
+      "license": "CC BY-SA 3.0",
+      "author": "Uwe Wassenberg",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Place_dafrique.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_023.jpg",
+      "source_title": "Policiers.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Policiers.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Wildtunis",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Policiers.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_024.jpg",
+      "source_title": "Révolution des Jasmains 01.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:R%C3%A9volution_des_Jasmains_01.jpg",
+      "license": "CC0",
+      "author": "M.Rais",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:R%C3%A9volution_des_Jasmains_01.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/Tunis_clock_tower_025.jpg",
+      "source_title": "Révolution des Jasmins 13.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:R%C3%A9volution_des_Jasmins_13.jpg",
+      "license": "CC0",
+      "author": "M.Rais",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:R%C3%A9volution_des_Jasmins_13.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_027.jpg",
+      "source_title": "Torre del reloj tunez.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Torre_del_reloj_tunez.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Gemita",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Torre_del_reloj_tunez.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/Tunis_clock_tower_028.jpg",
+      "source_title": "Tour horloge Tunis 1.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tour_horloge_Tunis_1.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Touzrimounir",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tour_horloge_Tunis_1.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunis_clock_tower_029.jpg",
+      "source_title": "Tour horloge Tunis 2.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tour_horloge_Tunis_2.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Touzrimounir",
+      "query": "Tunis_clock_tower",
+      "found_for": "Tunis_clock_tower",
+      "visible_concepts": [
+        "Tunis_clock_tower"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tour_horloge_Tunis_2.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunisian_flag_001.png",
+      "source_title": "CGI Tunisia Flag.png",
+      "source_page": "https://commons.wikimedia.org/wiki/File:CGI_Tunisia_Flag.png",
+      "license": "CC BY-SA 4.0",
+      "author": "Aerra Carnicom",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:CGI_Tunisia_Flag.png",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/Tunisian_flag_002.jpg",
+      "source_title": "Cityscape elements of Sidi Bou Said, reflections of Tunisia flag . Northern Tunisia, Mediterranean Sea, Northern Africa.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Cityscape_elements_of_Sidi_Bou_Said%2C_reflections_of_Tunisia_flag_._Northern_Tunisia%2C_Mediterranean_Sea%2C_Northern_Africa.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Mstyslav Chernov",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Cityscape_elements_of_Sidi_Bou_Said%2C_reflections_of_Tunisia_flag_._Northern_Tunisia%2C_Mediterranean_Sea%2C_Northern_Africa.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunisian_flag_003.jpg",
+      "source_title": "Flag of Italy and Tunisia.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Italy_and_Tunisia.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "ForzaJuve2019",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Flag_of_Italy_and_Tunisia.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunisian_flag_004.jpg",
+      "source_title": "Flag of Tunisia.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Tunisia.jpg",
+      "license": "CC BY 2.0",
+      "author": "US Army Africa",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Flag_of_Tunisia.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunisian_flag_005.jpg",
+      "source_title": "Flag of Tunisia and Italy.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Tunisia_and_Italy.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "ForzaJuve2019",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Flag_of_Tunisia_and_Italy.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/Tunisian_flag_006.jpg",
+      "source_title": "Flag of Tunisia in Monastir.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Flag_of_Tunisia_in_Monastir.JPG",
+      "license": "CC0",
+      "author": "Benoît Prieur",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Flag_of_Tunisia_in_Monastir.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunisian_flag_009.jpg",
+      "source_title": "HabibaGhribiCeremonieMedailleORJO2012 3.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:HabibaGhribiCeremonieMedailleORJO2012_3.jpg",
+      "license": "CC BY 3.0",
+      "author": "Citizen59",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:HabibaGhribiCeremonieMedailleORJO2012_3.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunisian_flag_011.jpg",
+      "source_title": "Hammamet, Platz der Märtyrer, Tunesien Januar 2015.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Hammamet%2C_Platz_der_M%C3%A4rtyrer%2C_Tunesien_Januar_2015.JPG",
+      "license": "CC BY-SA 4.0",
+      "author": "Kritzolina",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Hammamet%2C_Platz_der_M%C3%A4rtyrer%2C_Tunesien_Januar_2015.JPG",
+      "source_split": "test"
+    },
+    {
+      "image": "images/Tunisian_flag_012.jpg",
+      "source_title": "Multicolored Tunisian Flag.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Multicolored_Tunisian_Flag.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Sami Mlouhi",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Multicolored_Tunisian_Flag.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunisian_flag_013.jpg",
+      "source_title": "Streets of Sidi Bou Said (Tunisia flag). Northern Tunisia, Mediterranean Sea, Northern Africa.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Streets_of_Sidi_Bou_Said_(Tunisia_flag)._Northern_Tunisia%2C_Mediterranean_Sea%2C_Northern_Africa.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Mstyslav Chernov",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Streets_of_Sidi_Bou_Said_(Tunisia_flag)._Northern_Tunisia%2C_Mediterranean_Sea%2C_Northern_Africa.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunisian_flag_015.jpg",
+      "source_title": "Tunisian Flag - Belvedere.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunisian_Flag_-_Belvedere.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Sami Mlouhi",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunisian_Flag_-_Belvedere.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunisian_flag_016.jpg",
+      "source_title": "Tunisian Flag Hammamet.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunisian_Flag_Hammamet.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Lassaad Aouichaoui",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunisian_Flag_Hammamet.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunisian_flag_017.jpg",
+      "source_title": "Tunisian Flag R01.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Tunisian_Flag_R01.jpg",
+      "license": "CC BY 3.0",
+      "author": "Marc Ryckaert (MJJR)",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Tunisian_Flag_R01.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunisian_flag_020.jpg",
+      "source_title": "Vaccination campaign Covd-19 Tunisian Red Crescent Tunisia Ben Arous 01.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Vaccination_campaign_Covd-19_Tunisian_Red_Crescent_Tunisia_Ben_Arous_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Brahim Guedich",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Vaccination_campaign_Covd-19_Tunisian_Red_Crescent_Tunisia_Ben_Arous_01.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/Tunisian_flag_021.jpg",
+      "source_title": "Vaccination campaign Covd-19 Tunisian Scouts Tunisian Police JCI Tunisian Military Tunisian Red Crescent Tunisia Ben Arous 02.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Vaccination_campaign_Covd-19_Tunisian_Scouts_Tunisian_Police_JCI_Tunisian_Military_Tunisian_Red_Crescent_Tunisia_Ben_Arous_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Brahim Guedich",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Vaccination_campaign_Covd-19_Tunisian_Scouts_Tunisian_Police_JCI_Tunisian_Military_Tunisian_Red_Crescent_Tunisia_Ben_Arous_02.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/Tunisian_flag_022.jpg",
+      "source_title": "Vaccination campaign Covd-19 Tunisian Scouts Tunisian Police JCI Tunisian Military Tunisian Red Crescent Tunisia Ben Arous 03.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Vaccination_campaign_Covd-19_Tunisian_Scouts_Tunisian_Police_JCI_Tunisian_Military_Tunisian_Red_Crescent_Tunisia_Ben_Arous_03.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Brahim Guedich",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Vaccination_campaign_Covd-19_Tunisian_Scouts_Tunisian_Police_JCI_Tunisian_Military_Tunisian_Red_Crescent_Tunisia_Ben_Arous_03.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/Tunisian_flag_023.jpg",
+      "source_title": "1st of May protest, Avenue Bourguiba, Tunis, Tunisia.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:1st_of_May_protest%2C_Avenue_Bourguiba%2C_Tunis%2C_Tunisia.jpg",
+      "license": "CC BY 2.0",
+      "author": "scossargilbert",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:1st_of_May_protest%2C_Avenue_Bourguiba%2C_Tunis%2C_Tunisia.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunisian_flag_024.jpg",
+      "source_title": "Beji Caid el Sebsi at the Presidential Palace.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Beji_Caid_el_Sebsi_at_the_Presidential_Palace.jpg",
+      "license": "CC BY 2.0",
+      "author": "J. Marchand, ITU Pictures from Geneva, Switzerland",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Beji_Caid_el_Sebsi_at_the_Presidential_Palace.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunisian_flag_026.jpg",
+      "source_title": "Caid Essebsi addresses Tunisia.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Caid_Essebsi_addresses_Tunisia.jpg",
+      "license": "CC BY 2.0",
+      "author": "Magharebia",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Caid_Essebsi_addresses_Tunisia.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunisian_flag_027.jpg",
+      "source_title": "ColognePride 2014 - Straßenparade-2927.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:ColognePride_2014_-_Stra%C3%9Fenparade-2927.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Raimond Spekking",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:ColognePride_2014_-_Stra%C3%9Fenparade-2927.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/Tunisian_flag_028.jpg",
+      "source_title": "Demonstrations Tunisian revolution France.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Demonstrations_Tunisian_revolution_France.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Naevus",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Demonstrations_Tunisian_revolution_France.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunisian_flag_029.jpg",
+      "source_title": "Dépistage Covid à Lamta.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:D%C3%A9pistage_Covid_%C3%A0_Lamta.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Yamen",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:D%C3%A9pistage_Covid_%C3%A0_Lamta.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/Tunisian_flag_030.jpg",
+      "source_title": "Embassy of Tunisia in London 1.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Embassy_of_Tunisia_in_London_1.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Sdrawkcab",
+      "query": "Tunisian_flag",
+      "found_for": "Tunisian_flag",
+      "visible_concepts": [
+        "Tunisian_flag"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Embassy_of_Tunisia_in_London_1.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/medina_architecture_001.jpg",
+      "source_title": "Architecture médina.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Architecture_m%C3%A9dina.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Noomen9",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Architecture_m%C3%A9dina.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/medina_architecture_002.jpg",
+      "source_title": "Architecture médina de Tunis .jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Architecture_m%C3%A9dina_de_Tunis_.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Noomen9",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Architecture_m%C3%A9dina_de_Tunis_.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/medina_architecture_003.jpg",
+      "source_title": "Chaptur.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chaptur.JPG",
+      "license": "CC BY-SA 4.0",
+      "author": "Youssefbensaad",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chaptur.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_004.jpg",
+      "source_title": "Chapturk.JPG",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chapturk.JPG",
+      "license": "CC BY-SA 4.0",
+      "author": "Youssefbensaad",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Chapturk.JPG",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_005.jpg",
+      "source_title": "Détail stucs patio du Dar Lasram.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:D%C3%A9tail_stucs_patio_du_Dar_Lasram.jpg",
+      "license": "CC BY-SA 2.0",
+      "author": "Annie Noelle",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:D%C3%A9tail_stucs_patio_du_Dar_Lasram.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_006.jpg",
+      "source_title": "Fonds André Raymond (1925-2011) - Tunisie - Plan de la médina de Sfax au début du XXe siècle situé à l'entrée de cette dernière (MédiHAL 4061195).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Fonds_Andr%C3%A9_Raymond_(1925-2011)_-_Tunisie_-_Plan_de_la_m%C3%A9dina_de_Sfax_au_d%C3%A9but_du_XXe_si%C3%A8cle_situ%C3%A9_%C3%A0_l%27entr%C3%A9e_de_cette_derni%C3%A8re_(M%C3%A9diHAL_4061195).jpg",
+      "license": "Licence Ouverte",
+      "author": "Maison Méditerranéenne Des Sciences de l'Homme Phonothèque, André Raymond",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Fonds_Andr%C3%A9_Raymond_(1925-2011)_-_Tunisie_-_Plan_de_la_m%C3%A9dina_de_Sfax_au_d%C3%A9but_du_XXe_si%C3%A8cle_situ%C3%A9_%C3%A0_l%27entr%C3%A9e_de_cette_derni%C3%A8re_(M%C3%A9diHAL_4061195).jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_007.jpg",
+      "source_title": "Fonds André Raymond (1925-2011) - Tunisie - Vue latérale d'une niche architecturale dans un souk de Tunis (MédiHAL 4028909).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Fonds_Andr%C3%A9_Raymond_(1925-2011)_-_Tunisie_-_Vue_lat%C3%A9rale_d%27une_niche_architecturale_dans_un_souk_de_Tunis_(M%C3%A9diHAL_4028909).jpg",
+      "license": "Licence Ouverte",
+      "author": "Maison Méditerranéenne Des Sciences de l'Homme Phonothèque, André Raymond",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Fonds_Andr%C3%A9_Raymond_(1925-2011)_-_Tunisie_-_Vue_lat%C3%A9rale_d%27une_niche_architecturale_dans_un_souk_de_Tunis_(M%C3%A9diHAL_4028909).jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/medina_architecture_008.jpg",
+      "source_title": "Fonds Jacques Revault (1902-1986) - Tunisie - Tunis - Rue Sidi Ali Azouz (MédiHAL 5430129).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Fonds_Jacques_Revault_(1902-1986)_-_Tunisie_-_Tunis_-_Rue_Sidi_Ali_Azouz_(M%C3%A9diHAL_5430129).jpg",
+      "license": "Licence Ouverte",
+      "author": "National Center for Scientific Research / Maison méditerranéenne des Sciences de l'homme",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Fonds_Jacques_Revault_(1902-1986)_-_Tunisie_-_Tunis_-_Rue_Sidi_Ali_Azouz_(M%C3%A9diHAL_5430129).jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_009.jpg",
+      "source_title": "Fonds Jacques Revault (1902-1986) - Tunisie - Tunis - Rue du Riche (MédiHAL 5407514).jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Fonds_Jacques_Revault_(1902-1986)_-_Tunisie_-_Tunis_-_Rue_du_Riche_(M%C3%A9diHAL_5407514).jpg",
+      "license": "Licence Ouverte",
+      "author": "National Center for Scientific Research / Maison méditerranéenne des Sciences de l'homme",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Fonds_Jacques_Revault_(1902-1986)_-_Tunisie_-_Tunis_-_Rue_du_Riche_(M%C3%A9diHAL_5407514).jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/medina_architecture_010.jpg",
+      "source_title": "L'hôpital Sadiki et le minaret de la mosquée de la casbah dans la médina - A65235S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:L%27h%C3%B4pital_Sadiki_et_le_minaret_de_la_mosqu%C3%A9e_de_la_casbah_dans_la_m%C3%A9dina_-_A65235S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:L%27h%C3%B4pital_Sadiki_et_le_minaret_de_la_mosqu%C3%A9e_de_la_casbah_dans_la_m%C3%A9dina_-_A65235S.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_011.jpg",
+      "source_title": "La medersa Es-Slimaniya, vue de la rue Souk-el-Belat dans la médina - A65196S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:La_medersa_Es-Slimaniya%2C_vue_de_la_rue_Souk-el-Belat_dans_la_m%C3%A9dina_-_A65196S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:La_medersa_Es-Slimaniya%2C_vue_de_la_rue_Souk-el-Belat_dans_la_m%C3%A9dina_-_A65196S.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_012.jpg",
+      "source_title": "La medersa Es-Slimaniya, vue de la rue Souk-el-Belat dans la médina - A65197S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:La_medersa_Es-Slimaniya%2C_vue_de_la_rue_Souk-el-Belat_dans_la_m%C3%A9dina_-_A65197S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:La_medersa_Es-Slimaniya%2C_vue_de_la_rue_Souk-el-Belat_dans_la_m%C3%A9dina_-_A65197S.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/medina_architecture_013.jpg",
+      "source_title": "La rue El-Makhsen dans la médina - A65198S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:La_rue_El-Makhsen_dans_la_m%C3%A9dina_-_A65198S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:La_rue_El-Makhsen_dans_la_m%C3%A9dina_-_A65198S.jpg",
+      "source_split": "validation"
+    },
+    {
+      "image": "images/medina_architecture_014.jpg",
+      "source_title": "La rue Mahsen dans la médina - A65199S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:La_rue_Mahsen_dans_la_m%C3%A9dina_-_A65199S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:La_rue_Mahsen_dans_la_m%C3%A9dina_-_A65199S.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_015.jpg",
+      "source_title": "La rue Sidi-ben-Arous dans la médina, dominée par le minaret de la Grande Mosquée - A65205S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:La_rue_Sidi-ben-Arous_dans_la_m%C3%A9dina%2C_domin%C3%A9e_par_le_minaret_de_la_Grande_Mosqu%C3%A9e_-_A65205S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:La_rue_Sidi-ben-Arous_dans_la_m%C3%A9dina%2C_domin%C3%A9e_par_le_minaret_de_la_Grande_Mosqu%C3%A9e_-_A65205S.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_016.jpg",
+      "source_title": "La rue Sidi-ben-Ziad et la mosquée Sidi-Youssef dans la médina - A32.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:La_rue_Sidi-ben-Ziad_et_la_mosqu%C3%A9e_Sidi-Youssef_dans_la_m%C3%A9dina_-_A32.jpg",
+      "license": "CC0",
+      "author": "Gervais-Courtellemont Jules",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:La_rue_Sidi-ben-Ziad_et_la_mosqu%C3%A9e_Sidi-Youssef_dans_la_m%C3%A9dina_-_A32.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_017.jpg",
+      "source_title": "La rue des Selliers, à l'arrière-plan, le minaret de la mosquée de la Casbah - A65240S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:La_rue_des_Selliers%2C_%C3%A0_l%27arri%C3%A8re-plan%2C_le_minaret_de_la_mosqu%C3%A9e_de_la_Casbah_-_A65240S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:La_rue_des_Selliers%2C_%C3%A0_l%27arri%C3%A8re-plan%2C_le_minaret_de_la_mosqu%C3%A9e_de_la_Casbah_-_A65240S.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_018.jpg",
+      "source_title": "La rue des Selliers dans la médina - A65241S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:La_rue_des_Selliers_dans_la_m%C3%A9dina_-_A65241S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:La_rue_des_Selliers_dans_la_m%C3%A9dina_-_A65241S.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_019.jpg",
+      "source_title": "Le mur d'enceinte nord et le minaret de la mosquée de la casbah dans la médina - A65207S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Le_mur_d%27enceinte_nord_et_le_minaret_de_la_mosqu%C3%A9e_de_la_casbah_dans_la_m%C3%A9dina_-_A65207S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Le_mur_d%27enceinte_nord_et_le_minaret_de_la_mosqu%C3%A9e_de_la_casbah_dans_la_m%C3%A9dina_-_A65207S.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_020.jpg",
+      "source_title": "Le patio du palais beylical Dar-el-Bey dans la médina - A65302S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Le_patio_du_palais_beylical_Dar-el-Bey_dans_la_m%C3%A9dina_-_A65302S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Le_patio_du_palais_beylical_Dar-el-Bey_dans_la_m%C3%A9dina_-_A65302S.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_021.jpg",
+      "source_title": "Le souk des Étoffes (Souk-el-Koumach) dans la médina - A20.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Le_souk_des_%C3%89toffes_(Souk-el-Koumach)_dans_la_m%C3%A9dina_-_A20.jpg",
+      "license": "CC0",
+      "author": "Gervais-Courtellemont Jules",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Le_souk_des_%C3%89toffes_(Souk-el-Koumach)_dans_la_m%C3%A9dina_-_A20.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/medina_architecture_022.jpg",
+      "source_title": "Le souk des Étoffes (Souk-el-Koumach) dans la médina - A22.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Le_souk_des_%C3%89toffes_(Souk-el-Koumach)_dans_la_m%C3%A9dina_-_A22.jpg",
+      "license": "CC0",
+      "author": "Gervais-Courtellemont Jules",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Le_souk_des_%C3%89toffes_(Souk-el-Koumach)_dans_la_m%C3%A9dina_-_A22.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_023.jpg",
+      "source_title": "Les minarets de la mosquée El-Ksar et de la Grande Mosquée dans la médina - A65236S.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Les_minarets_de_la_mosqu%C3%A9e_El-Ksar_et_de_la_Grande_Mosqu%C3%A9e_dans_la_m%C3%A9dina_-_A65236S.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Gadmer Frédéric",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Les_minarets_de_la_mosqu%C3%A9e_El-Ksar_et_de_la_Grande_Mosqu%C3%A9e_dans_la_m%C3%A9dina_-_A65236S.jpg",
+      "source_split": "test"
+    },
+    {
+      "image": "images/medina_architecture_024.jpg",
+      "source_title": "Map Medina of Tunis.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Map_Medina_of_Tunis.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Touzrimounir",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Map_Medina_of_Tunis.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_025.jpg",
+      "source_title": "Medina old Town of Tunis.jpeg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Medina_old_Town_of_Tunis.jpeg",
+      "license": "CC BY-SA 3.0",
+      "author": "IssamBarhoumi",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Medina_old_Town_of_Tunis.jpeg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_026.jpg",
+      "source_title": "Mosquée Hanfite de Mhamed Bey.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Mosqu%C3%A9e_Hanfite_de_Mhamed_Bey.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "jamel eddine ben saidane alias Wildtunis",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Mosqu%C3%A9e_Hanfite_de_Mhamed_Bey.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_027.jpg",
+      "source_title": "Médina de Tunis 2.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:M%C3%A9dina_de_Tunis_2.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "Noomen9",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:M%C3%A9dina_de_Tunis_2.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_028.jpg",
+      "source_title": "Old door 2.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Old_door_2.jpg",
+      "license": "CC0",
+      "author": "Afek91",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Old_door_2.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_029.jpg",
+      "source_title": "Street tags in Tunis .jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Street_tags_in_Tunis_.jpg",
+      "license": "CC BY-SA 3.0",
+      "author": "Emnamizouni",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Street_tags_in_Tunis_.jpg",
+      "source_split": "train"
+    },
+    {
+      "image": "images/medina_architecture_030.jpg",
+      "source_title": "Super moon over Medina of Tunis.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Super_moon_over_Medina_of_Tunis.jpg",
+      "license": "CC BY-SA 4.0",
+      "author": "IssamBarhoumi",
+      "query": "medina_architecture",
+      "found_for": "medina_architecture",
+      "visible_concepts": [
+        "medina_architecture"
+      ],
+      "negative_concepts": [],
+      "fully_labelled": false,
+      "label_status": "a_verifier",
+      "group": "https://commons.wikimedia.org/wiki/File:Super_moon_over_Medina_of_Tunis.jpg",
+      "source_split": "train"
+    }
+  ]
+}

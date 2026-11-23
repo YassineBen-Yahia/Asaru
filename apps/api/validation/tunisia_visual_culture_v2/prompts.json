@@ -1,0 +1,96 @@
+{
+  "note": "Text prompts for SigLIP2 zero-shot scoring, three per concept of tunisia_visual_culture_v1/cultural_detection_guide.json. A concept's score is the highest of its prompts. Written from the guide's positive cues only (what is visible), never from a place name the pixels cannot show, except the Tunis clock tower and the Tunisian flag, which are themselves visible objects. Changing a prompt changes the zero-shot result: say so when reporting.",
+  "template_version": 1,
+  "concepts": {
+    "souk": [
+      "a photo of a crowded traditional market alley with many vendor stalls",
+      "a photo of a covered souk with goods, textiles and lamps displayed for sale",
+      "a photo of shopfronts in a narrow old market street"
+    ],
+    "souk_sign": [
+      "a photo of a sign with the word souk written on it",
+      "a photo of a street sign in Arabic and French at a market entrance",
+      "a close-up photo of a market name plate on a wall"
+    ],
+    "mosque": [
+      "a photo of a mosque with a minaret",
+      "a photo of a minaret tower above an old city",
+      "a photo of the courtyard and prayer hall of a mosque"
+    ],
+    "zawiya_or_mausoleum": [
+      "a photo of a small white domed shrine",
+      "a photo of a saint's mausoleum with a dome",
+      "a photo of a whitewashed tomb with a small cupola"
+    ],
+    "medina_architecture": [
+      "a photo of a narrow pedestrian lane in an old walled medina",
+      "a photo of dense historic North African houses with arched doorways",
+      "a photo of a covered passage in an old Arab city"
+    ],
+    "blue_and_white_architecture": [
+      "a photo of whitewashed houses with bright blue doors and shutters",
+      "a photo of a white wall with blue window frames and blue ironwork",
+      "a photo of a white and blue Mediterranean village street"
+    ],
+    "traditional_tunisian_door": [
+      "a photo of a large decorated wooden door with black nail patterns",
+      "a photo of an ornate studded door under a horseshoe arch",
+      "a close-up photo of a painted traditional door with a brass knocker"
+    ],
+    "Tunis_clock_tower": [
+      "a photo of a tall modern clock tower on a wide city boulevard",
+      "a photo of a slender clock tower in a city square with palm trees",
+      "a photo of a clock tower at the end of a tree-lined avenue"
+    ],
+    "Roman_amphitheatre": [
+      "a photo of an ancient Roman amphitheatre with stone arches",
+      "a photo of the inside of a ruined Roman stone arena",
+      "a photo of tiered stone seating of an ancient amphitheatre"
+    ],
+    "salt_flat": [
+      "a photo of a vast flat salt lake with a white crust",
+      "a photo of cracked salt patterns on dry ground up to the horizon",
+      "a photo of shallow water over a pale salt flat"
+    ],
+    "ceramic_craft": [
+      "a photo of an artisan painting decorated pottery",
+      "a photo of hand-painted ceramic plates and bowls in a workshop",
+      "a photo of a potter shaping clay at a workbench"
+    ],
+    "traditional_cafe": [
+      "a photo of men sitting at small tables of a street cafe drinking tea",
+      "a photo of a traditional cafe with tea glasses and a shisha pipe",
+      "a photo of a cafe terrace in an old tiled street"
+    ],
+    "Tunisian_flag": [
+      "a photo of a red flag with a white circle containing a red crescent and star",
+      "a photo of the flag of Tunisia",
+      "a photo of red flags with a crescent and star on a building"
+    ],
+    "olive_grove": [
+      "a photo of rows of olive trees in dry soil",
+      "a photo of an olive orchard with grey-green trees",
+      "a photo of widely spaced olive trees in a Mediterranean field"
+    ],
+    "airport_runway": [
+      "a photo of an airport runway with white markings",
+      "a photo of a wide paved airstrip seen from the side",
+      "a photo of an airfield with a runway and fencing"
+    ],
+    "airport_control_tower": [
+      "a photo of an airport control tower with a glazed cabin",
+      "a photo of an air traffic control tower next to a runway",
+      "a photo of an airport terminal and its control tower"
+    ],
+    "food_stall": [
+      "a photo of a market stall with food arranged for sale",
+      "a photo of sacks of spices and dried goods at a shop",
+      "a photo of trays of pastries and bread on a vendor's counter"
+    ],
+    "oasis": [
+      "a photo of a dense palm grove in the desert",
+      "a photo of an oasis with date palms and dry land around it",
+      "a photo of palm trees around water in an arid landscape"
+    ]
+  }
+}

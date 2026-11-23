@@ -1,0 +1,43 @@
+{
+  "note": "Wikimedia Commons file searches used by scripts/fetch_commons_concepts.py to draft the training set. A query only proposes images: the concept it was found for is a draft label until a person checks every concept on the image (scripts/review_concepts.py). Decoys are look-alikes that are NOT the concept (a church is not a mosque, a European market is a market but tells nothing about Tunisia); they teach the classifier where the concept stops.",
+  "licences_allowed": ["CC0", "Public domain", "CC BY", "CC BY-SA"],
+  "concepts": {
+    "souk": ["souk Tunis medina stalls", "souk Sfax", "souk Kairouan market", "souk Houmt Souk Djerba"],
+    "souk_sign": ["souk sign Tunis", "plaque souk medina Tunis"],
+    "mosque": ["mosque Tunisia minaret", "Great Mosque Kairouan", "mosque Djerba", "Zitouna mosque", "mosque Sousse"],
+    "zawiya_or_mausoleum": ["zaouia Tunisie", "marabout Tunisia", "mausoleum Kairouan", "zawiya Djerba"],
+    "medina_architecture": ["medina Tunis street", "medina Sousse alley", "medina Hammamet", "medina Sfax street"],
+    "blue_and_white_architecture": ["Sidi Bou Said street", "Sidi Bou Said houses", "blue window Tunisia"],
+    "traditional_tunisian_door": ["Tunisian door", "porte Sidi Bou Said", "porte medina Tunis", "door Djerba"],
+    "Tunis_clock_tower": ["clock tower Tunis 14 January square", "horloge avenue Habib Bourguiba"],
+    "Roman_amphitheatre": ["El Jem amphitheatre", "amphitheatre Thysdrus", "Carthage amphitheatre", "Uthina amphitheatre"],
+    "salt_flat": ["Chott el Djerid", "Chott el Jerid salt", "Chott el Gharsa"],
+    "ceramic_craft": ["Nabeul pottery", "Guellala pottery", "Tunisian ceramics workshop", "poterie Nabeul"],
+    "traditional_cafe": ["cafe medina Tunis", "Cafe des Nattes Sidi Bou Said", "cafe Tunisia tea"],
+    "Tunisian_flag": ["flag of Tunisia", "drapeau tunisien"],
+    "olive_grove": ["olive grove Tunisia", "olive trees Sfax", "oliveraie Tunisie"],
+    "airport_runway": ["Tunis-Carthage airport runway", "Djerba airport runway", "Monastir airport"],
+    "airport_control_tower": ["Tunis-Carthage airport control tower", "airport control tower Tunisia"],
+    "food_stall": ["market spices Tunisia", "Marche central Tunis", "Tunisian pastry shop", "dates market Tozeur"],
+    "oasis": ["Tozeur oasis", "Chebika oasis", "Nefta oasis", "Gabes oasis"]
+  },
+  "decoys": [
+    {"query": "church Italy facade", "negative_concepts": ["mosque", "zawiya_or_mausoleum"]},
+    {"query": "cathedral bell tower Spain", "negative_concepts": ["mosque", "Tunis_clock_tower"]},
+    {"query": "street market France", "negative_concepts": ["souk", "food_stall"]},
+    {"query": "supermarket aisle", "negative_concepts": ["souk", "food_stall"]},
+    {"query": "Santorini houses", "negative_concepts": ["blue_and_white_architecture", "medina_architecture"]},
+    {"query": "wooden door Netherlands", "negative_concepts": ["traditional_tunisian_door"]},
+    {"query": "Colosseum Rome interior", "negative_concepts": ["Roman_amphitheatre"]},
+    {"query": "football stadium", "negative_concepts": ["Roman_amphitheatre"]},
+    {"query": "snow field", "negative_concepts": ["salt_flat"]},
+    {"query": "beach sand sea", "negative_concepts": ["salt_flat", "oasis"]},
+    {"query": "Turkish flag", "negative_concepts": ["Tunisian_flag"]},
+    {"query": "apple orchard", "negative_concepts": ["olive_grove"]},
+    {"query": "highway road", "negative_concepts": ["airport_runway"]},
+    {"query": "lighthouse", "negative_concepts": ["airport_control_tower", "Tunis_clock_tower"]},
+    {"query": "Paris cafe terrace", "negative_concepts": ["traditional_cafe"]},
+    {"query": "palm trees Florida street", "negative_concepts": ["oasis"]},
+    {"query": "modern office building street", "negative_concepts": ["medina_architecture", "souk"]}
+  ]
+}
