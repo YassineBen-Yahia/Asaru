@@ -6,7 +6,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Request, status
 
-from asaru.accounts.store import Account, account_store, is_admin
+from asaru.accounts.store import Account, WrongPassword, account_store, is_admin
 from asaru.api.deps import SESSION_COOKIE, AccountDep, SettingsDep, current_account
 from asaru.api.models import (
     AnalysisQuoteOut,
@@ -132,10 +132,20 @@ def update_profile(body: ProfileIn, account: AccountDep, settings: SettingsDep) 
 
 @router.put("/compte/mot-de-passe", status_code=status.HTTP_204_NO_CONTENT)
 def update_password(body: PasswordIn, request: Request, account: AccountDep, settings: SettingsDep) -> None:
-    """Needs the current password. The other sessions of the account are closed; this one stays open."""
-    account_store(settings).change_password(
-        account.id, body.mot_de_passe_actuel, body.nouveau_mot_de_passe, request.cookies.get(SESSION_COOKIE)
-    )
+    """Needs the current password. The other sessions of the account are closed; this one stays open.
+
+    Wrong current passwords are counted like failed sign-ins (a stolen session must not guess the password)."""
+    cfg, throttle = settings.auth, request.app.state.throttle
+    key, window = ("mot-de-passe", account.id), cfg.tentatives_fenetre_min * 60
+    throttle.check(key, cfg.tentatives_max, window, "Trop de tentatives avec un mot de passe incorrect.")
+    try:
+        account_store(settings).change_password(
+            account.id, body.mot_de_passe_actuel, body.nouveau_mot_de_passe, request.cookies.get(SESSION_COOKIE)
+        )
+    except WrongPassword:
+        throttle.hit(key, window)
+        raise
+    throttle.clear(key)
 
 
 @router.get("/packs", response_model=list[PackOut])

@@ -67,6 +67,9 @@ export interface paths {
         /**
          * Login
          * @description One message for an unknown e-mail and a wrong password (401).
+         *
+         *     Failures are counted per e-mail address and per IP address: past the limit, 429 for the rest of the window,
+         *     even with the right password. A successful sign-in clears the e-mail's counter.
          */
         post: operations["login_api_auth_connexion_post"];
         delete?: never;
@@ -107,6 +110,8 @@ export interface paths {
         /**
          * Register
          * @description Creates the account (with the sign-up pack) and opens a session. Refusals answer 422 in French.
+         *
+         *     Each account gets free credits: sign-ups per IP address are limited (429).
          */
         post: operations["register_api_auth_inscription_post"];
         delete?: never;
@@ -217,6 +222,8 @@ export interface paths {
         /**
          * Update Password
          * @description Needs the current password. The other sessions of the account are closed; this one stays open.
+         *
+         *     Wrong current passwords are counted like failed sign-ins (a stolen session must not guess the password).
          */
         put: operations["update_password_api_compte_mot_de_passe_put"];
         post?: never;

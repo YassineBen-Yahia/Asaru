@@ -36,6 +36,10 @@ class AuthError(Exception):
     """Identifiants ou session invalides (401)."""
 
 
+class WrongPassword(AccountError):
+    """Mot de passe actuel incorrect au changement de mot de passe (422, compte dans les tentatives)."""
+
+
 def _fold(pseudonyme: str) -> str:
     """Forme de comparaison d'un pseudonyme : COLLATE NOCASE ne replie que l'ASCII, pas « É » / « é »."""
     return unicodedata.normalize("NFC", pseudonyme).casefold()
@@ -179,7 +183,7 @@ class AccountStore:
         with self.db.connect() as con:
             row = con.execute("SELECT password_hash FROM accounts WHERE id = ?", (account_id,)).fetchone()
         if row is None or not verify_password(current, row[0]):
-            raise AccountError("Le mot de passe actuel est incorrect.")
+            raise WrongPassword("Le mot de passe actuel est incorrect.")
         new_hash = hash_password(new)  # hors transaction : scrypt est lent
         with self.db.connect(immediate=True) as con:
             con.execute("UPDATE accounts SET password_hash = ? WHERE id = ?", (new_hash, account_id))

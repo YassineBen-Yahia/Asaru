@@ -5,7 +5,7 @@ privacy:
   cloud_allowed: true
 
 providers:
-  asr: faster_whisper # Essai local tunisien ; groq reste disponible comme repli/benchmark. 
+  asr: faster_whisper # Essai local tunisien ; groq reste disponible comme repli/benchmark.
   llm: groq          # groq | ollama | fake
   vision: groq       # groq | ollama (bouchon pour l'instant)
   audio: yamnet      # yamnet (AudioSet ONNX local) | ast | fake
@@ -168,3 +168,9 @@ registre:
 auth:
   session_jours: 30            # durée d'une session (provisoire)
   cookie_secure: false         # mettre true derrière HTTPS
+  # Tentatives limitées : au-delà, l'API répond 429 et dit combien de temps attendre (compteurs en mémoire).
+  tentatives_max: 5            # échecs de connexion par adresse e-mail, dans la fenêtre
+  tentatives_ip_max: 20        # échecs de connexion par adresse IP, dans la fenêtre
+  tentatives_fenetre_min: 15
+  inscriptions_ip_max: 10      # comptes créés par adresse IP (chaque inscription reçoit des crédits offerts)
+  inscriptions_fenetre_min: 60

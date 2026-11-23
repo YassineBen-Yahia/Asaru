@@ -5,7 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Request, Response, status
 
 from asaru import __version__
-from asaru.accounts.store import account_store
+from asaru.accounts.store import AuthError, account_store
 from asaru.api.account_routes import me_out
 from asaru.api.deps import SESSION_COOKIE, SettingsDep
 from asaru.api.models import BillingInfo, LoginIn, MeOut, ModuleInfo, RegisterIn, SystemInfo
@@ -51,18 +51,46 @@ def _open_session(response: Response, account_id: str, settings: Settings) -> No
     response.set_cookie(SESSION_COOKIE, token, max_age=days * 86400, **_cookie_options(settings))
 
 
+def client_ip(request: Request) -> str:
+    """The direct peer's address. Behind a reverse proxy every client would share the proxy's address:
+    the proxy must then pass the real one (uvicorn --proxy-headers --forwarded-allow-ips)."""
+    return request.client.host if request.client else "inconnue"
+
+
 @router.post("/auth/inscription", response_model=MeOut, status_code=status.HTTP_201_CREATED)
-def register(body: RegisterIn, response: Response, settings: SettingsDep) -> MeOut:
-    """Creates the account (with the sign-up pack) and opens a session. Refusals answer 422 in French."""
+def register(body: RegisterIn, request: Request, response: Response, settings: SettingsDep) -> MeOut:
+    """Creates the account (with the sign-up pack) and opens a session. Refusals answer 422 in French.
+
+    Each account gets free credits: sign-ups per IP address are limited (429)."""
+    cfg, throttle = settings.auth, request.app.state.throttle
+    key, window = ("inscription-ip", client_ip(request)), cfg.inscriptions_fenetre_min * 60
+    throttle.check(key, cfg.inscriptions_ip_max, window, "Trop de comptes créés depuis cette adresse.")
     account = account_store(settings).register(body.email, body.password, body.pseudonyme, settings)
+    throttle.hit(key, window)
     _open_session(response, account.id, settings)
     return me_out(account, settings)
 
 
 @router.post("/auth/connexion", response_model=MeOut)
-def login(body: LoginIn, response: Response, settings: SettingsDep) -> MeOut:
-    """One message for an unknown e-mail and a wrong password (401)."""
-    account = account_store(settings).authenticate(body.email, body.password)
+def login(body: LoginIn, request: Request, response: Response, settings: SettingsDep) -> MeOut:
+    """One message for an unknown e-mail and a wrong password (401).
+
+    Failures are counted per e-mail address and per IP address: past the limit, 429 for the rest of the window,
+    even with the right password. A successful sign-in clears the e-mail's counter."""
+    cfg, throttle = settings.auth, request.app.state.throttle
+    window = cfg.tentatives_fenetre_min * 60
+    by_email = ("connexion", body.email.strip().lower())
+    by_ip = ("connexion-ip", client_ip(request))
+    message = "Trop de tentatives de connexion."
+    throttle.check(by_email, cfg.tentatives_max, window, message)
+    throttle.check(by_ip, cfg.tentatives_ip_max, window, message)
+    try:
+        account = account_store(settings).authenticate(body.email, body.password)
+    except AuthError:
+        throttle.hit(by_email, window)
+        throttle.hit(by_ip, window)
+        raise
+    throttle.clear(by_email)
     _open_session(response, account.id, settings)
     return me_out(account, settings)
 

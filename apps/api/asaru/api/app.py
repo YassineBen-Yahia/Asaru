@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import logging
+import math
 import os
 from concurrent.futures import Executor
 from contextlib import asynccontextmanager
+from typing import Any
 
 from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -14,6 +16,7 @@ from pydantic import ValidationError
 
 from asaru import __version__
 from asaru.accounts.store import AccountError, AuthError
+from asaru.accounts.throttle import Throttle, TooManyAttempts
 from asaru.api import (
     account_routes,
     admin_routes,
@@ -41,9 +44,9 @@ log = logging.getLogger("asaru.api")
 DEFAULT_ORIGINS = "http://localhost:3000,http://127.0.0.1:3000"
 
 
-def _error(code: int, message: str) -> JSONResponse:
+def _error(code: int, message: str, headers: dict[str, str] | None = None) -> JSONResponse:
     # Same shape as FastAPI's HTTPException body, so the UI reads `detail` everywhere.
-    return JSONResponse(status_code=code, content={"detail": message})
+    return JSONResponse(status_code=code, content={"detail": message}, headers=headers)
 
 
 def create_app(settings: Settings | None = None, executor: Executor | None = None) -> FastAPI:
@@ -69,6 +72,7 @@ def create_app(settings: Settings | None = None, executor: Executor | None = Non
     app.state.settings = settings
     app.state.repo = repo
     app.state.runner = AnalysisRunner(settings, repo, executor)
+    app.state.throttle = Throttle()
 
     origins = [o.strip() for o in os.environ.get("ASARU_CORS_ORIGINS", DEFAULT_ORIGINS).split(",") if o.strip()]
     if "*" in origins:
@@ -89,7 +93,7 @@ def create_app(settings: Settings | None = None, executor: Executor | None = Non
 
     @app.exception_handler(ValidationError)
     async def _validation(_: Request, exc: ValidationError) -> JSONResponse:
-        first = exc.errors()[0] if exc.errors() else {}
+        first: dict[str, Any] = dict(exc.errors()[0]) if exc.errors() else {}
         where = ".".join(str(p) for p in first.get("loc", ()))
         return _error(status.HTTP_422_UNPROCESSABLE_CONTENT,
                       f"Proposition invalide{f' ({where})' if where else ''} : {first.get('msg', exc)}")
@@ -115,6 +119,10 @@ def create_app(settings: Settings | None = None, executor: Executor | None = Non
     @app.exception_handler(AccountError)
     async def _account(_: Request, exc: AccountError) -> JSONResponse:
         return _error(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc))
+
+    @app.exception_handler(TooManyAttempts)
+    async def _too_many(_: Request, exc: TooManyAttempts) -> JSONResponse:
+        return _error(status.HTTP_429_TOO_MANY_REQUESTS, str(exc), {"Retry-After": str(math.ceil(exc.retry_after_s))})
 
     @app.exception_handler(AuthError)
     async def _auth(_: Request, exc: AuthError) -> JSONResponse:

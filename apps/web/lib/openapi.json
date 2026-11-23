@@ -3578,7 +3578,7 @@
     },
     "/api/auth/connexion": {
       "post": {
-        "description": "One message for an unknown e-mail and a wrong password (401).",
+        "description": "One message for an unknown e-mail and a wrong password (401).\n\nFailures are counted per e-mail address and per IP address: past the limit, 429 for the rest of the window,\neven with the right password. A successful sign-in clears the e-mail's counter.",
         "operationId": "login_api_auth_connexion_post",
         "requestBody": {
           "content": {
@@ -3629,7 +3629,7 @@
     },
     "/api/auth/inscription": {
       "post": {
-        "description": "Creates the account (with the sign-up pack) and opens a session. Refusals answer 422 in French.",
+        "description": "Creates the account (with the sign-up pack) and opens a session. Refusals answer 422 in French.\n\nEach account gets free credits: sign-ups per IP address are limited (429).",
         "operationId": "register_api_auth_inscription_post",
         "requestBody": {
           "content": {
@@ -3829,7 +3829,7 @@
     },
     "/api/compte/mot-de-passe": {
       "put": {
-        "description": "Needs the current password. The other sessions of the account are closed; this one stays open.",
+        "description": "Needs the current password. The other sessions of the account are closed; this one stays open.\n\nWrong current passwords are counted like failed sign-ins (a stolen session must not guess the password).",
         "operationId": "update_password_api_compte_mot_de_passe_put",
         "requestBody": {
           "content": {

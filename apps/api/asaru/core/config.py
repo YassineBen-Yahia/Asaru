@@ -240,6 +240,12 @@ class BillingCfg(BaseModel):
 class AuthCfg(BaseModel):
     session_jours: int = 30
     cookie_secure: bool = False
+    # Tentatives limitées (accounts/throttle.py) : au-delà, 429 avec le temps à attendre.
+    tentatives_max: int = Field(5, ge=1)  # échecs de connexion par adresse e-mail dans la fenêtre
+    tentatives_ip_max: int = Field(20, ge=1)  # échecs de connexion par adresse IP dans la fenêtre
+    tentatives_fenetre_min: int = Field(15, ge=1)
+    inscriptions_ip_max: int = Field(10, ge=1)  # comptes créés par adresse IP dans la fenêtre
+    inscriptions_fenetre_min: int = Field(60, ge=1)
 
 
 class RegistreCfg(BaseModel):
