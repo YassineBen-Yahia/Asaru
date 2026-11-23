@@ -1,0 +1,42 @@
+name: Bug
+description: Quelque chose ne marche pas comme prévu.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Une faille de sécurité ? N'ouvrez pas d'issue : voir SECURITY.md."
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Ce qui se passe
+      description: Ce que vous avez vu, et ce que vous attendiez à la place.
+    validations:
+      required: true
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Comment le reproduire
+      placeholder: |
+        1. Importer un film de 30 s…
+        2. Lancer l'analyse « Bruitage »…
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: partie
+    attributes:
+      label: Partie concernée
+      options: [Interface, API, Analyse (IA), Export et passeport, Bibliothèque de sons, Crédits, Registre public, Installation]
+    validations:
+      required: true
+  - type: input
+    id: mode
+    attributes:
+      label: Mode et modèles
+      description: Mode simulé ou vrais modèles ? Groq, Ollama, local ? (section `providers` de settings.yaml)
+  - type: textarea
+    id: journal
+    attributes:
+      label: Journal ou message d'erreur
+      description: Les lignes utiles du journal de l'API ou de la console du navigateur. Retirez toute clé.
+      render: text

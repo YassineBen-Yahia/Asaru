@@ -165,6 +165,19 @@ Avec `privacy.cloud_allowed: false`, les fournisseurs cloud refusent de s'exécu
 
 **Plusieurs PC (calcul réparti).** Les PC de l'équipe peuvent se partager les appels d'Ollama (LLM et vision) : une ligne `ASARU_OLLAMA_URLS` dans `apps/api/.env`, puis `scripts/check_workers.py` pour vérifier les machines et `scripts/bench_distributed.py` pour mesurer. Préparation des PC, sécurité et test : [docs/calcul-reparti.md](docs/calcul-reparti.md).
 
+### Lancer avec Docker
+
+Sans rien installer d'autre que Docker, depuis la racine du dépôt :
+
+```bash
+ASARU_FAKE=1 docker compose up --build    # mode simulé : aucune clé, aucun modèle
+docker compose up --build                 # vrais modèles (apps/api/.env, voir ci-dessous)
+```
+
+L'interface répond sur http://localhost:3000 et l'API sur http://localhost:8000. La base et les projets restent sur la machine, dans `apps/api/storage`. Pour les vrais modèles, préparez comme plus haut `apps/api/.env`, le dossier `apps/api/Tunisian asr model` et les deux fichiers de `apps/api/models/yamnet` : ils sont montés dans le conteneur, jamais copiés dans l'image. Les extras installés se choisissent au build (`ASARU_EXTRAS="local-asr yamnet vision-local" docker compose build api` ; `vision-local` rend l'image bien plus grosse). Le conteneur tourne sur le processeur : la carte NVIDIA demanderait le NVIDIA Container Toolkit, non configuré ici. Le modèle local de relais : l'Ollama de la machine hôte, ou celui du conteneur avec `docker compose --profile ollama up` (`ASARU_OLLAMA_URLS=ollama=ollama`).
+
+**Derrière un proxy (HTTPS, nom de domaine).** L'API limite les tentatives de connexion et les inscriptions par adresse IP : derrière un proxy, elle doit recevoir l'adresse du vrai client (`uvicorn … --proxy-headers --forwarded-allow-ips <adresse du proxy>`), sinon tous les visiteurs partagent celle du proxy. Passez aussi `auth.cookie_secure` à `true` dans `settings.yaml`.
+
 ## L'API
 
 La documentation interactive est servie sur http://localhost:8000/docs.
@@ -284,6 +297,10 @@ Le détail se trouve dans [`docs/ethique.md`](docs/ethique.md).
 - **Transparence.** Chaque point indique s'il vient de l'IA ou d'un humain, qui l'a validé et par quel module il est passé. Le passeport liste les modèles, les fournisseurs et les temps de traitement. L'approbation en bloc y est signalée.
 - **Planète.** Le travail est modulaire : on ne calcule que ce qui est demandé. Chaque réponse d'API est mise en cache et une relance ne rappelle pas l'API. Il n'y a ni GPU obligatoire ni infrastructure lourde (pas de Docker, de file de tâches ou de base vectorielle). Le pipeline enregistre les Wh GPU locaux par module et pour l'export quand `nvidia-smi` est disponible, et le passeport en déduit des grammes de CO₂e (facteur moyen de la Tunisie, 560 gCO₂e/kWh, inscrit dans le passeport) ; CPU, RAM et cloud ne sont pas mesurés, donc le chiffre est un minorant, étiqueté comme tel. La formule, l'incertitude et le lien avec les crédits sont documentés dans [`docs/energy-and-credit-accounting.md`](docs/energy-and-credit-accounting.md).
 
+## Licence
+
+Le code d'ASARU est publié sous licence **MIT** (fichier [LICENSE](LICENSE)), © 2026 L'équipe Asaru. Cette licence couvre le code seulement : les données gardent la leur, indiquée pour chaque élément (photos Wikimedia Commons dans `apps/api/validation/`, sons de la bibliothèque dans `apps/api/data/library/records.yaml`, modèles dans le tableau ci-dessous).
+
 ## Modèles et licences
 
 Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
@@ -347,6 +364,8 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 make test       # pytest (apps/api) + vérification des types et tests unitaires (apps/web)
 make lint       # ruff + eslint
 ```
+
+Sans `make`, depuis `apps/api` : `uv run ruff check asaru scripts tests`, `uv run mypy` (types) et `uv run pytest -q --cov` (tests et couverture du code). La **CI** (`.github/workflows/ci.yml`) lance tout cela, et `pnpm typecheck`, `pnpm lint`, `pnpm test` et `pnpm build` côté interface, à chaque push et pull request sur `main`. Les hooks `pre-commit` (`.pre-commit-config.yaml`) en vérifient une partie avant chaque commit : voir [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Contrat entre l'API et l'interface.** `apps/web/lib/openapi.json` est le schéma OpenAPI de l'API et `apps/web/lib/api-schema.ts` les types qui en sont générés. Après un changement de route ou de modèle d'API : `python scripts/export_openapi.py` (depuis `apps/api`), puis `pnpm gen:api` (depuis `apps/web`). `tests/test_openapi_contract.py` échoue tant que le schéma est périmé, et `pnpm typecheck` (`lib/api-contract.ts`) nomme chaque type écrit à la main dans `lib/api.ts` dont les champs ne correspondent plus au modèle de l'API.
 

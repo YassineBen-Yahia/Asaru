@@ -1,0 +1,17 @@
+.venv
+.cache
+.env
+**/__pycache__
+*.egg-info
+.pytest*
+.ruff_cache
+.mypy_cache
+storage
+models
+Tunisian asr model
+samples
+notebooks
+validation
+tests
+coverage.xml
+.coverage

@@ -11,7 +11,7 @@ WEB = apps/web
 VENV = $(API)/.venv
 BIN = $(if $(wildcard $(VENV)/Scripts),$(VENV)/Scripts,$(VENV)/bin)
 
-.PHONY: setup api demo web dev test lint test-video
+.PHONY: setup api demo web dev test lint coverage hooks test-video
 
 setup:
 	cd $(API) && uv sync $(foreach e,$(EXTRAS),--extra $(e))
@@ -42,7 +42,16 @@ test:
 
 lint:
 	cd $(API) && $(CURDIR)/$(BIN)/python -m ruff check asaru scripts tests
+	cd $(API) && $(CURDIR)/$(BIN)/python -m mypy
 	cd $(WEB) && pnpm lint
+
+# Tests de l'API avec la couverture du code (lignes non couvertes affichées)
+coverage:
+	cd $(API) && $(CURDIR)/$(BIN)/python -m pytest -q --cov
+
+# Hooks avant commit (une fois par clone)
+hooks:
+	cd $(API) && $(CURDIR)/$(BIN)/python -m pre_commit install
 
 # Vidéo de test de 30 s (mire + sinusoïde) à importer depuis l'interface
 test-video:

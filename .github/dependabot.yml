@@ -1,0 +1,38 @@
+# Mises à jour des dépendances : une pull request par écosystème et par semaine pour les mises à jour mineures
+# et correctives (regroupées), une à part pour chaque mise à jour majeure. Les alertes de sécurité passent toujours.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /apps/api
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      python-mineures:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: "build(api)"
+
+  - package-ecosystem: npm  # pnpm-lock.yaml est géré par l'écosystème npm
+    directory: /apps/web
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      web-mineures:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: "build(web)"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"

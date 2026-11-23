@@ -1,0 +1,58 @@
+# Asaru en conteneurs : docker compose up --build   →   interface http://localhost:3000, API http://localhost:8000
+#
+# Avant le premier lancement (voir README, « Lancer avec Docker ») :
+#   - apps/api/.env (copie de .env.example : GROQ_API_KEY…) ;
+#   - pour les vrais modèles, le dossier « apps/api/Tunisian asr model » et les deux fichiers de apps/api/models/yamnet.
+# Mode simulé, sans clé ni modèle : ASARU_FAKE=1 docker compose up --build
+#
+# Le stockage (base SQLite, projets) vit dans apps/api/storage, sur la machine : il survit aux conteneurs.
+# Le modèle local de relais (Ollama) est un service à part : docker compose --profile ollama up.
+services:
+  api:
+    build:
+      context: apps/api
+      args:
+        EXTRAS: ${ASARU_EXTRAS:-local-asr yamnet}
+    env_file:
+      - path: apps/api/.env
+        required: false
+    environment:
+      ASARU_FAKE: ${ASARU_FAKE:-0}
+      ASARU_CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      ASARU_ASR_DEVICE: cpu  # pas de carte NVIDIA dans le conteneur sans NVIDIA Container Toolkit
+      # Le relais Ollama du profil « ollama » (sinon, l'Ollama de la machine hôte).
+      ASARU_OLLAMA_URLS: ${ASARU_OLLAMA_URLS:-ollama=host.docker.internal}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./apps/api/storage:/app/storage
+      - ./apps/api/models:/app/models:ro
+      - ./apps/api/Tunisian asr model:/app/Tunisian asr model:ro
+      - hf-cache:/root/.cache/huggingface  # SigLIP2 et E5 (extra vision-local), téléchargés une fois
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: apps/web
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:0.40.16
+    profiles: [ollama]
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+
+volumes:
+  hf-cache:
+  ollama:

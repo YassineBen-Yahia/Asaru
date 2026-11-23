@@ -1,0 +1,24 @@
+name: Proposition
+description: Une idée de fonctionnalité ou d'amélioration.
+labels: [proposition]
+body:
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Le besoin
+      description: Qui en a besoin (cinéaste, créateur de sons, public…) et pourquoi.
+    validations:
+      required: true
+  - type: textarea
+    id: idee
+    attributes:
+      label: L'idée
+      description: Ce qui changerait, vu par l'utilisateur.
+    validations:
+      required: true
+  - type: textarea
+    id: ethique
+    attributes:
+      label: Effet sur l'œuvre et sur la transparence
+      description: |
+        Asaru ne modifie jamais l'œuvre et le passeport dit qui a fait quoi. L'idée touche-t-elle à l'un des deux ?

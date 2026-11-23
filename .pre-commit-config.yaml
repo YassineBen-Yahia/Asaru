@@ -1,0 +1,42 @@
+# Vérifications avant chaque commit, sur les fichiers modifiés seulement.
+# Une fois : `uv run --directory apps/api pre-commit install` (pre-commit est dans l'extra dev).
+# Ruff, mypy et ESLint passent par les outils verrouillés du projet (uv.lock, pnpm-lock.yaml) : les mêmes
+# versions qu'en CI. Tout lancer à la main : `uv run --directory apps/api pre-commit run --all-files`.
+exclude: ^(apps/web/lib/(openapi\.json|api-schema\.ts)|apps/api/uv\.lock|apps/web/pnpm-lock\.yaml|apps/api/validation/.*\.json)$
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=2048]  # les sons de la bibliothèque font jusqu'à ~1,2 Mo
+      - id: detect-private-key
+
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff (API)
+        entry: uv run --directory apps/api ruff check asaru scripts tests
+        language: system
+        files: ^apps/api/.*\.py$
+        pass_filenames: false
+
+      - id: mypy
+        name: mypy (API)
+        entry: uv run --directory apps/api mypy
+        language: system
+        files: ^apps/api/asaru/.*\.py$
+        pass_filenames: false
+
+      - id: eslint
+        name: eslint (web)
+        entry: pnpm --dir apps/web lint
+        language: system
+        files: ^apps/web/.*\.(ts|tsx|js|mjs)$
+        pass_filenames: false
