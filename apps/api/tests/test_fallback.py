@@ -10,7 +10,7 @@ from asaru.core.cache import DiskCache, hash_inputs
 from asaru.core.config import load_settings
 from asaru.core.http import ProviderError, RateLimitedError, announced_wait_s, request_with_retry
 from asaru.core.llm import make_llm
-from asaru.core.vision import make_vision
+from asaru.core.vision import PROMPT_VERSION, make_vision
 
 
 @pytest.fixture(autouse=True)
@@ -84,7 +84,9 @@ def test_vision_goes_local_when_groq_says_wait_then_skips_groq_until_the_wait_is
     assert fallback.paused_for("groq", vision.model) > 100
     assert vision.fallback.used
     # Not cached as Groq's answer: a later run asks Groq again.
-    assert cache.get(hash_inputs("groq", vision.model, tmp_path / "a.jpg"), "vision") is None
+    assert cache.get(hash_inputs("groq", vision.model, PROMPT_VERSION, tmp_path / "a.jpg"), "vision") is None
+    assert cache.get(hash_inputs("ollama", vision.fallback.model, PROMPT_VERSION, tmp_path / "a.jpg"),
+                     "vision") == ["local"]  # the local answer is cached under its own name
 
     post.calls.clear()
     assert vision.describe([tmp_path / "b.jpg"]) == ["local"]
