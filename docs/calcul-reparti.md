@@ -2,7 +2,9 @@
 
 ## En une minute
 
-L'analyse est lente parce que presque tout le temps passe dans **un seul modèle** (gemma4 sur Ollama), qui sert à la fois au LLM (sous-titres, notes culturelles) et à la vision (description des images). Sur une seule carte de 4 à 6 Go, ce modèle déborde sur le processeur et chaque appel est long.
+Avec Ollama, l'analyse est lente parce que presque tout le temps passe dans **un seul modèle** (`qwen3-vl:4b-instruct`, le modèle de `models.ollama` dans `settings.yaml`), qui sert à la fois au LLM (sous-titres, notes culturelles) et à la vision (description des images). Sur une seule carte de 4 à 6 Go qui garde aussi Whisper, ce modèle déborde sur le processeur et chaque appel est long.
+
+**Pour le mettre en place, suivez [« Pas à pas : 3 PC »](#pas-à-pas--3-pc) ci-dessous.**
 
 Le calcul réparti ne rend **aucun appel plus rapide**. Il fait **plusieurs appels en même temps, sur plusieurs PC**, qui ont tous le même modèle :
 
@@ -24,7 +26,7 @@ flowchart LR
         API --> YAM[Reconnaissance des sons<br/>YAMNet, processeur]
         API --> SIG[Concepts visuels SigLIP2<br/>et recherche des sons, processeur]
         API --> REP["Répartiteur<br/>core/workers.py"]
-        REP --> O1[Ollama · gemma4]
+        REP --> O1[Ollama · qwen3-vl:4b-instruct]
     end
     REP == "réseau privé chiffré (Tailscale)<br/>port 11434 seulement" ==> O2
     REP ==> O3
@@ -71,6 +73,101 @@ Si toutes les machines échouent, l'appel est retenté après une courte attente
 
 Rien n'a changé dans l'API web, la base de données, le passeport ou l'interface.
 
+## Pas à pas : 3 PC
+
+Trois PC : le **PC principal** (le vôtre : il lance l'API, l'interface, la transcription et SigLIP2) et **deux PC
+d'aide** (PC 2 et PC 3), qui prêtent leur carte graphique par Ollama. Comptez 30 minutes de préparation, dont le
+téléchargement du modèle (3,3 Go par PC), puis une heure de mesures si vous voulez le tableau comparatif.
+
+### Étape 1 : sur PC 2 et PC 3
+
+1. **Installer [Ollama](https://ollama.com)** (version 0.40 ou plus récente : `ollama --version`), puis télécharger
+   **le même modèle que le PC principal** :
+   ```powershell
+   ollama pull qwen3-vl:4b-instruct
+   ```
+   Prenez bien la variante `-instruct` : `qwen3-vl:4b` (sans suffixe) raisonne avant de répondre et a renvoyé
+   des réponses vides pendant nos essais. Tous les PC doivent avoir le modèle écrit dans `models.ollama` de
+   `apps/api/config/settings.yaml` (aujourd'hui `qwen3-vl:4b-instruct` pour le LLM et la vision).
+
+2. **Relier les PC par un réseau privé.** Deux possibilités :
+   - **Tailscale (recommandé)** : installer [Tailscale](https://tailscale.com) **sur les trois PC** et rejoindre le
+     même réseau (une personne le crée et invite les autres). `tailscale ip -4` donne l'adresse de chaque PC
+     (`100.x.y.z`). Fonctionne même si les PC ne sont pas sur le même Wi-Fi.
+   - **Même Wi-Fi, sans Tailscale** : seulement sur un réseau à vous (le partage de connexion d'un téléphone),
+     jamais sur le Wi-Fi d'un lieu public. `ipconfig` donne l'adresse IPv4 de chaque PC (`192.168.x.y`).
+
+3. **Faire écouter Ollama sur cette adresse seulement** (PowerShell, adresse du PC lui-même) :
+   ```powershell
+   setx OLLAMA_HOST "100.x.y.z:11434"
+   setx OLLAMA_KEEP_ALIVE "-1"
+   ```
+   Puis **quitter Ollama** depuis son icône près de l'horloge, et le relancer (les variables ne sont lues qu'au
+   démarrage). Avec Tailscale, Tailscale doit être connecté **avant** de lancer Ollama, sinon Ollama ne trouve pas
+   l'adresse. `OLLAMA_KEEP_ALIVE=-1` garde le modèle sur la carte entre deux analyses (sans lui, Ollama le décharge
+   après 5 minutes sans appel et l'analyse suivante attend qu'il se recharge).
+
+4. **Ouvrir le port 11434 au réseau privé seulement** (PowerShell **administrateur**) :
+   ```powershell
+   New-NetFirewallRule -DisplayName "Ollama via Tailscale" -Direction Inbound -Protocol TCP -LocalPort 11434 -RemoteAddress 100.64.0.0/10 -Action Allow
+   ```
+   Sans Tailscale, mettez l'adresse du PC principal à la place de `100.64.0.0/10`. Si Windows propose d'autoriser
+   Ollama sur les réseaux **publics**, refusez. **Ne redirigez jamais le port 11434 sur une box** : Ollama n'a pas
+   de mot de passe (voir « Sécurité »).
+
+5. **Empêcher la mise en veille** pendant les essais (Paramètres → Système → Alimentation, ou
+   `powercfg /change standby-timeout-ac 0` sur secteur) : un PC en veille est sauté au bout de 10 s.
+
+6. **Vérifier depuis le PC principal** que chaque PC répond :
+   ```powershell
+   curl.exe http://100.x.y.z:11434/api/version
+   ```
+   Une ligne `{"version":"…"}` = c'est bon. Sinon, voir « Dépannage » en bas.
+
+### Étape 2 : sur le PC principal
+
+1. **Le même modèle**, pour que votre PC serve aussi : `ollama pull qwen3-vl:4b-instruct`. Ollama reste sur
+   `localhost`, rien d'autre à régler pour lui.
+
+2. **Déclarer les machines** dans `apps/api/.env`, **la plus rapide en premier**. Mettez votre PC en dernier : sa
+   carte garde déjà Whisper pour la transcription (≈ 5 Go en float16), il reste peu de place pour le modèle :
+   ```bash
+   ASARU_OLLAMA_URLS=pc2=100.a.b.c,pc3=100.d.e.f,moi=localhost
+   ```
+
+3. **Choisir le rôle des PC** dans `apps/api/config/settings.yaml`, section `providers` :
+   - **Toute l'analyse sur les 3 PC** (rien ne part vers Groq) : `llm: ollama` et `vision: ollama`.
+   - **Groq d'abord** (réglage actuel, `llm: groq`, `vision: groq`, `fallback.provider: ollama`) : les 3 PC ne
+     servent que quand Groq demande d'attendre (voir plus bas, « Groq d'abord »).
+
+   Les deux scripts de l'étape 3 n'ont pas besoin de ce réglage : leur option `--ollama <modèle>` passe leur propre
+   passage sur Ollama, sans toucher au fichier.
+
+### Étape 3 : vérifier les machines (1 minute)
+
+Depuis `apps/api`, avec le venv (`.venv\Scripts\python` sous Windows) :
+
+```powershell
+.venv\Scripts\python scripts\check_workers.py --ollama qwen3-vl:4b-instruct
+```
+
+Pour chaque machine : joignable, version d'Ollama, modèle présent, temps d'une petite réponse et **part du modèle
+sur la carte graphique**. Moins de 100 % = le modèle déborde sur le processeur, cette machine sera lente (mettez-la
+plus loin dans la liste). Code de sortie 1 si une machine n'est pas prête.
+
+### Étape 4 : mesurer le gain (facultatif, environ 1 heure)
+
+Voir [« Le test »](#le-test-environ-40-minutes-dont-30-où-lordinateur-travaille-seul) : le même clip avec 1, 2 puis
+3 machines, et le tableau qui les compare.
+
+### Étape 5 : s'en servir
+
+Lancez l'API et l'interface comme d'habitude, puis analysez un film : les mêmes machines servent. Le journal de
+l'API affiche chaque appel et la machine qui l'a fait (`ollama/vision -> pc2 : 12.3 s`).
+
+**Avant de montrer le film d'un vrai utilisateur** : les autres PC voient ses images clés et le texte de ses
+dialogues, et l'interface dit encore qu'Ollama « reste sur cet ordinateur » (voir « Limites »).
+
 ## Configurer : 1, 2, 3 ou 4 machines
 
 Tout se règle sur le **PC principal**, dans `apps/api/.env`, en **une ligne** :
@@ -87,11 +184,11 @@ ASARU_OLLAMA_URLS=pc2=100.64.0.2,pc3=100.64.0.3,louay=localhost,pc4=100.64.0.4
 ```
 
 - `nom=adresse` ou l'adresse seule. Le port `11434` et `/v1` sont ajoutés si on ne les écrit pas. Les adresses `100.x.y.z` sont des exemples : chaque PC donne la sienne avec `tailscale ip -4`.
-- **L'ordre compte** : à égalité, la première machine est choisie. Mettez la plus rapide en tête et la plus lente à la fin. Le PC principal n'est pas forcément le premier : sa carte de 4 Go garde aussi Whisper pour la transcription, il reste donc moins de place pour gemma4.
+- **L'ordre compte** : à égalité, la première machine est choisie. Mettez la plus rapide en tête et la plus lente à la fin. Le PC principal n'est pas forcément le premier : sa carte garde aussi Whisper pour la transcription, il reste donc moins de place pour le modèle.
 - Les mêmes machines servent au LLM et à la vision. Pour des listes différentes par rôle (par exemple la vision sur deux PC seulement), écrivez-les dans `config/settings.yaml`, section `distributed.workers.ollama.llm` / `.vision` (laissez alors `ASARU_OLLAMA_URLS` vide).
 - **Toutes les machines d'un rôle doivent avoir le même modèle**, celui de `models.ollama` dans `settings.yaml`. Les noms de modèles restent là, nulle part ailleurs.
 
-Pour que l'**application** (l'interface web) utilise Ollama, `config/settings.yaml` doit dire `providers.llm: ollama`, `providers.vision: ollama`, et `models.ollama.llm` / `models.ollama.vision` = le modèle (par exemple `gemma4:12b`). Les deux scripts de test n'en ont pas besoin : leur option `--ollama gemma4:12b` fait ce réglage pour leur propre passage, sans toucher au fichier.
+Pour que l'**application** (l'interface web) utilise Ollama, `config/settings.yaml` doit dire `providers.llm: ollama`, `providers.vision: ollama`, et `models.ollama.llm` / `models.ollama.vision` = le modèle (aujourd'hui `qwen3-vl:4b-instruct` pour les deux). Les deux scripts de test n'en ont pas besoin : leur option `--ollama qwen3-vl:4b-instruct` fait ce réglage pour leur propre passage, sans toucher au fichier. Pour changer de modèle, changez-le dans `settings.yaml` **et** faites `ollama pull` du nouveau sur chaque PC.
 
 Réglages fins (dans `settings.yaml`, rarement utiles) :
 
@@ -104,25 +201,7 @@ Réglages fins (dans `settings.yaml`, rarement utiles) :
 | `http.timeout_s` | 120 | temps maximum d'une réponse. À monter (300) si un modèle trop gros pour la carte dépasse ce délai. |
 | `parallel` d'une machine (`{url, name, parallel}`) | 1 | requêtes envoyées en même temps à cette machine. Garder 1 avec une seule carte. |
 
-## Préparer chaque PC (à faire avant de se retrouver)
-
-**Sur chaque PC qui prête sa carte (PC 2, 3, 4) :**
-
-1. Installer [Ollama](https://ollama.com), puis télécharger le modèle : `ollama pull gemma4:12b` (8 Go : à lancer à l'avance).
-2. Installer [Tailscale](https://tailscale.com) et se connecter au réseau de l'équipe (une personne crée le réseau et invite les autres). `tailscale ip -4` donne l'adresse du PC (`100.x.y.z`).
-3. Faire écouter Ollama **seulement sur l'adresse Tailscale** (PowerShell, puis quitter Ollama depuis l'icône près de l'horloge et le relancer) :
-   ```powershell
-   setx OLLAMA_HOST "100.x.y.z:11434"
-   setx OLLAMA_KEEP_ALIVE "-1"
-   ```
-   Tailscale doit être connecté avant de lancer Ollama, sinon Ollama ne trouve pas cette adresse. `OLLAMA_KEEP_ALIVE=-1` garde le modèle sur la carte entre deux analyses : sans lui, Ollama le décharge après 5 minutes sans appel, et l'analyse suivante attend qu'il se recharge (17 s mesurées pour gemma4:e2b sur la carte de 4 Go, plus pour un modèle plus gros). Toutes les machines chargent en même temps, donc ce temps n'est payé qu'une fois par analyse, pas une fois par machine.
-4. Autoriser le port seulement depuis Tailscale (PowerShell **administrateur**) :
-   ```powershell
-   New-NetFirewallRule -DisplayName "Ollama via Tailscale" -Direction Inbound -Protocol TCP -LocalPort 11434 -RemoteAddress 100.64.0.0/10 -Action Allow
-   ```
-   Si Windows demande d'autoriser Ollama sur les réseaux **publics**, refuser.
-
-**Sur le PC principal :** rien à changer pour Ollama (il reste sur `localhost`). Seulement la ligne `ASARU_OLLAMA_URLS` dans `apps/api/.env`.
+Un 4ᵉ PC (ou plus) se prépare exactement comme PC 2 et PC 3 (« Pas à pas », étape 1) et s'ajoute à la liste.
 
 ## Le test (environ 40 minutes, dont 30 où l'ordinateur travaille seul)
 
@@ -130,17 +209,17 @@ Depuis `apps/api` sur le PC principal, avec le venv (`.venv\Scripts\python` sous
 
 1. **Vérifier les machines** (1 minute) :
    ```powershell
-   .venv\Scripts\python scripts\check_workers.py --ollama gemma4:12b
+   .venv\Scripts\python scripts\check_workers.py --ollama qwen3-vl:4b-instruct
    ```
    Pour chaque machine : joignable, version d'Ollama, modèle présent, temps d'une petite réponse et **part du modèle sur la carte graphique**. Moins de 100 % = le modèle déborde sur le processeur, cette machine sera lente. Code de sortie 1 si une machine n'est pas prête.
 
-2. **Mesurer** avec 1, 2, 3 puis 4 machines, sur le même clip : environ 10 minutes pour 1 machine, puis 5 à 8 minutes par passage pour le clip de 69 s. `--machines N` garde les N premières de la liste, donc « 1 PC » mesure la meilleure machine seule :
+2. **Mesurer** avec 1, 2 puis 3 machines, sur le même clip (n'importe quelle vidéo : par exemple celle d'un projet déjà importé, `storage\projects\<id>\video.mp4`, ou `make test-video`). `--machines N` garde les N premières de la liste, donc « 1 PC » mesure la meilleure machine seule :
    ```powershell
-   .venv\Scripts\python scripts\bench_distributed.py storage\projects\test-clip-20261120-155624\video.mp4 --ollama gemma4:12b --machines 1 --label "1 PC"
-   .venv\Scripts\python scripts\bench_distributed.py storage\projects\test-clip-20261120-155624\video.mp4 --ollama gemma4:12b --machines 2 --label "2 PC"
-   .venv\Scripts\python scripts\bench_distributed.py storage\projects\test-clip-20261120-155624\video.mp4 --ollama gemma4:12b --machines 3 --label "3 PC"
-   .venv\Scripts\python scripts\bench_distributed.py storage\projects\test-clip-20261120-155624\video.mp4 --ollama gemma4:12b --machines 4 --label "4 PC"
+   .venv\Scripts\python scripts\bench_distributed.py <video.mp4> --ollama qwen3-vl:4b-instruct --machines 1 --label "1 PC"
+   .venv\Scripts\python scripts\bench_distributed.py <video.mp4> --ollama qwen3-vl:4b-instruct --machines 2 --label "2 PC"
+   .venv\Scripts\python scripts\bench_distributed.py <video.mp4> --ollama qwen3-vl:4b-instruct --machines 3 --label "3 PC"
    ```
+   Avec un 4ᵉ PC dans la liste, ajoutez `--machines 4 --label "4 PC"`. La durée d'un passage dépend du clip et des cartes : les chiffres ci-dessous ont été mesurés avec l'ancien modèle (gemma4), à refaire avec `qwen3-vl:4b-instruct`.
    Si le temps le permet, un dernier passage avec `--machines 3 --lots-sous-titres 3 --label "3 PC, lots de 3"` montre ce que le découpage des sous-titres ajoute (voir « Ce qu'on peut attendre »). `--lots-images N` fait de même pour les images par requête.
 
    Chaque passage charge d'abord le modèle sur chaque machine (non compté), puis lance l'analyse complète dans un dossier à part (`storage/bench/`). Les comptes, les projets et les crédits ne sont pas touchés. Le cache est neuf, donc le LLM et la vision sont vraiment appelés. Seule la transcription est reprise du passage précédent, puisqu'elle ne dépend pas des machines (`--asr-neuf` pour la refaire). Pendant l'analyse, le journal affiche chaque appel et la machine qui l'a fait (`ollama/vision -> pc2 : 12.3 s`).
@@ -156,20 +235,20 @@ Depuis `apps/api` sur le PC principal, avec le venv (`.venv\Scripts\python` sous
 
 4. **Essayer l'application** (facultatif) : relancer l'API, faire une analyse depuis l'interface. Les mêmes machines servent.
 
-## Vérifié le 22 novembre (une seule machine)
+## Vérifié le 22 novembre (une seule machine, ancien modèle)
 
-Les PC de l'équipe n'étaient pas là : tout a été vérifié sur le PC principal (RTX 3050 Laptop 4 Go, Ollama 0.40.17, `gemma4:e2b` pour aller vite, clip de 28 s `test-clip-2`).
+Les PC de l'équipe n'étaient pas là : tout a été vérifié sur le PC principal (RTX 3050 Laptop 4 Go, Ollama 0.40.17, clip de 28 s `test-clip-2`), avec `gemma4:e2b`, le modèle Ollama de l'époque (remplacé depuis par `qwen3-vl:4b-instruct`).
 
 - `check_workers.py` : la machine est prête, le modèle est à 100 % sur la carte. Une adresse Tailscale inexistante est déclarée injoignable en 10 s (code de sortie 1).
 - `bench_distributed.py` avec une machine : l'analyse complète tourne (vrai Whisper tunisien, vraie vision, vrai LLM), 149 s.
 - Le même PC déclaré deux fois (`localhost` et `127.0.0.1`) : les lots d'images partent bien sur les deux « machines » en même temps, et les résultats reviennent complets et dans l'ordre. Le gain mesuré (113 s → 92 s hors transcription) ne dit **rien** de plusieurs PC : c'est une seule carte, qui a traité deux requêtes à la fois.
 - Les 23 tests de `tests/test_distributed.py` passent, ainsi que le reste de la suite (457 tests). Deux tests existants de la transcription échouent sur ce PC, avant comme après ce travail : `load_settings()` y relit `ASARU_ASR_DEVICE=cuda` dans `apps/api/.env`.
 
-**Ce qui reste à vérifier avec l'équipe** : le vrai gain avec 2, 3 et 4 PC, avec `gemma4:12b` ; Tailscale et le pare-feu de chaque PC ; le comportement quand un PC se met en veille pendant une analyse.
+**Ce qui reste à vérifier avec l'équipe** : le vrai gain avec 2, 3 et 4 PC, avec `qwen3-vl:4b-instruct` ; Tailscale et le pare-feu de chaque PC ; le comportement quand un PC se met en veille pendant une analyse.
 
 ## Ce qu'on peut attendre (estimation, à mesurer)
 
-Mesure du 20 novembre, clip de 69 s, tout en local sur une machine (gemma4:12b, toutes les images en une requête) : **607 s**, soit 8,8 fois la durée du clip :
+Mesure du 20 novembre, clip de 69 s, tout en local sur une machine, avec l'ancien modèle Ollama (`gemma4:12b`, plus gros que `qwen3-vl:4b-instruct`, et toutes les images en une requête) : **607 s**, soit 8,8 fois la durée du clip. Ces durées sont à refaire avec le modèle actuel ; la répartition entre modules, elle, garde son sens :
 
 | prép. | transcription | sous-titres | images + son | culture | foley |
 |---|---|---|---|---|---|
@@ -188,7 +267,7 @@ Estimation pour ce clip avec 3 PC : environ **1,4 à 1,9 fois plus rapide** (de 
 - Le gain plus large (2 à 3 fois même sur un clip court) demande que les modules tournent **en même temps** (images pendant la transcription et les sous-titres) : c'est l'étape 3, pas encore faite.
 - Un module attend son dernier lot. Si le PC le plus faible ralentit la fin, retirez-le (`--machines 3`).
 - Un modèle qui déborde sur le processeur reste lent sur chaque machine. Le script de vérification le montre (part sur la carte).
-- Astuce à mesurer : le même PC déclaré deux fois (`localhost,127.0.0.1`) envoie deux requêtes à la fois à la même carte. Le 22 novembre, avec `gemma4:e2b` qui tient entièrement sur la carte, l'analyse des images est passée de 76 s à 58 s. Avec un modèle qui déborde (12b sur 4 Go), c'est sans doute inutile.
+- Astuce à mesurer : le même PC déclaré deux fois (`localhost,127.0.0.1`) envoie deux requêtes à la fois à la même carte. Le 22 novembre, avec `gemma4:e2b` qui tenait entièrement sur la carte, l'analyse des images est passée de 76 s à 58 s. Avec un modèle qui déborde sur le processeur, c'est sans doute inutile.
 
 ## Sécurité
 
@@ -226,6 +305,9 @@ Avec Groq comme fournisseur (`providers.llm` / `providers.vision: groq`) et `fal
 |---|---|
 | `injoignable (ConnectTimeout …)` | PC éteint ou en veille, Tailscale déconnecté, `OLLAMA_HOST` pas réglé (Ollama pas relancé), pare-feu. |
 | `modèle « … » absent` | `ollama pull <modèle>` sur cette machine. |
+| `requires a newer version of Ollama` au `ollama pull` | Ollama trop ancien pour ce modèle : le mettre à jour (`winget upgrade Ollama.Ollama`, ou [ollama.com/download](https://ollama.com/download)). |
+| Descriptions ou notes vides, réponses très lentes | la variante « thinking » du modèle (`qwen3-vl:4b`) : prendre `qwen3-vl:4b-instruct`. |
+| `curl` vers un PC ne répond pas, mais Ollama tourne | Ollama écoute encore sur `localhost` : `setx OLLAMA_HOST …` puis **quitter et relancer** Ollama (étape 1.3). |
 | `n'est qu'à X % sur la carte graphique` | le modèle est trop gros pour la carte : la machine sera lente. Modèle plus petit, ou la mettre en dernier. |
 | `ReadTimeout` pendant l'analyse | une réponse a dépassé `http.timeout_s` (120 s) : le monter à 300 dans `settings.yaml`. |
 | `Aucune machine n'a répondu (ollama/llm) : …` | toutes les machines ont échoué ; le message donne l'erreur de chacune. |
