@@ -110,6 +110,7 @@ class PrepareCfg(BaseModel):
     keyframe_interval_s: float = 8.0
     scene_change_threshold: float = Field(0.30, ge=0.0, le=1.0)
     detail_window_s: float = Field(3.0, gt=0.0, le=15.0)
+    keyframe_max_px: int = Field(1024, ge=0)  # longest side of a keyframe; 0 = the film's own size
 
 
 class AudioCfg(BaseModel):

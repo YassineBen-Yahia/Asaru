@@ -66,9 +66,12 @@ def extract_keyframes(video: Path, out_dir: Path, interval_s: float) -> list[Pat
 
 
 def extract_analysis_keyframes(
-    video: Path, out_dir: Path, interval_s: float, scene_change_threshold: float,
+    video: Path, out_dir: Path, interval_s: float, scene_change_threshold: float, max_px: int = 0,
 ) -> list[tuple[Path, float]]:
-    """Keep sparse coverage plus scene cuts, without sending every video frame to an AI model."""
+    """Keep sparse coverage plus scene cuts, without sending every video frame to an AI model.
+
+    `max_px` > 0 caps the longest side of each keyframe (aspect kept, never enlarged): a 1080p frame is about
+    2,000 tokens for a local vision model, so three of them overflow Ollama's default 4,096-token context."""
     out_dir.mkdir(parents=True, exist_ok=True)
     for old in out_dir.glob("kf_*.jpg"):
         old.unlink()
@@ -78,6 +81,8 @@ def extract_analysis_keyframes(
         f"select='isnan(prev_selected_t)+gte(t-prev_selected_t\\,{interval_s})"
         f"+gt(scene\\,{scene_change_threshold})',showinfo"
     )
+    if max_px > 0:
+        select += f",scale=w='min({max_px},iw)':h='min({max_px},ih)':force_original_aspect_ratio=decrease"
     proc = run([
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "info", "-i", str(video), "-vf", select,
         "-fps_mode", "vfr", "-q:v", "3", str(out_dir / "kf_%04d.jpg"),

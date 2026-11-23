@@ -42,8 +42,11 @@ if ($LASTEXITCODE -ne 0) {
 Etape "Ollama écoute sur $Adresse seulement, et garde le modèle chargé"
 [Environment]::SetEnvironmentVariable("OLLAMA_HOST", "${Adresse}:11434", "User")
 [Environment]::SetEnvironmentVariable("OLLAMA_KEEP_ALIVE", "-1", "User")
+# 4 096 jetons par défaut : trop court pour un lot de 40 répliques ou les notes culturelles d'un long extrait.
+[Environment]::SetEnvironmentVariable("OLLAMA_CONTEXT_LENGTH", "8192", "User")
 $env:OLLAMA_HOST = "${Adresse}:11434"
 $env:OLLAMA_KEEP_ALIVE = "-1"
+$env:OLLAMA_CONTEXT_LENGTH = "8192"
 Get-Process "ollama app", "ollama" -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep -Seconds 2
 Start-Process "$env:LOCALAPPDATA\Programs\Ollama\ollama app.exe"

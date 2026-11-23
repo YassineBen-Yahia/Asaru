@@ -112,8 +112,10 @@ depuis le PC principal. Le détail, si vous préférez le faire à la main :
    ```powershell
    setx OLLAMA_HOST "100.x.y.z:11434"
    setx OLLAMA_KEEP_ALIVE "-1"
+   setx OLLAMA_CONTEXT_LENGTH "8192"
    ```
-   Puis **quitter Ollama** depuis son icône près de l'horloge, et le relancer (les variables ne sont lues qu'au
+   (`OLLAMA_CONTEXT_LENGTH` : 4 096 jetons par défaut, trop court pour un lot de 40 répliques ou les notes d'un long
+   extrait.) Puis **quitter Ollama** depuis son icône près de l'horloge, et le relancer (les variables ne sont lues qu'au
    démarrage). Avec Tailscale, Tailscale doit être connecté **avant** de lancer Ollama, sinon Ollama ne trouve pas
    l'adresse. `OLLAMA_KEEP_ALIVE=-1` garde le modèle sur la carte entre deux analyses (sans lui, Ollama le décharge
    après 5 minutes sans appel et l'analyse suivante attend qu'il se recharge).
@@ -317,6 +319,7 @@ Avec Groq comme fournisseur (`providers.llm` / `providers.vision: groq`) et `fal
 | `injoignable (ConnectTimeout …)` | PC éteint ou en veille, Tailscale déconnecté, `OLLAMA_HOST` pas réglé (Ollama pas relancé), pare-feu. |
 | `modèle « … » absent` | `ollama pull <modèle>` sur cette machine. |
 | `requires a newer version of Ollama` au `ollama pull` | Ollama trop ancien pour ce modèle : le mettre à jour (`winget upgrade Ollama.Ollama`, ou [ollama.com/download](https://ollama.com/download)). |
+| `request (… tokens) exceeds the available context size (4096 tokens)` | requête trop longue pour le contexte d'Ollama : images clés trop grandes (`prepare.keyframe_max_px`, 1024 par défaut) ou long texte. `setx OLLAMA_CONTEXT_LENGTH "8192"` puis relancer Ollama. |
 | Descriptions ou notes vides, réponses très lentes | la variante « thinking » du modèle (`qwen3-vl:4b`) : prendre `qwen3-vl:4b-instruct`. |
 | `curl` vers un PC ne répond pas, mais Ollama tourne | Ollama écoute encore sur `localhost` : `setx OLLAMA_HOST …` puis **quitter et relancer** Ollama (étape 1.3). |
 | `n'est qu'à X % sur la carte graphique` | le modèle est trop gros pour la carte : la machine sera lente. Modèle plus petit, ou la mettre en dernier. |

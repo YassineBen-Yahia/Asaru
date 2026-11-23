@@ -92,6 +92,9 @@ prepare:
   scene_change_threshold: 0.30
   # AudioSet et le LLM ne regardent que cette courte fenêtre autour d'une image retenue.
   detail_window_s: 3.0
+  # Côté le plus long d'une image clé (proportions gardées, jamais agrandie ; 0 = taille du film). En 1080p, une
+  # image coûte ~2 000 jetons à un modèle de vision local : trois dépassaient le contexte de 4 096 d'Ollama.
+  keyframe_max_px: 1024
 
 audio:
   top_k: 5

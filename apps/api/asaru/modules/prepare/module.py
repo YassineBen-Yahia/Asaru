@@ -31,7 +31,7 @@ class PrepareModule:
         p, cfg = ctx.paths, ctx.settings.prepare
         has_audio = prepare_audio(p.video, p.audio, cfg.sample_rate, ctx.duration, ctx.logger)
         selected = media.extract_analysis_keyframes(
-            p.video, p.keyframes, cfg.keyframe_interval_s, cfg.scene_change_threshold,
+            p.video, p.keyframes, cfg.keyframe_interval_s, cfg.scene_change_threshold, cfg.keyframe_max_px,
         )
         ctx.publish(self.name, {
             "audio": str(p.audio),
