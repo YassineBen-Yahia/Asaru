@@ -1,11 +1,5 @@
 # Product
 
-<!-- impeccable:product-schema 1 -->
-
-> Written without an interview: the user asked to go from brief to build without review stops. Every fact below
-> comes from the repository (README, `.claude/CLAUDE.md`, the app's copy) or the user's brief. Lines marked
-> *(assumption)* are inferences to confirm.
-
 ## Platform
 
 web
