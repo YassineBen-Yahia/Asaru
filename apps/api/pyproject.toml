@@ -26,7 +26,7 @@ dependencies = [
 eval = ["jiwer>=3.0"]
 dev = ["pytest>=8.0", "ruff>=0.4", "jiwer>=3.0", "mypy>=1.13", "pytest-cov>=6.0", "pre-commit>=4.0", "types-PyYAML>=6.0"]
 # av<17: faster-whisper 1.2.1 calls av.open(metadata_errors=...), an option PyAV 19 no longer accepts.
-local-asr = ["faster-whisper>=1.2.1", "av>=11,<17"]
+local-asr = ["faster-whisper>=1.2.1", "av>=11,<19"]
 # Bibliothèques CUDA 12 pour faire tourner la transcription locale sur une carte NVIDIA (Windows et Linux x86-64,
 # ~1,2 Go). Sans elles, ou sans carte, la transcription tourne sur processeur.
 gpu = [
