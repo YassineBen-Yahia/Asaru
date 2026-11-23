@@ -116,6 +116,11 @@ class AudioCfg(BaseModel):
     top_k: int = Field(5, ge=1, le=20)
 
 
+class FallbackCfg(BaseModel):
+    """Where Groq's LLM and vision calls go when Groq says « wait » (core/fallback.py): off | ollama."""
+    provider: str = "off"
+
+
 class ConceptsCfg(BaseModel):
     """Visual concept tags (SigLIP2) on the keyframes, beside the vision model: core/concepts.py."""
     data: Path = Path("data/vision/concepts.json")  # descriptions and threshold of each concept
@@ -259,6 +264,7 @@ class Settings(BaseModel):
     audio: AudioCfg = AudioCfg()
     concepts: ConceptsCfg = ConceptsCfg()
     sound_search: SoundSearchCfg = SoundSearchCfg()
+    fallback: FallbackCfg = FallbackCfg()
     asr: AsrCfg = AsrCfg()
     subtitles: SubtitlesCfg = SubtitlesCfg()
     culture: CultureCfg = CultureCfg()

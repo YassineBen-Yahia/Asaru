@@ -113,15 +113,20 @@ POOL = WorkerPool()
 
 
 def post(settings: Settings, provider: str, role: str, path: str, body: dict, headers: dict,
-         pool: WorkerPool | None = None, sleep: Callable[[float], None] = time.sleep) -> httpx.Response:
-    """POST `path` (e.g. "/chat/completions") to the provider: to its single endpoint, or to a free machine."""
+         pool: WorkerPool | None = None, sleep: Callable[[float], None] = time.sleep,
+         wait_on_rate_limit: bool = True) -> httpx.Response:
+    """POST `path` (e.g. "/chat/completions") to the provider: to its single endpoint, or to a free machine.
+
+    `wait_on_rate_limit=False` (single endpoint, i.e. Groq): a 429 raises `RateLimitedError` instead of sleeping,
+    so the caller can send the request to the local model (`core/fallback.py`)."""
     http = settings.http
     workers = settings.workers(provider, role)
     if not workers:  # one machine: the call as it always was
         url = settings.endpoints[provider].rstrip("/") + path
         with httpx.Client(timeout=http.timeout_s) as client:
             return request_with_retry(lambda: client.post(url, json=body, headers=headers),
-                                      max_retries=http.max_retries, backoff_base_s=http.backoff_base_s, sleep=sleep)
+                                      max_retries=http.max_retries, backoff_base_s=http.backoff_base_s, sleep=sleep,
+                                      wait_on_rate_limit=wait_on_rate_limit)
 
     pool = pool or POOL
     urls = pool.register(workers)

@@ -208,6 +208,10 @@ Estimation pour ce clip avec 3 PC : environ **1,4 à 1,9 fois plus rapide** (de 
 - **Ce que voient les PC de l'équipe** : les images clés et le texte des dialogues des clips analysés. C'est acceptable pour nos clips de test. Ce ne l'est pas pour le film d'un vrai utilisateur (voir les limites).
 - Sans Tailscale (même Wi-Fi) : seulement sur un réseau à vous (partage de connexion d'un téléphone), jamais sur le Wi-Fi d'un lieu public. Dans ce cas `OLLAMA_HOST` = l'adresse locale du PC et `-RemoteAddress` = l'adresse du PC principal seulement.
 
+## Groq d'abord, modèle local quand Groq demande d'attendre
+
+Avec Groq comme fournisseur (`providers.llm` / `providers.vision: groq`) et `fallback.provider: ollama` (réglage actuel), une limite Groq ne fait plus attendre : dès que Groq répond « attendez » (par minute ou par jour), l'appel part au modèle Ollama (`models.ollama`, `qwen3-vl:4b-instruct`), jusqu'à la fin de l'attente annoncée. Si des machines sont déclarées (`ASARU_OLLAMA_URLS`), ces appels de relais passent par elles comme les autres ; sinon, par l'Ollama du PC principal. Sur une carte de 6 Go qui garde déjà Whisper (≈ 5 Go), le modèle local déborde sur le processeur : il reste plus lent qu'une machine dédiée, mais sans attente. Détails : [architecture.md](architecture.md), « Fournisseurs ».
+
 ## Limites (pas encore fait)
 
 - **Les modules tournent toujours l'un après l'autre.** Par exemple, l'analyse des images n'attend pas la transcription, mais ne démarre qu'après. Les faire tourner en même temps (étape 3) touche à l'attribution des identifiants et au retour en arrière en cas d'échec, et demande l'accord de l'équipe.

@@ -6,14 +6,15 @@ import json
 import logging
 import os
 import re
+import threading
 from typing import TypeVar
 
 from pydantic import BaseModel, ValidationError
 
-from asaru.core import workers
+from asaru.core import fallback, workers
 from asaru.core.cache import DiskCache, hash_inputs
 from asaru.core.config import Settings
-from asaru.core.http import CloudNotAllowedError, ProviderError
+from asaru.core.http import CloudNotAllowedError, ProviderError, RateLimitedError
 
 log = logging.getLogger("asaru.llm")
 T = TypeVar("T", bound=BaseModel)
@@ -44,6 +45,9 @@ class LLMClient:
         self.n_calls = 0
         # Calls a module may send at once: the machines' slots (`distributed.workers`), 1 for one endpoint.
         self.parallelism = settings.parallelism(self.provider, "llm")
+        # The local model that answers when this provider says « wait » (core/fallback.py), set by make_llm.
+        self.fallback: LLMClient | None = None
+        self._local = threading.local()  # per call (calls may run in parallel): did the fallback answer?
 
     def _model_name(self) -> str:
         return self.settings.model_name(self.provider, "llm")
@@ -69,6 +73,7 @@ class LLMClient:
             {"role": "user", "content": user_text},
         ]
         last_error = ""
+        self._local.answered = False
         for attempt in range(2):
             raw = self._chat(messages, task)
             self.n_calls += 1
@@ -86,7 +91,8 @@ class LLMClient:
                     },
                 ]
                 continue
-            self.cache.set(key, "llm", obj.model_dump(mode="json"))
+            if not getattr(self._local, "answered", False):  # a local answer is never cached as this provider's
+                self.cache.set(key, "llm", obj.model_dump(mode="json"))
             return obj
         raise ProviderError(f"Réponse LLM invalide après 2 essais (tâche {task}) : {last_error}")
 
@@ -98,14 +104,30 @@ class OpenAICompatLLM(LLMClient):
         return {}
 
     def _chat(self, messages: list[dict], task: str) -> str:
+        def ask_fallback() -> str:
+            answer = self.fallback._chat(messages, task)
+            self._local.answered = True
+            return answer
+
+        return fallback.call(self, self.fallback, lambda wait: self._ask(messages, wait), ask_fallback)
+
+    def _ask(self, messages: list[dict], wait_on_rate_limit: bool = True) -> str:
+        """One request to this provider."""
         body = {
             "model": self.model,
             "messages": messages,
             "temperature": 0.2,
             "response_format": {"type": "json_object"},
         }
+
+        def send():
+            return workers.post(self.settings, self.provider, "llm", "/chat/completions", body, self._headers(),
+                                wait_on_rate_limit=wait_on_rate_limit)
+
         try:
-            resp = workers.post(self.settings, self.provider, "llm", "/chat/completions", body, self._headers())
+            resp = send()
+        except RateLimitedError:
+            raise
         except ProviderError as exc:
             # Some OpenAI-compatible models reject their own empty generation under
             # JSON enforcement. The prompt still requires JSON and complete_json
@@ -113,7 +135,7 @@ class OpenAICompatLLM(LLMClient):
             if "json_validate_failed" not in str(exc):
                 raise
             body.pop("response_format")
-            resp = workers.post(self.settings, self.provider, "llm", "/chat/completions", body, self._headers())
+            resp = send()
         return resp.json()["choices"][0]["message"]["content"]
 
 
@@ -154,7 +176,10 @@ class OllamaLLM(OpenAICompatLLM):
 def make_llm(settings: Settings, cache: DiskCache | None = None) -> LLMClient:
     name = settings.providers.llm
     if name == "groq":
-        return GroqLLM(settings, cache)
+        client = GroqLLM(settings, cache)
+        if settings.fallback.provider == "ollama":
+            client.fallback = OllamaLLM(settings, cache)
+        return client
     if name == "ollama":
         return OllamaLLM(settings, cache)
     if name == "fake":

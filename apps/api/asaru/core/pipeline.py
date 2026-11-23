@@ -283,7 +283,9 @@ def recover_interrupted(repo: ProjectRepository) -> list[str]:
 def _record_providers(project: Project, ctx: Context) -> None:
     used = []
     optional = (getattr(ctx, "_concepts", None), getattr(ctx, "_sound_search", None))  # local vision-local models
-    for client in (ctx._asr, ctx._llm, ctx._vision, ctx._audio, *optional):
+    # A Groq client also lists its local fallback when it answered (core/fallback.py): both appear in the passport.
+    fallbacks = tuple(getattr(c, "fallback", None) for c in (ctx._llm, ctx._vision))
+    for client in (ctx._asr, ctx._llm, ctx._vision, ctx._audio, *optional, *fallbacks):
         if client is not None and client.used:
             used.append(client.info())
     known = {(u["role"], u["provider"], u["model"]) for u in project.providers_used}

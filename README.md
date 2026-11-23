@@ -159,6 +159,8 @@ La première commande installe le moteur local et les bibliothèques CUDA 12 (�
 - Si l'analyse échoue avec « expected an input with shape (1, 128, 3000), but got (1, 80, 3000) », il manque `preprocessor_config.json` dans `Tunisian asr model/` : le modèle large-v3 attend 128 bandes mel, et sans ce fichier le moteur en suppose 80.
 - Le chargement des bibliothèques CUDA (`core/gpu.py`) est vérifié sous Windows ; le préchargement prévu pour Linux n'a pas été testé.
 
+**Groq puis modèle local.** Quand Groq demande d'attendre (limite par minute ou par jour), le LLM et la vision passent aussitôt au modèle local d'Ollama, sans attendre, jusqu'à la fin de l'attente annoncée (`fallback.provider: ollama` dans `settings.yaml`, réglage actuel ; `off` pour attendre Groq). Il faut [Ollama](https://ollama.com) et le modèle : `ollama pull qwen3-vl:4b-instruct` (3,3 Go, un seul modèle pour les deux rôles). Sans eux, ASARU attend Groq comme avant.
+
 Avec `privacy.cloud_allowed: false`, les fournisseurs cloud refusent de s'exécuter et l'expliquent.
 
 **Plusieurs PC (calcul réparti).** Les PC de l'équipe peuvent se partager les appels d'Ollama (LLM et vision) : une ligne `ASARU_OLLAMA_URLS` dans `apps/api/.env`, puis `scripts/check_workers.py` pour vérifier les machines et `scripts/bench_distributed.py` pour mesurer. Préparation des PC, sécurité et test : [docs/calcul-reparti.md](docs/calcul-reparti.md).
@@ -291,8 +293,8 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 | ASR (réglage actuel) | `montachouig/whisperX-tunisian` via faster-whisper | local (carte NVIDIA ou processeur) | voir la fiche du modèle sur Hugging Face |
 | ASR de repli | `whisper-large-v3-turbo` | Groq (cloud) | MIT (OpenAI Whisper) |
 | LLM | `qwen/qwen3.8-27b` (configurable) | Groq (cloud) | voir les conditions du fournisseur |
-| LLM local | `qwen2.5:7b-instruct` (configurable) | Ollama | Apache 2.0 |
-| Vision | `qwen/qwen3.8-27b` (configurable) ; `llava:7b` en local | Groq ; Ollama | voir les conditions du fournisseur |
+| LLM et vision locaux (relais quand Groq demande d'attendre, ou `providers: ollama`) | `qwen3-vl:4b-instruct` (configurable) | Ollama | Apache 2.0 |
+| Vision | `qwen/qwen3.8-27b` (configurable) ; `qwen3-vl:4b-instruct` en local | Groq ; Ollama | voir les conditions du fournisseur |
 | Reconnaissance audio | `YAMNet` ONNX (réglage actuel) ; AST (`MIT/ast-finetuned-audioset`) en comparaison | local (ONNX Runtime ; PyTorch pour AST) | modèles AudioSet, 521 classes ; à valider sur les scènes tunisiennes |
 | Concepts visuels (à côté de la vision) | `google/siglip2-base-patch16-224` | local (processeur) | Apache 2.0 |
 | Recherche des sons par le sens | `intfloat/multilingual-e5-small` | local (processeur) | MIT |

@@ -14,14 +14,24 @@ providers:
   concepts: siglip   # siglip | off : concepts visuels (mosquée, souk…) sur les images clés, à côté de la vision
   sound_search: semantic  # semantic | keyword : recherche des sons de la bibliothèque pour un bruitage
 
+# Groq d'abord ; dès que Groq demande d'attendre (limite par minute ou par jour), le LLM et la vision passent
+# aussitôt au modèle local (models.ollama), sans attendre, jusqu'à la fin de l'attente annoncée par Groq.
+# Si le modèle local ne répond pas (Ollama éteint, modèle absent), ASARU attend Groq comme avant.
+# off = attendre Groq ; ollama = passer au modèle local (core/fallback.py).
+fallback:
+  provider: ollama
+
 models:
   groq:
     asr: whisper-large-v3-turbo
     llm: qwen/qwen3.8-27b
     vision: qwen/qwen3.8-27b
   ollama:
-    llm: qwen2.5:7b-instruct
-    vision: llava:7b
+    # Un seul modèle pour les deux rôles : il tient une fois sur la carte (3,3 Go) et répond aussi en texte.
+    # `ollama pull qwen3-vl:4b-instruct`. Sa variante « thinking » (`qwen3-vl:4b`) raisonne avant de répondre et
+    # renvoyait des réponses vides : prendre la variante instruct.
+    llm: qwen3-vl:4b-instruct
+    vision: qwen3-vl:4b-instruct
   faster_whisper:
     asr: Tunisian asr model
     # device : auto (carte NVIDIA si elle sert vraiment, sinon processeur) | cuda | cpu.
