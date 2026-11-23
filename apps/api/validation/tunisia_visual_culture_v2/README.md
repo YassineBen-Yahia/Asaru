@@ -2,7 +2,7 @@
 
 Tests whether a local SigLIP2 model, with one cut-off per concept, finds the 18 concepts of
 `../tunisia_visual_culture_v1/cultural_detection_guide.json` better than the guided Qwen run.
-**Evaluation only: no pipeline module uses it.**
+The application uses the zero-shot setting (prompts + per-concept thresholds, copied to `apps/api/data/vision/concepts.json`) beside the vision model in `sound_analysis`.
 
 **Test set:** the 26 real source photos of v1 (never the derived views), scored by the same rule as Qwen. Only
 concepts labelled visible or negative on an image count. The Qwen baseline is read from

@@ -9,6 +9,10 @@ providers:
   llm: groq          # groq | ollama | fake
   vision: groq       # groq | ollama (bouchon pour l'instant)
   audio: yamnet      # yamnet (AudioSet ONNX local) | ast | fake
+  # Les deux suivants tournent en local sur le processeur et demandent l'extra « vision-local » (torch,
+  # transformers) ; sans lui, l'analyse continue sans étiquettes et cherche les sons par mots communs.
+  concepts: siglip   # siglip | off : concepts visuels (mosquée, souk…) sur les images clés, à côté de la vision
+  sound_search: semantic  # semantic | keyword : recherche des sons de la bibliothèque pour un bruitage
 
 models:
   groq:
@@ -35,6 +39,10 @@ models:
     device: cpu
   vosk_linto:
     asr: linto-darija
+  siglip:
+    concepts: google/siglip2-base-patch16-224
+  text_embedding:
+    search: intfloat/multilingual-e5-small
 
 endpoints:
   groq: https://api.groq.com/openai/v1
@@ -77,6 +85,19 @@ prepare:
 
 audio:
   top_k: 5
+
+# Concepts visuels (SigLIP2, core/concepts.py) : descriptions et seuil de chaque concept dans le fichier ci-dessous.
+concepts:
+  data: data/vision/concepts.json
+  device: cpu        # la carte reste à Whisper et à Ollama
+
+# Recherche des sons pour un bruitage (modules/foley/search.py).
+sound_search:
+  k: 3               # candidats proposés au plus
+  # recherche sémantique : en dessous, aucun son proposé. Sur 12 requêtes et les 57 sons de la bibliothèque,
+  # les bons sons ont obtenu 0,843 ou plus et les requêtes sans son correspondant au plus 0,828.
+  min_score: 0.835
+  device: cpu
 
 asr:
   language: ar

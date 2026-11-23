@@ -10,6 +10,7 @@ from asaru.core import media
 from asaru.core.asr import make_asr
 from asaru.core.audio import make_audio
 from asaru.core.cache import DiskCache
+from asaru.core.concepts import make_concept_tagger
 from asaru.core.config import Settings
 from asaru.core.energy import GpuEnergyTracker
 from asaru.core.llm import make_llm
@@ -17,6 +18,7 @@ from asaru.core.schemas import Job, ModuleAddition, Point, Project, utcnow
 from asaru.core.storage import ProjectRepository
 from asaru.core.vision import make_vision
 from asaru.modules.base import Context, Module
+from asaru.modules.foley.search import make_sound_search
 from asaru.modules.prepare.module import prepare_audio
 
 log = logging.getLogger("asaru.pipeline")
@@ -186,6 +188,8 @@ def analyse_project(project_id: str, settings: Settings, repo: ProjectRepository
         next_id=max((int(i.split("_")[1]) for i in [*(p.id for p in existing), *used]), default=0) + 1,
         vision_factory=lambda: make_vision(settings, cache),
         audio_factory=lambda: make_audio(settings),
+        concepts_factory=lambda: make_concept_tagger(settings),
+        sound_search_factory=lambda: make_sound_search(settings),
     )
     # What a failed late analysis puts back (see the except branch).
     kept_points = list(existing)
@@ -278,7 +282,8 @@ def recover_interrupted(repo: ProjectRepository) -> list[str]:
 
 def _record_providers(project: Project, ctx: Context) -> None:
     used = []
-    for client in (ctx._asr, ctx._llm, ctx._vision, ctx._audio):
+    optional = (getattr(ctx, "_concepts", None), getattr(ctx, "_sound_search", None))  # local vision-local models
+    for client in (ctx._asr, ctx._llm, ctx._vision, ctx._audio, *optional):
         if client is not None and client.used:
             used.append(client.info())
     known = {(u["role"], u["provider"], u["model"]) for u in project.providers_used}

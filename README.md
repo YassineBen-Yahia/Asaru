@@ -37,9 +37,9 @@ flowchart LR
     P --> T[transcription<br/>modèle tunisien local]
     T --> S[subtitles<br/>correction + découpage + français]
     T --> C[culture<br/>glossaire + LLM]
-    P --> SA["sound_analysis<br/>vision + YAMNet (AudioSet)"]
+    P --> SA["sound_analysis<br/>vision + concepts SigLIP2 + YAMNet (AudioSet)"]
     SA --> C
-    SA --> F["foley<br/>recherche bibliothèque"]
+    SA --> F["foley<br/>recherche sémantique dans la bibliothèque"]
     C --> SE((sens))
     F --> SO((son))
     SE & SO --> H{décision humaine}
@@ -67,7 +67,7 @@ Les modules sélectionnables sont `subtitles`, `culture` et `foley`. `prepare`, 
 | Transcription (modèle tunisien local `faster_whisper` par défaut, Groq Whisper en repli ; horodatage par segment, découpage > 24 Mo) | **réel** |
 | Correction, découpage en sous-titres (2 × 42 caractères, 1–6 s), traduction française (LLM) | **réel** |
 | Culture : correspondance floue avec le glossaire (rapidfuzz) + notes LLM | **réel**, glossaire de 5 850 entrées **en brouillon** (967 cherchées dans les répliques) |
-| Analyse sonore, propositions de bruitage | **réel hors mode simulé (`ASARU_FAKE=1`)** : descriptions de plans par vision, labels AudioSet locaux sur la piste originale, fusion prudente par intervalle, puis propositions de bibliothèque |
+| Analyse sonore, propositions de bruitage | **réel hors mode simulé (`ASARU_FAKE=1`)** : descriptions de plans par vision, concepts visuels repérés en local par SigLIP2 (mosquée, souk, porte traditionnelle…), labels AudioSet locaux sur la piste originale, fusion prudente par intervalle, puis sons de la bibliothèque cherchés par le sens (modèle de texte multilingue local) |
 | SME | **réel** : une proposition IA produit un brouillon court, éditable, seulement pour un bruitage absent ; le SME de la fiche du son est ajouté à l'export et reste décochable |
 | Validation et points liés | **réel** |
 | Export : mixage, SRT/VTT, MP4 avec sous-titres activables, passeport | **réel** |
@@ -99,7 +99,7 @@ Prérequis : Python 3.11 ou plus, [uv](https://docs.astral.sh/uv/), ffmpeg (avec
 
 ```bash
 make setup                                   # mode simulé et tests
-make setup EXTRAS="dev local-asr gpu yamnet" # + modèles locaux (voir plus bas)
+make setup EXTRAS="dev local-asr gpu yamnet vision-local" # + modèles locaux (voir plus bas)
 ```
 
 Sans `make` (Windows, PowerShell) :
@@ -109,7 +109,7 @@ cd apps/api; uv sync --extra dev; copy .env.example .env
 cd ../web; pnpm install
 ```
 
-Sous Linux ou macOS : `cp` à la place de `copy`. **Attention :** `uv sync` retire les extras qu'on ne lui demande pas. Passez-les toujours tous ensemble, par exemple `uv sync --extra dev --extra local-asr --extra gpu --extra yamnet`.
+Sous Linux ou macOS : `cp` à la place de `copy`. **Attention :** `uv sync` retire les extras qu'on ne lui demande pas. Passez-les toujours tous ensemble, par exemple `uv sync --extra dev --extra local-asr --extra gpu --extra yamnet --extra vision-local`.
 
 **2. Lancer** (deux terminaux) :
 
@@ -129,8 +129,11 @@ Ouvrez http://localhost:3000, créez un compte (aucune vérification d'e-mail), 
 | Sous-titres, notes culturelles, bruitages (LLM et vision) | une clé Groq | `GROQ_API_KEY` dans `apps/api/.env` |
 | Transcription locale (réglage actuel) | le paquet, le dossier du modèle tunisien et, pour une carte NVIDIA, les bibliothèques CUDA | deux commandes depuis `apps/api`, voir « Transcription locale » ci-dessous. Sans cela : `asr: groq` dans `settings.yaml` |
 | Reconnaissance audio (bruitages et notes culturelles) | YAMNet ONNX local, léger, 521 classes AudioSet | l'extra `yamnet`, puis télécharger les deux fichiers ci-dessous dans `apps/api/models/yamnet/` |
+| Concepts visuels et recherche des sons par le sens | SigLIP2 et un modèle de texte multilingue (E5), locaux, sur le processeur | l'extra `vision-local`, puis `python scripts/fetch_vision_models.py` (≈ 2 Go, une fois). Sans lui, l'analyse continue sans concepts et cherche les sons par mots communs |
 
-Toutes les commandes se lancent **depuis `apps/api`**. Pour tout installer d'un coup (carte NVIDIA comprise) : `uv sync --extra dev --extra local-asr --extra gpu --extra yamnet` ; sans carte NVIDIA, retirez `--extra gpu`.
+Toutes les commandes se lancent **depuis `apps/api`**. Pour tout installer d'un coup (carte NVIDIA comprise) : `uv sync --extra dev --extra local-asr --extra gpu --extra yamnet --extra vision-local` ; sans carte NVIDIA, retirez `--extra gpu`.
+
+**Concepts visuels et recherche des sons (SigLIP2, E5).** Après le `uv sync` ci-dessus, depuis `apps/api` : `.venv\Scripts\python scripts/fetch_vision_models.py` télécharge les deux modèles nommés dans `settings.yaml` (`models.siglip`, `models.text_embedding`) dans le cache Hugging Face, en affichant l'avancement. Ils tournent sur le processeur du PC principal (la carte reste à Whisper et Ollama) : environ 15 s de chargement à la première analyse, puis environ 0,2 s par image clé.
 
 **Reconnaissance audio YAMNet (réglage actuel).** Après le `uv sync` ci-dessus, depuis `apps/api` :
 
@@ -145,7 +148,7 @@ Les poids (16 Mo) restent locaux et sont ignorés par Git. La conversion ONNX pr
 **Transcription locale (modèle tunisien).** Depuis `apps/api` (sous Linux, `.venv/bin/hf`) :
 
 ```powershell
-uv sync --extra dev --extra local-asr --extra gpu --extra yamnet
+uv sync --extra dev --extra local-asr --extra gpu --extra yamnet --extra vision-local
 .venv\Scripts\hf download montachouig/whisperX-tunisian --local-dir "Tunisian asr model"
 ```
 
@@ -291,14 +294,17 @@ Le détail se trouve dans [`docs/donnees.md`](docs/donnees.md).
 | LLM local | `qwen2.5:7b-instruct` (configurable) | Ollama | Apache 2.0 |
 | Vision | `qwen/qwen3.8-27b` (configurable) ; `llava:7b` en local | Groq ; Ollama | voir les conditions du fournisseur |
 | Reconnaissance audio | `YAMNet` ONNX (réglage actuel) ; AST (`MIT/ast-finetuned-audioset`) en comparaison | local (ONNX Runtime ; PyTorch pour AST) | modèles AudioSet, 521 classes ; à valider sur les scènes tunisiennes |
+| Concepts visuels (à côté de la vision) | `google/siglip2-base-patch16-224` | local (processeur) | Apache 2.0 |
+| Recherche des sons par le sens | `intfloat/multilingual-e5-small` | local (processeur) | MIT |
 | Glossaire | `apps/api/data/glossary/` (un fichier par thème, manifeste `index.yaml`) | équipe | rédigé par l'équipe, à valider |
 | Sons de l'équipe | `apps/api/data/library/records.yaml` | Freesound (CC0) ou équipe | CC0 uniquement |
 | Sons publiés | base SQLite + `apps/api/storage/library/` | leurs créateurs | licence par projet, perpétuelle et non exclusive, émise à l'export (identifiant dans le passeport) ; garanties du créateur |
 
 ## Limites connues
 
+- Sur les 26 photos sources de la collection de validation, la vision (Qwen) et les concepts SigLIP2 réunis ont trouvé 77 % des concepts culturels présents avec une précision de 0,97 (Qwen seul : 56 %, précision 1,00). Les concepts SigLIP2 se limitent aux 18 de `apps/api/data/vision/concepts.json`. Détails : [docs/ai-modules/model-validation.md](docs/ai-modules/model-validation.md).
 - La détection vision + audio est une aide prudente, pas une vérité : AudioSet reconnaît des classes générales et la vision ne doit pas déduire un lieu, une identité ou une pratique culturelle hors champ. Toute proposition et tout SME restent modifiables et soumis à la décision humaine.
-- L'analyse réelle des images et du son (bruitages, et notes culturelles qui s'en servent) demande l'extra `yamnet` et ses deux fichiers (l'extra `audio-recognition` seulement pour comparer avec AST) ; la transcription locale demande `local-asr` et le dossier du modèle. Voir « Lancer le projet » ; le mode simulé n'a besoin de rien.
+- L'analyse réelle des images et du son (bruitages, et notes culturelles qui s'en servent) demande l'extra `yamnet` et ses deux fichiers (l'extra `audio-recognition` seulement pour comparer avec AST), et l'extra `vision-local` pour les concepts visuels et la recherche des sons par le sens ; la transcription locale demande `local-asr` et le dossier du modèle. Voir « Lancer le projet » ; le mode simulé n'a besoin de rien.
 - Le glossaire (5 850 entrées) est en **brouillon** : aucune entrée n'est encore validée par un membre tunisien de l'équipe.
 - WER mesuré sur 20 clips LinTO : 0,0403 pour le modèle tunisien local, contre environ 0,38 pour Groq Whisper (`apps/api/validation/`, `docs/ai-modules/model-validation.md`). Un recouvrement avec les données d'entraînement n'est pas exclu. Sur 1 h de phrases lues de derja.ninja (290 extraits, autres voix et autres enregistrements), le même modèle fait un WER de 0,30 et un CER de 0,094 : score optimiste (meilleure des deux lectures de chaque phrase), références non relues, beaucoup d'« erreurs » qui sont des variantes d'orthographe ; usage interne, droits non confirmés. Rien n'est mesuré sur des scènes de film : **[à mesurer]**.
 - Les sous-titres se corrigent, se retiment, s'ajoutent et se suppriment dans l'éditeur, mais le bouton « marquer comme relus » n'existe pas encore : le passeport dit « aucune relecture enregistrée » ou compte les lignes modifiées.

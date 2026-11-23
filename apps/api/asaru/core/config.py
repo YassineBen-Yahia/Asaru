@@ -24,6 +24,8 @@ class Providers(BaseModel):
     llm: str = "groq"
     vision: str = "groq"
     audio: str = "ast"
+    concepts: str = "off"  # siglip | off — tags beside the vision model (needs the vision-local extra)
+    sound_search: str = "keyword"  # semantic | keyword — semantic needs the vision-local extra
 
 
 class HttpCfg(BaseModel):
@@ -112,6 +114,20 @@ class PrepareCfg(BaseModel):
 
 class AudioCfg(BaseModel):
     top_k: int = Field(5, ge=1, le=20)
+
+
+class ConceptsCfg(BaseModel):
+    """Visual concept tags (SigLIP2) on the keyframes, beside the vision model: core/concepts.py."""
+    data: Path = Path("data/vision/concepts.json")  # descriptions and threshold of each concept
+    device: str = "cpu"  # the GPU stays for Whisper and Ollama
+
+
+class SoundSearchCfg(BaseModel):
+    """Search of library sounds for a Foley query: modules/foley/search.py."""
+    k: int = Field(3, ge=1, le=20)
+    # semantic only: a sound less similar than this to the query is not proposed (cosine of the text embeddings).
+    min_score: float = Field(0.835, ge=0, le=1)
+    device: str = "cpu"
 
 
 class AsrCfg(BaseModel):
@@ -241,6 +257,8 @@ class Settings(BaseModel):
     paths: Paths = Paths()
     prepare: PrepareCfg = PrepareCfg()
     audio: AudioCfg = AudioCfg()
+    concepts: ConceptsCfg = ConceptsCfg()
+    sound_search: SoundSearchCfg = SoundSearchCfg()
     asr: AsrCfg = AsrCfg()
     subtitles: SubtitlesCfg = SubtitlesCfg()
     culture: CultureCfg = CultureCfg()

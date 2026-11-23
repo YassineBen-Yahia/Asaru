@@ -13,7 +13,7 @@ flowchart TD
     CTX --> M1[prepare] & M2[transcription] & M3[subtitles] & M4[culture] & M5[sound_analysis] & M6[foley]
     M2 -. ASR .-> ASR[core/asr.py<br/>FasterWhisper tunisien · GroqWhisper · Fake]
     M3 & M4 & M5 -. LLM .-> LLM[core/llm.py<br/>GroqLLM · OllamaLLM · Fake]
-    M5 -. vision + audio .-> VIS[core/vision.py · core/audio.py<br/>vision Groq/Ollama · YAMNet/AST]
+    M5 -. vision + audio .-> VIS[core/vision.py · core/audio.py · core/concepts.py<br/>vision Groq/Ollama · YAMNet/AST · SigLIP2 local]
     ASR & LLM & VIS --> CACHE[(cache disque<br/>par hash d'entrée)]
     PIPE --> REPO[core/storage.py<br/>ProjectRepository]
     API --> VAL[validation/links.py<br/>décisions + notes culturelles liées]
@@ -90,6 +90,8 @@ storage/projects/<id>/    # apps/api/storage, ignoré par git
 | `llm` | `groq` · `ollama` · `fake` | Endpoint compatible OpenAI, `response_format: json_object` |
 | `vision` | `groq` · `ollama` | Images clés par lots (`distributed.vision_batch_size`, 3 par défaut, 3 au plus chez Groq), en cache |
 | `audio` | `yamnet` (réglage actuel, ONNX local) · `ast` · `fake` | Classes AudioSet sur une courte fenêtre autour de chaque image clé |
+| `concepts` | `siglip` (réglage actuel) · `off` | Concepts visuels repérés en local par SigLIP2 sur les images clés (`core/concepts.py`, seuils dans `data/vision/concepts.json`), **à côté** de la vision, jamais à sa place ; extra `vision-local`, sinon absent |
+| `sound_search` | `semantic` (réglage actuel) · `keyword` | Recherche des sons pour un bruitage : par le sens (modèle de texte multilingue local, `core/text_embed.py`) ou par mots communs ; sans l'extra `vision-local` ou en mode simulé, par mots communs |
 
 - Le JSON renvoyé est validé avec Pydantic. S'il est invalide, l'erreur est renvoyée au modèle et la demande est relancée **une fois**.
 - Sur HTTP 429 ou 5xx : attente exponentielle (en respectant `Retry-After`), au plus 4 nouvelles tentatives.

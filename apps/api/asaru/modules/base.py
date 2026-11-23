@@ -34,6 +34,10 @@ class Context:
     asr_factory: Callable[[], Any]
     vision_factory: Callable[[], Any] = lambda: None
     audio_factory: Callable[[], Any] = lambda: None
+    # Optional local models (vision-local extra); a factory returning None means « not used »: no concept tags,
+    # and Foley falls back to the keyword search.
+    concepts_factory: Callable[[], Any] = lambda: None
+    sound_search_factory: Callable[[], Any] = lambda: None
     outputs: dict[str, Any] = field(default_factory=dict)  # module name -> output
     points: list[Point] = field(default_factory=list)  # points produced so far (read-only use)
     artifacts: dict[str, Any] = field(default_factory=dict)  # filename -> JSON data to persist
@@ -42,6 +46,9 @@ class Context:
     _asr: Any = None
     _vision: Any = None
     _audio: Any = None
+    _concepts: Any = field(default=None, repr=False)
+    _sound_search: Any = field(default=None, repr=False)
+    _resolved: set = field(default_factory=set, repr=False)
 
     # Clients are created lazily: a run without ASR/LLM modules never needs an API key.
     @property
@@ -67,6 +74,21 @@ class Context:
         if self._audio is None:
             self._audio = self.audio_factory()
         return self._audio
+
+    # These two may legitimately be None: resolve the factory once, not at every access.
+    @property
+    def concepts(self):
+        if "concepts" not in self._resolved:
+            self._concepts = self.concepts_factory()
+            self._resolved.add("concepts")
+        return self._concepts
+
+    @property
+    def sound_search(self):
+        if "sound_search" not in self._resolved:
+            self._sound_search = self.sound_search_factory()
+            self._resolved.add("sound_search")
+        return self._sound_search
 
     @property
     def duration(self) -> float:

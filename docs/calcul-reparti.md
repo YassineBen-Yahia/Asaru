@@ -10,7 +10,7 @@ Le calcul réparti ne rend **aucun appel plus rapide**. Il fait **plusieurs appe
 - les sous-titres sont traduits **par lots de 40 répliques** ; chaque lot part sur une machine libre ;
 - les notes culturelles font **deux appels indépendants** (notes du glossaire, détection d'autres références) : ils partent en même temps.
 
-Le PC principal (celui qui lance l'API) garde la transcription (Whisper tunisien) et la reconnaissance des sons (YAMNet, sur le processeur) : elles sont rapides et l'audio est déjà là.
+Le PC principal (celui qui lance l'API) garde la transcription (Whisper tunisien), la reconnaissance des sons (YAMNet, sur le processeur) et, avec l'extra `vision-local`, les concepts visuels SigLIP2 et la recherche des sons par le sens (sur le processeur aussi) : ils sont rapides et les fichiers sont déjà là. Les concepts SigLIP2 sont calculés **pendant** que les machines Ollama décrivent les images, ils n'allongent donc pas l'analyse.
 
 **Avec une seule machine, rien ne change**, sauf un détail : sans machine déclarée, ASARU appelle l'adresse unique d'Ollama comme avant, un appel à la fois. Le détail : la vision envoie maintenant ses images à Ollama par lots de 3, au lieu de toutes en une requête (réglable, voir « Limites »).
 
@@ -22,6 +22,7 @@ flowchart LR
         WEB[Interface web<br/>apps/web] --> API[API + pipeline<br/>apps/api]
         API --> ASR[Transcription<br/>Whisper tunisien, local]
         API --> YAM[Reconnaissance des sons<br/>YAMNet, processeur]
+        API --> SIG[Concepts visuels SigLIP2<br/>et recherche des sons, processeur]
         API --> REP["Répartiteur<br/>core/workers.py"]
         REP --> O1[Ollama · gemma4]
     end
@@ -212,7 +213,7 @@ Estimation pour ce clip avec 3 PC : environ **1,4 à 1,9 fois plus rapide** (de 
 - **Les modules tournent toujours l'un après l'autre.** Par exemple, l'analyse des images n'attend pas la transcription, mais ne démarre qu'après. Les faire tourner en même temps (étape 3) touche à l'attribution des identifiants et au retour en arrière en cas d'échec, et demande l'accord de l'équipe.
 - **L'interface dit encore qu'Ollama « reste sur cet ordinateur »** (`apps/web/lib/privacy.ts`). Avec les PC de l'équipe, c'est faux : images et dialogues vont sur ces PC (chiffrés en route, non enregistrés par ASARU là-bas, mais Ollama les voit). À corriger avant de montrer le film d'un vrai utilisateur (étape 4).
 - **L'énergie du passeport ne compte que la carte du PC principal.** Avec d'autres machines, l'estimation (déjà marquée « partielle ») sous-estime davantage. Le passeport nomme le modèle, pas les machines (étape 4).
-- La transcription et YAMNet ne sont pas réparties (rapides, et l'audio est sur le PC principal).
+- La transcription, YAMNet, les concepts SigLIP2 et la recherche des sons ne sont pas répartis (rapides, et les fichiers sont sur le PC principal).
 - `vision_batch_size: 3` change un peu le comportement **même avec une seule machine** Ollama : avant, toutes les images partaient en une requête. Des lots de 3 sont plus faciles pour un petit modèle (une phrase par image, moins de mélanges), mais à comparer dans les résultats du banc. `0` revient à l'ancien comportement.
 
 ## Dépannage

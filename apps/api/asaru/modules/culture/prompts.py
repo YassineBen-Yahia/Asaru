@@ -12,4 +12,8 @@ soutenues par ces données et qu'un spectateur étranger risque de ne pas compre
 Pour chaque référence, donne soit `segment_id`, soit `context_id`, le terme, une note courte en français
 ({max_short} caractères maximum), une note longue (2 à 3 phrases), et `evidence` : la preuve visible ou audible
 reprise des données fournies. N'invente jamais une ville, une religion, une identité ou un fait culturel hors de
-cette preuve. En cas de doute, renvoie une liste vide : le produit affichera qu'aucune suggestion n'est justifiable."""
+cette preuve. En cas de doute, renvoie une liste vide : le produit affichera qu'aucune suggestion n'est justifiable.
+Une observation peut aussi porter `visual_concepts` : des éléments visibles qu'un classifieur d'images local a
+repérés sur l'image clé (par exemple « mosquée », « porte traditionnelle tunisienne »), avec leur score. Ils
+désignent ce qui se voit, rien de plus : cite-les comme preuve visuelle s'ils soutiennent une référence, sans en
+déduire une ville, un événement ou une pratique."""

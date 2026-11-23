@@ -3,7 +3,8 @@
 
 # Python : uv (https://docs.astral.sh/uv/) installe les dépendances figées par apps/api/uv.lock dans apps/api/.venv.
 # `uv sync` retire les extras non demandés : passez-les tous à la fois, par exemple
-#   make setup EXTRAS="dev local-asr gpu yamnet"   (transcription locale sur carte NVIDIA + YAMNet)
+#   make setup EXTRAS="dev local-asr gpu yamnet vision-local"   (transcription locale sur carte NVIDIA + YAMNet
+#   + concepts visuels SigLIP2 et recherche des sons par le sens)
 EXTRAS ?= dev
 API = apps/api
 WEB = apps/web

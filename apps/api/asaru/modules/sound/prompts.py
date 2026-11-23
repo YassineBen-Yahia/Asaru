@@ -16,3 +16,11 @@ en français, et `sme_draft` avec une courte suggestion entre crochets (par exem
 uniquement pour un son manquant. Si `present_in_audio` vaut true, `sme_draft` doit être null.
 Ne déduis jamais une ville, une religion, une identité ou un événement hors champ.
 """
+
+# Added to the prompt only when the concept tags ran (vision-local extra installed).
+EVENTS_CONCEPTS = """
+Une image peut aussi porter `visual_concepts` : des éléments visibles repérés sur l'image clé par un
+classifieur d'images local (par exemple « souk (marché traditionnel) », « porte traditionnelle tunisienne »).
+Ils complètent la description : un élément qui y figure est visible même si la description l'oublie.
+Sers-t'en pour choisir une ambiance recherchable (`query`), jamais pour inventer un son que l'image ne montre pas.
+"""

@@ -1,0 +1,168 @@
+{
+  "note": "Concepts visuels repérés localement par SigLIP2 sur les images clés (asaru/core/concepts.py). Un concept est retenu quand son score (le meilleur de ses descriptions) atteint son seuil. Descriptions : validation/tunisia_visual_culture_v2/prompts.json ; seuils : choisis pour une précision d'au moins 0,9 sur les 26 photos sources de tunisia_visual_culture_v1 (validation/tunisia_visual_culture_v2/results/siglip_zero_shot.json, thresholds_all_photos). Changer une description ou un seuil change ce qui est repéré : refaire la mesure (scripts/eval_siglip_concepts.py zero-shot).",
+  "source": "validation/tunisia_visual_culture_v2/results/siglip_zero_shot.json",
+  "concepts": {
+    "souk": {
+      "libelle_fr": "souk (marché traditionnel)",
+      "seuil": 0.001,
+      "descriptions": [
+        "a photo of a crowded traditional market alley with many vendor stalls",
+        "a photo of a covered souk with goods, textiles and lamps displayed for sale",
+        "a photo of shopfronts in a narrow old market street"
+      ]
+    },
+    "souk_sign": {
+      "libelle_fr": "panneau « souk »",
+      "seuil": 0.001,
+      "descriptions": [
+        "a photo of a sign with the word souk written on it",
+        "a photo of a street sign in Arabic and French at a market entrance",
+        "a close-up photo of a market name plate on a wall"
+      ]
+    },
+    "mosque": {
+      "libelle_fr": "mosquée",
+      "seuil": 0.0072,
+      "descriptions": [
+        "a photo of a mosque with a minaret",
+        "a photo of a minaret tower above an old city",
+        "a photo of the courtyard and prayer hall of a mosque"
+      ]
+    },
+    "zawiya_or_mausoleum": {
+      "libelle_fr": "zaouïa ou mausolée",
+      "seuil": 0.001,
+      "descriptions": [
+        "a photo of a small white domed shrine",
+        "a photo of a saint's mausoleum with a dome",
+        "a photo of a whitewashed tomb with a small cupola"
+      ]
+    },
+    "medina_architecture": {
+      "libelle_fr": "architecture de médina",
+      "seuil": 0.001,
+      "descriptions": [
+        "a photo of a narrow pedestrian lane in an old walled medina",
+        "a photo of dense historic North African houses with arched doorways",
+        "a photo of a covered passage in an old Arab city"
+      ]
+    },
+    "blue_and_white_architecture": {
+      "libelle_fr": "architecture blanche et bleue",
+      "seuil": 0.001,
+      "descriptions": [
+        "a photo of whitewashed houses with bright blue doors and shutters",
+        "a photo of a white wall with blue window frames and blue ironwork",
+        "a photo of a white and blue Mediterranean village street"
+      ]
+    },
+    "traditional_tunisian_door": {
+      "libelle_fr": "porte traditionnelle tunisienne",
+      "seuil": 0.001,
+      "descriptions": [
+        "a photo of a large decorated wooden door with black nail patterns",
+        "a photo of an ornate studded door under a horseshoe arch",
+        "a close-up photo of a painted traditional door with a brass knocker"
+      ]
+    },
+    "Tunis_clock_tower": {
+      "libelle_fr": "horloge de l'avenue Habib-Bourguiba",
+      "seuil": 0.001,
+      "descriptions": [
+        "a photo of a tall modern clock tower on a wide city boulevard",
+        "a photo of a slender clock tower in a city square with palm trees",
+        "a photo of a clock tower at the end of a tree-lined avenue"
+      ]
+    },
+    "Roman_amphitheatre": {
+      "libelle_fr": "amphithéâtre romain",
+      "seuil": 0.1556,
+      "descriptions": [
+        "a photo of an ancient Roman amphitheatre with stone arches",
+        "a photo of the inside of a ruined Roman stone arena",
+        "a photo of tiered stone seating of an ancient amphitheatre"
+      ]
+    },
+    "salt_flat": {
+      "libelle_fr": "chott (lac salé)",
+      "seuil": 0.001,
+      "descriptions": [
+        "a photo of a vast flat salt lake with a white crust",
+        "a photo of cracked salt patterns on dry ground up to the horizon",
+        "a photo of shallow water over a pale salt flat"
+      ]
+    },
+    "ceramic_craft": {
+      "libelle_fr": "artisanat de la céramique",
+      "seuil": 0.001,
+      "descriptions": [
+        "a photo of an artisan painting decorated pottery",
+        "a photo of hand-painted ceramic plates and bowls in a workshop",
+        "a photo of a potter shaping clay at a workbench"
+      ]
+    },
+    "traditional_cafe": {
+      "libelle_fr": "café traditionnel",
+      "seuil": 0.001,
+      "descriptions": [
+        "a photo of men sitting at small tables of a street cafe drinking tea",
+        "a photo of a traditional cafe with tea glasses and a shisha pipe",
+        "a photo of a cafe terrace in an old tiled street"
+      ]
+    },
+    "Tunisian_flag": {
+      "libelle_fr": "drapeau tunisien",
+      "seuil": 0.001,
+      "descriptions": [
+        "a photo of a red flag with a white circle containing a red crescent and star",
+        "a photo of the flag of Tunisia",
+        "a photo of red flags with a crescent and star on a building"
+      ]
+    },
+    "olive_grove": {
+      "libelle_fr": "oliveraie",
+      "seuil": 0.001,
+      "descriptions": [
+        "a photo of rows of olive trees in dry soil",
+        "a photo of an olive orchard with grey-green trees",
+        "a photo of widely spaced olive trees in a Mediterranean field"
+      ]
+    },
+    "airport_runway": {
+      "libelle_fr": "piste d'aéroport",
+      "seuil": 0.001,
+      "descriptions": [
+        "a photo of an airport runway with white markings",
+        "a photo of a wide paved airstrip seen from the side",
+        "a photo of an airfield with a runway and fencing"
+      ]
+    },
+    "airport_control_tower": {
+      "libelle_fr": "tour de contrôle d'aéroport",
+      "seuil": 0.001,
+      "descriptions": [
+        "a photo of an airport control tower with a glazed cabin",
+        "a photo of an air traffic control tower next to a runway",
+        "a photo of an airport terminal and its control tower"
+      ]
+    },
+    "food_stall": {
+      "libelle_fr": "étal de nourriture",
+      "seuil": 0.001,
+      "descriptions": [
+        "a photo of a market stall with food arranged for sale",
+        "a photo of sacks of spices and dried goods at a shop",
+        "a photo of trays of pastries and bread on a vendor's counter"
+      ]
+    },
+    "oasis": {
+      "libelle_fr": "oasis",
+      "seuil": 0.001,
+      "descriptions": [
+        "a photo of a dense palm grove in the desert",
+        "a photo of an oasis with date palms and dry land around it",
+        "a photo of palm trees around water in an arid landscape"
+      ]
+    }
+  }
+}

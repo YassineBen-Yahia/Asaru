@@ -40,11 +40,21 @@ How to read it:
 ## Vision — Tunisia Visual Culture collection
 The new collection contains 40 labelled images: 26 independent source photos. The evaluator scores only concepts explicitly labelled as visible or negative, and reports results on independent photos separately so that derived variants cannot inflate the score.
 
-The committed result, `tunisia_visual_culture_v1/qwen_guided_results.json`, covers **8 images** of the collection (the starter set), not all 40. On those 8 images Qwen achieved **0.75 precision and 0.75 recall** (6 correct, 2 false positives, 2 misses; 19.0 s per image). Eight scored concepts is far too few to generalise from. No 40-image result is in the repository: the full run is held back by the Groq rate limit, and if it is completed its result file must be committed before any score is quoted for the 40 images.
+The guided Qwen run is `tunisia_visual_culture_v1/qwen_guided_results_40.json`: 34 of the 40 images, all 26 independent source photos included (the 6 missing images are derived variants). On the 26 source photos Qwen scored **precision 1.00, recall 0.56** (22 of 39 labelled concepts, no false positive). The earlier 8-image starter run (`qwen_guided_results.json`, 0.75 / 0.75) is kept for history.
+
+**Vision + SigLIP2 (current setting).** SigLIP2 (`google/siglip2-base-patch16-224`, local CPU) scores the 18 guide concepts from text prompts (`tunisia_visual_culture_v2/prompts.json`), with one threshold per concept chosen for precision ≥ 0.9; each photo is judged with thresholds computed on the other 25. On the same 26 source photos and the same scoring:
+
+| Setting | Precision | Recall | F1 |
+|---|---|---|---|
+| **Qwen + SigLIP2** (a concept counts when either finds it) | **0.97** | **0.77** | **0.86** |
+| SigLIP2 alone | 0.97 | 0.74 | 0.84 |
+| Qwen alone | 1.00 | 0.56 | 0.72 |
+
+Results and scripts: `tunisia_visual_culture_v2/` (README there). The application's thresholds are in `apps/api/data/vision/concepts.json`. A small local vision model (`qwen3-vl:4b` on Ollama) given the same guide named almost no concept and is not used.
 
 These results are encouraging for a prototype in which the creator reviews every suggestion before accepting it. However, they are not yet sufficient to justify automatic cultural labelling. The model still produces false positives and misses some relevant concepts, making human verification necessary.
 
-Qwen remains the active prototype vision model because it is the only accessible Groq vision candidate following the retirement of Llama Scout. It has passed the initial smoke test and the 8-image guided run; the full 40-image evaluation is still to do. A second measured candidate is still required before `selection.json` can select a vision-model winner.
+Qwen remains the active vision model for free descriptions (it is the only accessible Groq vision candidate following the retirement of Llama Scout); SigLIP2 works beside it for the listed concepts. A second measured candidate is still required before `selection.json` can select a vision-model winner.
 
 ### Vision comparison protocol
 

@@ -1,4 +1,4 @@
-"""Foley proposals grounded in keyword-matched sounds from the real library."""
+"""Foley proposals grounded in real library sounds, found by meaning (or by shared words as a fallback)."""
 
 from __future__ import annotations
 
@@ -19,7 +19,9 @@ class FoleyModule:
         for ev in (SoundEvent.model_validate(e) for e in ctx.outputs["sound_analysis"]["events"]):
             if ev.present_in_audio:
                 continue
-            candidates = keyword_search(ev.query, library)
+            search = ctx.sound_search
+            candidates = (search.search(ev.query, library) if search
+                          else keyword_search(ev.query, library, k=ctx.settings.sound_search.k))
             points.append(ctx.make_point(
                 PointType.son, ev.start, ev.end,
                 f"Son absent de la bande sonore ({ev.label.lower()}) : le public perd une partie "
