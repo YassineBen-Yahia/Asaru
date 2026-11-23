@@ -240,6 +240,20 @@ def test_passport_keeps_an_unmeasured_export_visible():
     ]
 
 
+def test_write_passport_html_renders_an_unmeasured_module(tmp_path):
+    project = Project(
+        id="p", source_video="v.mp4",
+        energy={"version_methode": "1.0", "modules": [
+            {"module": "export", "wh": None, "duration_s": 6.0, "status": "non_mesure"},
+        ]},
+    )
+    passport = build_passport(project, [], [], [], {}, EXPORT_INFO, {}, None)
+
+    _, html_path = write_passport(passport, tmp_path)
+
+    assert "non_mesure" in html_path.read_text(encoding="utf-8")
+
+
 def test_passport_has_no_consent_text():
     assert "consentement" not in json.dumps(passport_for([son_point()]))
 

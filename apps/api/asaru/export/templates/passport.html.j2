@@ -37,7 +37,7 @@
 <table>
   <tr><th>Étape</th><th>Empreinte carbone</th><th>Durée</th><th>Statut</th></tr>
   {% for module in p.energie.modules %}
-  <tr><td>{{ module.module }}</td><td>{{ "%.4f"|format(module.emissions_gco2e) }} gCO₂e</td><td>{{ "%.2f s"|format(module.duration_s) if module.duration_s is not none else "—" }}</td><td>{{ module.status }}</td></tr>
+  <tr><td>{{ module.module }}</td><td>{% if module.emissions_gco2e is none %}—{% else %}{{ "%.4f"|format(module.emissions_gco2e) }} gCO₂e{% endif %}</td><td>{{ "%.2f s"|format(module.duration_s) if module.duration_s is not none else "—" }}</td><td>{{ module.status }}</td></tr>
   {% endfor %}
 </table>
 {% endif %}
