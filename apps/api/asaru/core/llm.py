@@ -105,6 +105,7 @@ class OpenAICompatLLM(LLMClient):
 
     def _chat(self, messages: list[dict], task: str) -> str:
         def ask_fallback() -> str:
+            assert self.fallback is not None  # only called when there is one
             answer = self.fallback._chat(messages, task)
             self._local.answered = True
             return answer

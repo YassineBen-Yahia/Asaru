@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import textwrap
+from typing import Any, cast
 
 from pydantic import BaseModel
 
-from asaru.core.config import SubtitlesCfg
+from asaru.core.config import Settings, SubtitlesCfg
 from asaru.core.parallel import run_parallel
 from asaru.core.schemas import Point, SubtitleLine
 from asaru.modules.base import Context
@@ -28,7 +29,7 @@ class SubtitlesResult(BaseModel):
 
 def glossary_hints(segments: list[dict], ctx: Context | object) -> dict[int, list[dict]]:
     """Pass concise, matched cultural meanings to translation without exposing full editorial notes."""
-    settings = getattr(ctx, "settings", ctx)
+    settings = cast(Settings, getattr(ctx, "settings", ctx))
     entries = load_glossary(settings.resolve(settings.paths.glossary))
     hints: dict[int, list[dict]] = {}
     for segment in segments:
@@ -92,7 +93,7 @@ class SubtitlesModule:
         system = SYSTEM.format(min_d=cfg.min_duration_s, max_d=cfg.max_duration_s,
                                max_lines=cfg.max_lines, max_chars=cfg.max_chars_per_line)
         hints = glossary_hints(segments, ctx)
-        llm = ctx.llm if segments else None  # created once here (not by each parallel call), only if needed
+        llm: Any = ctx.llm if segments else None  # created once here (not by each parallel call), only if needed
 
         def translate(batch: list[dict]) -> list[LLMLine]:
             payload = {"segments": [

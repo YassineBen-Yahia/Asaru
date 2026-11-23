@@ -87,13 +87,13 @@ def probe_ollama(url: str, models: list[str], settings: Settings, generate: bool
     except (httpx.HTTPError, ValueError):
         loaded = []
     for entry in loaded:
-        name = entry.get("name") or entry.get("model", "")
-        model = next((m for m in out["modeles"] if name == m or name == f"{m}:latest"), None)
-        if model and entry.get("size"):
+        name = str(entry.get("name") or entry.get("model") or "")
+        found = next((m for m in out["modeles"] if name == m or name == f"{m}:latest"), None)
+        if found and entry.get("size"):
             share = round(100 * entry.get("size_vram", 0) / entry["size"])
-            out["modeles"][model]["sur_la_carte_pct"] = share
+            out["modeles"][found]["sur_la_carte_pct"] = share
             if share < 100:
                 out["avertissements"].append(
-                    f"« {model} » n'est qu'à {share} % sur la carte graphique : le reste tourne sur le processeur "
+                    f"« {found} » n'est qu'à {share} % sur la carte graphique : le reste tourne sur le processeur "
                     "(lent). Un modèle plus petit, ou plus quantifié, tiendrait entièrement.")
     return out

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]  # 77: `license = "MIT"` (SPDX expression)
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,7 @@ name = "asaru"
 version = "0.1.0"
 description = "ASARU : préparer un film tunisien pour les publics étrangers sans modifier l'œuvre."
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.11"
 dependencies = [
   "pydantic>=2.6",
@@ -23,7 +24,7 @@ dependencies = [
 
 [project.optional-dependencies]
 eval = ["jiwer>=3.0"]
-dev = ["pytest>=8.0", "ruff>=0.4", "jiwer>=3.0"]
+dev = ["pytest>=8.0", "ruff>=0.4", "jiwer>=3.0", "mypy>=1.13", "pytest-cov>=6.0", "pre-commit>=4.0", "types-PyYAML>=6.0"]
 # av<17: faster-whisper 1.2.1 calls av.open(metadata_errors=...), an option PyAV 19 no longer accepts.
 local-asr = ["faster-whisper>=1.2.1", "av>=11,<17"]
 # Bibliothèques CUDA 12 pour faire tourner la transcription locale sur une carte NVIDIA (Windows et Linux x86-64,
@@ -47,6 +48,28 @@ include = ["asaru*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+# Couverture : `python -m pytest --cov` (rapport dans le terminal, lignes non couvertes comprises).
+[tool.coverage.run]
+source = ["asaru"]
+branch = true
+omit = ["asaru/evaluation/*"]  # bancs d'essai des modèles, lancés par les scripts, pas par l'application
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "pragma: no cover"]
+
+# Vérification des types : `python -m mypy` (lit cette section). Niveau de départ : les appels et les retours
+# annotés sont vérifiés ; les fonctions sans annotation ne le sont pas encore (check_untyped_defs à activer plus tard).
+[tool.mypy]
+python_version = "3.11"
+files = ["asaru"]
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
 
 [tool.ruff]
 line-length = 120

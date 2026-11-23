@@ -62,7 +62,7 @@ class CultureModule:
         observations = ctx.outputs.get("sound_analysis", {}).get("observations", [])
 
         # 1. Glossary matches (deterministic)
-        items = []
+        items: list[dict[str, Any]] = []
         for seg in segments:
             for m in find_in_text(seg.text, glossary, cfg.fuzzy_threshold):
                 items.append({"item_id": f"{m.entry.id}@{seg.id}", "segment": seg, "entry": m.entry,
@@ -73,7 +73,7 @@ class CultureModule:
         # The two LLM calls (notes on the glossary matches, detection of other references) are independent:
         # with several machines they run at the same time. Points are made afterwards, in the same order.
         # Created once here (not by each parallel call), and only when there is something to ask.
-        llm = ctx.llm if items or segments or observations else None
+        llm: Any = ctx.llm if items or segments or observations else None
         calls: dict[str, Callable[[], Any]] = {}
         if items:
             notes_payload = {"items": [{
@@ -129,16 +129,19 @@ class CultureModule:
             known = {normalize(f) for e in glossary for f in e.formes}
             seen: set[tuple[str, str]] = set()
             for ref in res.references:
-                seg = by_id.get(ref.segment_id)
+                ref_seg = by_id.get(ref.segment_id) if ref.segment_id is not None else None
                 observation = by_context.get(ref.context_id or "")
-                source_id = str(ref.segment_id) if seg is not None else str(ref.context_id or "")
+                source_id = str(ref.segment_id) if ref_seg is not None else str(ref.context_id or "")
                 key = (source_id, normalize(ref.term))
-                invalid_reference = (seg is None and observation is None) or not ref.evidence
+                invalid_reference = (ref_seg is None and observation is None) or not ref.evidence
                 if invalid_reference or key in seen or normalize(ref.term) in known:
                     continue
                 seen.add(key)
-                start = seg.start if seg is not None else float(observation["start"])
-                end = seg.end if seg is not None else float(observation["end"])
+                if ref_seg is not None:
+                    start, end = ref_seg.start, ref_seg.end
+                else:
+                    assert observation is not None  # a reference with neither was skipped just above
+                    start, end = float(observation["start"]), float(observation["end"])
                 points.append(ctx.make_point(
                     PointType.sens, start, end, RISK_OUT_OF_GLOSSARY,
                     {"glossary_id": None, "term": ref.term,

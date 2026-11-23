@@ -33,7 +33,7 @@ from asaru.billing.ledger import free_credits_left, sound_budget
 from asaru.core.config import Settings
 from asaru.core.db import database_for
 from asaru.core.llm import make_llm
-from asaru.core.schemas import LibrarySound, Point, PointType, Project
+from asaru.core.schemas import GlossaryEntry, LibrarySound, Point, PointType, Project
 from asaru.core.storage import ProjectRepository
 from asaru.library.publish import (
     PublishError,
@@ -63,7 +63,7 @@ def list_points(project_id: str, repo: RepoDep, account: AccountDep) -> list[Poi
     return repo.load_points(project_id)
 
 
-def _references(settings: Settings):
+def _references(settings: Settings) -> tuple[dict[str, LibrarySound], dict[str, GlossaryEntry]]:
     library = load_library(settings)
     glossary = {g.id: g for g in load_glossary(settings.resolve(settings.paths.glossary), tout=True)}
     return library, glossary

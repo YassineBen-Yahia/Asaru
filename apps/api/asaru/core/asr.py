@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import threading
 from pathlib import Path
+from typing import Any
 
 import httpx
 
@@ -17,7 +18,7 @@ from asaru.core.llm import groq_key, require_cloud
 log = logging.getLogger("asaru.asr")
 
 # Modèles faster-whisper déjà chargés, par (classe, modèle, appareil, type de calcul).
-_WHISPER_MODELS: dict[tuple, object] = {}
+_WHISPER_MODELS: dict[tuple, Any] = {}
 _WHISPER_LOCK = threading.Lock()
 
 

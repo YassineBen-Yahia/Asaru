@@ -4,6 +4,7 @@ works after the project was deleted; another account's entry is a 404."""
 
 from __future__ import annotations
 
+import sqlite3
 from collections.abc import Callable
 from datetime import date
 
@@ -49,13 +50,14 @@ def my_entries(settings: SettingsDep, account: AccountDep) -> list[MonEntree]:
 
 
 def _act(public_id: str, settings: Settings, account_id: str,
-         apply: Callable[[object, Entry, date, str], None]) -> MonEntree:
+         apply: Callable[[sqlite3.Connection, Entry, date, str], None]) -> MonEntree:
     """One owner action in a write transaction: the state is read and changed under the same lock."""
     today = registry.today_utc()
     with database_for(settings).connect(immediate=True) as con:
         entry = _owned(con, public_id, account_id)
         apply(con, entry, today, utcnow())
         updated = registry.find_entry(con, public_id)
+    assert updated is not None  # it was just read and changed under the same lock
     return my_entry(updated, settings, today)
 
 

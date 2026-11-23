@@ -32,6 +32,7 @@ def add_report(con: sqlite3.Connection, lien: str, date_publique: date, son_id: 
         "INSERT INTO registre_signalements (created_at, lien, date_publique, son_id, public_id, precisions) "
         "VALUES (?, ?, ?, ?, ?, ?)",
         (now, lien, date_publique.isoformat(), son_id or None, public_id or None, precisions))
+    assert cur.lastrowid is not None  # an INSERT always sets it
     return int(cur.lastrowid)
 
 

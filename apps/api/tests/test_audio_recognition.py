@@ -1,6 +1,8 @@
 import sys
 from types import ModuleType
 
+import pytest
+
 from asaru.core.config import load_settings
 
 
@@ -29,7 +31,7 @@ def test_ast_audio_recognizer_returns_ranked_labels_per_time_window(monkeypatch,
 
 
 def test_yamnet_recognizer_returns_ranked_audioset_labels(monkeypatch, tmp_path):
-    import numpy as np
+    np = pytest.importorskip("numpy")  # YAMNet needs the yamnet extra (numpy comes with it)
 
     from asaru.core.audio import make_audio
 

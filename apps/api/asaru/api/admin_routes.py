@@ -57,7 +57,14 @@ def confirm_report(report_id: int, body: ConfirmerIn, settings: SettingsDep) -> 
         now = utcnow()
         registry.revoke(con, entry, body.public_depuis, today, now)
         reports.close_report(con, report_id, "confirme", now, entry.public_id)
-        return _admin_view(con, reports.get_report(con, report_id), today)
+        return _admin_view(con, _report(con, report_id), today)
+
+
+def _report(con, report_id: int) -> reports.Report:
+    """A report just closed in this transaction (so it exists)."""
+    report = reports.get_report(con, report_id)
+    assert report is not None
+    return report
 
 
 @router.post("/signalements/{report_id}/classer", response_model=SignalementAdmin)
@@ -66,4 +73,4 @@ def dismiss_report(report_id: int, settings: SettingsDep) -> SignalementAdmin:
     with database_for(settings).connect(immediate=True) as con:
         _open_report(con, report_id)
         reports.close_report(con, report_id, "classe", utcnow())
-        return _admin_view(con, reports.get_report(con, report_id), today)
+        return _admin_view(con, _report(con, report_id), today)

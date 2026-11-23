@@ -5,6 +5,7 @@ from __future__ import annotations
 import shutil
 import time
 from pathlib import Path
+from typing import Any
 
 from asaru.billing.export import placed_sounds
 from asaru.core import media
@@ -228,7 +229,7 @@ def _build_kit(project_id: str, settings: Settings, repo: ProjectRepository, out
     })
     files.append("notes.json")
 
-    export_info = {
+    export_info: dict[str, Any] = {
         "video": video_out.name, "video_incrustee": burned_out.name if burned_out else None,
         "audio": audio_desc, "pistes": [t for _, t in tracks],
         "fichiers": files, "avertissements": warnings,

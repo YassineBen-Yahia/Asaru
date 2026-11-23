@@ -52,7 +52,7 @@ class AudioSetRecognizer(AudioRecognizer):
         samples, rate = sf.read(str(wav), dtype="float32")
         if getattr(samples, "ndim", 1) > 1:
             samples = samples.mean(axis=1)
-        results = []
+        results: list[list[dict]] = []
         for window in windows:
             start = max(0, int(float(window["start"]) * rate))
             end = min(len(samples), int(float(window["end"]) * rate))
@@ -114,7 +114,7 @@ class YAMNetRecognizer(AudioRecognizer):
         samples, rate = sf.read(str(wav), dtype="float32")
         if getattr(samples, "ndim", 1) > 1:
             samples = samples.mean(axis=1)
-        results = []
+        results: list[list[dict]] = []
         for window in windows:
             start = max(0, int(float(window["start"]) * rate))
             end = min(len(samples), int(float(window["end"]) * rate))

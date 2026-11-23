@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import threading
+from typing import Any
 
 from asaru.core.config import Settings
 from asaru.core.schemas import LibrarySound
@@ -22,7 +23,7 @@ def keyword_search(query: str, library: dict[str, LibrarySound], k: int = 3) -> 
     words = set(query.lower().split())
     if not words:
         return []
-    scored = []
+    scored: list[dict[str, Any]] = []
     for rec in library.values():
         vocab = (
             {tag.lower() for tag in rec.tags}

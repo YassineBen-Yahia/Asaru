@@ -67,7 +67,7 @@ def split_descriptions(raw: str, count: int) -> list[str] | None:
     for line in lines:
         match = _MARKER.match(line)
         number = int(match.group(1) or match.group(2)) if match else None
-        if number is not None and 1 <= number <= count and number not in groups:
+        if match and number is not None and 1 <= number <= count and number not in groups:
             current = number
             groups[current] = [match.group(3)] if match.group(3) else []
         elif current is not None:
@@ -128,6 +128,7 @@ class VisionClient:
             return descriptions
 
         def ask_fallback() -> list[str]:
+            assert self.fallback is not None  # only called when there is one
             answer = self.fallback.describe(images)
             with self._count_lock:
                 self._local_batches += 1

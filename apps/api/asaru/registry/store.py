@@ -102,7 +102,7 @@ def public_link(cfg: RegistreCfg, public_id: str) -> str:
 
 
 def _entry(row: tuple) -> Entry:
-    return Entry(*row[:6], json.loads(row[6]), *row[7:])
+    return Entry._make((*row[:6], json.loads(row[6]), *row[7:]))
 
 
 # --- reading --------------------------------------------------------------------------------------------

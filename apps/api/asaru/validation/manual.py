@@ -106,7 +106,9 @@ def move_point(points: list[Point], point_id: str, start: float, end: float,
 def was_moved(point: Point) -> bool:
     """Whether an AI point plays at another time than the one the AI proposed."""
     original = point.proposal.get("intervalle_ia")
-    return bool(original) and (abs(point.start - original[0]) > 0.0005 or abs(point.end - original[1]) > 0.0005)
+    if not original:
+        return False
+    return (abs(point.start - original[0]) > 0.0005 or abs(point.end - original[1]) > 0.0005)
 
 
 def remove_manual_sound(points: list[Point], point_id: str) -> list[str]:

@@ -121,6 +121,7 @@ def add_entry(
         (account_id, wallet, amount, kind, project_id, sound_id, licence_id, pack_id, refunds, label, available_at,
          utcnow()),
     )
+    assert cur.lastrowid is not None  # an INSERT always sets it
     return int(cur.lastrowid)
 
 

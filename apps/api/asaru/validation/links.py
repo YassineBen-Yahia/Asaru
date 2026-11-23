@@ -160,9 +160,9 @@ def sync_sound_notes(points: list[Point], library: dict[str, LibrarySound],
         if not placed:
             continue
 
-        record = library.get(chosen)
+        record = library.get(chosen) if chosen else None
         proposal = sound_note(record, glossary) if record else None
-        if proposal is None or any(n.id not in removed for n in _notes_of(points, son)):
+        if record is None or proposal is None or any(n.id not in removed for n in _notes_of(points, son)):
             continue
         note = Point(
             id=next_id(), project_id=son.project_id, type=PointType.sens,

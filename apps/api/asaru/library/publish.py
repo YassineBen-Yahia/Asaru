@@ -12,6 +12,7 @@ import threading
 import unicodedata
 from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 from pydantic import BaseModel
 
@@ -116,7 +117,7 @@ def check_price(value: int | str | None, settings: Settings) -> int:
 
 
 def _check_fiche(sub: SoundSubmission, settings: Settings) -> dict:
-    fiche = {
+    fiche: dict[str, Any] = {
         "titre": _required(sub.titre, "Titre", "Le titre est obligatoire.", MAX_TITLE),
         "description": _required(sub.description, "Description", "La description est obligatoire.",
                                  MAX_DESCRIPTION),
@@ -184,7 +185,8 @@ def publish_sound(upload: Path, filename: str, sub: SoundSubmission, settings: S
             id=sid, fichier=f"{sid}/{sid}{ext}", origine="createur", nature="reel",
             owner_id=owner.id, auteur=owner.pseudonyme, **fiche,
             voix_identifiables=sub.voix_identifiables, consentement_entrainement=sub.consentement_entrainement,
-            note=sub.note, garanties=required_guarantees(sub.voix_identifiables, sub.consentement_entrainement),
+            note=sub.note, garanties=required_guarantees(bool(sub.voix_identifiables),
+                                                         bool(sub.consentement_entrainement)),
             garanties_le=now, statut="publie", publie_le=now,
         )
         try:

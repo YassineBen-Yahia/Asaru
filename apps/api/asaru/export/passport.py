@@ -72,7 +72,7 @@ def build_passport(
 ) -> dict:
     """`licences` maps a sound id to its licence in this project (none when exported without billing)."""
     last_decision = {d.point_id: d for d in decisions}
-    glossary_used = sorted({p.proposal.get("glossary_id") for p in points
+    glossary_used = sorted({str(p.proposal["glossary_id"]) for p in points
                             if p.type.value == "sens" and p.proposal.get("glossary_id")})
     return {
         "asaru_version": __version__,
@@ -194,7 +194,7 @@ def _who_did_what(project: Project, points: list[Point], sounds_used: list[tuple
             if was_moved(p):
                 facts.append(_fait(NOTE_ELEMENT, "moment ajusté par l'auteur·rice", what, False))
     used = {rec.id: rec for rec, _ in sounds_used}
-    placed = [(p, used[p.proposal.get("chosen")]) for p in points
+    placed = [(p, used[p.proposal["chosen"]]) for p in points
               if p.type.value == "son" and p.status in PLACED and p.proposal.get("chosen") in used]
     for p, rec in placed:
         ia = p.nature == "ia"
