@@ -81,6 +81,17 @@ téléchargement du modèle (3,3 Go par PC), puis une heure de mesures si vous v
 
 ### Étape 1 : sur PC 2 et PC 3
 
+**Raccourci :** une fois Tailscale installé et connecté (point 2), le script
+[`apps/api/scripts/preparer_pc_aide.ps1`](../apps/api/scripts/preparer_pc_aide.ps1) fait les points 1, 3, 4 et 5 et
+affiche la ligne à donner au PC principal. Copiez-le sur le PC, puis dans PowerShell **administrateur** :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File preparer_pc_aide.ps1
+```
+
+(Sans Tailscale : ajoutez `-Adresse <adresse de ce PC> -PcPrincipal <adresse du PC principal>`.) Il reste le point 6,
+depuis le PC principal. Le détail, si vous préférez le faire à la main :
+
 1. **Installer [Ollama](https://ollama.com)** (version 0.40 ou plus récente : `ollama --version`), puis télécharger
    **le même modèle que le PC principal** :
    ```powershell
